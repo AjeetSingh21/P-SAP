@@ -1,0 +1,10 @@
+# OPTIONAL — only needed to enable "Real LLM" mode in the Live Call Demo.
+# The app works fully without these (Simulated mode). Install with:
+#   pip install -r frontend/requirements-real.txt
+#
+# GPT-4o    -> needs this package + OPENAI_API_KEY
+openai>=1.30.0
+# Gemini    -> needs this package + GEMINI_API_KEY
+google-generativeai>=0.5.0
+# Gemma / Llama / Mistral -> no package; need a local Ollama server
+#   (install Ollama, then e.g. `ollama run gemma3:7b`).

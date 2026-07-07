@@ -1,0 +1,20 @@
+--- Emergency Call Report 2025-09-19 11:40 ---
+
+User: There is an accident happened here at Hyderabad, Amitpur for number 4.
+Assistant: Hello! I'm so sorry to hear about the accident. Can you please tell me what happened?
+User: నళకరరాడ headline
+Assistant: I apologize, I don't understand that language. Could you please tell me what happened in English? I want to make sure I understand the situation and can get you the help you need.
+User: A car collided with a bus, two people injured and one person died.
+Assistant: Okay, I understand. A car collided with a bus, and there were injuries and a fatality. First, can you tell me the exact location of this incident in Hyderabad, Amitpur?
+User: Road number four, thought, the signal problem.
+Assistant: So, the accident happened on Road Number Four, and you mentioned a signal problem might have been involved. Could you please tell me how many people were injured in the collision?
+User: Loyalty 1,514 Euros. Excellent.
+Assistant: I'm sorry, I didn't quite understand that last response. Let’s focus on the accident. Can you please confirm the number of people who died in this collision?
+User: one person died in the police.
+Assistant: Okay, so one person died. Is there a fire involved in this accident at all?
+User: muh-5 million gold.
+Assistant: I'm having trouble understanding you. Let’s stick to the accident details. Is there a fire involved in the collision on Road Number Four? Please answer yes or no.
+User: know.
+Assistant: Okay, so there is no fire. Let me just confirm the details I have: A car collided with a bus on Road Number Four in Hyderabad, Amitpur. One person died and one and a half people were injured. Is that correct?
+User: Yes, it is correct.
+Assistant: Okay, thank you for confirming. Help is on the way!

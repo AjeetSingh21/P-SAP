@@ -1,0 +1,20 @@
+# Dependencies for the MTP-1 *fine-tuned* Gemma allocator (Path A),
+# used by the "🤖 Fine-tuned Gemma (local model)" engine on the
+# Resource Allocation page (see frontend/local_allocator.py).
+#
+# Install on the machine that will run the model (e.g. your Mac):
+#     pip install -r frontend/requirements-finetuned.txt
+#
+# You must also have access to the gated base model google/gemma-2b-it:
+#     huggingface-cli login          # accept the Gemma licence on huggingface.co first
+#
+# No bitsandbytes / CUDA needed — it loads in fp16 on Apple-Silicon (MPS) or CUDA,
+# and fp32 on CPU.
+torch>=2.1
+transformers>=4.40
+peft>=0.17.1
+accelerate>=0.30
+safetensors>=0.4
+sentencepiece>=0.1.99
+protobuf>=3.20
+huggingface-hub>=0.23

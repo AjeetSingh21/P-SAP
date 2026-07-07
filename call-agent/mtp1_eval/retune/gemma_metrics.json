@@ -1,0 +1,12 @@
+{
+  "model": "gemma-2b-it LoRA r16 (prompt-masked, 794 rows, 4ep)",
+  "n_test": 206,
+  "format_valid_rate": 1.0,
+  "nature_acc": 0.966,
+  "nature_macro_f1": 0.905,
+  "nature_pred_in_vocab": 1.0,
+  "count_acc": 0.961,
+  "count_mae": 0.053,
+  "vehicles_micro_f1": 0.961,
+  "train_secs": 1667
+}

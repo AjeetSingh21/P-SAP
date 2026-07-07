@@ -1,0 +1,149 @@
+{
+  "name": "PSAP Voice Agent (Ollama)",
+  "nodes": [
+    {
+      "name": "Webhook-Incoming",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio/incoming-call"
+      }
+    },
+    {
+      "name": "Webhook-RecordingComplete",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "twilio/recording-complete"
+      }
+    },
+    {
+      "name": "Download-Recording",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "requestMethod": "GET",
+        "url": "={{ $json[\"RecordingUrl\"] }}.mp3",
+        "responseFormat": "file"
+      }
+    },
+    {
+      "name": "Write-Audio",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "parameters": {
+        "filePath": "/tmp/psap_audio/{{$json[\"CallSid\"]}}_rec.mp3",
+        "binaryPropertyName": "data"
+      }
+    },
+    {
+      "name": "Run-STT",
+      "type": "n8n-nodes-base.executeCommand",
+      "parameters": {
+        "command": "./transcribe.sh /tmp/psap_audio/{{$json[\"CallSid\"]}}_rec.mp3"
+      }
+    },
+    {
+      "name": "Prepare-Ollama-Prompt",
+      "type": "n8n-nodes-base.set",
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "TRANSCRIPT",
+              "value": "={{ $json[\"stdout\"] }}"
+            },
+            {
+              "name": "PROMPT",
+              "value": "You are an emergency intake assistant..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ollama-Slot-Extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "http://localhost:11434/api/generate",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={ \"model\": \"gemma\", \"prompt\": $json.PROMPT, \"max_tokens\": 512 }"
+      }
+    },
+    {
+      "name": "Parse-Ollama-JSON",
+      "type": "n8n-nodes-base.function",
+      "parameters": {
+        "functionCode": "items[0].json.extracted = JSON.parse(items[0].json.text || items[0].json.output || '{}'); return items;"
+      }
+    },
+    {
+      "name": "Decide-Action",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.extracted.urgency === 'critical' || $json.extracted.num_injured > 4 || $json.extracted.fire_present === 'yes' }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate-Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "http://localhost:11434/api/generate",
+        "jsonParameters": true,
+        "bodyParametersJson": "={ \"model\": \"gemma\", \"prompt\": \"You are a calm... reply using extracted JSON: \" + JSON.stringify($json.extracted), \"max_tokens\": 200 }"
+      }
+    },
+    {
+      "name": "TTS",
+      "type": "n8n-nodes-base.executeCommand",
+      "parameters": {
+        "command": "./tts.sh \"{{$json[\"text\"]}}\" /tmp/psap_audio/{{$json[\"CallSid\"]}}_reply.mp3"
+      }
+    },
+    {
+      "name": "Notify-Dispatch",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://DISPATCH_ENDPOINT/incident",
+        "jsonParameters": true,
+        "bodyParametersJson": "={ \"incident\": $json.extracted, \"callSid\": $json.CallSid }"
+      }
+    },
+    {
+      "name": "Twilio-Play-Reply",
+      "type": "n8n-nodes-base.twilio",
+      "parameters": {
+        "operation": "makeCallActionOrPlayMedia",
+        "resource": "call",
+        "callSid": "={{ $json.CallSid }}",
+        "url": "https://YOUR_PUBLIC_HOST/media/{{$json.CallSid}}_reply.mp3"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook-RecordingComplete": {
+      "main": [
+        [
+          { "node": "Download-Recording", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Download-Recording": { "main": [[{ "node": "Write-Audio" }]] },
+    "Write-Audio": { "main": [[{ "node": "Run-STT" }]] },
+    "Run-STT": { "main": [[{ "node": "Prepare-Ollama-Prompt" }]] },
+    "Prepare-Ollama-Prompt": { "main": [[{ "node": "Ollama-Slot-Extract" }]] },
+    "Ollama-Slot-Extract": { "main": [[{ "node": "Parse-Ollama-JSON" }]] },
+    "Parse-Ollama-JSON": { "main": [[{ "node": "Decide-Action" }, { "node": "Generate-Reply" }]] },
+    "Generate-Reply": { "main": [[{ "node": "TTS" }]] },
+    "TTS": { "main": [[{ "node": "Twilio-Play-Reply" }, { "node": "Notify-Dispatch" }]] }
+  }
+}

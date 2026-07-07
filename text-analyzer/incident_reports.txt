@@ -1,0 +1,14 @@
+
+--- Report 2025-09-18 16:46 ---
+location: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+incident: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+injured: There are two people injured in the collision and one person died on the spot.
+deaths: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+fire: I think like we really making so fire will occur soon.
+
+--- Report 2025-09-18 16:46 ---
+location: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+incident: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+injured: There are two people injured in the collision and one person died on the spot.
+deaths: There is an accident happened here at Kolkata Junction, Road number 4 at Food Signal find. A car collided with a truck 2% died on the spot.
+fire: I think like we really making so fire will occur soon.

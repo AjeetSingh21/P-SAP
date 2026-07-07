@@ -1,0 +1,92 @@
+# =====================================================================
+#  PSAP Call Agent - FULLY AUTOMATIC setup + launch for Windows 11.
+#  Installs Python, Ollama, all Python packages, the local model,
+#  then opens the browser and starts the app. Re-running is safe
+#  (it skips anything already installed).
+#  You normally start this by double-clicking START_HERE.bat.
+# =====================================================================
+Set-Location -Path $PSScriptRoot
+
+function Refresh-Path {
+    $m = [Environment]::GetEnvironmentVariable("Path", "Machine")
+    $u = [Environment]::GetEnvironmentVariable("Path", "User")
+    $env:Path = "$m;$u"
+}
+function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
+
+Write-Host ""
+Write-Host "=====================================================" -ForegroundColor Cyan
+Write-Host "   PSAP Call Agent - automatic setup" -ForegroundColor Cyan
+Write-Host "   First run installs everything (about 10-20 min)."   -ForegroundColor Cyan
+Write-Host "   A browser opens when ready. Keep this window OPEN."  -ForegroundColor Cyan
+Write-Host "=====================================================" -ForegroundColor Cyan
+Write-Host ""
+
+# 0. winget (App Installer) - built into Windows 11
+if (-not (Have winget)) {
+    Write-Host "[X] 'winget' is missing. Open the Microsoft Store, install 'App Installer'," -ForegroundColor Red
+    Write-Host "    then double-click START_HERE.bat again." -ForegroundColor Red
+    Read-Host "Press Enter to close"; exit 1
+}
+
+# 1. Python 3.11
+if (-not (Have python)) {
+    Write-Host "[1/5] Installing Python 3.11 ..." -ForegroundColor Yellow
+    winget install -e --id Python.Python.3.11 --scope user --silent `
+        --accept-source-agreements --accept-package-agreements
+    Refresh-Path
+} else { Write-Host "[1/5] Python already installed." -ForegroundColor Green }
+
+$py = $null
+foreach ($c in @("python", "py")) { if (Have $c) { $py = (Get-Command $c).Source; break } }
+if (-not $py) {
+    $guess = Join-Path $env:LOCALAPPDATA "Programs\Python\Python311\python.exe"
+    if (Test-Path $guess) { $py = $guess }
+}
+if (-not $py) {
+    Write-Host "[X] Python was installed but isn't visible yet. Close this window and" -ForegroundColor Red
+    Write-Host "    double-click START_HERE.bat one more time." -ForegroundColor Red
+    Read-Host "Press Enter to close"; exit 1
+}
+
+# 2. Ollama (runs the local model)
+if (-not (Have ollama)) {
+    Write-Host "[2/5] Installing Ollama ..." -ForegroundColor Yellow
+    winget install -e --id Ollama.Ollama --silent `
+        --accept-source-agreements --accept-package-agreements
+    Refresh-Path
+    Start-Sleep -Seconds 5
+} else { Write-Host "[2/5] Ollama already installed." -ForegroundColor Green }
+
+# make sure the Ollama background server is up
+$ollamaUp = $false
+try { & ollama list *> $null; if ($LASTEXITCODE -eq 0) { $ollamaUp = $true } } catch {}
+if (-not $ollamaUp) {
+    Start-Process -FilePath "ollama" -ArgumentList "serve" -WindowStyle Hidden
+    Start-Sleep -Seconds 6
+}
+
+# 3. Python environment + packages
+Write-Host "[3/5] Creating environment and installing packages (a few minutes) ..." -ForegroundColor Yellow
+if (-not (Test-Path ".\.venv\Scripts\python.exe")) { & $py -m venv .venv }
+$venvPy = ".\.venv\Scripts\python.exe"
+& $venvPy -m pip install --upgrade pip | Out-Null
+& $venvPy -m pip install -r requirements-windows.txt
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[X] Installing Python packages failed (see messages above)." -ForegroundColor Red
+    Read-Host "Press Enter to close"; exit 1
+}
+
+# 4. Local model (one-time download)
+Write-Host "[4/5] Downloading the local model gemma3 (~3.3 GB, one time) ..." -ForegroundColor Yellow
+& ollama pull gemma3:4b
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[X] Downloading the model failed. Check your internet and try again." -ForegroundColor Red
+    Read-Host "Press Enter to close"; exit 1
+}
+& ollama cp gemma3:4b gemma3:7b | Out-Null
+
+# 5. Open the browser, then start the server (config sets headless, so we open it)
+Write-Host "[5/5] Starting the app - a browser tab will open in a few seconds ..." -ForegroundColor Green
+Start-Job { Start-Sleep -Seconds 12; Start-Process "http://localhost:8501" } | Out-Null
+& $venvPy -m streamlit run frontend\streamlit_app.py

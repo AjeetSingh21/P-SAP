@@ -1,0 +1,12 @@
+/Users/prishakanodia/Desktop/PSAP/PSAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+  epoch 1/8  loss 3.630  (28s)
+  epoch 2/8  loss 2.866  (58s)
+  epoch 3/8  loss 2.574  (88s)
+  epoch 4/8  loss 2.354  (123s)
+  epoch 5/8  loss 2.180  (164s)
+  epoch 6/8  loss 2.040  (205s)
+  epoch 7/8  loss 1.893  (246s)
+  epoch 8/8  loss 1.774  (288s)
+
+MPNET HELD-OUT: {"model": "mpnet-all-mpnet-base-v2 (3-head, full FT)", "n_test": 206, "nature_acc": 0.893, "nature_macro_f1": 0.435, "count_acc": 0.874, "count_mae": 0.141, "vehicles_micro_f1": 0.075, "train_secs": 292}

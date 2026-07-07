@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PSAP Emergency Allocator</title>
+    <style>
+        body { font-family: Arial; display: flex; gap: 20px; padding: 20px; }
+        #logs { width: 30%; background: #f3f3f3; padding: 15px; border-radius: 10px; }
+        #app { width: 65%; }
+        textarea { width: 100%; height: 180px; padding: 10px; }
+        button { width: 100%; padding: 15px; background: royalblue; color: white; border: none; border-radius: 5px; font-size: 16px; margin-top: 12px; cursor: pointer; }
+        .log-card { background: white; padding: 10px; margin-bottom: 10px; border-radius: 8px; }
+        .result-box { margin-top: 20px; background: #eef2ff; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="logs">
+    <h2>Call & Dispatch Logs</h2>
+    <div id="log-container"></div>
+</div>
+
+<div id="app">
+    <h2>Allocator Chatbot</h2>
+
+    <textarea id="transcript" placeholder="Paste the PSAP conversation here..."></textarea>
+
+    <button onclick="processConversation()">Process Conversation</button>
+
+    <div id="result" class="result-box"></div>
+</div>
+
+
+<script>
+async function processConversation() {
+    const transcript = document.getElementById("transcript").value;
+    console.log("Sending transcript:", transcript);
+
+    const response = await fetch("http://127.0.0.1:8000/process", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript })
+    });
+
+    const data = await response.json();
+    console.log("Response:", data);
+
+    if (data.error) {
+        document.getElementById("result").innerHTML =
+            `<p style='color:red'><b>Error:</b> ${data.error.message}</p>`;
+        return;
+    }
+
+    const r = data.result;
+
+    document.getElementById("result").innerHTML = `
+        <h3>Requirements</h3>
+        <p><b>Location:</b> ${r.location}</p>
+        <p><b>Incident Type:</b> ${r.incident_type}</p>
+        <p><b>Ambulance:</b> ${r.ambulance}</p>
+        <p><b>PCR Units:</b> ${r.pcr}</p>
+        <p><b>Fire Engines:</b> ${r.fire_engine}</p>
+    `;
+
+    loadLogs(data.logs);
+}
+
+function loadLogs(logs) {
+    let html = "";
+    logs.forEach(log => {
+        html += `
+            <div class="log-card">
+                <p><b>Location:</b> ${log.location}</p>
+                <p><b>Type:</b> ${log.incident_type}</p>
+                <p><b>Vehicles:</b>
+                    ${log.ambulance > 0 ? "Ambulance " : ""}
+                    ${log.pcr > 0 ? "PCR " : ""}
+                    ${log.fire_engine > 0 ? "Fire Engine" : ""}
+                </p>
+            </div>
+        `;
+    });
+    document.getElementById("log-container").innerHTML = html;
+}
+</script>
+
+</body>
+</html>

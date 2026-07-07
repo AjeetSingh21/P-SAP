@@ -1,0 +1,24 @@
+# PSAP Call Agent — full dependency set for running the app WITH local models.
+# Works on Windows / macOS / Linux. Installs a CPU build of torch by default
+# (fine for the demo). For an NVIDIA GPU, see WINDOWS_SETUP.md for the CUDA line.
+
+# --- web app ---
+streamlit>=1.49
+pandas>=2.0
+altair>=5.0
+numpy>=1.26
+
+# --- fine-tuned dispatcher (gemma-2b LoRA) ---
+torch>=2.2
+transformers>=4.44
+peft>=0.11
+accelerate>=0.30
+safetensors>=0.4
+sentencepiece>=0.2
+protobuf>=4.0
+
+# --- reading the Delhi datasets (.xlsx) ---
+openpyxl>=3.1
+
+# --- optional cloud LLM path (Gemini). Not needed for the offline demo. ---
+google-generativeai>=0.8

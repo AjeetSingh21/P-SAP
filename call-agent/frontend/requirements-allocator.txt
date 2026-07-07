@@ -1,0 +1,8 @@
+# Dependencies for the MTP-1 Resource Allocator service (Agent_allocator.PY),
+# started via `python frontend/run_allocator_server.py`.
+# The Streamlit frontend itself does NOT need these — it calls the allocator
+# over HTTP using only the standard library (see allocator_client.py).
+fastapi>=0.110
+uvicorn>=0.29
+google-generativeai>=0.5.0
+python-dotenv>=1.0

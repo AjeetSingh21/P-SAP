@@ -1,0 +1,730 @@
+{
+  "CMD": [
+    {
+      "Police Station": "ADARSH NAGAR",
+      "Incidents Number": 621
+    },
+    {
+      "Police Station": "ASHOK VIHAR",
+      "Incidents Number": 401
+    },
+    {
+      "Police Station": "BHALSWA DAIRY",
+      "Incidents Number": 549
+    },
+    {
+      "Police Station": "BHARAT NAGAR",
+      "Incidents Number": 134
+    },
+    {
+      "Police Station": "JAHANGIR PURI",
+      "Incidents Number": 330
+    },
+    {
+      "Police Station": "KESHAV PURAM",
+      "Incidents Number": 259
+    },
+    {
+      "Police Station": "MAHENDRA PARK",
+      "Incidents Number": 243
+    },
+    {
+      "Police Station": "MAURYA ENCLAVE",
+      "Incidents Number": 478
+    },
+    {
+      "Police Station": "MODEL TOWN",
+      "Incidents Number": 322
+    },
+    {
+      "Police Station": "MUKHERJI NAGAR",
+      "Incidents Number": 438
+    },
+    {
+      "Police Station": "RANI BAGH",
+      "Incidents Number": 430
+    },
+    {
+      "Police Station": "SHALIMAR BAGH",
+      "Incidents Number": 494
+    },
+    {
+      "Police Station": "SUBHASH PLACE",
+      "Incidents Number": 622
+    },
+    {
+      "Police Station": "SWAROOP NAGAR",
+      "Incidents Number": 432
+    }
+  ],
+  "LBR": [
+    {
+      "Police Station": "ALIPUR",
+      "Incidents Number": 912
+    },
+    {
+      "Police Station": "BAWANA",
+      "Incidents Number": 613
+    },
+    {
+      "Police Station": "BEGUM PUR",
+      "Incidents Number": 544
+    },
+    {
+      "Police Station": "K.N. KATJU MARG",
+      "Incidents Number": 196
+    },
+    {
+      "Police Station": "K.N.KATJU MARG",
+      "Incidents Number": 58
+    },
+    {
+      "Police Station": "NARELA",
+      "Incidents Number": 834
+    },
+    {
+      "Police Station": "NORTH ROHINI",
+      "Incidents Number": 243
+    },
+    {
+      "Police Station": "PARSHANT VIHAR",
+      "Incidents Number": 450
+    },
+    {
+      "Police Station": "SAMAIPUR BADLI",
+      "Incidents Number": 727
+    },
+    {
+      "Police Station": "SHAHBAD DAIRY",
+      "Incidents Number": 589
+    },
+    {
+      "Police Station": "SOUTH ROHINI",
+      "Incidents Number": 230
+    },
+    {
+      "Police Station": "VIJAY VIHAR",
+      "Incidents Number": 351
+    }
+  ],
+  "CORL": [
+    {
+      "Police Station": "AMAN VIHAR",
+      "Incidents Number": 351
+    },
+    {
+      "Police Station": "KANJHAWALA",
+      "Incidents Number": 589
+    },
+    {
+      "Police Station": "MANGOL PURI",
+      "Incidents Number": 948
+    },
+    {
+      "Police Station": "MIANWALI NAGAR",
+      "Incidents Number": 355
+    },
+    {
+      "Police Station": "MUNDKA",
+      "Incidents Number": 645
+    },
+    {
+      "Police Station": "NANGLOI",
+      "Incidents Number": 645
+    },
+    {
+      "Police Station": "NIHAL VIHAR",
+      "Incidents Number": 225
+    },
+    {
+      "Police Station": "PASCHIM VIHAR",
+      "Incidents Number": 703
+    },
+    {
+      "Police Station": "RANHOLA",
+      "Incidents Number": 443
+    },
+    {
+      "Police Station": "SULTAN PURI",
+      "Incidents Number": 254
+    }
+  ],
+  "KITE": [
+    {
+      "Police Station": "AMAR COLONY",
+      "Incidents Number": 430
+    },
+    {
+      "Police Station": "BADARPUR",
+      "Incidents Number": 475
+    },
+    {
+      "Police Station": "GOVIND PURI",
+      "Incidents Number": 389
+    },
+    {
+      "Police Station": "H.N.DIN RLY. STATION",
+      "Incidents Number": 47
+    },
+    {
+      "Police Station": "HAZRAT NIZAMUDDIN",
+      "Incidents Number": 529
+    },
+    {
+      "Police Station": "JAITPUR",
+      "Incidents Number": 481
+    },
+    {
+      "Police Station": "JAMIA NAGAR",
+      "Incidents Number": 195
+    },
+    {
+      "Police Station": "KALKAJI",
+      "Incidents Number": 466
+    },
+    {
+      "Police Station": "KALKAJI METRO STATION",
+      "Incidents Number": 1
+    },
+    {
+      "Police Station": "LAJPAT NAGAR",
+      "Incidents Number": 518
+    },
+    {
+      "Police Station": "NEW FRIENDS COLONY",
+      "Incidents Number": 392
+    },
+    {
+      "Police Station": "OKHLA INDUSTRIAL AREA",
+      "Incidents Number": 681
+    },
+    {
+      "Police Station": "PUL PRAHLAD PUR",
+      "Incidents Number": 400
+    },
+    {
+      "Police Station": "SARITA VIHAR",
+      "Incidents Number": 935
+    },
+    {
+      "Police Station": "SUNLIGHT COLONY",
+      "Incidents Number": 1014
+    }
+  ],
+  "EGL": [
+    {
+      "Police Station": "AMBEDKAR NAGAR",
+      "Incidents Number": 464
+    },
+    {
+      "Police Station": "CHITRANJAN PARK",
+      "Incidents Number": 272
+    },
+    {
+      "Police Station": "DEFENCE COLONY",
+      "Incidents Number": 336
+    },
+    {
+      "Police Station": "FATEHPUR BERI",
+      "Incidents Number": 593
+    },
+    {
+      "Police Station": "GREATER KAILASH",
+      "Incidents Number": 285
+    },
+    {
+      "Police Station": "HAUZ KHAS",
+      "Incidents Number": 588
+    },
+    {
+      "Police Station": "K.M.PUR",
+      "Incidents Number": 255
+    },
+    {
+      "Police Station": "LODHI COLONY",
+      "Incidents Number": 373
+    },
+    {
+      "Police Station": "MALVIYA NAGAR",
+      "Incidents Number": 544
+    },
+    {
+      "Police Station": "MEHRAULI",
+      "Incidents Number": 890
+    },
+    {
+      "Police Station": "NEB SARAI",
+      "Incidents Number": 274
+    },
+    {
+      "Police Station": "SAFDARJUNG ENCLAVE",
+      "Incidents Number": 297
+    },
+    {
+      "Police Station": "SAKET",
+      "Incidents Number": 522
+    },
+    {
+      "Police Station": "SANGAM VIHAR",
+      "Incidents Number": 353
+    },
+    {
+      "Police Station": "SAROJINI NAGAR",
+      "Incidents Number": 288
+    }
+  ],
+  "OSC": [
+    {
+      "Police Station": "ANAND PARBAT",
+      "Incidents Number": 165
+    },
+    {
+      "Police Station": "CHANDANI MAHAL",
+      "Incidents Number": 14
+    },
+    {
+      "Police Station": "D.B.G.ROAD",
+      "Incidents Number": 219
+    },
+    {
+      "Police Station": "DARYA GANJ",
+      "Incidents Number": 309
+    },
+    {
+      "Police Station": "HAUZ QAZI",
+      "Incidents Number": 12
+    },
+    {
+      "Police Station": "I.P. ESTATE",
+      "Incidents Number": 679
+    },
+    {
+      "Police Station": "JAMA MASJID",
+      "Incidents Number": 20
+    },
+    {
+      "Police Station": "KAMLA MARKET",
+      "Incidents Number": 234
+    },
+    {
+      "Police Station": "KAROL BAGH",
+      "Incidents Number": 318
+    },
+    {
+      "Police Station": "NABI KARIM",
+      "Incidents Number": 42
+    },
+    {
+      "Police Station": "NEW DELHI RLY STATION",
+      "Incidents Number": 32
+    },
+    {
+      "Police Station": "PAHAR GANJ",
+      "Incidents Number": 307
+    },
+    {
+      "Police Station": "PARSHAD NAGAR",
+      "Incidents Number": 101
+    },
+    {
+      "Police Station": "PATEL NAGAR",
+      "Incidents Number": 334
+    },
+    {
+      "Police Station": "RAJINDER NAGAR",
+      "Incidents Number": 157
+    },
+    {
+      "Police Station": "RANJIT NAGAR",
+      "Incidents Number": 63
+    }
+  ],
+  "LAVA": [
+    {
+      "Police Station": "ANAND VIHAR",
+      "Incidents Number": 296
+    },
+    {
+      "Police Station": "FARSH BAZAR",
+      "Incidents Number": 156
+    },
+    {
+      "Police Station": "G.T.B. ENCLAVE",
+      "Incidents Number": 229
+    },
+    {
+      "Police Station": "GANDHI NAGAR",
+      "Incidents Number": 142
+    },
+    {
+      "Police Station": "GEETA COLONY",
+      "Incidents Number": 227
+    },
+    {
+      "Police Station": "KRISHNA NAGAR",
+      "Incidents Number": 128
+    },
+    {
+      "Police Station": "MANSAROVER PARK",
+      "Incidents Number": 187
+    },
+    {
+      "Police Station": "SEEMA PURI",
+      "Incidents Number": 369
+    },
+    {
+      "Police Station": "SHAHDARA",
+      "Incidents Number": 397
+    },
+    {
+      "Police Station": "VIVEK VIHAR",
+      "Incidents Number": 302
+    }
+  ],
+  "CYT": [
+    {
+      "Police Station": "BABA HARIDAS NAGAR",
+      "Incidents Number": 242
+    },
+    {
+      "Police Station": "BINDA PUR",
+      "Incidents Number": 213
+    },
+    {
+      "Police Station": "CHHAWLA",
+      "Incidents Number": 381
+    },
+    {
+      "Police Station": "DABRI",
+      "Incidents Number": 432
+    },
+    {
+      "Police Station": "DWARKA NORTH",
+      "Incidents Number": 745
+    },
+    {
+      "Police Station": "DWARKA SOUTH",
+      "Incidents Number": 715
+    },
+    {
+      "Police Station": "DWARKA-SEC-23",
+      "Incidents Number": 425
+    },
+    {
+      "Police Station": "JAFFARPUR KALAN",
+      "Incidents Number": 117
+    },
+    {
+      "Police Station": "NAJAFGARH",
+      "Incidents Number": 617
+    },
+    {
+      "Police Station": "UTTAM NAGAR",
+      "Incidents Number": 755
+    }
+  ],
+  "SGR": [
+    {
+      "Police Station": "BARA HINDU RAO",
+      "Incidents Number": 88
+    },
+    {
+      "Police Station": "BURARI",
+      "Incidents Number": 842
+    },
+    {
+      "Police Station": "CIVIL LINES",
+      "Incidents Number": 425
+    },
+    {
+      "Police Station": "GULABI BAGH",
+      "Incidents Number": 101
+    },
+    {
+      "Police Station": "KASHMERE GATE",
+      "Incidents Number": 610
+    },
+    {
+      "Police Station": "KASHMERE GATE METRO STATION",
+      "Incidents Number": 7
+    },
+    {
+      "Police Station": "KOTWALI",
+      "Incidents Number": 479
+    },
+    {
+      "Police Station": "LAHORI GATE",
+      "Incidents Number": 59
+    },
+    {
+      "Police Station": "MAURICE NAGAR",
+      "Incidents Number": 162
+    },
+    {
+      "Police Station": "OLD DELHI RLY. STATION",
+      "Incidents Number": 40
+    },
+    {
+      "Police Station": "ROOP NAGAR",
+      "Incidents Number": 102
+    },
+    {
+      "Police Station": "SADAR BAZAR",
+      "Incidents Number": 87
+    },
+    {
+      "Police Station": "SARAI ROHILLA",
+      "Incidents Number": 448
+    },
+    {
+      "Police Station": "SARAI ROHILLA RLY. STATION",
+      "Incidents Number": 16
+    },
+    {
+      "Police Station": "SUBZI MANDI",
+      "Incidents Number": 165
+    },
+    {
+      "Police Station": "TIMAR PUR",
+      "Incidents Number": 962
+    }
+  ],
+  "VTR": [
+    {
+      "Police Station": "BARA KHAMBA ROAD",
+      "Incidents Number": 162
+    },
+    {
+      "Police Station": "CHANAKYA PURI",
+      "Incidents Number": 498
+    },
+    {
+      "Police Station": "CONNAUGHT PLACE",
+      "Incidents Number": 291
+    },
+    {
+      "Police Station": "MANDIR MARG",
+      "Incidents Number": 309
+    },
+    {
+      "Police Station": "NORTH AVENUE",
+      "Incidents Number": 90
+    },
+    {
+      "Police Station": "PARLIAMENT STREET",
+      "Incidents Number": 246
+    },
+    {
+      "Police Station": "SOUTH AVENUE",
+      "Incidents Number": 46
+    },
+    {
+      "Police Station": "TILAK MARG",
+      "Incidents Number": 709
+    },
+    {
+      "Police Station": "TUGLAK ROAD",
+      "Incidents Number": 292
+    }
+  ],
+  "BKR": [
+    {
+      "Police Station": "BHAJAN PURA",
+      "Incidents Number": 344
+    },
+    {
+      "Police Station": "GOKUL PURI",
+      "Incidents Number": 316
+    },
+    {
+      "Police Station": "HARSH VIHAR",
+      "Incidents Number": 167
+    },
+    {
+      "Police Station": "JYOTI NAGAR",
+      "Incidents Number": 341
+    },
+    {
+      "Police Station": "KARAWAL NAGAR",
+      "Incidents Number": 225
+    },
+    {
+      "Police Station": "KHAJURI KHAS",
+      "Incidents Number": 483
+    },
+    {
+      "Police Station": "NAND NAGRI",
+      "Incidents Number": 471
+    },
+    {
+      "Police Station": "NEW USMANPUR",
+      "Incidents Number": 568
+    },
+    {
+      "Police Station": "SEELAM PUR",
+      "Incidents Number": 536
+    },
+    {
+      "Police Station": "SHASTRI PARK METRO STATION",
+      "Incidents Number": 8
+    },
+    {
+      "Police Station": "SONIA VIHAR",
+      "Incidents Number": 324
+    },
+    {
+      "Police Station": "WELCOME",
+      "Incidents Number": 213
+    },
+    {
+      "Police Station": "ZAFRABAD",
+      "Incidents Number": 109
+    }
+  ],
+  "ZBR": [
+    {
+      "Police Station": "DELHI CANTT.",
+      "Incidents Number": 1583
+    },
+    {
+      "Police Station": "IGI AIRPORT METRO STATION",
+      "Incidents Number": 3
+    },
+    {
+      "Police Station": "IGI T-1",
+      "Incidents Number": 104
+    },
+    {
+      "Police Station": "IGI T-3",
+      "Incidents Number": 202
+    },
+    {
+      "Police Station": "KAPASHERA",
+      "Incidents Number": 586
+    },
+    {
+      "Police Station": "PALAM VILLAGE",
+      "Incidents Number": 519
+    },
+    {
+      "Police Station": "R.K.PURAM",
+      "Incidents Number": 562
+    },
+    {
+      "Police Station": "SAGAR PUR",
+      "Incidents Number": 200
+    },
+    {
+      "Police Station": "SOUTH CAMPUS",
+      "Incidents Number": 349
+    },
+    {
+      "Police Station": "VASANT KUNJ NORTH",
+      "Incidents Number": 384
+    },
+    {
+      "Police Station": "VASANT KUNJ SOUTH",
+      "Incidents Number": 1545
+    },
+    {
+      "Police Station": "VASANT VIHAR",
+      "Incidents Number": 782
+    }
+  ],
+  "ROM": [
+    {
+      "Police Station": "GHAZIPUR",
+      "Incidents Number": 449
+    },
+    {
+      "Police Station": "JAGAT PURI",
+      "Incidents Number": 195
+    },
+    {
+      "Police Station": "KALYAN PURI",
+      "Incidents Number": 249
+    },
+    {
+      "Police Station": "MADHU VIHAR",
+      "Incidents Number": 485
+    },
+    {
+      "Police Station": "MANDAWALI",
+      "Incidents Number": 592
+    },
+    {
+      "Police Station": "MAYUR VIHAR",
+      "Incidents Number": 553
+    },
+    {
+      "Police Station": "NEW ASHOK NAGAR",
+      "Incidents Number": 395
+    },
+    {
+      "Police Station": "PANDAV NAGAR",
+      "Incidents Number": 254
+    },
+    {
+      "Police Station": "PREET VIHAR",
+      "Incidents Number": 245
+    },
+    {
+      "Police Station": "SHAKAR PUR",
+      "Incidents Number": 531
+    }
+  ],
+  "PWR": [
+    {
+      "Police Station": "HARI NAGAR",
+      "Incidents Number": 316
+    },
+    {
+      "Police Station": "INDERPURI",
+      "Incidents Number": 204
+    },
+    {
+      "Police Station": "JANAK PURI",
+      "Incidents Number": 779
+    },
+    {
+      "Police Station": "KHYALA",
+      "Incidents Number": 110
+    },
+    {
+      "Police Station": "KIRTI NAGAR",
+      "Incidents Number": 265
+    },
+    {
+      "Police Station": "MAYA PURI",
+      "Incidents Number": 355
+    },
+    {
+      "Police Station": "MOTI NAGAR",
+      "Incidents Number": 396
+    },
+    {
+      "Police Station": "NARAINA",
+      "Incidents Number": 334
+    },
+    {
+      "Police Station": "PUNJABI BAGH",
+      "Incidents Number": 768
+    },
+    {
+      "Police Station": "RAJA GARDEN METRO STATION",
+      "Incidents Number": 1
+    },
+    {
+      "Police Station": "RAJOURI GARDEN",
+      "Incidents Number": 511
+    },
+    {
+      "Police Station": "TILAK NAGAR",
+      "Incidents Number": 310
+    },
+    {
+      "Police Station": "VIKAS PURI",
+      "Incidents Number": 462
+    }
+  ]
+}

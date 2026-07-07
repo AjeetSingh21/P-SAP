@@ -1,0 +1,15 @@
+--- Emergency Call Report 2025-09-19 11:24 ---
+
+User: There is an accident.
+Assistant: Hello, I'm here to help. Can you tell me a little more about what happened?
+User: It's a car accident collided with a prop.
+Assistant: Okay, I understand it's a car accident involving a prop. Could you please tell me where this accident occurred?
+User: accident happened here at Amirpet Junction, Road number 4.
+Assistant: Alright, the accident is at Amirpet Junction, Road number 4. What type of incident is it – just the car colliding with the prop, or are there any other details?
+User: Car collided with the dropper, two persons died on the spot.
+Assistant: I understand. So, a car collided with a prop, and tragically, two people have died at the scene. Are there any other people injured in the accident?
+User: No other people injured.
+Assistant: Okay, no other injuries reported. Is there a fire involved with the accident or any of the vehicles?
+User: if they fire involved in the car.
+Assistant: Okay, there's a fire involving the car. Let me just confirm everything: A car collided with a prop at Amirpet Junction, Road number 4. Two people died at the scene, and there is a fire involved. Help is on the way.
+

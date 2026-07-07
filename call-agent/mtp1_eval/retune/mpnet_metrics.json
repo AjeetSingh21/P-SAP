@@ -1,0 +1,10 @@
+{
+  "model": "mpnet-all-mpnet-base-v2 (3-head, full FT)",
+  "n_test": 206,
+  "nature_acc": 0.893,
+  "nature_macro_f1": 0.435,
+  "count_acc": 0.874,
+  "count_mae": 0.141,
+  "vehicles_micro_f1": 0.075,
+  "train_secs": 292
+}

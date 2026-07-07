@@ -1,0 +1,32 @@
+/Users/prishakanodia/Desktop/PSAP/PSAP/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 86.70it/s]
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+trainable params: 19,611,648 || all params: 2,525,784,064 || trainable%: 0.7765
+  epoch 1/4  loss 0.224  (313s)
+  epoch 2/4  loss 0.039  (668s)
+  epoch 3/4  loss 0.029  (1024s)
+  epoch 4/4  loss 0.022  (1445s)
+/Users/prishakanodia/Desktop/PSAP/PSAP/.venv/lib/python3.9/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in google/gemma-2b-it - will assume that the vocabulary was not modified.
+  warnings.warn(
+adapter saved (1445s). Generating on held-out test…
+
+GEMMA HELD-OUT: {"model": "gemma-2b-it LoRA r16 (prompt-masked, 794 rows, 3ep)", "n_test": 206, "format_valid_rate": 1.0, "nature_acc": 0.966, "nature_macro_f1": 0.905, "nature_pred_in_vocab": 1.0, "count_acc": 0.961, "count_mae": 0.053, "vehicles_micro_f1": 0.961, "train_secs": 1667}
+
+SAMPLES:
+ TRUTH: Nature: ACCIDENT | Vehicle_Count: 2 | Vehicles: OSC, VTR
+ GEN  : Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: OSC 
+
+ TRUTH: Nature: THEFT | Vehicle_Count: 1 | Vehicles: KITE
+ GEN  : Nature: THEFT | Vehicle_Count: 1 | Vehicles: KITE 
+
+ TRUTH: Nature: DOMESTIC VIOLENCE | Vehicle_Count: 1 | Vehicles: OSC
+ GEN  : Nature: DOMESTIC VIOLENCE | Vehicle_Count: 1 | Vehicles: OSC 
+
+ TRUTH: Nature: LOUD SPEAKER FROM 10PM TO 6AM | Vehicle_Count: 1 | Vehicles: EGL
+ GEN  : Nature: LOUD SPEAKER FROM 10PM TO 6AM | Vehicle_Count: 1 | Vehicles: EGL 
+
+ TRUTH: Nature: QUARREL | Vehicle_Count: 1 | Vehicles: PWR
+ GEN  : Nature: QUARREL | Vehicle_Count: 1 | Vehicles: PWR 
+

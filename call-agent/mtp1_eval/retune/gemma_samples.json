@@ -1,0 +1,42 @@
+[
+  {
+    "desc": "There is an accident involving two vehicles at the OSC parking lot.  A blue sedan collided with a silver SUV.  One perso",
+    "truth": "Nature: ACCIDENT\nVehicle_Count: 2\nVehicles: OSC, VTR",
+    "gen": "Nature: ACCIDENT\nVehicle_Count: 1\nVehicles: OSC"
+  },
+  {
+    "desc": "There is an accident at KITE.  A theft has occurred.  A laptop and company phone were stolen from the office.  The suspe",
+    "truth": "Nature: THEFT\nVehicle_Count: 1\nVehicles: KITE",
+    "gen": "Nature: THEFT\nVehicle_Count: 1\nVehicles: KITE"
+  },
+  {
+    "desc": "There is an accident at OSC.  A domestic violence incident is in progress.  The suspect is a male, approximately 6 feet ",
+    "truth": "Nature: DOMESTIC VIOLENCE\nVehicle_Count: 1\nVehicles: OSC",
+    "gen": "Nature: DOMESTIC VIOLENCE\nVehicle_Count: 1\nVehicles: OSC"
+  },
+  {
+    "desc": "There is an accident involving a loud speaker at EGL.  The noise has been ongoing from 10 PM to 6 AM.  It's disturbing t",
+    "truth": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: EGL",
+    "gen": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: EGL"
+  },
+  {
+    "desc": "There is an accident at PWR involving a quarrel between two individuals.  One person sustained a minor head injury.  The",
+    "truth": "Nature: QUARREL\nVehicle_Count: 1\nVehicles: PWR",
+    "gen": "Nature: QUARREL\nVehicle_Count: 1\nVehicles: PWR"
+  },
+  {
+    "desc": "There is an accident involving a loud speaker emanating from an unknown source at CMD.  The noise has been ongoing since",
+    "truth": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: CMD",
+    "gen": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: CMD"
+  },
+  {
+    "desc": "There is an accident involving a loud speaker at PWR.  The noise has been continuous from 10 PM to 6 AM.  It's disruptiv",
+    "truth": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: PWR",
+    "gen": "Nature: LOUD SPEAKER FROM 10PM TO 6AM\nVehicle_Count: 1\nVehicles: PWR"
+  },
+  {
+    "desc": "There is an accident at OSC involving a quarrel between two individuals.  One person sustained minor injuries, a bleedin",
+    "truth": "Nature: QUARREL\nVehicle_Count: 1\nVehicles: OSC",
+    "gen": "Nature: QUARREL\nVehicle_Count: 1\nVehicles: OSC"
+  }
+]

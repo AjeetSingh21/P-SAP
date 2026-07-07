@@ -1,0 +1,7 @@
+{
+  "n_real": 200,
+  "format_valid_rate": 1.0,
+  "recognised_as_accident_rate": 0.85,
+  "count_mae_vs_motor_vehicles": 0.555,
+  "note": "count semantics differ (dispatch units vs vehicles-in-crash) \u2014 indicative only"
+}

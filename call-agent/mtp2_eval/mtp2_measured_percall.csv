@@ -1,0 +1,41 @@
+call_id,ok,gt_type,pred_type,gt_location,pred_location,strict_task_ok,lenient_task_ok,strict_acc,lenient_acc
+1,True,accident,accident,apartment,apartment,False,False,0.571,0.571
+5,True,fire,fire,apartment,apartment,False,True,0.571,0.857
+6,True,medical,medical,parking area,parking_area,False,False,0.571,0.714
+12,True,medical,medical,house,house,True,True,1.0,1.0
+15,True,crime,medical,apartment,apartment,False,False,0.714,0.857
+18,True,accident,accident,shop,shop,False,True,0.714,0.857
+19,True,accident,accident,parking area,parking area,True,True,1.0,1.0
+26,True,medical,medical,highway,highway,False,False,0.714,0.714
+34,True,crime,crime,highway,highway,False,True,0.571,0.714
+41,True,fire,fire,street,street,False,True,0.429,0.714
+55,True,medical,medical,house,house,False,False,0.714,0.714
+72,True,medical,medical,shop,shop,False,False,0.714,0.714
+75,True,fire,fire,house,house,False,True,0.429,0.714
+78,True,medical,medical,shop,shop,True,True,0.857,0.857
+120,True,accident,medical,parking area,parking area,False,False,0.429,0.429
+160,True,accident,medical,house,house,False,False,0.571,0.714
+165,True,fire,fire,house,house,False,True,0.714,1.0
+175,True,medical,medical,house,house,True,True,0.857,0.857
+183,True,accident,medical,street,street,False,False,0.571,0.714
+188,True,accident,medical,apartment,apartment,False,False,0.571,0.714
+189,True,fire,fire,shop,shop,False,True,0.571,0.857
+254,True,crime,crime,apartment,apartment,False,True,0.714,0.857
+283,True,crime,crime,parking area,parking area,False,True,0.571,0.714
+303,True,accident,accident,house,house,False,True,0.714,0.857
+318,True,crime,crime,house,house,False,False,0.286,0.429
+326,True,fire,fire,parking area,parking area,False,True,0.714,0.857
+327,True,crime,accident,highway,highway,False,False,0.286,0.429
+337,True,accident,accident,parking area,parking area,True,True,0.857,0.857
+353,True,accident,accident,shop,shop,True,True,0.857,0.857
+402,True,medical,medical,street,street,True,True,0.857,0.857
+403,True,medical,medical,street,street,False,False,0.857,0.857
+414,True,medical,medical,apartment,apartment,True,True,0.857,0.857
+430,True,fire,fire,house,house,False,True,0.571,0.857
+453,True,fire,fire,parking area,parking area,False,True,0.571,0.857
+458,True,fire,fire,parking area,parking area,False,True,0.571,0.857
+461,True,crime,crime,shop,shop,False,True,0.429,0.571
+474,True,crime,crime,shop,shop,False,False,0.286,0.429
+479,True,crime,crime,shop,shop,True,True,0.857,0.857
+480,True,fire,fire,shop,shop,False,True,0.571,0.857
+483,True,crime,crime,parking area,parking area,False,False,0.286,0.429

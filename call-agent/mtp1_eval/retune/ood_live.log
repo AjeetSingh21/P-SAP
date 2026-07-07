@@ -1,0 +1,42 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 97.86it/s]
+=== (1) OOD on REAL Delhi FIR narratives ===
+{
+  "n_real": 200,
+  "format_valid_rate": 1.0,
+  "recognised_as_accident_rate": 0.85,
+  "count_mae_vs_motor_vehicles": 0.555,
+  "note": "count semantics differ (dispatch units vs vehicles-in-crash) \u2014 indicative only"
+}
+
+real-narrative samples:
+  REAL: Bicyclist hit by Car, from rear side, resulting death.
+   ->   Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: BKR
+
+  REAL: Bike hit by Car on T type junction, resulting one of bike has died and one has grievous injury.
+   ->   Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: T
+
+  REAL: Person hit by unknown vehicle, resulting death.
+   ->   Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: OSC
+
+  REAL: A Girl hit by Erickshaw, resulting death.
+   ->   Nature: MURDER | Vehicle_Count: 1 | Vehicles: Erickshaw
+
+  REAL: Car and Truck found on the road in accidental condition, resulting on passenger of Car has died and driver has grievous injury.
+   ->   Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: CAR
+
+  REAL: A girl was going with his mother, hit by Car, resulting death.
+   ->   Nature: ACCIDENT | Vehicle_Count: 1 | Vehicles: CAR
+
+=== (2) LIVE free-form emergency calls ===
+  CALL: There is a house on fire in the market, thick smoke everywhere and people trapped on the s
+   ->   Nature: FIRE MAJOR | Vehicle_Count: 1 | Vehicles: OSC
+
+  CALL: Two men on a motorcycle just snatched a woman's purse near the metro station and sped off.
+   ->   Nature: ROBBERY | Vehicle_Count: 1 | Vehicles: OSC
+
+  CALL: A speeding truck hit a scooter at the crossing, the rider is on the ground bleeding and no
+   ->   Nature: MISCELLANEOUS | Vehicle_Count: 1 | Vehicles: OSC
+
+  CALL: My neighbours are screaming and fighting loudly, I think he is hitting her, please send so
+   ->   Nature: DOMESTIC VIOLENCE | Vehicle_Count: 1 | Vehicles: DOM
+

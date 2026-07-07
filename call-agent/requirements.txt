@@ -1,0 +1,5 @@
+# Deployment dependencies for the Streamlit frontend (frontend/streamlit_app.py).
+# The backend runs in simulated mode and needs only the standard library,
+# so the app itself only needs Streamlit (+ pandas / altair, which ship with it).
+streamlit>=1.49
+pandas>=2.0

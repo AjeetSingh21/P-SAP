@@ -1,0 +1,4 @@
+,Task success,Accuracy
+Simulated (as-shipped),0.75,0.9
+REAL — strict match,0.225,0.6392857142857142
+REAL — lenient match,0.625,0.7607142857142858

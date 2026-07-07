@@ -1,0 +1,75 @@
+2026-07-03 13:32:20.609 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-07-03 13:32:20.609 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-07-03 13:32:20.651 
+  [33m[1mWarning:[0m to view this Streamlit app on a browser, run it with the following
+  command:
+
+    streamlit run mtp2_eval/e2e_live.py [ARGUMENTS]
+2026-07-03 13:32:20.651 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-07-03 13:32:20.651 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-07-03 13:32:20.651 No runtime found, using MemoryCacheStorageManager
+2026-07-03 13:32:20.651 No runtime found, using MemoryCacheStorageManager
+  [1/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance']  crit=x
+  [2/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [3/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=ok
+  [4/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance', 'police']  crit=x
+  [5/30] gt=crime/['police']  live=medical/['ambulance']  crit=x
+  [6/30] gt=crime/['police']  live=crime/['police']  crit=x
+  [7/30] gt=crime/['police']  live=crime/['ambulance', 'police']  crit=ok
+  [8/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [9/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [10/30] gt=fire/['ambulance']  live=fire/['ambulance', 'fire']  crit=ok
+  [11/30] gt=crime/['police']  live=accident/['ambulance', 'police']  crit=x
+  [12/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance']  crit=x
+  [13/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [14/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [15/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance']  crit=x
+  [16/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance', 'police']  crit=x
+  [17/30] gt=crime/['police']  live=crime/['ambulance', 'police']  crit=ok
+  [18/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [19/30] gt=fire/['ambulance']  live=fire/['ambulance', 'fire', 'police']  crit=ok
+  [20/30] gt=crime/['police']  live=crime/['ambulance', 'police']  crit=x
+  [21/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance', 'police']  crit=x
+  [22/30] gt=fire/['ambulance']  live=fire/['ambulance', 'fire']  crit=ok
+  [23/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance', 'police']  crit=x
+  [24/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=x
+  [25/30] gt=accident/['ambulance', 'police']  live=accident/['ambulance', 'police']  crit=ok
+  [26/30] gt=medical/['ambulance']  live=medical/['ambulance']  crit=ok
+  [27/30] gt=accident/['ambulance', 'police']  live=accident/['ambulance', 'police']  crit=ok
+  [28/30] gt=crime/['police']  live=medical/['ambulance']  crit=x
+  [29/30] gt=accident/['ambulance', 'police']  live=medical/['ambulance']  crit=x
+  [30/30] gt=fire/['ambulance']  live=fire/['ambulance', 'fire', 'police']  crit=x
+
+{
+  "n_calls": 30,
+  "engine": "Agent1=local Gemma-3 (live) \u00b7 Agent2=rule-based dispatch",
+  "secs": 65,
+  "AGENT1_extraction": {
+    "field_acc_strict": 0.657,
+    "field_acc_lenient": 0.71,
+    "task_success_strict": 0.233,
+    "task_success_lenient": 0.3,
+    "per_field_lenient": {
+      "type": 0.633,
+      "severity": 0.533,
+      "location": 0.933,
+      "services": 0.9,
+      "victims": 0.767,
+      "hazards": 0.767,
+      "emotion": 0.433
+    }
+  },
+  "AGENT2_dispatch_isolated_on_ground_truth": {
+    "service_precision": 0.784,
+    "service_recall": 1.0,
+    "service_f1": 0.879,
+    "exact_set_match": 0.633
+  },
+  "AGENT2_dispatch_end_to_end_on_live_extraction": {
+    "service_precision": 0.739,
+    "service_recall": 0.85,
+    "service_f1": 0.791,
+    "exact_set_match": 0.533
+  },
+  "END_TO_END_task_success (extraction crit + correct services)": 0.133
+}

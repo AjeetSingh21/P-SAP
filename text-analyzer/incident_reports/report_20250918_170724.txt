@@ -1,0 +1,6 @@
+--- Report 20250918_170724 ---
+location: Hello, there is an accident happened here at Hyderabad route number 4, junction 5 and two cars collided on the same side of the road.
+incident: Hello, there is an accident happened here at Hyderabad route number 4, junction 5 and two cars collided on the same side of the road.
+injured: A call collided with another call. It's a huge scratch. One person died on the spot. Another person injured seriously, seriously sent somebody.
+deaths: A call collided with another call. It's a huge scratch. One person died on the spot. Another person injured seriously, seriously sent somebody.
+fire: There is fire coming from one of the vehicles.

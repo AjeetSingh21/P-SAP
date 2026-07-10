@@ -356,10 +356,33 @@ class _GeminiFixed(GeminiFlashLLM):
         return super()._chat_real(system, fixed, user)
 
 
+def _ollama_request_json(self, prompt: str, system: str = "") -> str:
+    """Drop-in for the backend's Ollama call that constrains the reply to valid
+    JSON. Small local models (e.g. Gemma 3 1B) otherwise emit unquoted enum
+    values and ``` code fences, which the backend's strict json.loads parser
+    rejects — leaving every field null. Ollama's `format: "json"` forces
+    syntactically valid JSON via constrained decoding. Backend left untouched."""
+    import urllib.request
+    payload = json.dumps({
+        "model": self._model, "prompt": prompt, "system": system,
+        "options": {"temperature": self.temperature},
+        "format": "json", "stream": False,
+    }).encode()
+    req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode())
+    return data.get("response", "")
+
+
 def make_real_llm(llm: str, seed: int):
     if llm == "gemini_flash_2_5":
         return _GeminiFixed(mode="real", seed=seed)
-    return get_llm(llm, mode="real", seed=seed)
+    inst = get_llm(llm, mode="real", seed=seed)
+    if llm in OLLAMA_TAGS:            # local Ollama models -> force valid JSON
+        import types
+        inst._request = types.MethodType(_ollama_request_json, inst)
+    return inst
 
 
 def build_agent(asr, llm, tts, seed, real_llm=False):

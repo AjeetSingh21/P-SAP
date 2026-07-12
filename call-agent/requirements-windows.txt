@@ -17,8 +17,20 @@ safetensors>=0.4
 sentencepiece>=0.2
 protobuf>=4.0
 
+# --- live voice input: real microphone audio -> local transcription ---
+# The app decodes the WAV itself (wave + numpy) and hands Whisper an array, so ffmpeg
+# is NOT required despite Whisper's usual dependency on it. Without this package the
+# "Record your own" page silently degrades to an install warning and does nothing.
+openai-whisper>=20231117
+
 # --- reading the Delhi datasets (.xlsx) ---
 openpyxl>=3.1
+
+# --- evaluation harness (mtp2_eval/) ---
+# measure.py imports matplotlib at module load to draw its charts, so EVERY harness that
+# imports score_lenient from it — e2e_live, e2e_dialogue — dies at import without this.
+# It is not optional for anyone who wants to reproduce the numbers.
+matplotlib>=3.8
 
 # --- optional cloud LLM path (Gemini). Not needed for the offline demo. ---
 google-generativeai>=0.8

@@ -1,0 +1,72 @@
+﻿Step 5 - the coverage optimizer
+
+  solver : CBC
+  demand : 66,974 accident calls in 2018 (7.6/hour city-wide)
+
+==========================================================================
+  FLEET SIZE SWEEP - how many ambulances are needed for the 30-min chain?
+==========================================================================
+
+  all OSM hospitals (990)
+  feasible ceiling: 100.0% of city demand (0 zones unreachable at any fleet size)
+
+   fleet       q  bases  % of city  % of feasible
+       5   0.950      2       1.6%           1.6%
+      10   0.573     10      24.7%          24.7%
+      15   0.382     15      46.2%          46.2%
+      20   0.287     20      60.8%          60.8%
+      25   0.229     25      70.8%          70.8%
+      30   0.191     30      78.2%          78.2%
+      40   0.143     39      88.5%          88.5%
+      50   0.115     45      94.6%          94.6%
+      70   0.082     49      98.8%          98.8%
+     100   0.057     57      99.9%          99.9%
+
+  --> 70 ambulances reach the 95% target.
+
+  emergency-capable only (38 hospitals)
+  feasible ceiling: 57.2% of city demand (74 zones unreachable at any fleet size)
+
+   fleet       q  bases  % of city  % of feasible
+       5   0.950      2       0.9%           1.6%
+      10   0.573     10      12.8%          22.4%
+      15   0.382     14      24.5%          42.8%
+      20   0.287     19      32.6%          56.9%
+      25   0.229     25      39.0%          68.1%
+      30   0.191     30      44.1%          77.1%
+      40   0.143     38      50.7%          88.7%
+      50   0.115     40      54.0%          94.3%
+      70   0.082     43      56.4%          98.6%
+     100   0.057     44      57.2%          99.9%
+
+  --> the 95% target is UNREACHABLE in this scenario.
+      Ceiling is 57.2% of city demand; the best any
+      fleet achieves is 57.2% (at 100 vehicles).
+
+==========================================================================
+  RELOCATION - at a constrained fleet of 50 (q = 0.115)
+==========================================================================
+  (relocation only pays where coverage is scarce; at a large fleet every
+   zone is already covered and there is nothing to win)
+
+  demand aggregated into 6 blocks of 4h
+  call rate varies 3.7 to 11.3 per hour (3.0x), so q varies 0.056 to 0.170
+
+  static plan, call-weighted over the day : 93.65%
+  perfect per-block re-optimisation       : 93.81%
+  HEADROOM available to relocation        : +0.15 points
+
+  relocation model: 60 of 174 bases kept (the ones actually used)
+                   ~2,160 flow vars, ~4,176 binaries
+
+  --- coverage vs relocations frontier (beta sweep) ---
+      beta   coverage   moves/day    solve
+    0.0000     93.81%         142       1s
+    0.0010     93.72%           2       1s
+    0.0050     93.59%           0       1s
+    0.0200     93.59%           0       1s
+    0.1000     93.59%           0       1s
+
+  charts -> figures/optimizer.png
+
+Done.

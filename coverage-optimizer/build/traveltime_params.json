@@ -1,0 +1,15 @@
+{
+  "turnout_min": 6.602254784159903e-22,
+  "minutes_per_straightline_km": 5.753892959824815,
+  "detour_factor": 1.4,
+  "effective_speed_kmh": 14.598811723907616,
+  "r_squared_travel_region": 0.9575265879086567,
+  "fitted_up_to_quantile": 0.6,
+  "n_crashes": 2270,
+  "n_response_times": 5074,
+  "crash_dist_median_km": 1.0495391580721507,
+  "response_median_min": 6.0,
+  "model_predicted_median_min": 6.038935972691811,
+  "unexplained_delay_at_p90_min": 22.911597727780702,
+  "note": "Fitted only on travel-dominated quantiles (<=0.60). The upper tail of the observed response times is queueing, not travel, and is modelled separately by the busy fraction q in MEXCLP and by the simulator."
+}

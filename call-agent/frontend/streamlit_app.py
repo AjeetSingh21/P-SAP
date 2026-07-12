@@ -8,7 +8,16 @@ One clean top-to-bottom flow:
        through the *real* Call Agent backend (simulated or real-LLM mode).
     2. See the conversation and the structured incident the agent extracted.
     3. See the recommended dispatch (units to send).
+    4. See which ambulance actually goes, from which base, and whether the whole
+       30-minute chain closes — decided by the coverage optimizer, not the LLM.
+       The operator then accepts or overrules the agent; an override must carry a
+       reason, and that (state, agent, human, reason) row is the training signal.
+    5. Send the receiving hospital a pre-arrival summary, so the bay is ready
+       before the ambulance lands. Every time in it is computed, never generated.
     +  Optionally expand the full 80-combination evaluation study.
+
+The agent is recommendation-only — nothing here dispatches a real vehicle. That is
+Stage 1 (partial automation, human-in-the-loop) by design.
 
 The backends in ../call_agent_system and ../../resource-allocation are imported/called
 unchanged — this file only orchestrates and presents them.
@@ -57,6 +66,10 @@ from evaluation.metrics import score_call          # noqa: E402
 # `local` loads the fine-tuned Gemma model (base + LoRA adapter) in-process.
 import allocator_client as alloc  # noqa: E402
 import local_allocator as local   # noqa: E402
+import fleet_dispatcher as fleet  # noqa: E402
+import override_log               # noqa: E402
+import prearrival                 # noqa: E402
+import baseline                   # noqa: E402
 
 # --------------------------------------------------------------------------
 # Display labels
@@ -652,6 +665,337 @@ def _dispatch_gemini_live(transcript, call_id):
         st.caption("🛰️ Produced live by `gemini-2.5-flash` just now.")
 
 
+def _recommended_ambulances(extracted: dict, call_id) -> int:
+    """How many ambulances the dispatch step asked for.
+
+    Prefers a live Gemini result if one is on screen for THIS call; otherwise falls
+    back to the rule-based count derived from the extracted incident.
+    """
+    r = st.session_state.get("glive")
+    if isinstance(r, dict) and st.session_state.get("glive_for") == call_id:
+        return _as_int(r.get("ambulance"))
+    return _as_int(rule_based_dispatch(extracted).get("ambulance"))
+
+
+def section_unit_assignment():
+    """Which ambulance goes, from where, and does the 30-minute chain close?
+
+    This is the one decision the language model never makes. The LLM reads the call
+    and says an ambulance is needed; the coverage optimizer — which knows where the
+    fleet is parked and how long every base takes to reach every zone — says WHICH
+    ambulance goes. Splitting it this way is deliberate: an LLM has no basis for
+    choosing a vehicle, and a solver has no basis for reading a transcript.
+    """
+    trace = st.session_state.trace
+    call = st.session_state.get("trace_call")
+    call_id = getattr(call, "call_id", None)
+    extracted = trace.extracted or {}
+
+    st.markdown('<div class="sec">4 · Which ambulance, and from where</div>',
+                unsafe_allow_html=True)
+
+    ready, msg = fleet.check_requirements()
+    if not ready:
+        st.info("🚑 Unit assignment is unavailable — " + msg)
+        return None
+
+    fd = fleet.get_dispatcher()
+    location = str(extracted.get("location") or "").strip()
+    if not location:
+        st.warning("⚠️ No location was extracted from the call — a unit cannot be assigned.")
+        return None
+
+    # --- resolve the caller's location to one of the 174 demand zones -------
+    cands = fd.match_zone(location)
+    if not cands:
+        st.warning(f"⚠️ Could not match “{location}” to any Delhi zone.")
+        return None
+
+    best = cands[0]
+    options = fd.zone_options()
+    ids = [z for z, _ in options]
+
+    if best.confident:
+        st.caption(f"📍 “{location}” → **{best.name}** "
+                   f"(match {best.score:.2f}). Override below if that is wrong.")
+        default_idx = ids.index(best.zone_id)
+    else:
+        st.warning(
+            f"⚠️ “{location}” does not clearly name a known zone — closest guess is "
+            f"**{best.name}** (match {best.score:.2f}). **Confirm the zone before dispatching.**")
+        default_idx = ids.index(best.zone_id)
+
+    c1, c2 = st.columns([3, 1])
+    zone_id = c1.selectbox(
+        "Zone (operator confirms)", ids, index=default_idx,
+        format_func=lambda z: dict(options)[z],
+        help="The optimizer works on the 174 police-station zones. The LLM's free-text "
+             "location is only a hint — the operator confirms it.")
+    n_amb = c2.number_input(
+        "Ambulances", min_value=0, max_value=8,
+        value=_recommended_ambulances(extracted, call_id), step=1,
+        help="Taken from the dispatch recommendation above; adjust if needed.")
+
+    if n_amb == 0:
+        st.info("The recommendation does not call for an ambulance on this incident.")
+        return None
+
+    zone = next((c for c in cands if c.zone_id == zone_id), None)
+    d = fd.dispatch(zone_id, int(n_amb), zone=zone,
+                    alternatives=[c for c in cands if c.zone_id != zone_id])
+
+    # --- the units ---------------------------------------------------------
+    st.markdown("##### 🚑 Units assigned")
+    st.dataframe(
+        pd.DataFrame([{
+            "Unit": a.unit,
+            "From base": a.base_name,
+            "ETA to scene": f"{a.eta_min:.1f} min",
+            "Can still make 30 min": "✅" if a.within_budget else "❌",
+        } for a in d.assignments]),
+        hide_index=True, use_container_width=True)
+
+    if d.shortfall:
+        st.error(f"🚨 **{d.shortfall} of {int(n_amb)} ambulances could not be assigned** — "
+                 f"the fleet of {fd.fleet_size} has none left within reach.")
+
+    # --- the 30-minute chain ----------------------------------------------
+    st.markdown("##### ⏱️ The 30-minute chain")
+    legs = d.chain()
+    m = st.columns(4)
+    for col, (label, mins) in zip(m, legs):
+        col.metric(label, f"{mins:.1f} min")
+    headroom = fleet.TOTAL_BUDGET_MIN - d.total_min
+    m[3].metric("Total", f"{d.total_min:.1f} min",
+                delta=f"{headroom:+.1f} min vs 30",
+                delta_color="normal" if d.meets_standard else "inverse")
+
+    st.caption(f"🏥 Receiving hospital: **{d.hospital_name}** "
+               f"({d.hospital_min:.1f} min from the scene) · "
+               f"this zone's time budget to *reach* the scene is "
+               f"**T_i = {d.time_budget_min:.1f} min**.")
+
+    if d.meets_standard:
+        st.success(f"✅ **Chain closes in {d.total_min:.1f} min** — inside the 30-minute standard.")
+    else:
+        st.error(f"❌ **Chain takes {d.total_min:.1f} min — over the 30-minute standard.** "
+                 f"No fleet placement fixes this; the nearest receiving hospital is too far.")
+
+    st.caption("🛰️ Unit and base chosen by the **coverage optimizer** "
+               f"(static MEXCLP plan, {fd.fleet_size} ambulances across {fd.bases_used} bases) — "
+               "not by the language model. Travel times are calibrated on the 2018 Delhi "
+               "dispatch log; the implied speed is a conservative lower bound, so ETAs are "
+               "pessimistic rather than optimistic.")
+
+    _operator_decision(extracted, d, int(n_amb), call_id)
+    return d
+
+
+def _operator_decision(extracted: dict, d, n_amb: int, call_id):
+    """The agent recommends; the human decides — and a disagreement is captured, not lost.
+
+    This is the Stage-1 → Stage-2 graduation mechanism. The agent is recommendation-only,
+    so nothing here dispatches anything; it records whether the operator agreed, and when
+    they did not, *why*. Those (state, agent_decision, human_decision, reason) rows are
+    the training signal that teaches the agent to reason like the operator.
+    """
+    st.markdown("##### 🧑‍✈️ Operator decision")
+    st.caption("The agent only recommends. You decide — and if you overrule it, the "
+               "disagreement becomes a training example.")
+
+    lead = d.lead
+    state = {
+        "call_id": call_id,
+        "extracted": extracted,
+        "zone_id": d.zone.zone_id,
+        "zone_name": d.zone.name,
+        "zone_match_score": d.zone.score,
+    }
+    agent_decision = {
+        "ambulance": n_amb,
+        "pcr": _as_int(rule_based_dispatch(extracted).get("pcr")),
+        "fire_engine": _as_int(rule_based_dispatch(extracted).get("fire_engine")),
+        "unit": lead.unit if lead else None,
+        "base": lead.base_name if lead else None,
+        "hospital": d.hospital_name,
+        "eta_min": round(d.travel_to_scene, 1) if lead else None,
+    }
+
+    logged_key = f"decision_{call_id}_{d.zone.zone_id}_{n_amb}"
+    if st.session_state.get(logged_key):
+        st.success("✅ " + st.session_state[logged_key])
+        return
+
+    c1, c2 = st.columns(2)
+
+    if c1.button("✅ Accept recommendation", use_container_width=True):
+        override_log.record_agreement(state, agent_decision)
+        st.session_state[logged_key] = "Recommendation accepted — logged as agreement."
+        st.rerun()
+
+    with c2.popover("✏️ Override the agent", use_container_width=True):
+        st.markdown("**What are you sending instead?**")
+        o1, o2, o3 = st.columns(3)
+        h_amb = o1.number_input("🚑", 0, 8, n_amb, key="ov_amb")
+        h_pcr = o2.number_input("🚓", 0, 8, agent_decision["pcr"], key="ov_pcr")
+        h_fire = o3.number_input("🚒", 0, 8, agent_decision["fire_engine"], key="ov_fire")
+
+        reason = st.selectbox("Why is the agent wrong?", override_log.REASONS, key="ov_why",
+                              help="This is the label the agent learns from — it is the "
+                                   "whole point of the override, so it is required.")
+        note = st.text_input("Anything else? (optional)", key="ov_note")
+
+        if st.button("Submit override", type="primary"):
+            human_decision = dict(agent_decision,
+                                  ambulance=int(h_amb), pcr=int(h_pcr), fire_engine=int(h_fire))
+            row = override_log.record(state, agent_decision, human_decision, reason, note)
+            msg = {
+                "escalated": "Override logged — you sent MORE than the agent "
+                             "(the agent under-triaged; this is the safety-critical case).",
+                "de-escalated": "Override logged — you sent LESS than the agent "
+                                "(the agent over-triaged).",
+                "redirected": "Override logged — same units, different choice.",
+            }[row["direction"]]
+            st.session_state[logged_key] = msg
+            st.rerun()
+
+    _agreement_panel()
+
+
+def _agreement_panel():
+    """Is the agent good enough to run unsupervised yet? This is what answers that."""
+    s = override_log.agreement_stats()
+    if not s["n"]:
+        st.caption("📊 No decisions logged yet. Once operators start accepting and "
+                   "overriding, the agreement rate appears here — it is the criterion "
+                   "for graduating to full automation.")
+        return
+
+    with st.expander(f"📊 Agent–operator agreement  ({s['n']} decisions logged)"):
+        a, b, c = st.columns(3)
+        a.metric("Agreement rate", f"{s['agreement_rate']:.0%}")
+        b.metric("Under-triage", f"{s['under_triage_rate']:.0%}",
+                 help="Operator sent MORE than the agent. The agent recommended too "
+                      "little — the dangerous direction of error.",
+                 delta_color="inverse")
+        c.metric("Overrides", s["escalated"] + s["de_escalated"] + s["redirected"])
+        st.caption(f"↑ escalated {s['escalated']} · ↓ de-escalated {s['de_escalated']} "
+                   f"· ↔ redirected {s['redirected']}")
+        if s["top_reasons"]:
+            st.markdown("**Why operators overrule the agent** — this is the bug list:")
+            for why, n in s["top_reasons"]:
+                st.markdown(f"- {why} — **{n}**")
+        st.caption("Under-triage is weighted far more heavily than over-triage: sending "
+                   "too few units can cost a life, sending too many costs money. An agent "
+                   "with high agreement whose errors are all under-triage is **not** ready "
+                   "for Stage 2.")
+
+
+def section_prearrival(d):
+    """The pre-arrival summary the receiving hospital gets before the ambulance lands."""
+    trace = st.session_state.trace
+    extracted = trace.extracted or {}
+
+    st.markdown('<div class="sec">5 · Pre-arrival summary to the hospital</div>',
+                unsafe_allow_html=True)
+
+    if not d.lead:
+        st.info("No unit assigned, so there is nothing to hand over.")
+        return
+
+    f = prearrival.facts(extracted, d)
+    st.caption(f"Sent ahead to **{f['hospital']}** so the bay is ready before "
+               f"{f['unit']} arrives.")
+
+    text = prearrival.template(f)
+
+    engine, label = _live_engine()
+    if engine and st.toggle("Let the model phrase it (facts stay fixed)", value=False,
+                            help="The model may only rewrite the wording. Every number is "
+                                 "injected from the optimizer, so the ETA cannot be "
+                                 "hallucinated — it was computed, not generated."):
+        try:
+            with st.spinner(f"Writing the handover with {label}…"):
+                llm = make_real_llm(engine, seed=42)
+                prose = llm.respond(prearrival.prompt_for_llm(f), "").strip()
+            if prose:
+                text = prose + "\n\n" + "-" * 48 + "\n" + text
+        except Exception as exc:  # noqa: BLE001
+            st.warning(f"Model unavailable ({exc}) — showing the computed summary.")
+
+    st.code(text, language="text")
+
+    if not f["within_30_min_standard"]:
+        st.error(f"❌ This patient reaches the hospital at **{f['arrival_at_hospital_min']} min** "
+                 f"— outside the 30-minute standard. The hospital should be told to expect "
+                 f"a longer pre-hospital interval.")
+
+    st.caption("🔒 Every time and unit above is **computed by the optimizer**, not written "
+               "by the language model. The model, when used, only rewrites the prose — so "
+               "a hallucinated ETA is structurally impossible.")
+
+
+def section_baseline():
+    """The agent against the human it is replacing — measured, not asserted.
+
+    Every other section shows what the agent DOES. This one shows why it matters: the
+    four minutes a human spends turning a phone call into a dispatch. That number was
+    unknown to this project until it was measured from 109,945 real Delhi dispatches.
+    """
+    trace = st.session_state.trace
+    real = bool(st.session_state.get("trace_real"))
+    h = baseline.human()
+
+    st.markdown('<div class="sec">6 · Against the human baseline</div>',
+                unsafe_allow_html=True)
+
+    if not baseline.is_measured():
+        st.info("Run `training-kit/calibrate.py` to measure the human baseline from "
+                "the dispatch log. Showing the previously measured values.")
+
+    c = baseline.compare(trace.total_latency)
+
+    st.caption(
+        f"A human call-taker takes a median **{h['median_min']:.2f} minutes** to turn a "
+        f"112 call into a dispatched unit — measured over **{h['n_rows']:,} real Delhi "
+        f"dispatches**. That delay is *not* congestion: call volume swings 10.8× across "
+        f"the day while the delay stays flat (r = +{h['corr_volume_vs_delay']:.3f}), and "
+        f"fleet utilisation is only 11%. Nobody is waiting for a vehicle. **They are "
+        f"waiting for a human to finish processing the call.**")
+
+    a, b, d = st.columns(3)
+    a.metric("🧑‍✈️ Human call-taker", f"{c['human_seconds']:.0f}s",
+             help=f"Median {h['median_min']:.2f} min, mean {h['mean_min']:.2f} min, "
+                  f"p90 {h['p90_min']:.2f} min — Delhi Police dispatch log, Jan 2019.")
+    b.metric("🤖 This agent", f"{c['agent_seconds']:.1f}s",
+             delta=f"−{c['saved_seconds']:.0f}s",
+             help="ASR + LLM + TTS + extraction for the call you just ran.")
+    d.metric("Speed-up", f"{c['speedup']:.0f}×")
+
+    if not real:
+        st.warning("⚠️ This call ran in **simulated** mode, so the agent's latency is a "
+                   "calibrated profile, not a real measurement. Switch on real-LLM mode "
+                   "for a latency you can quote.")
+
+    st.markdown(
+        f'<div class="summary-box">⏱️ At Delhi\'s volume of '
+        f'<b>{c["calls_per_month"]:,} calls a month</b>, closing that gap would return '
+        f'roughly <b>{c["saved_hours_per_month"]:,.0f} hours</b> of call-handling time — '
+        f'every month. For a cardiac arrest, four minutes is the difference between '
+        f'recovery and brain death.</div>', unsafe_allow_html=True)
+
+    # The caveat is not a footnote. It is the finding.
+    st.error(
+        f"**But speed is the easy half, and this agent is not yet good enough to take "
+        f"that time.** It scores **{baseline.AGENT_FIELD_ACCURACY:.0%} field accuracy** "
+        f"and only **{baseline.AGENT_E2E_TASK_SUCCESS:.1%} end-to-end task success** — "
+        f"error compounds across the extraction → dispatch handoff. A wrong dispatch "
+        f"delivered in two seconds is worse than a correct one in four minutes.\n\n"
+        f"So the {c['saved_hours_per_month']:,.0f} hours above are an **opportunity, "
+        f"measured — not an achievement, claimed.** The remaining work is accuracy, "
+        f"not latency.")
+
+
 def _live_engine():
     """Pick a live extraction engine — prefer the local model (offline, no quota)."""
     if ollama_model_available("gemma3:7b"):
@@ -820,10 +1164,18 @@ def main():
             section_results()
             st.divider()
             section_dispatch()
+            st.divider()
+            d = section_unit_assignment()
+            if d is not None:
+                st.divider()
+                section_prearrival(d)
+            st.divider()
+            section_baseline()
 
     st.divider()
     section_results_expander()
-    st.caption("PSAP Call Agent · MTP-1 (dispatch) + MTP-2 (ASR × LLM × TTS) · "
+    st.caption("PSAP · MTP-2 call agent (ASR × LLM × TTS) → MTP-1 dispatch → "
+               "coverage optimizer (which unit, from which base) · "
                "demo calls are illustrative samples; study numbers are the real results.")
 
 

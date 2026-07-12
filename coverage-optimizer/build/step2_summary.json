@@ -1,0 +1,5 @@
+{
+  "n_hospitals": 990,
+  "n_emergency_tagged": 38,
+  "source": "OpenStreetMap Overpass API, amenity=hospital"
+}

@@ -1,0 +1,6 @@
+pandas>=2.0,<3
+openpyxl
+torch
+transformers
+peft
+accelerate

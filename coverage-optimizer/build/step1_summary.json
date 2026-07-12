@@ -1,0 +1,10 @@
+{
+  "dispatch_records": 139685,
+  "georeferenced_calls": 66974,
+  "n_zones": 174,
+  "peak_hour": 21,
+  "quiet_hour": 4,
+  "response_time_n": 5074,
+  "response_time_median_min": 6.0,
+  "response_time_p90_min": 38.0
+}

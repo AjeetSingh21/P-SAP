@@ -1,0 +1,183 @@
+{
+  "solver": "HiGHS",
+  "scenarios": [
+    {
+      "label": "all OSM hospitals (990)",
+      "feasible_ceiling": 0.9999999999999919,
+      "fleet_for_95pct": 70,
+      "curve": [
+        {
+          "fleet": 5,
+          "q": 0.95,
+          "bases_used": 2,
+          "coverage_of_city": 0.0161823786096096,
+          "coverage_of_feasible": 0.01618237860960973
+        },
+        {
+          "fleet": 10,
+          "q": 0.5734075342465748,
+          "bases_used": 10,
+          "coverage_of_city": 0.24674802967375004,
+          "coverage_of_feasible": 0.24674802967375203
+        },
+        {
+          "fleet": 15,
+          "q": 0.38227168949771645,
+          "bases_used": 15,
+          "coverage_of_city": 0.46228737002557463,
+          "coverage_of_feasible": 0.46228737002557835
+        },
+        {
+          "fleet": 20,
+          "q": 0.2867037671232874,
+          "bases_used": 20,
+          "coverage_of_city": 0.6078583211024291,
+          "coverage_of_feasible": 0.607858321102434
+        },
+        {
+          "fleet": 25,
+          "q": 0.22936301369862988,
+          "bases_used": 25,
+          "coverage_of_city": 0.7075973901225944,
+          "coverage_of_feasible": 0.7075973901226001
+        },
+        {
+          "fleet": 30,
+          "q": 0.19113584474885822,
+          "bases_used": 30,
+          "coverage_of_city": 0.7819057472118466,
+          "coverage_of_feasible": 0.7819057472118529
+        },
+        {
+          "fleet": 40,
+          "q": 0.1433518835616437,
+          "bases_used": 39,
+          "coverage_of_city": 0.8846981643017877,
+          "coverage_of_feasible": 0.8846981643017949
+        },
+        {
+          "fleet": 50,
+          "q": 0.11468150684931494,
+          "bases_used": 45,
+          "coverage_of_city": 0.9457170801485884,
+          "coverage_of_feasible": 0.945717080148596
+        },
+        {
+          "fleet": 70,
+          "q": 0.08191536203522495,
+          "bases_used": 49,
+          "coverage_of_city": 0.9877244064587236,
+          "coverage_of_feasible": 0.9877244064587316
+        },
+        {
+          "fleet": 100,
+          "q": 0.05734075342465747,
+          "bases_used": 58,
+          "coverage_of_city": 0.9990772774790179,
+          "coverage_of_feasible": 0.999077277479026
+        }
+      ]
+    },
+    {
+      "label": "emergency-capable only (38 hospitals)",
+      "feasible_ceiling": 0.5722369874876768,
+      "fleet_for_95pct": null,
+      "curve": [
+        {
+          "fleet": 5,
+          "q": 0.95,
+          "bases_used": 2,
+          "coverage_of_city": 0.0094374514737062,
+          "coverage_of_feasible": 0.016492208088715057
+        },
+        {
+          "fleet": 10,
+          "q": 0.5734075342465748,
+          "bases_used": 10,
+          "coverage_of_city": 0.1280896014283165,
+          "coverage_of_feasible": 0.22384012957756408
+        },
+        {
+          "fleet": 15,
+          "q": 0.38227168949771645,
+          "bases_used": 14,
+          "coverage_of_city": 0.2449593320844716,
+          "coverage_of_feasible": 0.4280732239276071
+        },
+        {
+          "fleet": 20,
+          "q": 0.2867037671232874,
+          "bases_used": 19,
+          "coverage_of_city": 0.3255520913406731,
+          "coverage_of_feasible": 0.5689113050345839
+        },
+        {
+          "fleet": 25,
+          "q": 0.22936301369862988,
+          "bases_used": 25,
+          "coverage_of_city": 0.3899099008032282,
+          "coverage_of_feasible": 0.6813783612888619
+        },
+        {
+          "fleet": 30,
+          "q": 0.19113584474885822,
+          "bases_used": 30,
+          "coverage_of_city": 0.44094329712953023,
+          "coverage_of_feasible": 0.7705606361892606
+        },
+        {
+          "fleet": 40,
+          "q": 0.1433518835616437,
+          "bases_used": 38,
+          "coverage_of_city": 0.5073478837924277,
+          "coverage_of_feasible": 0.886604492344797
+        },
+        {
+          "fleet": 50,
+          "q": 0.11468150684931494,
+          "bases_used": 40,
+          "coverage_of_city": 0.5396605587224623,
+          "coverage_of_feasible": 0.9430717876028312
+        },
+        {
+          "fleet": 70,
+          "q": 0.08191536203522495,
+          "bases_used": 43,
+          "coverage_of_city": 0.5643774670850954,
+          "coverage_of_feasible": 0.9862652702037183
+        },
+        {
+          "fleet": 100,
+          "q": 0.05734075342465747,
+          "bases_used": 45,
+          "coverage_of_city": 0.5715543370592256,
+          "coverage_of_feasible": 0.9988070494508783
+        }
+      ]
+    }
+  ],
+  "relocation": {
+    "fleet": 50,
+    "busy_fraction": 0.11468150684931494,
+    "coverage_static": 0.945541967419472,
+    "coverage_hourly_ideal": 0.9509401154858579,
+    "headroom_points": 0.5398148066385833,
+    "frontier": [
+      {
+        "beta": 0.005,
+        "coverage": 0.9461822562680949,
+        "moves": 2
+      },
+      {
+        "beta": 0.02,
+        "coverage": 0.9457378683832315,
+        "moves": 0
+      },
+      {
+        "beta": 0.1,
+        "coverage": 0.9457378683832315,
+        "moves": 0
+      }
+    ]
+  }
+}

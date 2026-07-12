@@ -1,1 +1,30 @@
+# Secrets — never commit these
+.env
+*.env
+**/service-account*.json
+social-media-aut-*.json
+
+# Python
+__pycache__/
+*.py[cod]
 call-agent/.venv/
+.venv/
+venv/
+
+# Data the user keeps local (never leaves the machine)
+training-kit/*.xlsx
+training-kit/*.csv
+training-kit/build/
+
+# Derived from the private police dispatch log — per-station call counts and unit
+# allocations. Safe to hold locally, not to publish. The figure built from them is
+# fine to commit; the underlying station-level tables are not.
+coverage-optimizer/build/real_fleet_results.json
+coverage-optimizer/build/queueing_results.json
+
+# Runtime output
+call-agent/frontend/overrides/
+
+# OS
+Thumbs.db
+.DS_Store

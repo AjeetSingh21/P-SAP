@@ -1,0 +1,327 @@
+"""
+Turns an extracted incident into a concrete ambulance assignment.
+
+The call agent's LLM says *what happened* and *how many* units are needed. It never
+says which ambulance goes. That decision belongs to the coverage optimizer, which
+knows where the fleet is parked, how long each base takes to reach each zone, and
+how much time is left for the hospital leg once the ambulance arrives.
+
+This module is the seam between the two. It reads the optimizer's build artifacts
+(read-only; nothing here re-solves anything) and answers:
+
+    incident location  ->  which zone
+    zone               ->  which base has a free ambulance, and how long it takes
+    zone               ->  which hospital receives the patient, and does the whole
+                           30-minute chain still close
+
+Every number it reports traces back to coverage-optimizer/build/. If those artifacts
+are missing, available() says so rather than inventing a fallback.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+# call-agent/frontend/ -> call-agent/ -> repo root
+ROOT = Path(__file__).resolve().parents[2]
+BUILD = ROOT / "coverage-optimizer" / "build"
+
+# The service standard the optimizer was built against (coverage-optimizer/config.py).
+TOTAL_BUDGET_MIN = 30.0
+ON_SCENE_MIN = 10.0
+
+# Below this match score, the caller's location did not clearly name a known zone.
+# The dispatch is still computed so the operator has something concrete to correct,
+# but it is marked needs_confirmation and must not be acted on unconfirmed — an
+# ambulance sent to a guessed address is worse than one held for two seconds.
+MATCH_CONFIDENT = 0.60
+
+_REQUIRED = [
+    "bases.csv",
+    "zones.csv",
+    "zone_hospital_time.csv",
+    "alloc_static.npy",
+    "tt_base_to_zone.npy",
+    "time_budget_Ti.npy",
+]
+
+# Words that carry no signal when matching a caller's phrasing to a station name.
+_NOISE = {
+    "near", "at", "the", "in", "on", "by", "opposite", "opp", "behind", "next",
+    "to", "outside", "inside", "front", "of", "road", "rd", "street", "st",
+    "delhi", "new", "sector", "block", "metro", "station", "chowk", "market",
+}
+
+
+def check_requirements() -> tuple[bool, str]:
+    """Mirror of local_allocator.check_requirements() — same contract the app expects."""
+    if not BUILD.is_dir():
+        return False, (
+            "Coverage-optimizer build data not found. Run the optimizer first:\n"
+            "  cd coverage-optimizer && python step1_build_demand.py … step5_optimize.py"
+        )
+    missing = [f for f in _REQUIRED if not (BUILD / f).exists()]
+    if missing:
+        return False, (
+            "Coverage-optimizer build data is incomplete — missing "
+            + ", ".join(missing)
+            + ".\nRe-run coverage-optimizer/step3_traveltime.py … step5_optimize.py."
+        )
+    return True, "ready"
+
+
+def available() -> bool:
+    return check_requirements()[0]
+
+
+# ---------------------------------------------------------------------------
+# location -> zone
+# ---------------------------------------------------------------------------
+def _norm(s: str) -> str:
+    s = re.sub(r"[^A-Za-z0-9 ]+", " ", str(s or "")).upper()
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _tokens(s: str) -> set[str]:
+    return {t for t in _norm(s).split() if t and t.lower() not in _NOISE}
+
+
+@dataclass
+class ZoneMatch:
+    zone_id: int
+    name: str
+    score: float          # 0..1; how confidently the caller's text maps to this zone
+    demand_weight: float = 0.0
+
+    @property
+    def confident(self) -> bool:
+        return self.score >= MATCH_CONFIDENT
+
+
+@dataclass
+class Assignment:
+    unit: str             # stable call-sign, e.g. AMB-042-1
+    base_id: int
+    base_name: str
+    eta_min: float        # base -> scene, in minutes
+    within_budget: bool   # eta <= T_i, i.e. this unit can still close the 30-min chain
+
+
+@dataclass
+class Dispatch:
+    zone: ZoneMatch
+    assignments: list[Assignment]
+    hospital_name: str
+    hospital_min: float
+    time_budget_min: float          # T_i: minutes available to REACH the scene
+    alternatives: list[ZoneMatch] = field(default_factory=list)
+    shortfall: int = 0              # ambulances asked for but not available anywhere
+
+    @property
+    def lead(self) -> Assignment | None:
+        return self.assignments[0] if self.assignments else None
+
+    @property
+    def needs_confirmation(self) -> bool:
+        """True when the location did not clearly resolve — the operator must pick the zone."""
+        return not self.zone.confident
+
+    @property
+    def travel_to_scene(self) -> float:
+        return self.lead.eta_min if self.lead else float("nan")
+
+    @property
+    def total_min(self) -> float:
+        return self.travel_to_scene + ON_SCENE_MIN + self.hospital_min
+
+    @property
+    def meets_standard(self) -> bool:
+        return bool(self.lead) and self.total_min <= TOTAL_BUDGET_MIN
+
+    def chain(self) -> list[tuple[str, float]]:
+        """The 30-minute chain, leg by leg — what the operator actually needs to see."""
+        return [
+            ("Base → scene", self.travel_to_scene),
+            ("Care on scene", ON_SCENE_MIN),
+            ("Scene → hospital", self.hospital_min),
+        ]
+
+
+class FleetDispatcher:
+    """Read-only view over the optimizer's static plan."""
+
+    def __init__(self) -> None:
+        ok, msg = check_requirements()
+        if not ok:
+            raise FileNotFoundError(msg)
+
+        self.bases = pd.read_csv(BUILD / "bases.csv")
+        self.zones = pd.read_csv(BUILD / "zones.csv")
+        self.zh = pd.read_csv(BUILD / "zone_hospital_time.csv").set_index("zone_id")
+        self.alloc = np.load(BUILD / "alloc_static.npy")          # (n_bases,) ambulances per base
+        self.tt = np.load(BUILD / "tt_base_to_zone.npy")          # (n_bases, n_zones) minutes
+        self.Ti = np.load(BUILD / "time_budget_Ti.npy")           # (n_zones,) minutes to reach
+
+        # Match against the pre-normalised key the optimizer already built.
+        keys = self.zones["key"] if "key" in self.zones else self.zones["station_name"]
+        self._keys = [_norm(k) for k in keys]
+        self._toks = [_tokens(k) for k in keys]
+
+    # -- fleet facts -------------------------------------------------------
+    @property
+    def fleet_size(self) -> int:
+        return int(self.alloc.sum())
+
+    @property
+    def bases_used(self) -> int:
+        return int((self.alloc > 0).sum())
+
+    def zone_options(self) -> list[tuple[int, str]]:
+        """Every zone, busiest first — for the operator's manual override."""
+        z = self.zones.sort_values("demand_weight", ascending=False)
+        return [(int(r.zone_id), str(r.station_name)) for r in z.itertuples()]
+
+    # -- location -> zone --------------------------------------------------
+    def match_zone(self, location: str, top_k: int = 4) -> list[ZoneMatch]:
+        """Rank zones against a caller's free-text location.
+
+        Returns candidates with scores rather than a single answer — a low top score
+        is a real signal that the operator should confirm the zone, not something to
+        paper over.
+        """
+        q, qt = _norm(location), _tokens(location)
+        if not q:
+            return []
+
+        scored: list[ZoneMatch] = []
+        for i, (key, toks) in enumerate(zip(self._keys, self._toks)):
+            if not key:
+                continue
+            if q == key:
+                s = 1.0
+            elif key in q or q in key:
+                # A station name appearing inside the caller's phrase is strong evidence.
+                s = 0.90
+            else:
+                fuzzy = SequenceMatcher(None, q, key).ratio()
+                overlap = len(qt & toks) / len(qt | toks) if (qt | toks) else 0.0
+                s = max(fuzzy, overlap) if overlap else fuzzy
+            scored.append(
+                ZoneMatch(
+                    zone_id=int(self.zones.zone_id.iloc[i]),
+                    name=str(self.zones.station_name.iloc[i]),
+                    score=round(float(s), 3),
+                    demand_weight=float(self.zones.demand_weight.iloc[i]),
+                )
+            )
+        scored.sort(key=lambda m: m.score, reverse=True)
+        return scored[:top_k]
+
+    # -- zone -> ambulances ------------------------------------------------
+    def dispatch(self, zone_id: int, n_ambulances: int = 1,
+                 zone: ZoneMatch | None = None,
+                 alternatives: list[ZoneMatch] | None = None) -> Dispatch:
+        """Assign the n nearest available ambulances to a zone.
+
+        Nearest by travel time, not by distance, and drawn only from bases the
+        optimizer actually parked a vehicle at. A base with 2 ambulances can supply
+        both; once its vehicles are committed the next-nearest base supplies the rest.
+        """
+        zone_id = int(zone_id)
+        n = max(1, int(n_ambulances))
+
+        remaining = self.alloc.copy()
+        order = np.argsort(self.tt[:, zone_id])        # bases, nearest-first for this zone
+        Ti = float(self.Ti[zone_id])
+
+        assignments: list[Assignment] = []
+        for base_id in order:
+            if len(assignments) >= n:
+                break
+            base_id = int(base_id)
+            while remaining[base_id] > 0 and len(assignments) < n:
+                seq = int(self.alloc[base_id] - remaining[base_id]) + 1
+                eta = float(self.tt[base_id, zone_id])
+                assignments.append(
+                    Assignment(
+                        unit=f"AMB-{base_id:03d}-{seq}",
+                        base_id=base_id,
+                        base_name=str(self.bases.station_name.iloc[base_id]),
+                        eta_min=eta,
+                        within_budget=eta <= Ti,
+                    )
+                )
+                remaining[base_id] -= 1
+
+        row = self.zh.loc[zone_id]
+        hosp = str(row["nearest_hospital_name"])
+        if hosp in ("(unnamed)", "nan", ""):
+            hosp = f"Hospital #{int(row['nearest_hospital_id'])} (unnamed in OpenStreetMap)"
+
+        return Dispatch(
+            zone=zone or ZoneMatch(
+                zone_id=zone_id,
+                name=str(self.zones.station_name.iloc[zone_id]),
+                score=1.0,
+                demand_weight=float(self.zones.demand_weight.iloc[zone_id]),
+            ),
+            assignments=assignments,
+            hospital_name=hosp,
+            hospital_min=float(row["hospital_time_min"]),
+            time_budget_min=Ti,
+            alternatives=alternatives or [],
+            shortfall=max(0, n - len(assignments)),
+        )
+
+    def dispatch_for(self, location: str, n_ambulances: int = 1) -> Dispatch | None:
+        """Convenience path: free-text location straight through to an assignment."""
+        cands = self.match_zone(location)
+        if not cands:
+            return None
+        best = cands[0]
+        return self.dispatch(best.zone_id, n_ambulances, zone=best, alternatives=cands[1:])
+
+
+@lru_cache(maxsize=1)
+def get_dispatcher() -> FleetDispatcher:
+    return FleetDispatcher()
+
+
+if __name__ == "__main__":
+    import sys
+
+    # The chain labels contain arrows; a cp1252 console would die on them.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    ok, msg = check_requirements()
+    print(f"artifacts: {msg}")
+    if not ok:
+        raise SystemExit(1)
+
+    fd = get_dispatcher()
+    print(f"fleet: {fd.fleet_size} ambulances across {fd.bases_used} of {len(fd.bases)} bases")
+
+    for loc, n in [("Connaught Place", 1), ("near Vasant Kunj", 2), ("Delhi Cantt", 1),
+                   ("some place that does not exist", 1)]:
+        d = fd.dispatch_for(loc, n)
+        print(f"\n--- {loc!r} (asked for {n})")
+        if d is None:
+            print("    no zone match")
+            continue
+        print(f"    zone: {d.zone.name}  (match {d.zone.score})"
+              f"{'  << NEEDS OPERATOR CONFIRMATION' if d.needs_confirmation else ''}")
+        for a in d.assignments:
+            flag = "ok" if a.within_budget else "OVER Ti"
+            print(f"    {a.unit}  from {a.base_name}  ETA {a.eta_min:.1f} min  [{flag}]")
+        if d.shortfall:
+            print(f"    shortfall: {d.shortfall} ambulance(s) unavailable")
+        print(f"    hospital: {d.hospital_name} ({d.hospital_min:.1f} min)")
+        print(f"    chain: {' + '.join(f'{k} {v:.1f}' for k, v in d.chain())}"
+              f" = {d.total_min:.1f} min  (T_i={d.time_budget_min:.1f})")
+        print(f"    meets 30-min standard: {d.meets_standard}")

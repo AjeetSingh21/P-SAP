@@ -1,0 +1,992 @@
+hospital_id,osm_id,osm_type,name,lat,lon,emergency,beds,operator,healthcare,has_emergency_tag
+0,266510300,way,(unnamed),28.4684934,77.0844412,,,,hospital,False
+1,9872198149,node,(unnamed),28.6134172,76.9951114,,,,hospital,False
+2,351567938,way,(unnamed),28.6214973,77.0816736,,,,hospital,False
+3,352280534,way,(unnamed),28.666886,77.3115102,,,,hospital,False
+4,3813078061,node,(unnamed),28.6393915,77.3607146,,,,hospital,False
+5,4194541291,node,(unnamed),28.446227,77.0613212,,,,,False
+6,454523333,way,(unnamed),28.5677392,77.2008859,,,,hospital,False
+7,531891636,way,(unnamed),28.5831981,77.1505283,,,,hospital,False
+8,542389602,way,(unnamed),28.433746,77.0068754,,,,hospital,False
+9,549601177,way,(unnamed),28.529941,77.3209499,,,,,False
+10,4562908189,node,(unnamed),28.6622833,77.4392583,,,,,False
+11,4574632989,node,(unnamed),28.6438892,77.1387433,,,,,False
+12,632734097,way,(unnamed),28.4184453,77.0975184,,,,hospital,False
+13,266639963,way,(unnamed),28.4501499,77.0822225,,,,hospital,False
+14,11691646449,node,(unnamed),28.7361467,77.2977806,,,,hospital,False
+15,6507350887,node,(unnamed),28.6581566,77.1940384,,,,hospital,False
+16,1167759067,way,(unnamed),28.7417169,77.162104,,,,hospital,False
+17,11697662195,node,(unnamed),28.735724,77.2886859,,,,hospital,False
+18,6221554150,node,(unnamed),28.4349952,77.0352265,,,,hospital,False
+19,1153427328,way,(unnamed),28.5725403,77.3407693,,,,hospital,False
+20,350511222,way,(unnamed),28.5341882,77.1524954,,,,,False
+21,1297323011,way,(unnamed),28.5715245,77.2285303,,,,alternative,False
+22,13997784676,node,(unnamed),28.5683579,77.2171554,,,Dr. Agarwal's Eye Hospital,hospital,False
+23,269829619,way,(unnamed),28.41466,77.054382,,,,hospital,False
+24,225192154,way,(unnamed),28.475062,77.0643217,,,,hospital,False
+25,209295081,way,(unnamed),28.5970958,77.0235206,,,,,False
+26,265438782,way,(unnamed),28.5325224,77.2385904,,,,,False
+27,215266291,way,(unnamed),28.5777229,77.0483482,,,,,False
+28,1422444719,way,(unnamed),28.5762661,77.3378924,,,,hospital,False
+29,8478072795,node,(unnamed),28.5391557,77.282953,,,,hospital,False
+30,1426199483,way,(unnamed),28.6031508,77.3241897,,,,hospital,False
+31,290698574,way,(unnamed),28.5886316,77.0373547,,,,,False
+32,272846920,way,(unnamed),28.4268249,77.1103488,,,,hospital,False
+33,290698575,way,(unnamed),28.5886581,77.0378567,,,,,False
+34,2445479220,node,A One Hospital,28.67882,77.0981158,,,,,False
+35,415212104,way,AB Hospitals,28.4685263,77.0518756,no,,,hospital,False
+36,7130306819,node,AIIMS Emergency,28.567441,77.2096335,yes,,,hospital,True
+37,7544955500,node,AIIMS Urban Health Centre,28.5221871,77.242704,,,,,False
+38,5405779252,node,ANJULI NURSING HOME,28.4000314,77.3688547,,,,hospital,False
+39,5409224804,node,ARSH HOSPITAL,28.3847755,77.3673901,,,,hospital,False
+40,7543715668,node,Aakash Healthcare Super Speciality Hospital,28.6054061,77.0535572,,,,,False
+41,6779419616,node,Aakash Hospital,28.5350359,77.2148651,,,,hospital,False
+42,7002835676,node,Aar Pee Hospital,28.4284301,77.3165712,,,,,False
+43,7544955515,node,Aarogya Hospital,28.6413801,77.2863392,,,,hospital,False
+44,13860537412,node,Aarogya Hospital,28.3612087,77.0755517,,,,hospital,False
+45,7025113021,node,"Aarogya Hospital, Ghaziabad",28.6481363,77.3516937,,,,,False
+46,7010125928,node,Aarvy Hospital,28.457393,77.0300911,,,,hospital,False
+47,7024789288,node,Aasha Deep Hospital,28.6875033,77.3394397,,,,,False
+48,7543715742,node,Aashirwad Nursing Home,28.6379887,77.0520031,,,,,False
+49,7544955483,node,Aashlok Hospital,28.566466,77.198976,,,,,False
+50,6997700276,node,Aastha Children Hospital,28.4717765,77.3112819,,,,,False
+51,7545203206,node,Aastha Hospital,28.7327628,77.1416494,,,,,False
+52,7008422644,node,"Aastha Hospital, Bahadurgarh",28.6886312,76.9342183,,,,,False
+53,6998051837,node,Abhinav Hospital,28.4104443,77.2921107,,,,hospital,False
+54,11693770621,node,Accord Hospital,28.3991518,77.3497096,,,,hospital,False
+55,265899485,way,Acharya Shree Bhikshu Hospital,28.6622498,77.1403179,,,,hospital,False
+56,7544955518,node,Adarsh Hospital,28.535139,77.2223229,,,,hospital,False
+57,4927143358,node,Adiva Hospital,28.5583994,77.2064208,,,,hospital,False
+58,7545203219,node,Aggarwal Nursing Home,28.6766024,77.1804445,,,,,False
+59,7009892483,node,Ahmed Hospital Multi Speciality,28.4580332,77.0412478,,,,hospital,False
+60,7002913046,node,Ahooja Eye and Dental Institute Hospital,28.4639141,77.0305404,,,,,False
+61,6997714609,node,Ahuja Hospital and Maternity Home,28.4120448,77.328397,,,,,False
+62,7168803716,node,Airforce Hospital,28.4353706,77.0234423,,,,,False
+63,7545203159,node,Airmid Hospital,28.7449013,77.144869,,,,,False
+64,11868133252,node,Airport Health Organization,28.5445057,77.115956,,,,hospital,False
+65,7028082114,node,Ajit Surgical and Maternity Centre,28.5982422,77.3389501,,,,,False
+66,7544955454,node,Alshifa Multispeciality Hospital,28.5570997,77.2929324,,,,,False
+67,7138534304,node,Aman Medical Centre,28.5216502,77.1812935,,,,,False
+68,12046096383,node,Ambedkar Nagar Hospital,28.5223965,77.2383804,,,,hospital,False
+69,7543715736,node,Amit Nursing Home,28.6340005,77.1095894,,,,,False
+70,1256881801,way,Amrita Hospital,28.4256336,77.3568403,,,Mata Amritanandamayi math,hospital,False
+71,5401642227,node,"Amrita Hospital, Faridabad",28.4256275,77.3554246,yes,,Mata Amritanandamayi math,hospital,True
+72,6071092569,node,Anahat Hospital,28.4832404,77.1071305,,,,hospital,False
+73,6997303645,node,Anand Eye Hospital,28.4269594,77.3189986,,,,,False
+74,6991634425,node,"Anand Hospital, Gurgaon",28.42578,77.09168,,,,hospital,False
+75,10768316749,node,Anand Maya Multi Speciality Hospital,28.7299137,77.1600821,,,,hospital,False
+76,7035744523,node,Anand Nursing Home Orthopaedic Centre and Maernity Home,28.6622837,77.449201,,,,,False
+77,806702816,way,Anandam Psychiatry Center,28.6637995,77.141665,,,,hospital,False
+78,7944515382,node,Anita's clinic,28.6360396,77.3756924,,,,hospital,False
+79,7008806754,node,Anuj Hospital,28.4159768,77.3209988,,,,,False
+80,7545203231,node,Apaar Nursing Home,28.614442,77.071139,,,,,False
+81,7544955517,node,Apex Citi Hospital,28.6265513,77.3019477,,,,,False
+82,7544955524,node,Apex Hospital,28.5001805,77.1843915,,,,,False
+83,7001310755,node,Apex Multispeciality and Aparoscopy Hospital,28.3945067,77.2925118,,,,hospital,False
+84,6243446986,node,Apollo,28.5403869,77.2829628,,,,hospital,False
+85,1257921916,way,Apollo Clinic,28.6354868,77.3611181,,,,hospital,False
+86,7002997882,node,"Apollo Cradle Hospital,Gurgaon",28.4786458,77.0474356,,,,,False
+87,7543715679,node,Apollo Cradle Maternity & Children's Hospital,28.6617972,77.1503029,,,,hospital,False
+88,12647113752,node,Apollo Fertility,28.5964346,77.0400311,,,Apollo Hospitals,hospital,False
+89,7030575139,node,"Apollo Hospitals , Noida",28.5794754,77.3349001,,,,,False
+90,5276893421,node,Apollo Spectra Hospitals,28.5555937,77.2412436,,,,,False
+91,6997308540,node,Apurva Hospital,28.3892012,77.2896297,,,,hospital,False
+92,7543715768,node,Ardent Ganpati Hospital,28.6819483,77.0387679,,,,,False
+93,7545203178,node,Ardent Hospital,28.5869919,77.0859526,,,,,False
+94,7009675990,node,Arihant Hospital,28.4486051,77.0824411,,,,hospital,False
+95,13816044078,node,Ariston Multispeciality Hospital,28.5379869,77.2482605,,,,hospital,False
+96,531909670,way,Army Research and Referral Hospital,28.5835657,77.1570762,,,,hospital,False
+97,6991466189,node,Arogya Dham Hospital,28.4647772,77.2990698,,,,,False
+98,7008651018,node,Arogyadham Hospital,28.4636559,77.2924554,,,,,False
+99,7138632152,node,Arora Nursing Home,28.7141757,77.1528872,,,,,False
+100,7544955493,node,Arpan Hospital,28.5104176,77.2374101,,,,hospital,False
+101,343528163,way,Artemis Health Institute,28.4311541,77.0721527,,,,hospital,False
+102,7138534358,node,Aruna Asaf Ali Government Hospital,28.6697661,77.2178501,,,,,False
+103,7009225900,node,Aruna Ear Nose Throat Head and Neck Hospital,28.392651,77.3022227,,,,hospital,False
+104,7009221079,node,Arunodaya Deseret Eye Hospital,28.4277743,77.1087643,,,,hospital,False
+105,8151246340,node,Arvind Medicare,28.6311711,77.2170294,,,,,False
+106,7543715713,node,Arya Hospital,28.6172035,77.0794442,,,,,False
+107,7545203215,node,Aryan Hospital,28.7999135,77.0364781,,,,,False
+108,6997916397,node,Aryan Hospital,28.469559,77.0195045,,,,,False
+109,7543715724,node,Asha Hospital,28.6365818,77.0516082,,,,,False
+110,4511567590,node,Asha kiran mental hospital,28.7028126,77.0958863,,,,,False
+111,6997700193,node,"Ashwani Hospital, Faridabad",28.3692604,77.3232204,,,,,False
+112,7543715744,node,Asi Hospital,28.6561778,77.1334074,,,,,False
+113,1256874381,way,Asian Fidelis Multi Speciality Hospital,28.4185353,77.3558826,,,,hospital,False
+114,6994541474,node,Asian Institute of Medical Sciences,28.4259429,77.3000225,,,,hospital,False
+115,7544955494,node,Asian Samra Multi Speciality Hospital,28.701808,77.278726,,,,,False
+116,477905070,node,Astha Hospital,28.3509265,77.0649209,,,,,False
+117,7138493201,node,Attar Sain Jain Hospital,28.6821792,77.1502237,,,,,False
+118,7018939993,node,Avantika Hospital,28.6455529,77.3717563,,,,,False
+119,7545203204,node,Avantika Multispeciality Hospital,28.6979066,77.1085167,,,,,False
+120,1014267009,node,Ayurvedic Mental Hospital,28.7237864,77.1497987,,,,,False
+121,7545203208,node,Ayushman Hospital,28.5881804,77.0596665,,,,,False
+122,992920693,node,Ayushman Hospital,28.5965201,77.0493833,,,,,False
+123,6997912505,node,Ayushman Hospital And Trauma Centre,28.4379095,77.0110461,,,,hospital,False
+124,11215042,relation,B K Memorial Hospital,28.6712347,77.1125924,,,,hospital,False
+125,7543715756,node,B.M. Gupta Hospital Pvt. Ltd.,28.6195378,77.0613682,,,,,False
+126,11690592604,node,BHARAT VIKAS PARISHAD(FREE EYE CAMP),28.6885897,77.2917846,,,,hospital,False
+127,11698678806,node,BR Healthcare Rohini,28.7443866,77.1196309,,,,hospital,False
+128,7544955472,node,BSF Hospital,28.5109301,77.2407796,,,,hospital,False
+129,78786549,way,Babu Jagjivan Ram Memorial Hospital,28.734498,77.172782,,,,,False
+130,172586583,way,Badshah Khan Hospital,28.392656,77.2995791,,,,hospital,False
+131,7543715693,node,Bagga Nursing Home,28.660249,77.090997,,,,,False
+132,7544955474,node,Bal Kishan Memorial Hospital,28.5118287,77.2346317,,,,hospital,False
+133,7543715726,node,Bala Ji Hospital,28.6334854,77.0558285,,,,,False
+134,7544955525,node,Balak Ram Hospital,28.5114808,77.202496,,,,,False
+135,290136035,way,Balak Ram Hospital,28.7052648,77.2252481,,,,,False
+136,5331323944,node,Balhara's Le Cure Hospital,28.5097683,77.2014454,,,,,False
+137,7138632232,node,Banarsidas Chandiwala Insitute of Medical Sciences,28.5441942,77.2676793,,,,,False
+138,7544955516,node,Bansal Hospital,28.563833,77.271553,,,,,False
+139,12052451552,node,Banwari Lal Charitable Trust Diagnostic Centre,28.6420044,77.2042941,,,,hospital,False
+140,7544955498,node,Base Hospital,28.5095632,77.2486514,,,,hospital,False
+141,632050626,node,Base Hospital Delhi Cantt,28.6082403,77.1366732,,,,hospital,False
+142,7544955499,node,Batla Hospital,28.56701,77.2843026,,,,,False
+143,63522273,way,Batra Hospital,28.5139239,77.245588,,,,hospital,False
+144,762031788,node,Bawana Dispensary,28.8012625,77.0374388,,,MCD,,False
+145,7545203234,node,Bawasher Hospital,28.6742139,77.1761804,,,,,False
+146,7544955461,node,Behl Hospital,28.6243272,77.1367669,,,,,False
+147,58763912,way,Bensups Hospital,28.5926773,77.0440717,,,,hospital,False
+148,4859968811,node,Bhagat Chandra Hospital,28.5934549,77.0816478,,,,,False
+149,7545203218,node,Bhagat Chandra Hospital,28.6051867,77.0984624,,,,,False
+150,7544955511,node,Bhagat Hospital,28.6085331,77.1060923,,,,,False
+151,171501215,way,Bhagwan Mahavir Hospital,28.6886465,77.1179223,,,,,False
+152,7009221074,node,Bhagwan Mahavir Hospital and Research Centre,28.3962451,77.2992414,,,,hospital,False
+153,7138632217,node,Bhagwati Hospital,28.7191521,77.1295373,,,,hospital,False
+154,7138534328,node,Bhagwati Hospital,28.5241613,77.1788654,,,,,False
+155,7151275052,node,Bharat Hospital,28.6012158,77.3739616,,,,hospital,False
+156,2084317885,node,Bhardwaj Hospital,28.5660388,77.3355783,,,,,False
+157,7010591317,node,Bhardwaj Hospital,28.4901894,77.0068324,,,,,False
+158,7138493141,node,Bharti Nursingh Home,28.5874217,77.0702439,,,,,False
+159,7543715717,node,Bhatia Global Hospital,28.6655435,77.08244,,,,,False
+160,7002784065,node,"Bhatia Hospital, S.G.M. Nagar",28.3990782,77.2887218,,,,hospital,False
+161,1284841792,way,Birla Fertility & IVF,28.6677029,77.1319812,yes,,,hospital,True
+162,7545203164,node,Bm Hospital,28.6184538,77.0658712,,,,,False
+163,7138632244,node,Brahm Shakti Hospital,28.712357,77.081262,,,,,False
+164,6997779860,node,Brahm Shakti Sanjivani Hospital Pvt Ltd,28.6909441,76.9388317,,,,,False
+165,7009891156,node,Brighton Kavita Hospital,28.4339836,77.3208117,,,,,False
+166,7545203235,node,Budhho Devi Hospital,28.843007,77.0913617,,,,,False
+167,1162639306,way,Burari Hospital,28.7615623,77.19016,,,,,False
+168,351121261,way,C.G.H.S. Maternity & Gynae Hospital,28.5655017,77.1768786,,,,hospital,False
+169,6998051852,node,C.K. Memorial Kapoor Hospital,28.397692,77.295536,,,,hospital,False
+170,1533933372,way,CK Birla Hospital Gurgaon,28.4236654,77.0615586,yes,,CK Birla Group,hospital,True
+171,7138493125,node,CRPF Composite Hospital,28.6390663,76.9572897,,,,,False
+172,7138632216,node,Capital Eye Centre,28.6874142,77.1928254,,,,,False
+173,7543715732,node,Care New born & Child Hospital,28.6674155,77.1155597,,,,,False
+174,7543715669,node,Care n Cure 24,28.653375,77.0726925,,,,,False
+175,13996916117,node,Center For Sight,28.4262389,77.0592261,,,,hospital,False
+176,290678079,way,Central Armed Police Forces Institute of Medical Sciences,28.473978,77.2158554,,,,,False
+177,1278167327,way,Central Government Health Scheme Wellness Centre,28.5909316,77.1198971,,,,hospital,False
+178,7138493258,node,Central Hospital (Northern Railways),28.6365867,77.2173905,,,,hospital,False
+179,7008343520,node,"Centre For Sight, Faridabad",28.4116998,77.3148374,,,,,False
+180,7001218513,node,"Centre For Sight, Gurgaon, New Railway Road",28.4682869,77.0260289,,,,,False
+181,9787375559,node,Centre for Sight,28.6476839,77.3786785,,,,hospital,False
+182,7138493229,node,Chacha Nehru Bal Chikitsalaya,28.653163,77.268342,,,,,False
+183,7545203254,node,Chander Leela Hospital,28.6186477,77.0623437,,,,,False
+184,7138632165,node,Chandiwala Hospital Shahdara,28.6750114,77.2904545,,,,,False
+185,4234968791,node,Chandiwala Institute of Eye,28.544205,77.2659895,,,Shri Banarasidas Chandiwala Sewa Smarak Trust Society,,False
+186,7010941767,node,Chandni Hospital,28.4163407,77.3197979,,,,,False
+187,7018033056,node,"Chandra Laxmi Hospital, Maliwara Chowk",28.666936,77.4325258,,,,,False
+188,12985396101,node,Chandralakshmi Hospital,28.6460547,77.340079,,,,hospital,False
+189,6994225720,node,Chandrawati Child and Maternity Hospital,28.4161414,77.3163016,,,,,False
+190,7138493205,node,Charak Palika Hospital NDMC,28.5853147,77.1770243,,,,,False
+191,9870316187,node,Chaudhary Braham Prakash Ayurvedic Charak Sansthan,28.5721366,76.9336152,,,GNCTD,hospital,False
+192,203071972,way,Chaudhary Brahm Prakash Charak Sansthan,28.5722195,76.9361275,no,,,,False
+193,426529419,way,Chaudhary Eye Centre,28.6420359,77.2436745,,,,hospital,False
+194,7138632125,node,Children & Maternity Centre,28.7334154,77.1261114,,,,,False
+195,7622826291,node,Children Hospital,28.4750562,77.0348668,,,,,False
+196,6997700192,node,Chirag Hospital Pvt. Ltd,28.4953531,77.0114095,,,,,False
+197,6994541473,node,Chiranjiv Hospital,28.4644545,77.0187361,,,,,False
+198,7545203167,node,Choudhary Hospital,28.6900075,77.1481284,,,,,False
+199,7545203139,node,Chouhan Hospital,28.8260731,77.1760006,,,,,False
+200,7021267999,node,City Central Hospital,28.6603055,77.4269811,,,,hospital,False
+201,7038400970,node,City Hospital,28.596142,77.343176,,,,,False
+202,5758573849,node,City Hospital,28.6439995,77.1912841,,,,,False
+203,7034980680,node,City Hospital - Ghaziabad,28.7387381,77.3143986,,,,,False
+204,7545203213,node,City Hospital 42,28.7457338,77.1445171,,,,,False
+205,7168803802,node,Civil Hospital Bahadurgarh,28.696657,76.923954,,,,,False
+206,7168803822,node,Civil Hospital Kanonda,28.7660711,76.9308597,,,,,False
+207,7168803916,node,Civil Hospital Sisana,28.897556,76.8540451,,,,,False
+208,7168803821,node,"Civil Hospital, Farrukh Nagar",28.4449338,76.8194023,,,,,False
+209,190045089,way,"Civil Hospital, Sector 10, Gurugram",28.456161,76.9966194,yes,200,Haryana Health Department,blood_bank,True
+210,7545203175,node,Clifton Springs Hospital,28.6005702,76.9885337,,,,,False
+211,349978194,way,Cloudnine Fertility Hospital,28.427426,77.0573543,,,,clinic,False
+212,3514828536,node,Cloudnine Hospital,28.5787478,77.3668926,,,,hospital,False
+213,189108366,way,Columbia Asia Hospital,28.5091843,77.0413917,yes,,,,True
+214,7544955502,node,Cribs Hospital,28.543241,77.300456,,,,,False
+215,7544955487,node,Curewell Hospital,28.6651197,77.1952107,,,,,False
+216,5253691568,node,Cygnus Orthocare Hospital,28.5460823,77.1973263,,,,hospital,False
+217,8151246223,node,DGD Prem Nagar,28.66261,77.1624729,,,,hospital,False
+218,1153422950,way,DGD Surajmal Vihar,28.6588834,77.3060133,,,,hospital,False
+219,7138632256,node,DGD Vivek Vihar,28.6696193,77.3190619,,,,hospital,False
+220,7173737316,node,DISTRICT MMG MALE HOSPITAL,28.6623585,77.4234813,,,,hospital,False
+221,8151246231,node,DR CHOPRAS SPINE JOINT SOLUTIONS INDIA - joint replacement doctor in west Delhi,28.6581639,77.1421631,,,,hospital,False
+222,8285824220,node,DR KAPOOR'S Dental Care and Implant Centre,28.5095465,77.0450085,no,,,hospital,False
+223,11696904640,node,DUKH NIWARAN MEDICAL CENTER,28.6865598,77.2902512,,,,hospital,False
+224,7543715681,node,Dashmesh Hospital,28.6304061,77.0988531,,,,,False
+225,6994059852,node,Dayal Eye & Maternity Centre,28.4559386,77.0374082,,,,hospital,False
+226,7007346646,node,"Dayal Hospital, Faridabad",28.3526818,77.2778173,,,,,False
+227,264998538,way,Deen Dayal Upadhyaya Hospital,28.6280233,77.1123157,yes,,,hospital,True
+228,276471539,way,Deep Chand Bandhu Government Hospital,28.6817121,77.1783405,,,,hospital,False
+229,7545203244,node,Deepan Hospital,28.5300327,77.0848898,,,,,False
+230,7544955441,node,Dehli Hospital,28.6418873,77.2450734,,,,,False
+231,408034524,way,Delhi Cantonment General Hospital,28.5985673,77.1249399,,49,Delhi Cantonment Board,hospital,False
+232,9196101613,node,"Delhi City, Medical",28.6559519,77.2811441,,,,hospital,False
+233,7138632264,node,Delhi Common Wealth Women Association,28.5556776,77.2369473,,,,hospital,False
+234,7544955522,node,Delhi ENT Multispeciality Hospital,28.539926,77.292145,,,,,False
+235,7545203166,node,Delhi Global Hospital,28.7449215,77.1431698,,,,,False
+236,928491343,node,Delhi Heart and Lung Institute Super Speciality Hospital,28.6416777,77.2052683,,,,hospital,False
+237,6994325188,node,Delhi Hospital and Nursing Home,28.6903242,76.9415506,,,,,False
+238,816798914,way,Delhi State Cancer Institute,28.6865811,77.3088412,,,Delhi Government,hospital,False
+239,7545203154,node,Devansh Hospital,28.7501926,77.0825296,,,,,False
+240,6998114438,node,Devanshi Hospital,28.3808671,77.2980149,,,,,False
+241,6994541451,node,Dewan Memorial Eye Hospital,28.3956079,77.3055693,,,,hospital,False
+242,7544955520,node,Dhan Devi Charitable Hospital,28.5253365,77.2363897,,,,,False
+243,351075557,way,Dhanvantari Ayurvedic Hospital,28.6706874,77.1255169,,,,hospital,False
+244,7545203238,node,Dhanwati Hospital,28.6123667,76.9686781,,,,,False
+245,7608911776,node,Dharam Devi Hospital,28.425512,77.316081,,,,,False
+246,7027783673,node,Dharampal Memorial Hospital - Ghaziabad,28.7486784,77.2862246,,,,,False
+247,1485122542,way,Dharmarth Hospital,28.7220368,77.1756459,,,,,False
+248,7543715773,node,Dhruv Hospital,28.6890276,77.0857544,,,,,False
+249,260463360,way,Dispensary,28.6108812,77.0743094,,,,,False
+250,7545203157,node,Dispensary Child Welfare Centre,28.6887375,77.1330548,,,,,False
+251,7188078642,node,District Combined Hospital Baghpat,28.9464293,77.2170076,,,,,False
+252,7188358522,node,District Women Hospital Ghaziabad,28.6614276,77.4222234,,,,hospital,False
+253,7029420523,node,Diveeksha Eye clinic,28.5830991,77.3351213,,,Dr. Charu Tyagi,,False
+254,7138493199,node,Divya Prastha Hospital,28.5862424,77.0875445,,,,,False
+255,6771396260,node,Diyos,28.5660178,77.1946519,,,,hospital,False
+256,206564482,way,Doctor B.L. Kapoor Memorial Hospital,28.6434628,77.1798663,yes,,,,True
+257,300260591,way,Doctor Baba Saheb Ambedkar Hospital,28.7140081,77.113726,yes,,,hospital,True
+258,7138493132,node,Doctor Grover's Nursing Home,28.6284133,77.1469129,,,,,False
+259,5544380960,node,Doctor Rajendra Prasad Centre for Opthalmic Sciences,28.5667966,77.2088857,,,,hospital,False
+260,7138493273,node,Doctors Diagnostic Centre Najafgarh,28.6145619,76.9844782,,,,,False
+261,7138493147,node,Dr B R Sur Homoeopathic Medical college and Hospital,28.5862718,77.1684265,,,,,False
+262,7138632131,node,Dr BD Attam Hospital and Medical Research Centre,28.6960546,77.1734959,,,,,False
+263,7544955464,node,Dr Chaudhry's Moral Hospital,28.7023722,77.2724415,,,,hospital,False
+264,7009263589,node,Dr Fateh Singh Hospital,28.6471512,77.3412971,,,,,False
+265,11750077269,node,Dr Lal Pathlabs,28.4828162,77.0952619,,,,hospital,False
+266,6993924231,node,Dr Nand Lal Sharma Memorial Hospital,28.3820914,77.2999924,,,,hospital,False
+267,13887018882,node,Dr Sarita Jaiswal,28.6026654,77.3140801,,,"Dharamshila Narayana Superspeciality Hospital, Delhi",hospital,False
+268,7001630012,node,Dr Sethis Amar Hospital,28.8795874,76.9109662,,,,,False
+269,7543715774,node,Dr Suresh Garg - Eye & Laser Hospital,28.671097,77.110835,,,,,False
+270,13366619207,node,Dr Vipin Maheshwari,28.4317572,77.0723439,,,,hospital,False
+271,13664462520,node,Dr. Batra's Clinic,28.5288731,77.2557006,no,,,hospital,False
+272,5914729083,node,Dr. Bhimrao Ambedkar Multispeciality Hospital,28.576653,77.3376879,,,,hospital,False
+273,12068110862,node,Dr. Himani Yadav,28.4299657,77.0777145,yes,,Ikonic Aesthetics,hospital,True
+274,7035025470,node,Dr. Mala Sharma,28.6519941,77.4105571,,,,,False
+275,7545203143,node,Dr. Meena Indra Hospital,28.7984412,77.0356652,,,,,False
+276,7138534364,node,Dr. N. C. Joshi Memorial Hospital,28.6529654,77.1994853,,,,,False
+277,6997317738,node,Dr. Nayyar's Hospital,28.3979787,77.3068696,,,,hospital,False
+278,762031725,node,Dr. Rajeev Hospital,28.8006984,77.0353788,,,,,False
+279,7545203183,node,Dr. Rakesh Multispeciality Hospital,28.8402532,77.0822963,,,,,False
+280,34404757,way,Dr. Ram Manohar Lohia Hospital,28.6260617,77.2007463,,,,hospital,False
+281,7024811606,node,Dr. Rani Ghai Hospital Pvt. Ltd.,28.6439075,77.4272177,,,,,False
+282,13462624125,node,Dr. Shreya Shivangi (MDS),28.5659736,77.3984228,yes,,,hospital,True
+283,13077719600,node,Dr. Shroff Charity Eye Hospital,28.6459381,77.242051,,,,hospital,False
+284,1305488151,node,Dr. Shyama Prasad Mukherjee Chest Hospital,28.6140205,77.2898985,,,,,False
+285,7544955504,node,Dr. Sunder Lal Memorial Hospital,28.5063405,77.231747,,,,,False
+286,7008343544,node,Dr.Dilip Hospital,28.4321321,77.3191256,,,,,False
+287,7007875943,node,"Drishti Eye Centre, Faridabad",28.3956322,77.306596,,,,hospital,False
+288,7543715761,node,Dwarika Medicare & Maternity Centre,28.6148521,77.0490279,,,,,False
+289,7545203190,node,Dwarka Heart Centre,28.5995579,77.0436777,,,,,False
+290,7545203232,node,Dwarka Hospital,28.6166831,77.0316366,,,,,False
+291,7545203250,node,Dwarka New Born and Child Hospital,28.6194069,77.0291453,,,,,False
+292,7544955519,node,ECHS Polyclinic Hospital,28.5095465,77.2545063,,,,,False
+293,260463370,way,ESI,28.6119495,77.0768248,,,Employees' State Insurance,hospital,False
+294,172497985,way,ESI Dispensary,28.3551371,77.3263425,,,,,False
+295,172586584,way,ESI Hospital,28.3915153,77.2947498,,,Employees' State Insurance,hospital,False
+296,6991478950,node,"ESI Hospital, NH-3",28.3936231,77.295194,,,Employees' State Insurance,hospital,False
+297,78563271,way,"ESI Hospital, Rohini",28.7279282,77.1257748,yes,,,,True
+298,7545203162,node,ESI TB Hospital,28.735014,77.1401182,,,Employees' State Insurance,hospital,False
+299,1429808117,way,ESIC Dispensary-cum-Diagnostic Center,28.6053495,77.2956806,,,"Ministry of Labour, Goverment of India",hospital,False
+300,11054290005,node,ESIC Hospital,28.7273448,77.126818,,,,,False
+301,1413022854,way,ESIC Hospital,28.6856828,77.3467537,,,,hospital,False
+302,5663496120,node,ESIC Hospital,28.5143778,77.2815719,,,,,False
+303,6998006318,node,Ekta Hospital,28.3981002,77.0453744,,,,hospital,False
+304,7545203225,node,Ekta Hospital,28.74831,77.1405079,,,,,False
+305,80508232,way,Escorts Heart Institute,28.5600929,77.2737665,yes,,,,True
+306,143698409,way,Escorts Hospital and Research Centre Limited - Faridabad,28.3913798,77.3070304,,,,hospital,False
+307,143898693,way,Esi Hospital,28.3689071,77.3367696,,,,,False
+308,7168803920,node,"Esic Hospital, Gurugram",28.4681022,77.0013592,,,,,False
+309,7035396480,node,Eternity Hospital,28.6415217,77.3622827,,,,hospital,False
+310,350752112,way,Eye Mantra Hospital,28.67869,77.0985133,,,,hospital,False
+311,7625035105,node,Eye Q Hospital,28.445697,76.832133,,,,,False
+312,4258202994,node,Eye7 Chaudhary Eye Centre,28.6395242,77.373357,,,,hospital,False
+313,7138632234,node,Family Hospital,28.7013032,77.0983471,,,,hospital,False
+314,7544955482,node,Faraz Hospital,28.5464875,77.3005748,,,,,False
+315,6994021412,node,Faridabad City Hospital and Pilex,28.3926973,77.3041452,,,,hospital,False
+316,9553991981,node,Felix Hospital,28.5059273,77.40855,,,,hospital,False
+317,10959514280,node,Flores Hospital,28.6579873,77.4113195,,,,hospital,False
+318,7545203228,node,Foji Hospital,28.6133491,76.9760625,,,,,False
+319,7138632132,node,Fortis Bloom,28.5287785,77.2437938,,,,,False
+320,5372989287,node,Fortis C-DOC Hospital,28.5469888,77.2494873,,,,,False
+321,38170365,way,Fortis Hospital,28.5192884,77.160342,yes,,,,True
+322,71656934,way,Fortis Hospital,28.6187342,77.3726265,,,,hospital,False
+323,351583520,way,Fortis Hospital,28.709266,77.1702072,,262,,hospital,False
+324,6997700212,node,Fortis Memorial Research Institute / Fortis Vivekanand Hospital,28.4567857,77.0728657,yes,,,hospital,True
+325,7138534296,node,Free Maternity & Child Welfare Centeri,28.6472649,77.2308534,,,,birthing_centre,False
+326,6997212527,node,Friends Ear Nose Throat Centre,28.3912281,77.3054534,,,,hospital,False
+327,1413417991,way,Fusion Diagnostics,28.6158768,77.4280375,,,,hospital,False
+328,7168803799,node,GH Gurgaon,28.474246,77.027117,,,,,False
+329,7545203160,node,Gahlot Hospital,28.704823,77.043677,,,,,False
+330,4481183892,node,Gamca,28.5703187,77.2369366,,,,hospital,False
+331,7543715687,node,Gandhi Hospital,28.6200029,77.0535384,,,,,False
+332,7027683547,node,Ganpati Hospitaland Maternity Centre,28.5429868,77.3857208,,,,,False
+333,764108581,way,Garg Hospital,28.6531557,77.2949431,,,,hospital,False
+334,7138632182,node,Garg Nursing Home,28.6790286,77.157259,,,,,False
+335,7027743633,node,Gargi Hospital - Ghaziabad,28.6831687,77.4492252,,,,,False
+336,13717942183,node,Gastro Liver Pancreas Clinic,28.3780484,77.3326864,,,,hospital,False
+337,7543715753,node,Gaudham Cancer Ayurvedic Treatment & Research Center,28.67286,77.130852,,,,,False
+338,7622826310,node,Gautam Hospital,28.442666,77.008965,,,,hospital,False
+339,6994292520,node,Geeta Hospital,28.4362993,77.3144785,,,,hospital,False
+340,7544955434,node,Gendox Hospital,28.519682,77.1733997,,,,hospital,False
+341,8151246349,node,General Williams Hospital,28.6267808,77.2182706,,,,,False
+342,7543715767,node,Genesis Hospital,28.620674,77.08125,,,,,False
+343,7025610751,node,Getwell physiotherapy center,28.6921759,77.3416096,,,,,False
+344,7010339331,node,Ghai Hospital,28.3770649,77.3294283,,,,,False
+345,477905079,node,Gobind Hospital,28.3905221,77.0491169,,,,hospital,False
+346,7022320908,node,Gopal Hospital,28.7258364,77.2893602,,,,,False
+347,806826401,way,Gopal Nursing Home,28.6908756,77.2915009,,,,hospital,False
+348,7138534387,node,Gouri Hospital Ltd,28.6796305,77.20819,,,,hospital,False
+349,7543715675,node,Government Ayurvedic Hospital,28.6635722,77.1458797,,,,hospital,False
+350,8151246201,node,Government Dispensary,28.6705615,77.1511902,,,,hospital,False
+351,345715171,way,Government Dispensary,28.6098281,77.3377451,,,,,False
+352,7020925951,node,"Government District Hospital, Gautam Buddha Nagar",28.5770068,77.3394731,,,,,False
+353,7138632162,node,Government Hospital,28.668361,77.277492,,,,,False
+354,7200423020,node,Government Hospital Chirodi,28.7792015,77.3337869,,,,,False
+355,7168803777,node,Government Hospital Feroj Pur Bangar,28.83005,76.982361,,,,,False
+356,7168803706,node,Government Hospital Hasangarh,28.833708,76.843442,,,,,False
+357,7138493248,node,"Government Hospital, Jawalapuri",28.674566,77.080093,,,,,False
+358,386327383,way,"Government Maternity Hospital, Laxmi Nagar",28.635087,77.2781102,,,,hospital,False
+359,7543715751,node,Governmentt Eye Hospital,28.6697864,77.0646877,,,,,False
+360,995630812,node,Govt Dispensory,28.5866431,77.0573761,,,,,False
+361,143898698,way,Goyal Hospital,28.3646582,77.329655,,,,,False
+362,7543715665,node,Goyal Hospital,28.6616551,77.0853346,,,,,False
+363,7543715752,node,"Goyal Hospital, Nilothi",28.6527464,77.0707603,,,,,False
+364,2318172256,node,Goyal MRI & Diagnostic Centre,28.5647144,77.1893283,,,,,False
+365,7002954086,node,"Gupta Hospital, Gurgaon",28.4644246,77.0268832,,,,,False
+366,7138632133,node,Gupta Nursing Home,28.6759254,77.2876085,,,,hospital,False
+367,350752331,way,Gupta Ultrasound & Heart Care Centre,28.6712469,77.1123782,,,,hospital,False
+368,292051898,way,Guru Gobind Singh Hospital,28.6538651,77.1071505,,,,hospital,False
+369,5121928126,node,Guru Harkishan Hospital,28.5821004,77.2641583,,,,hospital,False
+370,7544955514,node,Guru Harkrishan Hospital,28.581479,77.261959,,,,,False
+371,10945664767,node,Guru Harkrishan Polyclinic Bangla Sahib,28.6267693,77.2092035,,,,,False
+372,289405078,way,Guru Nanak Eye Hospital,28.6383024,77.2322347,,,,hospital,False
+373,8151246315,node,Guru Ram Dass Charitable Hospital,28.6376807,77.1125936,,,,hospital,False
+374,8151246225,node,Gyanchandra Joshi Ayurvedic Hospital,28.662511,77.144284,,,,hospital,False
+375,9565140147,node,HAH century hospital,28.5128503,77.2513477,yes,,,hospital,True
+376,10050566955,node,HOD Ashok Vihar - House Of Diagnostics,28.6956326,77.1874885,no,,House Of Diagnostics,hospital,False
+377,10050577770,node,HOD Faridabad - House Of Diagnostics,28.3875055,77.3074657,no,,House Of Diagnostics,hospital,False
+378,1097656462,way,HOD Green Park - House Of Diagnostics,28.5604747,77.2074813,no,,House Of Diagnostics,hospital,False
+379,10049931203,node,HOD Karkardooma - House Of Diagnostics,28.6470935,77.3020999,no,,House Of Diagnostics,hospital,False
+380,10050577769,node,HOD Rajouri Garden - House Of Diagnostics,28.6484714,77.1204602,no,,House Of Diagnostics,hospital,False
+381,11242951123,node,Hans Charitable Hospital,28.7002703,77.2083671,,,,hospital,False
+382,7543715689,node,Hardik Hospital,28.6367362,77.0532022,,,,,False
+383,6994242175,node,Haryana Multispeciality Hospital - Sonipat,28.9287017,77.0915492,,,,,False
+384,7138534385,node,Healing Touch Hospital,28.5427709,77.2073754,,,,hospital,False
+385,290512003,way,Hindu Rao Hospital,28.6759294,77.2120112,,,,,False
+386,7545203156,node,Hitaishi Hospital,28.7057013,77.1225618,,,,,False
+387,352781774,way,Holistic Skin Care,28.5192765,77.214379,,,,hospital,False
+388,80508236,way,Holy Family Hospital,28.5621873,77.2758221,,,,,False
+389,6994275641,node,IBS Ashwani Hospital,28.369212,77.3223054,,,,,False
+390,7138632194,node,IG ESI Hospital,28.6665856,77.3111297,,,,,False
+391,11690583075,node,INDIAN BAGHEERA VETERINARY HOSPITAL,28.6944964,77.2921256,,,,hospital,False
+392,7025153786,node,Icare Eye Hospital And Post Graduate Institute Glaucoma Research Centre,28.5799524,77.3355089,,,,,False
+393,11775278179,node,Indian Cancer Institute,28.5483823,77.2419692,,,,,False
+394,190333646,way,Indian Spinal Injuries Centre,28.5324002,77.1420645,,,,,False
+395,1384923957,way,Indira Gandhi Hospital,28.57988,77.0620042,,1725,Government of Delhi,hospital,False
+396,294125091,way,Indiraj Hospital,28.8523257,77.0847787,,,,,False
+397,7037320325,node,Indo Gulf Hospital & Diagnostics,28.5771885,77.3272443,,,,,False
+398,9295424879,node,Indraprastha Apollo Hospital,28.5408159,77.2835195,,,Novosalus,hospital,False
+399,939235096,node,Indraprastha Apollo Hospital,28.5408389,77.2834999,yes,,,,True
+400,7545203145,node,Indus Valley Hospitals,28.6136472,76.9909557,,,,,False
+401,13945738977,node,Infirmary,28.6414623,77.299997,,,,hospital,False
+402,11698355649,node,Injury Centre,28.6063225,77.0526152,,,,hospital,False
+403,6012565041,node,Institute of Brain and Spine,28.5656044,77.2442543,,,,hospital,False
+404,7544955495,node,Iqbal Faizy Hospital,28.5561387,77.2893706,,,,,False
+405,7545203212,node,Ishan Hospital,28.7336313,77.1397543,,,,,False
+406,7027842413,node,J S Tomar Memorial Hospital Pvt. Ltd. - Noida,28.5119505,77.3758963,,,,,False
+407,221340536,way,JANAKPURI SUPER SPECIALITY HOSPITAL,28.6205706,77.0898999,,300,"Ministry of Health & Family Welfare, Govt. of NCT of Delhi",hospital,False
+408,11242142952,node,JNU Health Centre,28.5495066,77.1676082,yes,,,hospital,True
+409,7002991292,node,Jackson Hospital,28.4691487,77.0286816,,,,,False
+410,7545203222,node,Jackson Hospital & Research Centre,28.7375325,77.121294,,,,,False
+411,7138534382,node,Jag Pravesh Chandra Hospital,28.6764665,77.262937,,,,,False
+412,7544955469,node,Jai Maa Tara Hospital,28.6738845,77.1800003,,,,,False
+413,11598703517,node,Jain Hospital,28.4284279,77.058622,,,,hospital,False
+414,7021248743,node,Jain Hospital and Research Centre,28.661683,77.360141,,,,,False
+415,7545203138,node,Jain Muni Roshan Lal Charitable Hospital,28.6751133,77.162161,,,,hospital,False
+416,7543715734,node,Jainar Hospital,28.660601,77.0907507,,,,,False
+417,261701136,way,Jaipur Golden,28.6977272,77.1097813,,,,hospital,False
+418,7545203239,node,Janki Hospital,28.6058663,76.987173,,,,,False
+419,7543715708,node,JankiDas Kapur Memorial Hospital,28.649171,77.151169,,,,,False
+420,7545203266,node,Janta Hospital,28.8416834,77.077561,,,,,False
+421,7543715763,node,Jasrotia Hospital,28.6237693,77.1157209,,,,,False
+422,7545203242,node,Jay Hospital,28.6085349,76.9861235,,,,,False
+423,712524970,way,Jeevan Anmol Hospital,28.6057953,77.295473,,,,hospital,False
+424,7545203177,node,Jeevan Daan Hospital,28.698019,77.054191,,,,,False
+425,7027718107,node,"Jeevan Deep Hospital, Baghpat",28.940924,77.2242824,,,,,False
+426,7543715725,node,Jeevan Jyoti Hospital,28.6190592,77.0466915,,,,,False
+427,7138632164,node,Jeevan Jyoti Hospital,28.5223738,77.2855634,,,,,False
+428,7031006667,node,Jeevan Jyoti Hospital and Diagnostic Centre,28.6469801,77.4124877,,,,hospital,False
+429,7008343539,node,"Jeevan Jyoti Hospital, Gurgaon",28.4763789,77.0350291,,,,,False
+430,7008806760,node,"Jeevan Jyoti Hospital, Jhajjar",28.6892159,76.9476253,,,,,False
+431,7545203172,node,Jeevandan Hospital,28.6952239,77.0549322,,,,,False
+432,7027718160,node,Jeevanlok Hospital,28.6461731,77.4157552,,,,,False
+433,13860538411,node,Jeeven Hospital and Surgical Centre,28.3611958,77.0750233,,,,hospital,False
+434,7544955510,node,Jeewan Hospital,28.643625,77.188255,,,,,False
+435,7010761022,node,"Jeewan Jyoti Hospital, Faridabad",28.4020269,77.324825,,,,,False
+436,7138632210,node,Jhamb Maternity and Medical Centre,28.7090339,77.1540084,,,,,False
+437,171508325,way,Jivodaya Hospital,28.6924611,77.1723324,,,,hospital,False
+438,7138632155,node,Jiwan Charitable Hospital,28.6897352,77.0858096,,,,,False
+439,211131853,way,Jyoti Memorial Charitable Hospital,28.6121748,76.9884181,,,,,False
+440,7545203255,node,K R Gangwal Hospital,28.8576922,77.1070231,,,,,False
+441,7010339330,node,K.B Hospital,28.4169126,77.2903019,,,,hospital,False
+442,6997058111,node,K.P. Heart and Skin Centre,28.3970892,77.3057324,,,,hospital,False
+443,7544955447,node,K.R. Hospital,28.5074677,77.1848394,,,,,False
+444,11690527372,node,KK SURGICAL CENTRE,28.6925868,77.292098,,,,hospital,False
+445,1193556052,way,Kailash Deepak Hospital,28.6450481,77.3013758,,,,hospital,False
+446,1421146889,way,Kailash Hospital,28.6002135,77.3759255,,,,hospital,False
+447,915724540,node,Kailash Hospital & Heart Institute,28.577404,77.3314139,,,,,False
+448,7024906924,node,Kailash Medicare and Research Center,28.6912702,77.4367192,,,,,False
+449,7009224944,node,Kalawati Hospital and Maternity Center,28.4467591,76.8304228,,,,,False
+450,7138493193,node,Kalawati Saran Children's Hospital,28.6357652,77.2110664,,,,,False
+451,7544955455,node,Kalindi Hospital,28.5408332,77.2958778,,,,,False
+452,7545203192,node,Kalpavriksh Super Speciality Center,28.5978809,77.0351429,,,,hospital,False
+453,7543715662,node,Kalra Hospital,28.6551825,77.1387304,,,,hospital,False
+454,6997221454,node,"Kalyan Hospital, Gurgaon",28.5061017,77.0222524,,,,,False
+455,7138632265,node,Kalyan Nursing Home,28.6814958,77.3283939,,,,,False
+456,7545203237,node,Kalyani Hospital,28.6132186,76.9876459,,,,,False
+457,6994099950,node,"Kalyani Hospital, Gurgaon",28.4678366,77.0422697,,,,hospital,False
+458,7138632136,node,Kamaal Nursing Home,28.6798998,77.2718597,,,,,False
+459,7008444605,node,Kamal Hospital and Maternity Centre,28.3887198,77.0501634,,,,hospital,False
+460,7038608967,node,"Kamal Hospital, Ghaziabad",28.6446849,77.3253943,,,,,False
+461,7007531446,node,Kamla Hospital,28.446446,76.9915827,,,,hospital,False
+462,7543715696,node,Kanojia Hospital,28.6262562,77.012034,,,,,False
+463,352429480,way,Kansal Hospital,28.6770581,77.4208355,yes,,,hospital,True
+464,7138632263,node,Kanta Sethi Hospital,28.7012483,77.0988184,,,,hospital,False
+465,7138632156,node,Karala Government Hospital,28.7321173,77.037425,,,,,False
+466,7543715674,node,Karuna Sindhu Charitable Hospital,28.6557378,77.0163489,,,,,False
+467,7138534310,node,Kasturba Hospital,28.649831,77.2359282,,,,,False
+468,12441108176,node,Kasturba Hospital,28.6485447,77.2385223,,,,hospital,False
+469,6998114433,node,Kathuria Hospital,28.4534132,77.0199907,,,,hospital,False
+470,7544955506,node,Kavita Poly Clinic & Hospital,28.7261791,77.2704213,,,,,False
+471,7138534301,node,Kaya Kalp Hospital,28.7305663,77.2100401,,,,,False
+472,8151246224,node,Kelvin Diagnostics,28.6625223,77.1417334,,,,hospital,False
+473,7138632178,node,Kesar Hospital,28.7059502,77.1644781,,,,,False
+474,7545203151,node,Kesar Hospital,28.695522,77.0591,,,,,False
+475,7138493206,node,Kesar Nursing Home Dabri,28.6089466,77.1008845,,,,,False
+476,7544955523,node,Khadija National Hospital,28.6437984,77.2381596,,,,hospital,False
+477,7543715688,node,Khetarpal Hospital,28.652562,77.130018,,,,,False
+478,7543715735,node,Khushi Hospital,28.607392,77.0491427,,,,,False
+479,7543715676,node,Kiran Das Charitable Hospital,28.6524161,77.0617704,,,,,False
+480,7543715730,node,Konarc Hospital,28.6773715,77.0638665,,,,,False
+481,7022535115,node,Krishna Family Hospital and Infertility Center,28.6537077,77.411115,,,,,False
+482,7018738271,node,Krishna Hospital and Trauma Centre,28.6703284,77.4289886,,,,,False
+483,7008219482,node,Kriti Hospital,28.4249603,77.093567,,,,hospital,False
+484,3265210135,node,Krypton Global Health,28.638646,77.0732307,yes,,Krypton Global Health,hospital,True
+485,7138632124,node,Kuber Hospital,28.6900528,77.1357109,,,,,False
+486,7545203258,node,Kukreja Hospital,28.696354,77.053765,,,,,False
+487,7138534327,node,Kukreja Hospital,28.6092197,77.2948507,,,,,False
+488,7138632237,node,Kumar Medical & Maternity Centre,28.7041641,77.160742,,,,,False
+489,7002913051,node,Kumar Medical Park,28.380895,77.3142591,,,,,False
+490,7544955480,node,Kunj Eye Hospital,28.500025,77.237142,,,,,False
+491,7544955476,node,L.D. Hospital,28.5004025,77.3232801,,,,,False
+492,7138534287,node,Lady Hardinge Medical College & Associated Hospitals,28.634138,77.212909,,,,hospital,False
+493,1266549560,way,Lajpat Nagar Colony Hospital,28.5691726,77.2447884,,,Municipal Corporation of Delhi,hospital,False
+494,286838807,way,Lal Bahadur Shastri Hospital,28.6186316,77.3136539,,,,,False
+495,286838808,way,Lal Bahadur Shastri Hospital,28.6178479,77.3114762,,,,,False
+496,7544955451,node,Lal Hospital,28.7025443,77.2832977,,,,,False
+497,7622826344,node,Lal Superspeciality Hospital,28.4577794,77.016731,,,,hospital,False
+498,7001015603,node,Lall Nursing and Maternity Home,28.4667802,77.027307,,,,,False
+499,7138534325,node,Leekha Nursing Home,28.5520278,77.2080381,,,,,False
+500,7025501342,node,"Life Care Hospital, Gautam Buddha Nagar",28.5935471,77.3701425,,,,,False
+501,7545203252,node,Lifeline Hospital,28.5941071,77.0426925,,,,,False
+502,7544955466,node,Lions Kidney Hospitals,28.571321,77.274224,,,,,False
+503,7018342523,node,"Lokpriya Hospital, Ghaziabad",28.6675714,77.4346152,,,,,False
+504,7009225899,node,Lord Krishna Hospital,28.4785067,77.0854291,,,,hospital,False
+505,7625035054,node,Lord Krishna Hospital,28.446282,76.8310601,,,,,False
+506,7543715739,node,Lotus Hospital,28.626739,77.110763,,,,,False
+507,6997700220,node,"Lotus Hospital, Gurgaon",28.4692855,77.034447,,,,,False
+508,7544955444,node,Luv Kush Hospital,28.724975,77.2687617,,,,,False
+509,7007695184,node,M Goel Hospital,28.4675082,77.027738,,,,,False
+510,11693517909,node,MAHALAKSHMI HOSPITAL,28.6892732,77.2986283,,,,hospital,False
+511,150520027,way,MAX Hospital,28.5273506,77.2116849,yes,,,hospital,True
+512,608825323,way,MCD Dispensary,28.7365863,77.1977941,no,,North Delhi Municipal Corporation,hospital,False
+513,7138632150,node,MCD Maternity Government Hospital,28.7113776,77.1176777,,,,hospital,False
+514,764108613,way,MCW Defence Colony,28.5676699,77.2340119,,,,hospital,False
+515,7138632261,node,MCW Giri Nagar,28.540349,77.262854,,,,centre,False
+516,1354255639,way,MCW Hauz Khas,28.5432302,77.2032121,,,,hospital,False
+517,7138632241,node,MCW Sewa Nagar,28.577053,77.226043,,,,centre,False
+518,2429361211,node,MGS Hospital,28.6739027,77.1346394,,,,,False
+519,7138632123,node,MH Haiderpur,28.7235001,77.1515703,,,,,False
+520,11690597440,node,MIND BRAIN & MENTAL HOSPITAL,28.6904216,77.2916753,,,,hospital,False
+521,7543715663,node,MKW Hospital,28.6392919,77.119633,,,,,False
+522,720714953,way,Madhav Nursing Home,28.6991412,76.9929839,,,,hospital,False
+523,584849988,way,Madhukar Rainbow Children's Hospital,28.5293079,77.2047222,yes,,,,True
+524,10810651871,node,Mahajan Hospital,28.7183028,77.1710383,,,,hospital,False
+525,221529467,way,Maharaja Agarsain Hospital (Charitable),28.6916204,77.1647714,,,,,False
+526,16032221,relation,Maharaja Agrasen Hospital,28.7182702,77.0653951,,,,hospital,False
+527,782378314,way,Maharaja Agrasen Hospital,28.5937066,77.0784742,,,Maharaja Agrasen Group of Hospitals,hospital,False
+528,2429361264,node,Maharaja Agrasen Hospital,28.6740586,77.1340566,,,,,False
+529,290563521,way,Maharishi Valmiki Disease Hospital,28.7043632,77.2031173,,,,,False
+530,7138493234,node,Maharishi Valmiki Hospital,28.775826,77.048597,,,,,False
+531,7138534440,node,Mahavir International Eye Hospital,28.6598583,77.2157522,,,,,False
+532,7138534373,node,Mahesh Hospital,28.6264544,77.3023362,,,,,False
+533,7138632272,node,Maheshwari Hospital,28.7122011,77.1419875,,,,hospital,False
+534,7543715712,node,Mahindru Hospital,28.6206121,77.0495632,,,,,False
+535,2885181536,node,Majeedia Hospital,28.5148169,77.2518253,,,,,False
+536,806826410,way,Makkar Multispeciality Hospital,28.641072,77.2824092,,,,hospital,False
+537,7138534366,node,Malhotra Nursing Home,28.6197989,77.3039095,,,,,False
+538,7138493242,node,Malik Maternity Home and Surgical Centre,28.6154991,76.982911,,,,,False
+539,7138534388,node,Malik Nursing Home,28.6094473,77.3343703,,,,,False
+540,13536544392,node,Malik Radix,28.6353257,77.2881381,,,,hospital,False
+541,7010444201,node,"Mamta Hospital, Gurgaon",28.469724,77.0338102,,,,,False
+542,7035329353,node,"Manav Hospital, Ghaziabad",28.666913,77.4453996,,,,,False
+543,7138632176,node,Manav Medicare Centre,28.5706874,77.2199599,,,,,False
+544,6411571309,node,Manchanda Hospital,28.4943675,77.1836992,,,,hospital,False
+545,7010110224,node,Manchanda Ortho and Physio-Care Centre,28.392146,77.2920799,,,,hospital,False
+546,5369815822,node,Mangalam Hospital,28.6228832,77.2966806,,,,,False
+547,6997700322,node,Mangalam Hospital and Heart Centre,28.4539854,77.0139308,,,,hospital,False
+548,7545203173,node,Manipal Hospitals,28.5929199,77.0637613,,,,,False
+549,7138632184,node,"Manna Clinic & Maternity Home, Rani Bagh",28.6857157,77.1315855,,,,,False
+550,7543715775,node,Mansaram Hospital,28.6723615,77.0588003,,,,,False
+551,11684850879,node,Marengo Asia Hospitals,28.4153658,77.3189995,,,,hospital,False
+552,7545203188,node,Marg Hospital,28.6997775,77.0513459,,,,,False
+553,7543715738,node,Mata Chanan Devi Hospital,28.618749,77.078224,,,,,False
+554,7543715690,node,Mata Chandana Devi Hospital,28.635321,77.0539739,,,,,False
+555,7009267020,node,Mata Sumitra Devi Hospital,28.5779214,77.0239288,,,,,False
+556,7543715745,node,Matrchaya Child Care,28.665228,77.08128,,,,,False
+557,7545203193,node,Maujiram Lions Eye Hospital,28.837695,77.1797456,,,,,False
+558,7138493196,node,Maulana Azad Institute of Dental Sciences,28.6371532,77.236999,,,,hospital,False
+559,7544955512,node,Mavi Hospital,28.7134013,77.263533,,,,,False
+560,278201043,way,Max Healthcare,28.7277952,77.1526744,,402,Max Healthcare,hospital,False
+561,308510856,way,Max Hospital,28.4613357,77.0747048,yes,,,hospital,True
+562,7030406299,node,Max Hospital,28.5742086,77.3229977,,,,,False
+563,266535263,node,Max Hospital,28.462841,77.0759312,,,,hospital,False
+564,6475002025,node,Max Medcentre,28.5645418,77.2399229,,,,hospital,False
+565,5277289181,node,Max Multi Speciality Centre,28.5434575,77.214298,,,,hospital,False
+566,7138632128,node,"Max Multi Speciality Centre, Pitampura",28.6931702,77.1517793,,,,,False
+567,8266909244,node,Max Superspeciality Hospital,28.6346135,77.3330229,,,,hospital,False
+568,767656280,way,Max Superspeciality Hospital,28.6333025,77.309241,yes,500,,hospital,True
+569,269803710,way,Mayom Hospital,28.4579775,77.0636217,,,,hospital,False
+570,7138534315,node,Mayur Medicare Center,28.6060579,77.2933797,,,,,False
+571,13243279487,node,Medanta,28.4635254,77.09453,,,,hospital,False
+572,7138493235,node,Medeor Hospital,28.5964391,77.0457328,,,,hospital,False
+573,7138534339,node,Medeor Hospital,28.5374555,77.1810712,,,,,False
+574,7138632143,node,Medha Hospital,28.7045697,77.1449278,,,,,False
+575,10959514281,node,Medha Hospital,28.6572794,77.4122774,,,,hospital,False
+576,13131402843,node,Medical Room,28.583431,77.1538641,yes,,,hospital,True
+577,7010339320,node,Medicheck Hospital,28.3810155,77.3019408,,,,,False
+578,7543715672,node,Medstar Hospital,28.6590574,77.0907424,,,,,False
+579,7025849063,node,"Meenakshi Hospital, Ghaziabad",28.642142,77.3257148,,,,,False
+580,7543715703,node,Mehra Hospital,28.6711074,77.1276492,,,,,False
+581,6490310065,node,Mehta Hospital,28.523344,77.2312921,,,,hospital,False
+582,7028292035,node,Metro Heart Institute and Metro Multi Speciality Hospital,28.5974067,77.336034,,,,,False
+583,1195536864,way,Metro Hospital and Cancer Institute,28.6384082,77.2948997,,,,hospital,False
+584,7099811528,node,Metro Hospital and Heart Institute,28.5647231,77.2437868,,,,hospital,False
+585,4212577545,node,"Metro Hospital and Heart Institute, Gurgaon",28.518174,77.0388234,,,,,False
+586,7035451664,node,Metro Hospitals and Heart Institute (Cardiology Wing),28.5973899,77.3379467,,,,,False
+587,5278746221,node,Metro Multi Speciality Hospital,28.4065208,77.3179232,,,,hospital,False
+588,1290597493,way,Minimal Access Smart Surgery Hospital,28.5467781,77.2495543,,,,hospital,False
+589,7000653119,node,"Mission Hospital, Jhajjar",28.6877184,76.9524703,,,,,False
+590,7019995882,node,Mittal Hospital and Diagnostic Centre,28.6701642,77.4282107,,,,,False
+591,6994071021,node,"Mittal Hospital, Faridabad",28.4088045,77.3238024,,,,,False
+592,7138534368,node,Mohan Eye Institute,28.6431266,77.1906871,,,,,False
+593,7138534401,node,Mohan Nursing Home & Hospital,28.702744,77.267766,,,,centre,False
+594,44316348,way,Moolchand Khairati Ram Hospital,28.5666901,77.2355355,yes,,,hospital,True
+595,294522137,way,Mrs. Girdhar Lal Maternity Hospital,28.6433234,77.2245015,,,Municipal Corporation of Delhi,hospital,False
+596,7138632137,node,Muni Maya Ram Jain Hospital,28.700019,77.141187,,,,,False
+597,1148195515,way,Munshi Shiv Charan Sadar Lions Hospital,28.7285988,77.1671261,,,Lions Club Delhi Sadar,hospital,False
+598,7544955492,node,Muskan Hospital,28.6919851,77.2548371,,,,,False
+599,7498553877,node,NDMS Park,28.4851071,77.1938033,,,,hospital,False
+600,7138534340,node,NGO Lok Kalyan Samiti,28.629808,77.2387009,,,,,False
+601,1827509706,node,NMC Hospital,28.5729253,77.3402993,,,,,False
+602,7036050227,node,"Nagar Hospital, Ghaziabad",28.6728959,77.4359617,,,,,False
+603,6997221459,node,Nagpal Maternity and Orthopaedic Hospital,28.3797599,77.3044154,,,,,False
+604,7545203149,node,Naman Hospital,28.85958,77.101773,,,,,False
+605,7008691154,node,Nangia Hospital Ent and Maternity,28.4558195,77.0218735,,,,hospital,False
+606,6385672562,node,Narang Hospital,28.6460854,77.0980297,,,,hospital,False
+607,12609739301,node,Narayana multispeciaity hospital,28.4981571,77.1017103,,,,hospital,False
+608,7545203168,node,Narayani Hospital,28.6122422,76.9798637,,,,,False
+609,7544955488,node,National Hospital,28.507902,77.2494122,,,,hospital,False
+610,6257609191,node,National Institute of TB and Respiratory Diseases,28.529118,77.1900425,,,,hospital,False
+611,7544955526,node,Nature Care Hospital,28.7618377,77.1871469,,,,,False
+612,7545203196,node,Naturopathy Hospital,28.7272273,77.1431096,,,,hospital,False
+613,6997848205,node,Nav Jeevan Hospital,28.3912912,77.2859209,,,,hospital,False
+614,1297129473,way,Navin Hospital,28.6932077,77.4400609,,,,hospital,False
+615,7545203163,node,Navjeevan Hospital,28.6948742,77.1088735,,,,,False
+616,6993917647,node,Navjeevan Hospital and Maternity Centre,28.4571607,77.0143104,,,,hospital,False
+617,7138534309,node,Navjeevan Nursing Home,28.653289,77.2780809,,,,,False
+618,7138534372,node,Navjoyti Eye Centre,28.6435226,77.2424612,,,,hospital,False
+619,7622516718,node,Nawal Hospital,28.8718637,77.1202225,,,,,False
+620,78164568,way,Nayati Sunder Lal Jain Hospital,28.6921368,77.1814937,,,,hospital,False
+621,7138534441,node,Nazar Kanwar Surana Hospital,28.6752381,77.1907591,,,,,False
+622,38106806,way,Neelkanth Hospital Pvt. Ltd,28.483357,77.107626,,,,hospital,False
+623,7138534435,node,Neera Eye Centre,28.6424432,77.2427645,,,,hospital,False
+624,7544955475,node,Neha Hospital,28.7196717,77.2658014,,,,,False
+625,4791402824,node,Neo Multi Speciality Hospital,28.5697412,77.3702112,,,,,False
+626,7544955449,node,Neptune Hospital,28.5324257,77.2026545,,,,,False
+627,7138632258,node,Netrayatan Hospital,28.5299782,77.2451946,,,,,False
+628,7545203185,node,New Heera Hospital,28.6130081,76.9887306,,,,,False
+629,1296268637,way,"New Outpatient Department
+Complex",28.6107764,77.129287,,,Base Hospital,hospital,False
+630,7545203260,node,New Rohini Hospital,28.6995752,77.0963422,,,,,False
+631,7027347754,node,New Vision Eye and Medical Care,28.6837476,77.3551735,,,,,False
+632,7622826315,node,Nidan Hospital and Trauma Centre,28.3728929,76.8956487,,,,,False
+633,7543715702,node,Nijhara Hospital,28.646316,77.165748,,,,,False
+634,7545203141,node,Nirmal Hospital,28.820678,77.173096,,,,,False
+635,7545203257,node,Nirmala Hospital,28.6312194,77.0015182,,,,,False
+636,7138632228,node,North Delhi Nursing Home,28.696547,77.179557,,,,,False
+637,80940708,way,Northern Railway Hospital,28.6620693,77.2197946,,,,hospital,False
+638,13950434366,node,Nulife Multi Specialty Hospital,28.7008293,77.2086357,,,,,False
+639,7545203226,node,O.P. Memorial Hospital,28.6992105,77.0965459,,,,,False
+640,2201187724,node,Ojjus Hospital,28.5654904,77.3595236,yes,,,,True
+641,7035230160,node,"Om Hospital, Gautam Buddha Nagar",28.6054251,77.3796433,,,,,False
+642,9104120006,node,Om Prem Charitable Hospital,28.6317452,77.3498755,,,,hospital,False
+643,10264783705,node,Oncoplus Hospital,28.5697622,77.2267424,,,,hospital,False
+644,7545203223,node,Orchid Hospital Maternity and Heart Centre,28.614656,77.0874447,,,,,False
+645,7545203203,node,Ortho Care Hospital,28.613246,76.991315,,,,,False
+646,7138493151,node,Orthoplus Hospital,28.6139007,76.976352,,,,,False
+647,7544955457,node,Orthostar Hospital,28.5083921,77.2314148,,,,,False
+648,7543715659,node,PGH Hospitals,28.636193,77.048981,,,,,False
+649,1811342226,node,PHC Ujjwa,28.5702527,76.9041305,,,,,False
+650,13891280201,node,PUSHPANJAL hospital,28.6803024,77.085012,,,,,False
+651,1163845332,way,Palika Maternity Hospital,28.5838587,77.221808,,,,,False
+652,7025117453,node,Pannalal Shyamlal Hospital,28.6633309,77.4351072,,,,hospital,False
+653,7018342587,node,Param Jyoti Eye Center,28.6574453,77.3587207,,,,,False
+654,12986009477,node,Paras Hospital,28.6471942,77.3446415,,,,hospital,False
+655,249132373,node,"Paras Hospital, Gurgaon",28.4509689,77.0875533,,,,hospital,False
+656,7010842699,node,Parashar Hospital,28.4539324,77.0204298,,,,hospital,False
+657,7003021987,node,"Parijat Hospital, Faridabad",28.4429744,77.3043148,,,,hospital,False
+658,764108591,way,Parivar Seva Clinic,28.6521672,77.2946143,,,,hospital,False
+659,7138632238,node,Parivar Sewa Sansthan,28.5672773,77.2473565,,,,hospital,False
+660,7608911840,node,Park Hospital,28.3772158,77.3259883,,,,,False
+661,6993926819,node,Park Hospital Gurgaon,28.4201363,77.0487258,,,,hospital,False
+662,7138534345,node,Parmarth Mission Hospital,28.6810176,77.1979673,,,,hospital,False
+663,7010548379,node,Parnami Ortho and Spine Hospital,28.8793596,77.1211427,,,,,False
+664,10855344964,node,Parnami Orthopaedic Hospital,28.7136327,77.1734502,,,,hospital,False
+665,6465991440,node,Paschim Vihar West,28.67852,77.0997686,,,Delhi Metro Rail Corporation,hospital,False
+666,6993931828,node,Pasricha Hospital and Maternity Home,28.4568812,77.0222792,,,,hospital,False
+667,11238406906,node,Patel Hospital,28.6308656,77.2783314,,,,,False
+668,7007523133,node,Pdm General Hospital / Pd Memorial General Hospital,28.6894112,76.8908188,,,,,False
+669,7545203150,node,Pearl Hospital,28.5959686,76.9916517,,,,,False
+670,7138632202,node,Phoenix Hopsital,28.5500671,77.2440346,,,,,False
+671,7622826362,node,Prakash Hospital,28.3561342,76.9377939,,,,,False
+672,300138103,node,Prakash Hospital Pvt Ltd,28.5854878,77.3494026,yes,,,,True
+673,7008665764,node,"Prakash Hospital, Faridabad",28.3507793,77.3325518,,,,,False
+674,7138632185,node,Prashant Nursing Home,28.7148991,77.1326764,,,,hospital,False
+675,350735192,way,Prayag Hospital,28.5635874,77.3654167,yes,,,hospital,True
+676,7138493169,node,Prem Chiktsa Kendra,28.5739982,77.1773627,,,,,False
+677,7021030803,node,Prem Dharam Hospital and Diagnostics,28.6600937,77.367961,,,,,False
+678,662185788,way,Primary Health Centre,28.5914695,77.0817881,,,,,False
+679,7138632226,node,Primary Urban Health Centre Cum Maternity Home & Poly Clinic,28.513195,77.2652745,,,,,False
+680,3401875015,node,Prime Hospital & Ortho Centre,28.4447109,77.3185979,,,,,False
+681,262439881,way,Primus Super Specialty Hospital,28.5931317,77.1812336,,,,,False
+682,6994248249,node,Privat Hospital,28.4797951,77.0746909,,,,hospital,False
+683,438994150,way,Pt. Madan Mohan Malviya Hospital,28.5355481,77.2138956,yes,,,hospital,True
+684,6991515468,node,"Pulse Hospital, Faridabad",28.3613231,77.2993018,,,,,False
+685,7034914349,node,Pulse Medicare,28.6405677,77.3412821,,,,hospital,False
+686,414735815,node,Pushpanjali Hospital,28.4508125,77.0328448,,,,hospital,False
+687,6997688587,node,"Pushpanjali Hospital, Gurgaon",28.4500967,77.0327827,,,,hospital,False
+688,352464765,way,Pushpanjali Medical Centre,28.6540075,77.3090007,,,,hospital,False
+689,4328150391,node,Pushpawati Singhania Hospital and Research Institute,28.53312,77.2254277,,,,hospital,False
+690,7608911803,node,Qrg Hospital,28.4162674,77.3189551,,,,,False
+691,13651219701,node,Queen’s Multispeciality Hospital,28.3884907,76.9790268,,,,,False
+692,7003011058,node,"R K Hospital, Gurgaon",28.4930865,77.0088346,,,,,False
+693,7025481517,node,R K Medicare,28.6267789,77.3483944,,,,hospital,False
+694,6994503301,node,"R. K. Hospital, Faridabad",28.3912907,77.2926874,,,,hospital,False
+695,7543715692,node,R. Nayyar Hospital,28.6203861,77.0431588,,,,,False
+696,7024843272,node,R.N. Hospital,28.6141769,77.3522092,,,,,False
+697,7543715728,node,R.R.Hospital,28.6278418,77.0126848,,,,,False
+698,453862916,way,RBS Hospital,28.4929015,77.0973756,no,,,hospital,False
+699,6998114425,node,"RG Stone Urology and Laparoscopy Hospital, Faridabad",28.3879595,77.3059771,,,,hospital,False
+700,7544955465,node,RK Hospital,28.5034403,77.2480077,,,,,False
+701,7543715715,node,RLKC Hospital,28.6510947,77.1546934,,,,hospital,False
+702,7625035039,node,Radha Kishan Hospital,28.4471211,76.8288722,,,,,False
+703,7545203137,node,Raj Poly Clinic Hospital,28.6989183,77.0530355,,,,,False
+704,7138534363,node,Raj Rani Hospital,28.6138358,77.3233982,,,,,False
+705,290563522,way,Rajan Babu Tuberculosis Hospital,28.7018915,77.2006242,,,,hospital,False
+706,7008078166,node,Rajendra Hospital,28.4495431,77.0211279,,,,hospital,False
+707,300260758,way,Rajiv Gandhi Cancer Institute and Research Center,28.7163957,77.110907,,,,hospital,False
+708,816782228,way,Rajiv Gandhi Super Speciality Hospital,28.6897226,77.3165616,,,Delhi Government,hospital,False
+709,6997714637,node,"Rajiv Memorial Eye Infirmary, Jacobpura",28.4624763,77.0276631,,,,hospital,False
+710,7018695194,node,Raksha Hospital and Trauma Centre,28.9356942,77.2296676,,,,,False
+711,1305481210,node,Ram Lal Kundan Lal Orthopaedic Hospital,28.6179569,77.2866841,,,,hospital,False
+712,6997941837,node,Rama Hospital & Nursing Home,28.4567256,77.0230785,,,,hospital,False
+713,264247764,way,Ramakrishna Mission T.B.Clinic and Medical Centre,28.6459024,77.1960357,,,,,False
+714,7543715694,node,Rao Raghubir Hospital,28.6750507,77.0610089,,,,,False
+715,169844632,way,Rao Tula Ram Memorial Hospital,28.5950616,76.9134857,yes,,,,True
+716,7138632203,node,Rashmi Hospital,28.7025469,77.1473691,,,,,False
+717,7543715698,node,Rathi Hospital,28.6514885,77.0315432,,,,,False
+718,7010591318,node,Rathore Imt Hospital,28.3743344,76.9053349,,,,,False
+719,11916134027,node,Ravi Nursing Home,28.6172493,77.0305823,,,,hospital,False
+720,7138632200,node,Red Cross Hospital Society Mat. Welfare and Child Care Hospital,28.678117,77.3225828,,,,,False
+721,8440425818,node,Research & Referal Hospital,28.5760974,77.1576228,,,,hospital,False
+722,7025924014,node,Rizvi Surgical Centre,28.6724376,77.4490426,,,,,False
+723,5622389,relation,Rockland Hospital,28.3667558,76.9328488,,,,,False
+724,7545203142,node,Rohan Hospital,28.629752,77.002263,,,,,False
+725,7545203221,node,Rosewood Hospital,28.610136,76.992631,,,,,False
+726,6994402152,node,Royal Multispeciality Hospital,28.3947462,77.3003089,,,,hospital,False
+727,5799040150,node,Rural Medical Centre,28.5158966,77.1965361,,,,,False
+728,6997303635,node,S.R.S. Hospital and Critical Care Unit,28.4033015,76.9881588,,,,,False
+729,7024852288,node,S.S. Medicare Centre,28.6661429,77.3310229,,,,hospital,False
+730,9485904214,node,SCI IVF Hospital,28.5495245,77.2337844,,,SCI Healthcare Private Limited,hospital,False
+731,1197498942,way,SGT Medical College Hospital & Research Institute,28.4778041,76.9034748,,,,,False
+732,10314282871,node,SITE,28.5764608,77.0675724,,,,hospital,False
+733,1128182482,way,SITE BOUNDARY,28.5767769,77.0675661,,,,hospital,False
+734,7543715716,node,SR Krishna Hospital,28.61641,77.047023,,,,,False
+735,7543715755,node,SRG Hospital,28.6496187,77.0296634,,,,,False
+736,13508394262,node,SRG Speciality Hospital,28.6706849,77.1794945,,,,hospital,False
+737,7544955437,node,Sabharwal Hospital,28.6443841,77.2385497,,,,hospital,False
+738,5595955621,node,Safdarjung H back gate,28.5663672,77.207556,,,,,False
+739,454523330,way,Safdarjung Hospital,28.5672495,77.2050872,,,Government of India,hospital,False
+740,7544955471,node,Safdarjung Hospital,28.5773794,77.1774582,,,,,False
+741,7026434076,node,Sahibabad Medicare Centre,28.6783954,77.3657387,,,,,False
+742,7138632145,node,Sai Charitable Dispensary & Nursing Home,28.6893425,77.3003113,,,,,False
+743,7138632189,node,Sai Drishti Maternity Centre,28.7313713,77.1251957,,,,,False
+744,477905091,node,Sai Heart and Trauma Center,28.3978752,77.0455899,,,,hospital,False
+745,7543715750,node,Sai Nursing Home,28.621501,77.081707,,,,,False
+746,7625035068,node,Sai Ram Hospital,28.4494522,76.8365867,,,,,False
+747,464265895,way,Saint Stephen's Hospital,28.6659998,77.2139404,,600,,,False
+748,762031713,node,Saint soham hospital private,28.7983668,77.0352715,,,,,False
+749,284837724,way,Saket City Hospital,28.5274074,77.214229,,,,hospital,False
+750,7018011421,node,Sakshi Medicare,28.6863918,77.4169093,,,,,False
+751,7000653124,node,Sakthi Kerala Ayurvedic Treatment Centre,28.4162852,77.3112387,,,,,False
+752,6994369381,node,Salona's Dental Care,28.3934544,77.3153226,,,,hospital,False
+753,6134780515,node,Sama Hospital,28.5544846,77.2270262,,,,hospital,False
+754,7545203262,node,Samarpan Multispeciality Hospital,28.8427173,77.0884491,,,,,False
+755,7543715747,node,Sanchet Hospital,28.6700151,77.0885037,,,,,False
+756,6997230529,node,"Sangwan Hospital, Gurgaon",28.4749937,77.0561126,,,,hospital,False
+757,171527949,way,Sanjay Gandhi Memorial Hospital,28.6942391,77.0803838,,,,,False
+758,8916577191,node,Sanjay Gandi Hospital,28.6337619,77.1700493,,,Government,hospital,False
+759,7544955507,node,Sanjeevan Hospital,28.6412816,77.2429413,,,,hospital,False
+760,7545203265,node,Sanjeevan Surgical Centre,28.6992877,77.0962764,,,,,False
+761,7545203161,node,Sanjeevani Hospital,28.851102,77.085381,,,,,False
+762,6998051836,node,"Sanjeevani Hospital, Gurgaon",28.3969405,77.046572,,,,hospital,False
+763,7543715729,node,Sanjeevani Maternity & Children Hospital,28.6222392,77.0390502,,,,,False
+764,1111954280,way,Sanjeevni Hospital,28.5442258,77.2953129,,,,hospital,False
+765,7545203263,node,Sanjevani Hospital,28.6052388,76.9874092,,,,hospital,False
+766,7543715764,node,Sanjivani Gynec & Children Hospital,28.6242925,77.0390494,,,,,False
+767,7543715660,node,Sanjivani Hospital,28.674249,77.0502678,,,,,False
+768,7138534389,node,Sanjivini Nursing Home,28.6814911,77.2007198,,,,,False
+769,7138534434,node,Sankhwar Hospital,28.6151295,77.3237989,,,,,False
+770,6994180800,node,Sanskar Hospital,28.4715009,77.3204935,,,,,False
+771,1149207620,way,Sant Nirankari Health City (SNHC),28.7238117,77.202386,,,Sant Nirankari Organisation,,False
+772,13930769734,node,Sant Nirankari Health City (SNHC),28.7242334,77.2028697,,,,,False
+773,1415192212,way,Sant Parmanand Hospital,28.6777185,77.2242462,,153,,hospital,False
+774,1203630504,way,Sant Parmanand Hospital,28.6632045,77.2378123,,,,hospital,False
+775,1228387143,way,Sant Soham Hospital,28.7355881,77.112955,,,,hospital,False
+776,7545203174,node,Sant Soham Hospital,28.7974008,77.033424,,,,hospital,False
+777,7138632183,node,Santom Hospital,28.7140205,77.1383483,,105,,hospital,False
+778,7543715731,node,Santosh Hospital,28.6789124,77.0502929,,,,,False
+779,6997380779,node,"Santosh Hospital, Faridabad",28.3955744,77.2899288,,,,hospital,False
+780,7031530453,node,Santosh Medical and Dental College Hospitals,28.6488083,77.4085039,,,,,False
+781,6075069485,node,Saral Diagnostics,28.6944136,77.1287968,,,,,False
+782,7545203171,node,Saransh Hospital,28.6887151,77.1324657,,,,,False
+783,7027903595,node,Saras Health Care Pvt Ltd,28.644829,77.4092596,,,,,False
+784,6991430266,node,Saras Hospital,28.4871984,77.3124513,,,,,False
+785,7543715661,node,Saraswati Hospital and Laproscopic Centre,28.626424,77.009835,,,,,False
+786,6991277967,node,"Saraswati Hospital, Gurgaon",28.4686477,77.0382518,,,,,False
+787,265804042,way,Sardar Vallabh Bhai Patel Hospital,28.647023,77.1690532,,,,,False
+788,7138632146,node,Saroj Hospital,28.7061564,77.1290461,yes,,,hospital,True
+789,11698562244,node,Saroj Medical Institute,28.7340712,77.1390604,,,,hospital,False
+790,7027932255,node,Sarvodaya Hospital and Trauma Centre,28.6449508,77.3391154,,,,,False
+791,6993925522,node,"Sarvodaya Hospital, Faridabad",28.3678726,77.3362358,,,,,False
+792,6991277966,node,Sarvodya Hospital,28.4772418,77.0164105,,,,,False
+793,172380087,way,Sarvodya Hospital,28.4029313,77.318225,,,,hospital,False
+794,7543715721,node,Satya Multi Speciality Hospital,28.6268253,77.039392,,,,,False
+795,7543715680,node,Satyabhama Hospital,28.6769478,77.0634761,,,,,False
+796,7001301856,node,"Satyam Hospital, Gurgaon",28.4609572,77.0180051,,,,,False
+797,7138534411,node,Satyam Medical Centre,28.5412998,77.1864475,,,,,False
+798,7138493204,node,Satyawadi Raja Harish Chander Hospital,28.840596,77.1032565,,,,,False
+799,4475061192,node,Savera Hospital,28.6884962,77.1222079,,,,,False
+800,7545203233,node,Savitri Hospital,28.7353344,77.0128194,,,,,False
+801,7138632121,node,Savitri Hospital,28.686033,77.1471281,,,,,False
+802,7544955490,node,Sawan Neelu Angel's Multispeciality Hospital,28.522116,77.215201,,,,,False
+803,7543715711,node,Sehgal Neo Hospital,28.658057,77.09143,,,,,False
+804,6993922158,node,Sethi Hospital,28.4565865,77.0207731,,,,hospital,False
+805,6997700219,node,Seva Samiti Charitable Hospital and Research Centre,28.3815546,77.3006515,,,,,False
+806,7138493238,node,Shakuntla Nursing Home Sagarpur,28.6081283,77.0952919,,,,,False
+807,269904109,way,Shalby International Hospital,28.439411,77.1020584,,,,hospital,False
+808,147110696,way,Shamsi Clinic,28.5303246,77.2140321,yes,,,hospital,True
+809,352937312,way,Shankar Hospital,28.6281049,77.0725858,,,,hospital,False
+810,1738096147,node,Shanti Gopal Hospital,28.6418223,77.3792669,,,,,False
+811,10901094701,node,Shanti Kumud Hospital,28.7176383,77.1701132,,,,hospital,False
+812,7545203186,node,Shanti Mohan Hospital,28.852043,77.082868,,,,,False
+813,352548697,way,Shanti Mukund Hospital,28.6457448,77.3017216,,,,hospital,False
+814,13664118559,node,Shanti Nursing Home,28.6190345,77.2856275,,,,hospital,False
+815,6991290274,node,"Sharma Hospital, Gurgaon",28.4618014,77.027472,,,,hospital,False
+816,6994230159,node,Sharma Maternity and Eye Centre,28.3614447,77.2956211,,,,,False
+817,7138534392,node,Sharma Medical Center,28.6494565,77.209831,,,,,False
+818,6994500905,node,"Sharma Nursing Home, Faridabad",28.4012837,77.3064146,,,,hospital,False
+819,4739903522,node,Sharp Sight Center,28.6403964,77.2934473,,,,hospital,False
+820,7027783655,node,"Sharp Sight Centre, Indirapuram",28.6362843,77.3607058,,,,hospital,False
+821,7545203248,node,Shiv Jivodaya Janta Hospital,28.844519,77.087491,,,,,False
+822,7020474636,node,Shiv Krishna Hospital,28.6861947,77.3702958,,,,,False
+823,6994292521,node,"Shivalik Hospital, Faridabad",28.4799532,77.3110379,,,,,False
+824,13859390101,node,Shivam Hospital,28.3697148,77.0808478,,,,hospital,False
+825,7027961500,node,Shivam Hospital and Heart Centre,28.6841869,77.4397045,,,,,False
+826,7027933698,node,"Shivam Hospital, Gautam Buddha Nagar",28.6098891,77.3467249,,,,,False
+827,6997714626,node,"Shivam Hospital, Gurgaon",28.4574704,77.0536983,,,,hospital,False
+828,6994583475,node,"Shivam Hospital, Jhajjar",28.7017934,76.9397205,,,,,False
+829,6994191504,node,Shivmani Hospital,28.393603,77.3047232,,,,hospital,False
+830,7545203220,node,Shradha Multi Speciality Hospital,28.856633,77.088436,,,,,False
+831,154198334,way,Shree Balaji Action Medical Hospital,28.6739618,77.1105596,,,,hospital,False
+832,7545203209,node,Shree Balaji Hospital,28.7985051,77.0352927,,,,,False
+833,7138493179,node,Shree Dhanvantri Hospital,28.6121179,76.9756046,,,,,False
+834,7545203152,node,Shree Hospital,28.5982541,77.041201,,,,,False
+835,7018070850,node,"Shree Krishna Hospital, Ghaziabad",28.6520842,77.3603535,,,,,False
+836,6991278237,node,"Shree Krishna Hospital, Gurgaon",28.4733303,77.003265,,,,,False
+837,7035164731,node,Shree Tilak Hospital and Trauma Hospital,28.6429168,77.4164055,,,,,False
+838,7625035040,node,Shri Bala G Hospital and Trauma Centre,28.447096,76.825264,,,,,False
+839,6991311535,node,Shri Balaji Hospital and Trauma Center,28.4409108,76.980076,,,,,False
+840,6991349886,node,Shri Balaji`S Multispeciality Hospital,28.4577278,76.9909818,,,,hospital,False
+841,1267054047,way,Shri Dada Dev Matri Avum Shishu Chikitsalaya,28.6098487,77.0822906,,,Delhi Government,hospital,False
+842,7622826345,node,Shri Gobind Hospital,28.4580095,77.0164047,,,,hospital,False
+843,7545203207,node,Shri Multan Sewa Samiti Eye Care Hospital,28.6942651,77.1302581,,,,,False
+844,7027411289,node,Shri Raghuwar Shyam Hospital and Research Centre Pvt. Ltd.,28.6818957,77.4442175,,,,,False
+845,7010728184,node,Shri Ram Ji Charitable Hospital Society,28.3827592,77.2969253,,,,hospital,False
+846,7010125933,node,Shri Ram Memorial Hospital,28.4936346,77.099508,,,,hospital,False
+847,764108599,way,Shri Ram Singh Hospital,28.6605443,77.2875908,,,,hospital,False
+848,7545203201,node,Shri Sanjivani Hospital,28.6080273,76.9857721,,,,,False
+849,7543715759,node,Shubh Nursing Home,28.635346,77.0566637,,,,,False
+850,6994329594,node,"Sidhesh Hospital, Gurgaon",28.4752436,77.0824251,,,,hospital,False
+851,7010378677,node,Sikka Maternity And Surgical Center,28.4784222,77.0991004,,,,hospital,False
+852,7544955501,node,Silver Line Nursing Home,28.6228036,77.2959726,,,,,False
+853,7029523751,node,Singh Ortho Maternity Centre,28.6933217,77.4486887,,,,,False
+854,7138493264,node,Singhal Hospital Palam Colony,28.5882997,77.0887312,,,,,False
+855,7545203140,node,Sinha Hospital,28.6124178,76.9931022,,,,,False
+856,158038115,way,Sir Ganga Ram Hospital,28.6386014,77.189509,yes,675,,hospital,True
+857,5246751221,node,Sir Ganga Ram Kolmet Hospital,28.643492,77.187296,,,,hospital,False
+858,1371226158,node,Sitaram Bhartia,28.4675077,77.0824741,,,,hospital,False
+859,6991532456,node,Siyaram Hospital,28.3547767,76.9334283,,,,,False
+860,7545203195,node,Skylife Multispeciality Hospital,28.7497815,77.1430972,,,,,False
+861,6997832575,node,"Sneh Hospital, Gurgaon",28.4823666,77.0141546,,,,,False
+862,7543715700,node,Sodhi Nursing Home and ENT Hospital,28.6702118,77.087877,,,,,False
+863,3067834623,node,Somdatt Medical,28.6293605,77.276622,,,,hospital,False
+864,6997845822,node,Sona Devi Memorial Hospital and Trauma Centre,28.3966869,77.0464955,,,,hospital,False
+865,7138632254,node,Sona Maternity and Nursing Home,28.6656992,77.2906128,,,,,False
+866,7543715706,node,Sonia Hospital,28.682627,77.0524348,,,,,False
+867,6997700282,node,"Sparsh Hospital, Gurgaon",28.4701296,77.0226856,,,,,False
+868,7028298210,node,Sparsh Medicare and Trauma Centre,28.6501229,77.364914,,,,,False
+869,7138534337,node,Sparsh Mother & child care hospital,28.6801482,77.1945449,,,,,False
+870,7025804773,node,Sparsh Multispeciality Hospital,28.6927335,77.3397857,,,,,False
+871,7138493195,node,"Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",28.5681531,77.2054264,,,,,False
+872,7544955513,node,Sri Guru Nanak Charitable Hospital,28.629893,77.146723,,,,,False
+873,7030705676,node,Sri Hari Hospital and Stone Centre,28.6715608,77.4177649,,,,,False
+874,7008192495,node,Sri Rattan Singh Memorial Hospital,28.7053628,76.9377212,,,,,False
+875,7622826267,node,St Stephen's Hospital Health Care Facility,28.485499,77.104817,,,,hospital,False
+876,532890550,way,Station Medicare Center,28.5768166,77.0922286,,,,hospital,False
+877,532774412,way,Station Medicare Centre,28.579391,77.122665,yes,,,hospital,True
+878,7545203170,node,Sudarshan Hospital,28.845479,77.089664,,,,,False
+879,480957816,way,Sudha Rustagi College of Dental Sciences and Research Hospital,28.4154044,77.3674747,,,,,False
+880,1528713073,node,Sujan Mohinder Singh Hospital,28.5629027,77.2685753,,,,,False
+881,1135148185,node,Sukhda Hospital,28.5469254,77.2445375,,,,hospital,False
+882,7138534316,node,Sukhmani Hospital,28.5597233,77.2005001,,,,,False
+883,7003011057,node,Sukhmani Hospital Pvt. Ltd,28.4342254,77.0481464,,,,hospital,False
+884,7543715682,node,Sumiti Vishal Charitable Hospital,28.6137065,77.044482,,,,,False
+885,7543715743,node,Sumitra Hospital,28.6734516,77.1240716,,,,,False
+886,308730337,node,Sumitra Hospital,28.5818659,77.3529095,,,,,False
+887,7543715671,node,Sunand Hospital & IVF Centre,28.618746,77.0480879,,,,,False
+888,7138534302,node,Sunder Lal Jain Eye Hospital,28.6495013,77.2098206,,,,,False
+889,7031610785,node,"Sunetra Eye, Laser and Dental Care Centre",28.6711297,77.4492574,,,,,False
+890,7138534395,node,Sunil Hospital and Nursing Home,28.5358718,77.2091623,,,,,False
+891,7545203169,node,Sunil Memorial Nursing Home,28.5873313,77.0846422,,,,,False
+892,7544955438,node,Sunrise Healthcare Centre,28.5452411,77.3001922,,,,,False
+893,7008020087,node,Sunrise Hospital,28.4428341,77.0106183,,,,hospital,False
+894,7545203246,node,Sunrise Hospital,28.730694,77.133406,,,,,False
+895,6993927573,node,"Sunrise Hospital, Faridabad",28.5769233,77.2660263,,,,,False
+896,8311261509,node,Supertech Medicare Tower B2,28.6099112,77.441714,,,Supertech,hospital,False
+897,7030926269,node,Surbhi Hospital,28.5792305,77.3611736,,,,,False
+898,3947460096,node,Surbhi hospital,28.6491348,77.2164415,,,,,False
+899,6993926207,node,"Surgicare Hospital, Gurgaon",28.4272365,77.0940806,,,,hospital,False
+900,7545203176,node,Surya Kiran Hospital,28.6138396,76.9923106,,,,,False
+901,7543715695,node,Surya Laxmi Hospital,28.6322953,77.0499201,,,,,False
+902,764108592,way,Surya hospital,28.6630132,77.2858059,,,,hospital,False
+903,7545203247,node,Sushila Hospital,28.8596954,77.08365,,,,,False
+904,7543715760,node,Sushruta Maternity And Surgical Centre,28.6587906,77.0903999,,,,,False
+905,7138493140,node,Sushruta Trauma Centre,28.6797783,77.2283852,,,,,False
+906,1389870753,way,Swami Dayanand Hospital,28.6791534,77.3035364,yes,,,hospital,True
+907,7035825553,node,Swami Nand Lal Jee Hospital Pvt Ltd,28.6937758,77.3447263,,,,,False
+908,11690556040,node,TYGAI DIAGNOSTIC CENTER,28.6913354,77.2913592,,,,hospital,False
+909,7138632167,node,Talwar Medical Centre,28.5363921,77.2441716,,,,,False
+910,3954631321,node,Tamish,28.699593,77.1045409,,,abc,,False
+911,6997631317,node,Taneja Hospital,28.4663216,77.0138611,,,,,False
+912,7008224457,node,Taneya Nursing Home,28.3766861,77.2834888,,,,,False
+913,7543715733,node,Tarak Hospital India Private Limited,28.619298,77.030036,,,,,False
+914,7544955467,node,Taravati Hospital,28.628851,77.300537,,,,,False
+915,7027606290,node,"Tewari Eye Centre, Vaishali",28.6463402,77.3470599,,,,,False
+916,13947231564,node,The Dental Solace,28.4287361,77.0863225,,,Dr Ruby Dawar,hospital,False
+917,352213720,way,The Leprosy Mission Community Hospital,28.6914576,77.3177567,,,,,False
+918,6997568727,node,Thukral Hospital,28.4814348,77.0653957,,,,hospital,False
+919,266888510,way,Tibetan Medical and Astro Institute,28.5878284,77.2515018,no,,,hospital,False
+920,5534273697,node,Tirath Ram Hospital,28.666922,77.3178057,,,,,False
+921,7000653109,node,Tirath Ram Hospitals Pvt Ltd,28.457085,77.0201597,,,,hospital,False
+922,7138534416,node,Tirath Ram Shah Hospital,28.6708223,77.2162565,,,,,False
+923,7025501343,node,Tirupati Eye Center,28.5874352,77.3570766,,,,,False
+924,7138632224,node,Tondan hospital,28.6664871,77.3207024,,,,,False
+925,7035540138,node,"Tripathi Hospital, Gautam Buddha Nagar",28.5868864,77.4009032,,,,,False
+926,583665557,way,Triton Hospital,28.547281,77.2547179,,,,,False
+927,7544955478,node,Triveni Hospital,28.7207367,77.2666955,,,,,False
+928,6997600243,node,"Triveni Hospital, Gurgaon",28.463775,77.022188,,,,hospital,False
+929,13146724914,node,Tyagi Hospital,28.7187985,77.1681742,,,,hospital,False
+930,7545203202,node,Tyagi Hospital,28.6912301,77.0902773,,,,,False
+931,7543715664,node,UK Nursing Home,28.634107,77.076458,,,,,False
+932,6994228914,node,Uma Sanjeevani Health Centre And Hospital,28.4814867,77.0863196,,,,hospital,False
+933,6997463000,node,Umkal Hospital,28.4715295,77.0733096,,,,hospital,False
+934,12464971286,node,Under Construction Hospital,28.6336658,77.061634,,,,hospital,False
+935,7138632166,node,Upchar Nursing Home,28.6975051,77.1772633,,,,,False
+936,7030633268,node,Uttam Hospital,28.6452075,77.422169,,,,,False
+937,7138534318,node,VMMC & SAFDARJANG HOSPITAL,28.5686672,77.2067292,,,,,False
+938,1417674631,way,Vacant Plot for Hospital C-Block,28.6248245,77.142658,,,This is proposed Hospital Land,hospital,False
+939,7037813514,node,Vaishali Health Clinic,28.6376181,77.3385546,,,,hospital,False
+940,7010398003,node,Vaishnavi Nursing Home,28.4385723,77.0131141,,,,hospital,False
+941,7001557336,node,Valencia Emergency and Criti Care,28.4802878,77.3143262,,,,,False
+942,7138632199,node,Vallabh Hospital,28.5323573,77.2659687,,,,,False
+943,6994275163,node,Vandana Hospital and Research Center,28.6933769,76.9256393,,,,,False
+944,7138534317,node,Vardaan Hospital,28.5372268,77.2149447,,,,hospital,False
+945,7003048989,node,"Vardaan Hospital, Faridabad",28.3913119,77.2886923,,,,hospital,False
+946,7018564222,node,"Vardan Eye Hospital, Ghaziabad",28.6865836,77.4460183,,,,,False
+947,4863477921,node,Vardan Multi Speciality Hospital,28.7068603,77.4452126,,,,hospital,False
+948,10760856283,node,Vardayani Charitable Multi-Speciality Hospital,28.7221086,77.171616,,,,hospital,False
+949,7138493167,node,"Vardhman Mahavir Medical College (VMMC) & Safdarjung Hospital, New Delhi",28.5685701,77.2064068,,,,,False
+950,7018342625,node,Vardhman Medicare,28.6627578,77.442312,,,,,False
+951,7544955456,node,Vasist Hospital,28.701646,77.280317,,,,,False
+952,7001983614,node,Veero Devi Memorial Orthopaedic And Trauma Centre,28.3970868,77.3068321,,,,hospital,False
+953,11769497940,node,Verizon Hospital,28.4399865,77.0705,,,,hospital,False
+954,7002943647,node,Verma E.N.T. Hospital,28.4652069,77.0280714,,,,,False
+955,172659454,way,Vibal Hospital Private Limited - Faridabad,28.4193133,77.291159,,,,hospital,False
+956,7138534407,node,Vibhu Nursing Home,28.5347579,77.2083916,,,,,False
+957,7544955496,node,Vikas Hospital,28.5193612,77.1743007,,,,hospital,False
+958,7545203198,node,Vikas Hospital Private Limited,28.610754,76.980957,,,,,False
+959,168898336,way,Vimhans,28.5679787,77.251595,yes,,,hospital,True
+960,7027392185,node,Vinayak Hospital,28.5711965,77.3280893,,,,,False
+961,7008960818,node,Vinayak Hospital,28.4543386,77.0214859,,,,hospital,False
+962,7545203217,node,Vinayak Hospital,28.6985342,77.1870961,,,,,False
+963,7544955485,node,Vinod Karhana Hospital,28.712504,77.2626857,,,,,False
+964,7544955470,node,Viola Hospital,28.5588756,77.2942198,,,,,False
+965,7544955481,node,Virmani Hospital,28.619588,77.3012574,,,,hospital,False
+966,7545203158,node,Vishwakarma Hospital,28.6110344,76.9735825,,,,,False
+967,1409790920,way,Viswanathan Chest Hospital,28.6906989,77.2096817,,,,hospital,False
+968,764098975,way,Walia Nursing Home,28.6330306,77.2807284,,,,hospital,False
+969,265203366,way,Westend Hospital,28.6387806,77.0959392,,,,hospital,False
+970,7544955521,node,White House Hospital,28.7018331,77.2784256,,,,,False
+971,6466294311,node,World Brain Center Hospital,28.6121754,77.0886731,,,,hospital,False
+972,127245642,way,World Laparoscopy Hospital,28.4945604,77.0916752,,,,hospital,False
+973,7008475347,node,"Yadav Hospital, Gurgoan",28.4432185,77.0031618,,,,hospital,False
+974,1409201613,way,Yashoda Hospital,28.6599186,77.4382019,,,,hospital,False
+975,1355998753,node,"Yashoda Super Speciality Hospital, Anand Vihar",28.6450931,77.3287535,yes,,,,True
+976,7035680845,node,Yashoda Super speciality Hospital,28.6600637,77.4385178,,,,hospital,False
+977,13503029401,node,Yashodha Medicity,28.6464452,77.3784936,,,,hospital,False
+978,6997700191,node,Yashroop Medical Centre,28.4822505,77.0214477,,,,,False
+979,1486349068,way,Yatharth Hospital,28.3902294,77.309525,,,,hospital,False
+980,7020925886,node,"Yatharth Hospital, Gautam Buddha Nagar",28.5321788,77.384381,,,,,False
+981,7544955462,node,Yogmaya Multispeciality Hospital,28.4943274,77.1833094,,,,,False
+982,3527396166,node,awasthi hospital,28.6526314,77.3713857,,,,,False
+983,7138632267,node,best care hospital,28.68452,77.3278636,,,,,False
+984,7138632142,node,jp memorial,28.6845119,77.3296536,,,,,False
+985,12595654412,node,parakh hospital,28.6930519,77.3394581,,,,hospital,False
+986,7138632230,node,shanti nursing home LLP,28.6779567,77.2825741,,,,,False
+987,7138632180,node,st. stephen hospital,28.6939954,77.3171197,,,,,False
+988,11697169207,node,supreme hospital,28.4910033,77.2911674,,,,hospital,False
+989,4493652690,node,السكن,28.4460767,77.0615689,,,,,False

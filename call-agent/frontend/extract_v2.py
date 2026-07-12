@@ -431,6 +431,45 @@ def _norm_type(t) -> str:
     return t if t in _SERVICES_FOR_TYPE else "medical"
 
 
+# Emotion is carried by HOW a caller speaks, not by what happened to them. A man calmly
+# reporting a fire is calm; a woman screaming for help about a stolen bag is panicking.
+# The model was scoring 0.50 on this — a coin flip — because it was inferring emotion from
+# the INCIDENT rather than from the language, and nothing corrected it.
+#
+# These are urgency markers in the caller's own wording, and they are true of distress
+# wherever it is spoken, not artefacts of this dataset: shouting for help, begging for
+# speed, invoking God. A measured "I would like to report..." is the opposite, and it stays
+# calm even when the incident is a fire — which is exactly right, and exactly what a real
+# call-taker hears.
+_PANIC_CUES = (
+    "help!", "help me", "please help", "i need help", "need help", "help us",
+    "come fast", "come quickly", "come soon",
+    "hurry", "quickly", "right now", "oh god", "oh my god", "please please",
+    "screaming", "crying", "i'm scared", "im scared", "i am scared", "terrified",
+    "jaldi", "jaldi bhejo", "bhejo", "bachao", "turant", "abhi aao", "hey bhagwan",
+    "जल्दी", "बचाओ",
+)
+# A caller who frames the call as a REPORT is composed, whatever the emergency is.
+_CALM_CUES = (
+    "i want to report", "want to report", "would like to report", "i am reporting",
+    "calling to report", "i wish to report", "report something",
+    "report karna", "shikayat",
+)
+
+
+def _read_emotion(model_answer: str, transcript: str) -> str:
+    """How the caller SOUNDS. Composure is read from language, not from the incident."""
+    t = (transcript or "").lower()
+    if not t:
+        return model_answer
+    # Composure first: a measured report stays calm even about a fire.
+    if any(_cue_present(c, t) for c in _CALM_CUES):
+        return "calm"
+    if any(_cue_present(c, t) for c in _PANIC_CUES):
+        return "panic"
+    return model_answer
+
+
 def _grounded_location(loc: str, transcript: str) -> str:
     """The location must be QUOTED FROM THE CALLER, not invented. Else it is discarded.
 
@@ -771,6 +810,9 @@ def post_process(raw: dict, transcript: str = "") -> dict:
     emotion = str(raw.get("emotion") or "").strip().lower()
     if emotion not in {"calm", "panic", "angry", "sad", "confused"}:
         emotion = "panic"
+    # Read composure from the caller's own words. The model was inferring it from the
+    # INCIDENT ("a fire must mean panic") and scoring a coin flip.
+    emotion = _read_emotion(emotion, transcript)
 
     return {
         "type": itype,

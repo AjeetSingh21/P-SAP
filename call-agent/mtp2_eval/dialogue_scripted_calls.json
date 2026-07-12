@@ -1,0 +1,302 @@
+[
+  {
+    "call": 1,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. there was an accident on the street.\nOperator: Okay, please tell me where exactly happened?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you describe what kind of accident it is \u2013 a car crash, fall, or something else? And how many people are involved? Please provide details about the location and type of incident.\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand this is an emergency situation. Can you tell me the exact location where the accident occurred \u2013 street name, intersection, or address if possible? And what kind of accident is it - car crash, fall, or something else? Please provide details about the location and type of incident.\nCaller: Yes, someone is hurt.\nOperator: Okay, I\u2019m so sorry to hear that! Can you tell me how ma"
+  },
+  {
+    "call": 2,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! my father collapsed in our apartment.\nOperator: Okay, I understand this is an emergency. Can you tell me exactly where your father is located?\nCaller: I am not sure, they look very weak.\nOperator: Okay, can you please provide the exact address of his location \u2013 street number, city, and state if possible?\nCaller: I am not sure, they look very weak.\nOperator: Okay, let\u2019s try to pinpoint the precise location first. Could you tell me the street name and cross streets so we can get a better sense of his surroundings?\nCaller: I am not sure, they look very weak.\nOperator: Okay, please provide me with the street address \u2013 it would be helpful for us to understand where he is.\nCaller: I am not sure, they look very weak.\nOperator: Okay, let\u2019s focus on getting a precise"
+  },
+  {
+    "call": 3,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. someone is not breathing in our apartment.\nOperator: Okay, I understand you\u2019re experiencing a situation where someone isn't breathing. Can you tell me exactly where this is happening? Please provide the exact location \u2013 street address or nearby landmarks would be helpful.\nCaller: I am not sure, they look very weak.\nOperator: Okay, can you please describe their condition further - are they conscious at all? Do they seem to be struggling to breathe?\nCaller: I am not sure, they look very weak.\nOperator: \u201cCan you tell me how long this has been happening and if anything seems to be helping?\u201d"
+  },
+  {
+    "call": 4,
+    "turns": 0,
+    "gt_victims": "2",
+    "live_victims": "1",
+    "victims_ok": 0,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. two cars crashed on the street.\nOperator: Okay, I understand you\u2019ve reported a car crash. Can you tell me exactly where it happened? Please provide the location as accurately as possible.\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please tell me how many people are injured and what condition are they in? Also, could you describe the type of accident \u2013 car crash or something else?\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand there\u2019s a person who needs medical attention. Can you please tell me their name if you know it?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you provide the full address of where this injured individual was found? Please be as precise as possible.\nCaller: Yes, someone is hurt.\nOperator: Okay, I\u2019m s"
+  },
+  {
+    "call": 5,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. we feel unsafe at my house.\nOperator: Okay. Can you tell me exactly where this feels unsafe? Please provide the address or a description of your location.\nCaller: Yes, I think so.\nOperator: Okay. Could you describe what\u2019s making you feel unsafe right now \u2013 is it something specific happening in your home or neighborhood?\nCaller: Yes, I think so.\nOperator: Okay. Can you tell me the exact location of this feeling of unease - perhaps a street address, landmark, or description of where things are located?"
+  },
+  {
+    "call": 6,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "crime",
+    "live_type": "fire",
+    "transcript": "Caller: I need help, please. we feel unsafe near a shop.\nOperator: Okay, I understand you\u2019re reporting an emergency and feeling unsafe nearby a shop. Can you tell me exactly where this incident is located? Please provide the street address or nearest landmark.\nCaller: Yes, I think so.\nOperator: Help is on the way, please stay safe.\nCaller: Yes, I think so.\nOperator: Okay, let's gather some details to help us understand what\u2019s happening. First, could you tell me the street address or nearest landmark where this shop is located?"
+  },
+  {
+    "call": 7,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "crime",
+    "live_type": "crime",
+    "transcript": "Caller: Help! Please come fast! someone is threatening us in a parking area.\nOperator: Okay, I understand you\u2019re reporting a threat. Can you tell me exactly where this is located?\nCaller: Yes, I think so.\nOperator: Please provide the exact location of the incident \u2013 street address or landmark if possible.\nCaller: Yes, I think so.\nOperator: Help is on the way, please stay safe.\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s gather more information to ensure your safety. Could you tell me what kind of threat is being made against you?"
+  },
+  {
+    "call": 8,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. my father collapsed near a shop.\nOperator: Okay, I understand you\u2019re reporting your father collapsing near a shop. Can you tell me exactly where he was located? Please provide the street address or landmarks nearby.\nCaller: I am not sure, they look very weak.\nOperator: Okay, it sounds like he might be in distress. Let's start by getting more details about his condition and location. Can you tell me how long he\u2019s been collapsed? And can you describe what he looks like \u2013 is he conscious or unresponsive?\nCaller: I am not sure, they look very weak.\nOperator: Okay, it sounds like he might be in distress. Let's start by getting more details about his condition and location. Can you tell me how long he\u2019s been collapsed? And can you describe what he looks"
+  },
+  {
+    "call": 9,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. someone is not breathing on the street.\nOperator: Okay, let\u2019s take a deep breath together. Can you tell me exactly where this person is located? Please provide the address or cross streets for your location. \n\n**(Pause - wait for response)**\nCaller: I am not sure, they look very weak.\nOperator: Okay, can you describe what\u2019s happening around them \u2013 are there any obstacles that might be hindering their breathing? Please tell me the street name and number if possible.\nCaller: I am not sure, they look very weak.\nOperator: Okay, let's focus on getting more details to ensure we can help effectively. Can you please provide the nearest intersection or landmark that\u2019s visible from here?\nCaller: I am not sure, they look very weak.\nOperator: Okay, it sounds like this pers"
+  },
+  {
+    "call": 10,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. something is burning near a shop.\nOperator: Okay, please tell me exactly where this fire is located?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, can you describe the exact location of the fire \u2013 perhaps give me an address or landmarks nearby?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, I understand it\u2019s a significant situation. Can you please tell me what type of incident this is - is it a fire, accident, medical emergency, crime, or something else?"
+  },
+  {
+    "call": 11,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. we feel unsafe near the highway.\nOperator: Okay, I understand you\u2019re reporting a safety concern near the highway. Can you tell me exactly where this is located? Please provide your location as accurately as possible.\nCaller: Yes, I think so.\nOperator: Help is on the way, please stay safe.\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s gather some information to understand what's happening. Can you tell me exactly where this is located? Please provide your location as accurately as possible \u2013 street address or landmark if you can.\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s gather some information to understand what\u2019s happening. Could you please describe the scene in more detail? For example, are there any vehicles involved? Is it a residential area, commerci"
+  },
+  {
+    "call": 12,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! someone got injured at my house.\nOperator: Okay, I understand you\u2019ve received an emergency alert and a person has been hurt. Can you tell me exactly where this happened?\nCaller: Yes, someone is hurt.\nOperator: Please provide the exact location of the incident \u2013 be as specific as possible (street address or landmark).\nCaller: Yes, someone is hurt.\nOperator: \u201cCan you describe what kind of injury they are experiencing?\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cWhat type of accident or medical situation do you believe it to be? Please provide details about the injuries.\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cOkay, I understand this is a serious situation. Can you tell me how many people are injured and what condition they\u2019re in?\u201d"
+  },
+  {
+    "call": 13,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! my father collapsed in our apartment.\nOperator: Okay, I understand this is an emergency. Can you tell me exactly where your father is located? \n\n**Location:**\nCaller: I am not sure, they look very weak.\nOperator: Okay, can you describe the location \u2013 street address or landmarks nearby?\nCaller: I am not sure, they look very weak.\nOperator: Okay, could you tell me what kind of building it is located in? (e.g., apartment complex, office building)"
+  },
+  {
+    "call": 14,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. my father collapsed in our apartment.\nOperator: Okay, let's start by understanding where this is happening. Can you tell me exactly what location your father is currently located?\nCaller: I am not sure, they look very weak.\nOperator: Okay, it sounds like he\u2019s experiencing a medical emergency. Let\u2019s gather some information about the situation. First, can you please provide the exact address or street name where your father is located?\nCaller: I am not sure, they look very weak.\nOperator: Okay, could you tell me approximately how long he's been collapsed and if there\u2019s anything that might have caused this?\nCaller: I am not sure, they look very weak.\nOperator: Okay, it sounds like he may be experiencing a medical emergency. Let\u2019s gather some information about the "
+  },
+  {
+    "call": 15,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! a bike hit someone at my house.\nOperator: Okay, I understand you\u2019ve had an accident involving a bicycle and someone injured. Can you tell me exactly where the incident happened? \n\n**Location of the Incident:**\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please describe the person who was hit? Please provide their name if possible.\nCaller: Yes, someone is hurt.\nOperator: Okay, can you tell me how severe this injury looks like? Is it a minor scrape or something more serious?"
+  },
+  {
+    "call": 16,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! a bike hit someone near a shop.\nOperator: Okay, I understand you\u2019re reporting an emergency involving a bicycle collision. Can you tell me exactly where this happened?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 street address or landmark if possible?\nCaller: Yes, someone is hurt.\nOperator: \u201cCan you describe the person who was injured?\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cWhat kind of injury are they experiencing?\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cDo you know anything about the nature of the injuries? For example, are they bleeding or showing signs of pain?\u201d"
+  },
+  {
+    "call": 17,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "crime",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. we feel unsafe on the street.\nOperator: Okay, I understand you\u2019re feeling uncomfortable and would like to report an emergency. Can you tell me exactly where this is happening?\nCaller: Yes, I think so.\nOperator: Please provide your location \u2013 could you share a nearby landmark or address?\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s start with the basics to understand what's going on. Could you tell me exactly where this is happening?\nCaller: Yes, I think so.\nOperator: Okay, please share your location \u2013 could you provide a nearby landmark or address?\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s start with the basics to understand what's going on. Could you tell me exactly where this is happening?"
+  },
+  {
+    "call": 18,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. she fainted suddenly near the highway.\nOperator: Okay, I understand you\u2019re reporting a medical emergency involving a fainting incident near the highway. Can you tell me exactly where this is located? Please provide the street address or landmarks nearby.\nCaller: I am not sure, they look very weak.\nOperator: Okay, it seems like she might be experiencing a serious condition. Let\u2019s start by asking for her exact location \u2013 can you tell me the street address or any recognizable landmarks?\nCaller: I am not sure, they look very weak.\nOperator: Okay, could you please describe what she looks like and how she is behaving? Is she conscious at all?\nCaller: I am not sure, they look very weak.\nOperator: Okay, it appears she may be experiencing a medical emergency. Let\u2019s gath"
+  },
+  {
+    "call": 19,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: I need help, please. something is burning near a shop.\nOperator: Okay, I understand you\u2019re reporting a fire. Can you tell me exactly where it is?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, can you describe the location of the smoke \u2013 perhaps give me an approximate address or landmarks nearby?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, I understand the fire is spreading rapidly. Can you please provide a general area where you see the smoke coming from?"
+  },
+  {
+    "call": 20,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "crime",
+    "live_type": "fire",
+    "transcript": "Caller: I need help, please. someone is trying to break in near a shop.\nOperator: Okay, I understand you\u2019re experiencing an emergency involving potential breaking and entering at a shop. Can you tell me exactly where the incident is happening? Please provide the exact location \u2013 street address or cross streets would be helpful.\nCaller: Yes, I think so.\nOperator: Help is on the way, please stay safe.\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s gather some details to understand what's happening. First, can you tell me the street address or cross streets where this break-in is occurring?\nCaller: Yes, I think so.\nOperator: Okay. Can you describe the shop in more detail \u2013 what kind of store is it and its general location (e.g., retail clothing store, hardware store)? This will help us unders"
+  },
+  {
+    "call": 21,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. a bike hit someone in a parking area.\nOperator: Okay, I understand you\u2019ve reported an incident involving a bicycle collision. Can you tell me exactly where this happened?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 street address or landmark if possible?\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand that someone has been injured in a parking area. Can you tell me what kind of injury they are experiencing and how many people are involved?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location \u2013 street address or landmark if possible?\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand that a person has been injured in a parking area. T"
+  },
+  {
+    "call": 22,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. something is burning near a shop.\nOperator: Okay, please tell me exactly where this fire is located?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, can you describe the exact location of the burning area \u2013 be as specific as possible?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, I understand it\u2019s a significant blaze. Can you please provide the precise address or coordinates where this fire is located?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, can you tell me what kind of burning is occurring \u2013 is it wood, fabric, etc.?"
+  },
+  {
+    "call": 23,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. someone got injured near the highway.\nOperator: Okay, thank you for calling. Can you tell me exactly where this happened?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 be specific with landmarks if possible?\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand. Please tell me how many people are injured and their condition (e.g., conscious, unconscious)?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 be specific with landmarks if possible?\nCaller: Yes, someone is hurt.\nOperator: Okay, let\u2019s gather more details to understand what happened. Can you describe the scene a little bit? For example, are there any vehicles involved?"
+  },
+  {
+    "call": 24,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. someone is not breathing in our apartment.\nOperator: Okay, I understand you\u2019ve observed a person who isn't breathing. Can you tell me exactly where this is located? Please provide the address or building name.\nCaller: I am not sure, they look very weak.\nOperator: Okay, can you please describe what kind of weakness you are seeing? Is it shallow breaths, or something else?\nCaller: I am not sure, they look very weak.\nOperator: Okay, let\u2019s focus on the location first. Can you tell me the address or building name so we can pinpoint their position?\nCaller: I am not sure, they look very weak.\nOperator: Okay, I understand. Let's start with the location \u2013 could you please provide a street address or building name where this person is located?"
+  },
+  {
+    "call": 25,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! there was an accident on the street.\nOperator: Okay, I understand you\u2019re reporting a traffic accident. Can you tell me exactly where it happened?\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 address or intersection if possible?\nCaller: Yes, someone is hurt.\nOperator: Okay, I understand this is a medical emergency. Can you tell me how many people are injured and their condition (e.g., conscious, unconscious)?"
+  },
+  {
+    "call": 26,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. my father collapsed on the street.\nOperator: Okay, I understand you\u2019re reporting a medical emergency involving your father. Please remain calm and tell me where he is located so we can assist him effectively. Can you describe his location?\nCaller: I am not sure, they look very weak.\nOperator: Okay, please provide the exact location of where your father collapsed \u2013 street address or landmarks if possible.\nCaller: I am not sure, they look very weak.\nOperator: \u201cI understand this is a difficult situation. Can you tell me how many people are with him?\u201d\nCaller: I am not sure, they look very weak.\nOperator: \u201cOkay, could you describe the surrounding environment? Are there any nearby buildings or anything that might help us locate him quickly?\u201d"
+  },
+  {
+    "call": 27,
+    "turns": 0,
+    "gt_victims": "2",
+    "live_victims": "1",
+    "victims_ok": 0,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! two cars crashed in our apartment.\nOperator: Okay, I understand you\u2019ve experienced a car crash at your residence. Can you tell me exactly where the accident occurred? \n\n**(Waiting for Caller Response)**\nCaller: Yes, someone is hurt.\nOperator: Okay, can you please provide the exact location of the incident \u2013 street address or intersection if possible?\nCaller: Yes, someone is hurt.\nOperator: \u201cHelp is on the way, please stay safe.\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cCan I get your name and phone number for verification purposes?\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cOkay, can you tell me what kind of injury they are experiencing? Is it a serious injury or just minor?\u201d"
+  },
+  {
+    "call": 28,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "crime",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! we feel unsafe at my house.\nOperator: Okay, I understand you\u2019re feeling unsafe in your home. Can you tell me exactly where this is located so I can dispatch help? \n\n**Location:**\nCaller: Yes, I think so.\nOperator: Okay, please provide the street address or cross streets for my assistance.\nCaller: Yes, I think so.\nOperator: Okay, let\u2019s get a bit more information to ensure your safety. First, could you tell me what kind of incident is happening? Is it an accident, a medical emergency, or something else?\nCaller: Yes, I think so.\nOperator: Okay, that's good. Let\u2019s start with the most important thing \u2013 can you please provide the exact location where this situation is unfolding? Please be as precise as possible."
+  },
+  {
+    "call": 29,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. someone got injured at my house.\nOperator: Okay, I understand you\u2019ve reported an injury at your home. Can you tell me exactly where it happened?\nCaller: Yes, someone is hurt.\nOperator: \u201cCan you please provide the exact location of the incident?\u201d\nCaller: Yes, someone is hurt.\nOperator: \u201cCould you share the address or a precise description of the location \u2013 like street and building number?\u201d"
+  },
+  {
+    "call": 30,
+    "turns": 0,
+    "gt_victims": "1",
+    "live_victims": "0",
+    "victims_ok": 0,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. there is a fire in the room on the street.\nOperator: Okay, I understand you\u2019re reporting a fire. Can you tell me exactly where it is?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, can you please provide the exact location of the fire \u2013 be as specific as possible (e.g., street address or cross streets)?\nCaller: Yes, there is smoke everywhere.\nOperator: Okay, I understand it\u2019s a significant fire. Can you tell me what room/area is affected?"
+  }
+]

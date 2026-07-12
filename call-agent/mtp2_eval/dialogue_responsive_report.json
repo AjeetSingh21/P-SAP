@@ -1,0 +1,22 @@
+{
+  "arm": "responsive",
+  "n": 30,
+  "llm": "gemma3_7b",
+  "secs": 745,
+  "avg_turns": 2.47,
+  "LABEL_LEAKS": 0,
+  "leaked_words": [],
+  "per_field": {
+    "type": 0.633,
+    "severity": 0.733,
+    "location": 0.967,
+    "services": 0.7,
+    "victims": 1.0,
+    "hazards": 0.6,
+    "emotion": 0.533
+  },
+  "field_acc": 0.738,
+  "service_f1": 0.702,
+  "exact_services": 0.433,
+  "END_TO_END_task_success": 0.433
+}

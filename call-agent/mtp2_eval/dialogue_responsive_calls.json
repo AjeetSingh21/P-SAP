@@ -1,0 +1,302 @@
+[
+  {
+    "call": 1,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. there was an accident on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 2,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! my father collapsed in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment."
+  },
+  {
+    "call": 3,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. someone is not breathing in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment."
+  },
+  {
+    "call": 4,
+    "turns": 3,
+    "gt_victims": "2",
+    "live_victims": "2",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. two cars crashed on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: 2 people are hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 5,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. we feel unsafe at my house.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at house."
+  },
+  {
+    "call": 6,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. we feel unsafe near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop."
+  },
+  {
+    "call": 7,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "fire",
+    "transcript": "Caller: Help! Please come fast! someone is threatening us in a parking area.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at parking area.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: Nothing dangerous."
+  },
+  {
+    "call": 8,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. my father collapsed near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop."
+  },
+  {
+    "call": 9,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. someone is not breathing on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street."
+  },
+  {
+    "call": 10,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. something is burning near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is fire, smoke."
+  },
+  {
+    "call": 11,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. we feel unsafe near the highway.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at highway."
+  },
+  {
+    "call": 12,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! someone got injured at my house.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at house."
+  },
+  {
+    "call": 13,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! my father collapsed in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment."
+  },
+  {
+    "call": 14,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. my father collapsed in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment."
+  },
+  {
+    "call": 15,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! a bike hit someone at my house.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at house.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 16,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "fire",
+    "transcript": "Caller: Help! Please come fast! a bike hit someone near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 17,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. we feel unsafe on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street."
+  },
+  {
+    "call": 18,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. she fainted suddenly near the highway.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at highway."
+  },
+  {
+    "call": 19,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: I need help, please. something is burning near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is fire, smoke."
+  },
+  {
+    "call": 20,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "fire",
+    "transcript": "Caller: I need help, please. someone is trying to break in near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: Nothing dangerous."
+  },
+  {
+    "call": 21,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Hello, I want to report something. a bike hit someone in a parking area.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at parking area.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 22,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. something is burning near a shop.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at shop.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is fire, smoke."
+  },
+  {
+    "call": 23,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. someone got injured near the highway.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at highway.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 24,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. someone is not breathing in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment."
+  },
+  {
+    "call": 25,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! there was an accident on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 26,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "medical",
+    "live_type": "medical",
+    "transcript": "Caller: I need help, please. my father collapsed on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street."
+  },
+  {
+    "call": 27,
+    "turns": 3,
+    "gt_victims": "2",
+    "live_victims": "2",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "accident",
+    "transcript": "Caller: Help! Please come fast! two cars crashed in our apartment.\nOperator: Is anyone hurt? How many people are injured?\nCaller: 2 people are hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at apartment.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is traffic."
+  },
+  {
+    "call": 28,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "crime",
+    "live_type": "medical",
+    "transcript": "Caller: Help! Please come fast! we feel unsafe at my house.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at house."
+  },
+  {
+    "call": 29,
+    "turns": 2,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "accident",
+    "live_type": "medical",
+    "transcript": "Caller: Hello, I want to report something. someone got injured at my house.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at house."
+  },
+  {
+    "call": 30,
+    "turns": 3,
+    "gt_victims": "1",
+    "live_victims": "1",
+    "victims_ok": 1,
+    "gt_type": "fire",
+    "live_type": "fire",
+    "transcript": "Caller: Hello, I want to report something. there is a fire in the room on the street.\nOperator: Is anyone hurt? How many people are injured?\nCaller: One person is hurt.\nOperator: Where exactly is this? Give me a landmark or the area name.\nCaller: It is at street.\nOperator: Is there anything dangerous there right now \u2014 fire, smoke, a weapon, leaking fuel?\nCaller: There is fire, smoke."
+  }
+]

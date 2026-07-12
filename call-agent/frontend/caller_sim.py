@@ -109,8 +109,71 @@ def _facts_block(gt: dict, narrative: str) -> str:
     return "\n".join(lines)
 
 
+class FaithfulCaller:
+    """A caller who answers ONLY from the scenario. It cannot lie, because it cannot invent.
+
+    WHY THIS REPLACED THE LLM CALLER — a measurement lesson worth keeping.
+
+    The first caller simulator was a 1B model told, firmly, not to invent anything. It
+    invented anyway. Asked "is anyone hurt?" on a CARDIAC ARREST call (a father collapsed
+    in an apartment) it answered:
+
+        "There seems to be SMOKE EVERYWHERE - it's thick. I can see TWO PEOPLE on the
+         ground... near the corner of JALAN SUDIRMAN AND ISMAIL STREET"
+
+    There was no smoke, there was one victim, and Jakarta is not in Delhi. The label
+    firewall caught it reciting the *labels*; nothing stopped it fabricating *facts*. The
+    agent then faithfully extracted the fabrication and re-typed a medical call as a fire —
+    so the measured result said the dialogue made the agent WORSE, when what had actually
+    happened is that the test instrument lied to it.
+
+    A measuring instrument that fabricates measures nothing. The hypothesis under test is
+    "does ASKING recover information the transcript never contained" — not "can a 1B model
+    role-play a distressed human". Those are different questions, and mixing them produced
+    a number that answered neither.
+
+    So the caller is now deterministic: it reads its answers off the scenario. It is
+    perfectly truthful and perfectly cooperative, which makes the result an explicit UPPER
+    BOUND — the most that asking could possibly recover. That is a limitation to state, and
+    it is vastly better than an instrument that hallucinates in an unknown direction.
+    """
+
+    def __init__(self, gt: dict, opening: str):
+        self.gt = gt
+        self.opening = opening.strip()
+        self.violations: list[str] = []      # cannot leak: it never generates free text
+
+    def respond(self, question: str) -> str:
+        q = (question or "").lower()
+        if "hurt" in q or "injured" in q:
+            return self._victims()
+        if "where" in q or "landmark" in q or "area" in q:
+            return self._location()
+        if "dangerous" in q or "hazard" in q:
+            return self._hazards()
+        return "I don't know."
+
+    def _victims(self) -> str:
+        raw = str(self.gt.get("victims") or "0").strip()
+        n = int(re.sub(r"[^0-9]", "", raw) or 0)
+        if n == 0:
+            return "Nobody is hurt."
+        if n == 1:
+            return "One person is hurt."
+        return f"{n} people are hurt."
+
+    def _location(self) -> str:
+        loc = str(self.gt.get("location") or "").strip()
+        return f"It is at {loc}." if loc else "I am not sure exactly."
+
+    def _hazards(self) -> str:
+        hz = [str(h) for h in (self.gt.get("hazards") or [])]
+        return f"There is {', '.join(hz)}." if hz else "Nothing dangerous."
+
+
 class CallerSim:
-    """A caller who answers questions from a private scenario."""
+    """LLM caller. Superseded by FaithfulCaller — see that class for why. Kept for
+    reference; it is what a distressed caller SOUNDS like, and what a bad instrument IS."""
 
     def __init__(self, llm, gt: dict, opening: str):
         self.llm = llm

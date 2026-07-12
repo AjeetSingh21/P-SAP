@@ -108,7 +108,10 @@ def run_responsive(llm, caller_llm, json_llm, call) -> tuple[str, int, list[str]
     """
     gt = call["extracted_info"]
     opening = (caller_lines(call["clean_conversation"]) or ["I need help."])[0]
-    sim = caller_sim.CallerSim(caller_llm, gt, opening)
+    # A FAITHFUL caller, not an LLM one. The LLM caller fabricated smoke and extra victims
+    # on a cardiac-arrest call, and the agent faithfully extracted the fabrication — so the
+    # experiment measured "agent + a lying instrument" rather than the value of asking.
+    sim = caller_sim.FaithfulCaller(gt, opening)
 
     lines = ["Caller: " + opening]
     asked: set[str] = set()

@@ -443,11 +443,27 @@ def _ollama_request_json(self, prompt: str, system: str = "") -> str:
         "options": {"temperature": self.temperature},
         "format": "json", "stream": False,
     }).encode()
-    req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode())
-    return data.get("response", "")
+
+    # 30 SECONDS WAS TOO TIGHT AND IT KILLED A CLEAN RUN AT CALL 22 OF 30. Constrained
+    # JSON decoding on a CPU-only 1B model is occasionally slow — a long transcript, a
+    # cold cache, another process breathing — and a single slow call raised TimeoutError,
+    # which propagated straight out of extraction. In the app that is a crash mid-call.
+    #
+    # An emergency system must not fall over because a model took 35 seconds. Retry once,
+    # then fail with something the operator can act on rather than a bare socket error.
+    last: Exception | None = None
+    for attempt in (1, 2):
+        try:
+            req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read().decode()).get("response", "")
+        except (TimeoutError, OSError) as exc:      # socket timeouts, refused, reset
+            last = exc
+    raise RuntimeError(
+        f"The local model did not answer after two attempts ({last}). Is Ollama running? "
+        f"Try: ollama run {self._model}"
+    ) from last
 
 
 def _ollama_request_chat(self, prompt: str, system: str = "") -> str:
@@ -467,11 +483,18 @@ def _ollama_request_chat(self, prompt: str, system: str = "") -> str:
         "options": {"temperature": self.temperature, "num_predict": 80},
         "stream": False,
     }).encode()
-    req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        data = json.loads(resp.read().decode())
-    return data.get("response", "")
+    last: Exception | None = None
+    for attempt in (1, 2):                          # same retry as the JSON client
+        try:
+            req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read().decode()).get("response", "")
+        except (TimeoutError, OSError) as exc:
+            last = exc
+    raise RuntimeError(
+        f"The local model did not answer after two attempts ({last}). Is Ollama running?"
+    ) from last
 
 
 def make_real_llm(llm: str, seed: int, *, chat: bool = False):

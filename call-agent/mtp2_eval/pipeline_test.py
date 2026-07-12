@@ -32,6 +32,16 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
+# The Windows console is cp1252, and this test prints arrows, degree signs and Devanagari.
+# Without this the run DIES MID-SCENARIO on UnicodeEncodeError — not a failed assertion, a
+# crash in the print that reports the result, which means the test cannot be run at all on
+# the machine it is meant to run on. Encoding is not the test's subject; make it a non-issue.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):        # already-wrapped or redirected stream
+        pass
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "call_agent_system"), str(ROOT / "frontend"), str(HERE)]

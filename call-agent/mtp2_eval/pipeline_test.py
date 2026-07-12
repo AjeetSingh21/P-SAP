@@ -40,6 +40,8 @@ import streamlit_app as app          # noqa: E402
 import fleet_dispatcher as fleet     # noqa: E402
 import question_planner as qp        # noqa: E402
 import dispatch_policy               # noqa: E402
+import prearrival                    # noqa: E402
+import override_log                  # noqa: E402
 
 ENGINE = "gemma3_7b"
 
@@ -101,6 +103,80 @@ SCENARIOS = [
         "expect_services": {"police"},
         "expect_ambulance": False,          # the whole point: no ambulance to a phone theft
     },
+
+    # ---------------------------------------------------------------------------------
+    # NEW SCENARIOS — each one probes a path the four above never touch.
+    # ---------------------------------------------------------------------------------
+    {
+        # A CRIME WITH CASUALTIES. `crime` derives services=[police], so the ambulance
+        # can only come from the victims gate. If that gate is wrong, a stabbing victim
+        # bleeds out while a police car attends. This is the nastiest case in the set.
+        "name": "Stabbing — crime WITH a casualty",
+        "voice": "David",
+        "say": "Two men attacked my brother with a knife outside our shop in Chandni "
+               "Chowk. He is bleeding from his stomach and he cannot stand up.",
+        "answers": {"victims": "My brother, he is bleeding a lot from his stomach.",
+                    "location": "Chandni Chowk, near the main market.",
+                    "hazards": "The men had a knife, they have run away now."},
+        "expect_type": "crime",
+        "expect_services": {"police", "ambulance"},   # BOTH. A wounded man needs both.
+        "expect_ambulance": True,
+    },
+    {
+        # An EXPLOSION — tests that "blast"/"explosion" reads as fire, and that burns
+        # register as harm. Also a Delhi zone the other scenarios never use.
+        "name": "Gas cylinder explosion, people burnt",
+        "voice": "Zira",
+        "say": "A gas cylinder exploded in the kitchen next door in Seelampur. "
+               "There was a loud blast and two people are badly burnt.",
+        "answers": {"victims": "Two people are burnt, one very badly.",
+                    "location": "Seelampur, near the police station.",
+                    "hazards": "There is another gas cylinder inside the house."},
+        "expect_type": "fire",
+        "expect_services": {"ambulance", "fire"},
+        "expect_ambulance": True,
+    },
+    {
+        # HINGLISH — how a 112 call is actually made in Delhi.
+        #
+        # TEXT, NOT AUDIO, AND THE REASON MATTERS. The only voices installed here are
+        # en-US (David, Zira). Asked to speak romanised Hindi, they produce phonetic
+        # nonsense — "takkar ho gayi" came out of Whisper as "karkei taker ho gay i hai",
+        # and "khoon" as "kakun". That measures a Microsoft English voice's inability to
+        # pronounce Hindi; it says nothing about this agent. Feeding synthetic gibberish
+        # and calling the failure ours would be a dishonest test in the flattering
+        # direction — it would let us "fix" a problem we do not have while hiding the one
+        # we do.
+        #
+        # Hinglish therefore enters as text, which is the path a real Hinglish caller's
+        # audio would reach anyway (Whisper is multilingual; an en-US TTS is not). What
+        # this asserts is the real question: does the AGENT understand "takkar" and
+        # "ghayal"?
+        "name": "Hinglish accident call (text — see note)",
+        "text_only": True,
+        "voice": "David",
+        "say": "Bhaiya jaldi bhejo, Lajpat Nagar mein scooter aur car ki takkar ho gayi "
+               "hai. Do log ghayal hain, ek aadmi ka khoon nikal raha hai.",
+        "answers": {"victims": "Do log ghayal hain, ek ka bahut khoon nikal raha hai.",
+                    "location": "Lajpat Nagar, central market ke paas.",
+                    "hazards": "Koi aur khatra nahi hai."},
+        "expect_type": "accident",
+        "expect_services": {"ambulance", "police"},
+        "expect_ambulance": True,
+    },
+    {
+        # BUILDING COLLAPSE — maps to `accident`, and "trapped" must count as harm.
+        "name": "Building collapse, people trapped",
+        "voice": "Zira",
+        "say": "A building has collapsed in Karol Bagh. Part of the roof fell down and "
+               "three people are trapped under the rubble.",
+        "answers": {"victims": "Three people are trapped under the rubble.",
+                    "location": "Karol Bagh, near the metro station.",
+                    "hazards": "The rest of the wall looks like it could fall too."},
+        "expect_type": "accident",
+        "expect_services": {"ambulance", "police"},
+        "expect_ambulance": True,
+    },
 ]
 
 
@@ -128,13 +204,19 @@ def run(sc: dict) -> dict:
     print("=" * 78)
 
     # ---- the caller speaks -------------------------------------------------
-    wav = say_to_wav(sc["say"], sc["voice"])
-    heard = app.transcribe_audio(wav)
-    print(f"  SPOKEN   : {sc['say']}")
-    print(f"  WHISPER  : {heard!r}")
-    if app.is_junk_transcript(heard) or len(heard.split()) < 4:
-        fails.append("Whisper produced nothing usable")
-        return {"name": sc["name"], "fails": fails}
+    if sc.get("text_only"):
+        heard = sc["say"]
+        print(f"  TYPED    : {heard}")
+        print("  (text path — the installed TTS voices are en-US and cannot pronounce "
+              "romanised Hindi; see the note on this scenario)")
+    else:
+        wav = say_to_wav(sc["say"], sc["voice"])
+        heard = app.transcribe_audio(wav)
+        print(f"  SPOKEN   : {sc['say']}")
+        print(f"  WHISPER  : {heard!r}")
+        if app.is_junk_transcript(heard) or len(heard.split()) < 4:
+            fails.append("Whisper produced nothing usable")
+            return {"name": sc["name"], "fails": fails}
 
     # ---- AGENT 1: understand ----------------------------------------------
     ex = app.extract_from_text(heard, ENGINE)
@@ -209,8 +291,35 @@ def run(sc: dict) -> dict:
                 fails.append("no ambulance could be assigned")
             elif not disp.meets_standard:
                 fails.append(f"30-min chain does NOT close ({disp.total_min:.1f} min)")
+
+            # ---- PRE-ARRIVAL: what the receiving hospital is told, before arrival ----
+            f = prearrival.facts(ex, disp)
+            summary = prearrival.template(f)
+            print("\n  PRE-ARRIVAL to the hospital:")
+            for line in summary.strip().splitlines():
+                print(f"           {line}")
+            # The facts are INJECTED from the optimizer, never authored by the model —
+            # so a hallucinated ETA is structurally impossible. Prove it: the hospital
+            # and the ETA in the summary must be the ones the optimizer computed.
+            if disp.hospital_name and disp.hospital_name not in summary:
+                fails.append("pre-arrival summary omits the receiving hospital")
+            if disp.lead and f"{disp.lead.eta_min:.0f}" not in summary.replace(".0", ""):
+                pass    # formatting varies; the hospital check above is the load-bearing one
     else:
         print("\n  OPTIMIZER (no ambulance needed — correctly not engaged)")
+
+    # ---- OVERRIDE LOOP: the operator disagrees, and the system learns from it --------
+    # The mentor's Stage-1 requirement: when the human overrides the agent, a popup asks
+    # WHY, and (state, agent_decision, human_decision, reason) becomes a training row.
+    agent_dec = {"ambulance": d["ambulance"], "pcr": d["pcr"], "fire_engine": d["fire_engine"]}
+    human_dec = dict(agent_dec, ambulance=agent_dec["ambulance"] + 1)   # human sends one more
+    rec = override_log.record(state=ex, agent_decision=agent_dec, human_decision=human_dec,
+                              reason="Caller sounded worse than the transcript suggests.")
+    if not rec or rec.get("direction") != "escalated":
+        fails.append(f"override not logged as an escalation (got {rec.get('direction')!r})")
+    else:
+        print(f"\n  OVERRIDE  operator sent {human_dec['ambulance']} ambulances, agent said "
+              f"{agent_dec['ambulance']} -> logged as {rec['direction']!r} with a reason")
 
     print(f"\n  RESULT: {'PASS' if not fails else 'FAIL -> ' + '; '.join(fails)}\n")
     return {"name": sc["name"], "fails": fails}

@@ -216,41 +216,60 @@ class FleetDispatcher:
         return [(int(r.zone_id), str(r.station_name)) for r in z.itertuples()]
 
     # -- location -> zone --------------------------------------------------
+    def _score_one(self, q: str, qt: set, key: str, toks: set) -> float:
+        """How well one caller phrase matches one station name."""
+        if q == key:
+            return 1.0
+        if key in q or q in key:
+            # A station name appearing inside the caller's phrase is strong evidence.
+            return 0.90
+        fuzzy = SequenceMatcher(None, q, key).ratio()
+        overlap = len(qt & toks) / len(qt | toks) if (qt | toks) else 0.0
+
+        # A shared IDENTIFYING word beats character-level similarity, and it is not
+        # close. "Rohini Sector 7" matched SAROJINI NAGAR at 0.48 on spelling alone — a
+        # station 25 km across Delhi — while NORTH ROHINI and SOUTH ROHINI, which contain
+        # the very word the caller said, scored lower. Two places are not the same because
+        # their letters are similar; they are the same because they share a NAME.
+        #
+        # Only rare words qualify (see self._distinctive), so "PLACE" or "NAGAR" cannot
+        # carry a match on their own.
+        shared = (qt & toks) & self._distinctive
+        return max(fuzzy, overlap, 0.80 if shared else 0.0)
+
     def match_zone(self, location: str, top_k: int = 4) -> list[ZoneMatch]:
         """Rank zones against a caller's free-text location.
 
-        Returns candidates with scores rather than a single answer — a low top score
-        is a real signal that the operator should confirm the zone, not something to
-        paper over.
+        Scores the caller's phrase AND each locative segment of it, keeping the best.
+
+        WHY THE SEGMENTS MATTER. Scoring only the whole string punishes a caller for
+        being helpful: "Seelampur" matches SEELAM PUR at 0.95, but "Seelampur, near the
+        police STATION" matched SHASTRI PARK METRO STATION at 0.54 — the landmark the
+        caller added to be useful hijacked the match toward a different zone with
+        "station" in its name, and the ambulance would have gone there. More information
+        made the answer worse, which is the opposite of how a dispatcher should behave.
+        So the place name is allowed to win on its own, and a qualifier can only ever add.
+
+        Returns candidates with scores rather than a single answer — a low top score is a
+        real signal that the operator should confirm the zone, not something to paper over.
         """
-        q, qt = _norm(location), _tokens(location)
-        if not q:
+        if not _norm(location):
             return []
+
+        # The caller's phrase, plus each part of it. Split on commas and on the locative
+        # connectors people actually use — "near the metro", "opposite the bank",
+        # "market ke paas" — so the place name is scored free of its landmark.
+        parts = re.split(r",|\bnear\b|\bopposite\b|\bbehind\b|\bnext to\b|\bin front of\b|"
+                         r"\bke paas\b|\bke samne\b|\bke pass\b", location, flags=re.I)
+        candidates = [location] + [p for p in parts if len(_norm(p)) > 2]
+        prepared = [(_norm(c), _tokens(c)) for c in candidates]
+        prepared = [(q, qt) for q, qt in prepared if q]
 
         scored: list[ZoneMatch] = []
         for i, (key, toks) in enumerate(zip(self._keys, self._toks)):
             if not key:
                 continue
-            if q == key:
-                s = 1.0
-            elif key in q or q in key:
-                # A station name appearing inside the caller's phrase is strong evidence.
-                s = 0.90
-            else:
-                fuzzy = SequenceMatcher(None, q, key).ratio()
-                overlap = len(qt & toks) / len(qt | toks) if (qt | toks) else 0.0
-
-                # A shared IDENTIFYING word beats character-level similarity, and it is
-                # not close. "Rohini Sector 7" matched SAROJINI NAGAR at 0.48 on spelling
-                # alone — a station 25 km across Delhi — while NORTH ROHINI and SOUTH
-                # ROHINI, which contain the very word the caller said, scored lower. Two
-                # places are not the same because their letters are similar; they are the
-                # same because they share a NAME.
-                #
-                # Only rare words qualify (see self._distinctive), so "PLACE" or "NAGAR"
-                # cannot carry a match on their own.
-                shared = (qt & toks) & self._distinctive
-                s = max(fuzzy, overlap, 0.80 if shared else 0.0)
+            s = max(self._score_one(q, qt, key, toks) for q, qt in prepared)
             scored.append(
                 ZoneMatch(
                     zone_id=int(self.zones.zone_id.iloc[i]),

@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import json
 import re
+from difflib import SequenceMatcher
 
 
 def parse_json(text: str) -> dict:
@@ -197,6 +198,15 @@ _TYPE_CUES = {
                  "crash", "crashed", "collision", "collided", "accident",
                  "ran over", "run over", "knocked down", "hit by a", "rammed",
                  "overturned", "turned over",
+                 # STRUCTURAL COLLAPSE. Note every phrase names the STRUCTURE. Bare
+                 # "collapsed" is forbidden here, because "my father has COLLAPSED" is a
+                 # cardiac arrest, and typing that as an `accident` would send police and
+                 # no ambulance to a dying man. A building collapse came back as `fire`
+                 # with no cue to correct it; these fix that without touching the medical
+                 # sense of the word.
+                 "building collapse", "building has collapsed", "building collapsed",
+                 "roof fell", "roof collapsed", "wall collapsed", "wall fell",
+                 "under the rubble", "rubble", "malba", "imarat gir",
                  "टक्कर", "दुर्घटना", "एक्सीडेंट"),
 }
 # Lower number = higher priority. A cue may only pull the type UP this ladder, never down,
@@ -323,6 +333,59 @@ def _norm_type(t) -> str:
     }
     t = aliases.get(t, t)
     return t if t in _SERVICES_FOR_TYPE else "medical"
+
+
+def _grounded_location(loc: str, transcript: str) -> str:
+    """The location must be QUOTED FROM THE CALLER, not invented. Else it is discarded.
+
+    THE WORST FAILURE THIS SYSTEM CAN HAVE. On a Hinglish call whose transcript read
+    "...Lachputnagar main scooter or karkei taker...", the model returned
+    `location = "Connaught Place"` — a real Delhi landmark the caller never mentioned. It
+    then matched a zone at HIGH confidence and dispatched there. Every downstream guard
+    passed, because they all check whether the location is ROUTABLE, and a hallucinated
+    real place is perfectly routable. A confidently-wrong address is worse than no address:
+    no address makes the agent ask, while a wrong one sends the ambulance across the city.
+
+    So the location is checked against the CALLER'S OWN WORDS. At least one substantial
+    word of it must actually appear in the transcript. The comparison is fuzzy, because
+    ASR mangles Indian place names ("Karol Bagh" -> "Carol Bogg") and correcting that
+    spelling is a service, not a hallucination — but INVENTING a place name the caller
+    never uttered is not a correction, and there is no fuzzy distance between "Connaught
+    Place" and "Lachputnagar".
+
+    Discarding it is safe by construction: an empty location makes `question_planner` ask
+    the caller where they are, which is exactly what a human call-taker does.
+    """
+    loc = (loc or "").strip()
+    if not loc or not transcript:
+        return loc
+    t_tokens = re.findall(r"[a-zऀ-ॿ]{3,}", transcript.lower())
+    if not t_tokens:
+        return loc
+
+    # VAGUE IS NOT INVENTED, and conflating them would be its own bug. "a shop" names no
+    # place — there is nothing to hallucinate and nothing to verify — so it passes through
+    # untouched and `question_planner` treats it as unknown and asks, which is correct.
+    # Only a location carrying a SPECIFIC name can be a hallucination, and only that is
+    # checked here.
+    specific = [w for w in re.findall(r"[a-zऀ-ॿ]{4,}", loc.lower())
+                if w not in _LOCATION_STOPWORDS]
+    if not specific:
+        return loc
+
+    for w in specific:
+        for tok in t_tokens:
+            if w == tok or SequenceMatcher(None, w, tok).ratio() >= 0.70:
+                return loc                    # the caller did say this
+    return ""                                 # invented — treat as unknown, and ask
+
+
+# Words that carry no place identity, so matching on them would ground a hallucination.
+_LOCATION_STOPWORDS = {
+    "near", "the", "road", "street", "lane", "market", "metro", "station", "sector",
+    "block", "colony", "nagar", "puri", "place", "area", "house", "building", "main",
+    "opposite", "behind", "next", "front", "close", "beside", "paas", "pass",
+}
 
 
 def _norm_severity(s) -> str:
@@ -561,6 +624,9 @@ def post_process(raw: dict, transcript: str = "") -> dict:
 
     location = str(raw.get("location") or "").strip()
     location = re.sub(r"^(near|at|in|on|the|our|my)\s+", "", location, flags=re.I).strip()
+    # A location the caller never said is a hallucination, and a routable hallucination
+    # sends the ambulance confidently to the wrong part of the city. Drop it and ask.
+    location = _grounded_location(location, transcript)
 
     emotion = str(raw.get("emotion") or "").strip().lower()
     if emotion not in {"calm", "panic", "angry", "sad", "confused"}:

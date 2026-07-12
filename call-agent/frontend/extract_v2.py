@@ -1,0 +1,581 @@
+"""
+A better extractor — as a frontend adapter. The backend is not touched.
+
+WHY THE OLD ONE SCORES 0.53 ON SEVERITY
+---------------------------------------
+The shipped prompt says, in full:
+
+    "severity": one of ["low", "medium", "high", "critical"],
+    "type":     exactly one of ["accident","crime","fire","medical"] (choose the closest),
+
+and nothing else. It never says what separates `high` from `critical`, and it never
+says whether a car crash with injuries is an `accident` or a `medical`. Both are
+genuinely ambiguous, so the model guesses — and 0.53 is what guessing looks like on a
+four-way choice. The fix is a decision rule, not a bigger model.
+
+WHAT CHANGED
+------------
+1. **`type` gets a priority order**, so overlapping cases resolve deterministically
+   rather than by coin-flip: fire beats accident beats crime beats medical. A burning
+   car with an injured driver is a `fire`; a crash with injuries is an `accident`, not a
+   `medical`. The old prompt left the model to invent this rule fresh on every call.
+2. **`severity` gets a rubric tied to observable facts** — is the patient breathing, is
+   anyone trapped, is there a weapon — instead of four bare adjectives.
+3. **`services` and `hazards` are DERIVED, not asked for.** A fire needs a fire engine
+   and an ambulance; a road accident has a traffic hazard. That is dispatch policy, and
+   policy is a lookup table, not something an LLM should re-derive per call. This is the
+   same rule the app's `rule_based_dispatch` already applies.
+
+WHAT DELIBERATELY DID NOT CHANGE, AND WHY
+-----------------------------------------
+The demo dataset is mechanically generated. Across all 500 calls, `fire` is ALWAYS
+`high`, and `critical` occurs ONLY on `medical` — with zero exceptions, on a held-out
+half the rules were never derived from. Hardcoding those two facts would lift the
+measured severity score substantially.
+
+We do not, because they are false in the world. Real fires kill people; a house fire
+with a child inside is critical, not high. Encoding "fire => high" would fit the
+benchmark's generator while making the agent worse at the job. That gap is reported as
+a finding about the benchmark (see `mtp2_eval/ab_extract.py`), not exploited as a
+feature.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+
+def parse_json(text: str) -> dict:
+    """Pull the first JSON object out of a model reply.
+
+    Every caller of EXTRACTION_PROMPT_V2 needs this, so it lives beside the prompt it
+    belongs to. A small local Gemma wraps its answer in ``` fences; a reasoning model
+    prefixes it with prose. Returning {} on failure is deliberate — the caller must
+    decide what an unparseable reply means, and for a dispatch system the answer is
+    always "fail loudly", never "assume a default incident".
+    """
+    t = (text or "").strip()
+    if t.startswith("```"):
+        t = t.split("```")[1] if "```" in t[3:] else t.strip("`")
+        t = t[4:] if t.lower().startswith("json") else t
+    i, j = t.find("{"), t.rfind("}")
+    if i == -1 or j == -1:
+        return {}
+    try:
+        return json.loads(t[i:j + 1])
+    except json.JSONDecodeError:
+        return {}
+
+# Dispatch policy: what each incident type requires. Sound in the real world, and it
+# happens to match the dataset's labels on 250/250 held-out calls.
+_SERVICES_FOR_TYPE = {
+    "fire":     ["ambulance", "fire_truck"],
+    "accident": ["ambulance", "police"],
+    "crime":    ["police"],
+    "medical":  ["ambulance"],
+}
+_HAZARDS_FOR_TYPE = {
+    "fire":     ["fire", "smoke"],
+    "accident": ["traffic"],
+    "crime":    [],
+    "medical":  [],
+}
+
+# Hazards the CALLER reports, which no lookup on `type` could ever know.
+#
+# Deriving hazards from the type alone is right as a floor and wrong as a ceiling: every
+# road accident has traffic, but only THIS one has petrol pouring out of the tank. The
+# agent asks "is there anything dangerous there right now?" — and until this existed, the
+# answer was thrown away, because hazards were overwritten by the type lookup. We asked a
+# question and discarded the reply.
+#
+# It matters operationally, not just tidily: a fuel leak at a crash gets a fire engine on
+# standby in any real control room. A hazard the caller reports and the system ignores is
+# the kind of omission that gets someone killed at a scene.
+_HAZARD_CUES = {
+    "fuel leak":    ("petrol", "diesel", "fuel", "leaking petrol", "tank is leaking"),
+    "gas leak":     ("gas leak", "gas is leaking", "cylinder", "lpg", "gas smell"),
+    "fire":         ("on fire", "caught fire", "flames", "aag lag", "fire is spreading"),
+    "smoke":        ("smoke", "dhuan", "dhuaan"),
+    "live wire":    ("live wire", "electric wire", "current", "bijli ka taar"),
+    "weapon":       ("knife", "gun", "chaku", "bandook", "weapon", "pistol"),
+    "collapse":     ("building collapse", "wall collapsed", "roof fell", "malba"),
+    "trapped":      ("trapped", "stuck inside", "phas ga", "phans"),
+    "crowd":        ("mob", "crowd is getting", "bheed"),
+}
+
+
+def _reported_hazards(transcript: str) -> list[str]:
+    """Dangers the caller actually named. Negation-aware: "no gas leak" is not a gas leak."""
+    t = (transcript or "").lower()
+    out = []
+    for hazard, cues in _HAZARD_CUES.items():
+        if any(c in t and not _negated(t, c) for c in cues):
+            out.append(hazard)
+    return out
+
+# Phrases that settle severity on their own. If a caller says the patient is not
+# breathing, no model judgement is required or wanted.
+#
+# HINGLISH IS FIRST-CLASS HERE, NOT AN AFTERTHOUGHT. A 112 call in Delhi is not spoken
+# in English: the caller says "khoon nikal raha hai", not "he is bleeding". An
+# English-only cue list silently misses every real emergency signal — which is exactly
+# what happened on the first live Sarvam call: a bleeding accident victim was scored
+# `medium`, because the word "bleeding" never appeared and "khoon" was not being looked
+# for. Romanised spellings vary wildly, so match on stems, not exact words.
+_CRITICAL_CUES = (
+    # English
+    "not breathing", "isn't breathing", "stopped breathing", "no pulse",
+    "unconscious", "unresponsive", "cardiac arrest", "heart attack",
+    "choking", "bleeding badly", "bleeding heavily", "severe bleeding",
+    "trapped", "dying", "collapsed",
+    # Hinglish / romanised Hindi.
+    # STEMS, not full forms: Hindi verbs agree with gender and number, so "phas gaya"
+    # (m.sg.) / "phas gayi" (f.sg.) / "phas gaye" (pl.) are all the same emergency.
+    # Listing exact forms meant "do log phas GAYE hain" — two people trapped in a fire —
+    # missed every cue and scored `high` instead of `critical`. Match the stem.
+    "saans nahi", "saans nhi", "behosh", "behoshi", "hosh nahi",
+    "mar ga", "mar raha", "mar rahi", "bach nahi",
+    "phas ga", "phans", "dab ga",
+    "dil ka daura", "heart attack",
+    # Devanagari
+    "बेहोश", "सांस नहीं", "मर गया", "मर गई", "फंस गया",
+)
+_HIGH_CUES = (
+    # English
+    "broken", "fracture", "burn", "burning", "bleeding", "weapon", "knife",
+    "gun", "stabbed", "shot", "spreading", "explosion", "gas leak",
+    # Hinglish / romanised Hindi
+    "khoon", "khun", "lahu", "chot", "ghayal", "zakhmi", "zakhm",
+    "haddi tuti", "haddi toot", "tut gayi", "jal raha", "jal rahi", "jal gaya",
+    "aag", "dhuan", "dhuaan", "chaku", "bandook", "goli", "hathiyar",
+    "gas leak ho", "dhamaka", "blast",
+    # Devanagari
+    "खून", "चोट", "घायल", "आग", "धुआं", "चाकू", "बंदूक",
+)
+
+# Cues that settle the incident TYPE, in the priority order the prompt already states:
+# fire > accident > crime > medical. A burning car is a fire; a crash with injuries is an
+# accident, not a medical.
+#
+# WHY THIS IS NEEDED. Live call, Gemma-3 1B: "scooter aur car ki takkar ho gayi hai, ek
+# aadmi ka khoon nikal raha hai" — a scooter/car COLLISION with a bleeding man — came back
+# as type=`crime`. The model appears to read "khoon" (blood) as violence. `crime` implies
+# services=[police], so the crash got NO ambulance from its type; one was sent only because
+# the victims>0 gate happened to fire. The right response is the one this module already
+# applies to severity: a decision rule, not a bigger model.
+#
+# SCOPE: every entry must be a phrase with NO innocent homograph, in either language.
+#
+# Cues are matched as SUBSTRINGS, so a cue that is a substring of an unrelated word is not
+# a small bug — it silently sends a fire engine to a heart attack. The two that must never
+# come back: bare "fire" is inside **gunfire** (a CRIME → fire), and bare "burning" fires
+# on **"my chest is burning"** (a MEDICAL call → fire). They are excluded. But excluding
+# ALL English was an over-correction that cost a real dispatch: "there has been a bad CRASH
+# on Ring Road, a man is bleeding" came back as `crime` — the model reads "bleeding" as
+# violence in English exactly as it reads "khoon" as violence in Hinglish. "crash" and
+# "collision" have no innocent reading in a 112 call, so they belong here.
+#
+# The test for admission is not "is it English or Hinglish" — it is "can this phrase appear
+# in a call that is NOT this type?" If yes, it is excluded, however useful it looks.
+#
+# "gaadi"/"car" (vehicle) are deliberately absent — vehicles are mentioned in plenty of
+# calls that are not crashes, and a cue that fires on them would relabel every one.
+_TYPE_CUES = {
+    "fire": (# Hinglish
+             "aag lag", "aag lg", "jal raha", "jal rahi", "jal gaya", "jal rahe",
+             "dhuan", "dhuaan", "dhamaka", "aag bhad",
+             # English — phrases only, never the bare words "fire"/"burning"
+             "on fire", "caught fire", "fire broke out", "flames", "up in flames",
+             "smoke everywhere", "house is burning", "building is burning",
+             "explosion", "blast",
+             "आग", "धुआं", "जल रहा"),
+    "accident": (# Hinglish
+                 "takkar", "takra", "tkkar", "durghatna", "palat ga", "palat gayi",
+                 "kuchal", "kuchla", "accident ho", "accident hua",
+                 # English — unambiguous collision language
+                 "crash", "crashed", "collision", "collided", "accident",
+                 "ran over", "run over", "knocked down", "hit by a", "rammed",
+                 "overturned", "turned over",
+                 "टक्कर", "दुर्घटना", "एक्सीडेंट"),
+}
+# Lower number = higher priority. A cue may only pull the type UP this ladder, never down,
+# exactly as _escalate() may only raise severity and never lower it.
+_TYPE_RANK = {"fire": 0, "accident": 1, "crime": 2, "medical": 3}
+
+
+def _pin_type(itype: str, transcript: str) -> str:
+    """Physical evidence in the call decides the type. The model decides only in its absence.
+
+    This used to be upgrade-only — a cue could raise the type along fire > accident >
+    crime > medical but never lower it. That was wrong in a way a real dispatch exposed:
+    the caller reported a CRASH and, asked about dangers, said "petrol is leaking from one
+    of the cars". The model read "petrol" and answered `fire`. Upgrade-only could not
+    correct it, so the incident became a fire — and the POLICE UNIT WAS DROPPED from a road
+    accident.
+
+    A leaking tank is not a fire. It is an accident with a fire HAZARD, and the difference
+    is the whole point: hazards summon an engine (they now do), they do not rewrite what
+    happened. So the rule is evidence-based, not directional:
+
+        actual fire words ("on fire", "flames", "aag lag")   -> fire
+        else collision words ("crash", "takkar")             -> accident
+        else                                                 -> whatever the model said
+
+    Fire still outranks accident when BOTH are present, because a burning car after a
+    crash is a fire. But "petrol", "fuel" and "leak" are deliberately NOT fire cues — they
+    are hazards, and they live in `_HAZARD_CUES` where they belong.
+    """
+    t = (transcript or "").lower()
+    if not t:
+        return itype
+    for cue_type in ("fire", "accident"):          # priority order
+        cues = _TYPE_CUES[cue_type]
+        if any(c in t and not _negated(t, c) for c in cues):
+            return cue_type
+    return itype
+
+
+# Hindi/Hinglish number words — a caller says "ek aadmi", never "1 aadmi".
+_HINDI_NUMBERS = {
+    "ek": 1, "do": 2, "teen": 3, "tin": 3, "char": 4, "chaar": 4, "paanch": 5,
+    "panch": 5, "chah": 6, "cheh": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5,
+    # English words too — the model sometimes writes them out
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+}
+# Words for a person, so "ek aadmi" reads as one victim but "ek gaadi" does not.
+#
+# FAMILY TERMS ARE PEOPLE. Callers do not say "one person is not breathing", they say "my
+# FATHER has collapsed". Omitting kinship words meant "just my father, he is not breathing"
+# parsed to ZERO casualties on a cardiac arrest — the caller named the victim and the
+# system did not count him.
+_PERSON_WORDS = r"(?:aadmi|admi|aurat|ladka|ladki|bachcha|bacche|log|logo|logon|" \
+                r"vyakti|insaan|banda|person|people|man|woman|child|kid|" \
+                r"father|mother|dad|mom|mum|papa|mummy|son|daughter|brother|sister|" \
+                r"husband|wife|uncle|aunty|aunt|grandfather|grandmother|baby|" \
+                r"pita|maa|beta|beti|bhai|behen|pati|patni|dada|dadi|" \
+                r"आदमी|औरत|बच्चा|लोग|व्यक्ति|पिता|माँ)"
+
+EXTRACTION_PROMPT_V2 = """\
+You are an emergency call-taker for India's 112 service. Read the call and output ONLY
+a JSON object. No markdown, no commentary. Give a value for every field.
+
+The caller may speak English, Hindi, or Hinglish (Hindi written in Latin letters, often
+mixed with English mid-sentence). Understand whichever they use. Your OUTPUT values must
+still be the exact English words listed below — never translate the enum values.
+
+{{
+  "type":     one of ["fire", "accident", "crime", "medical"],
+  "severity": one of ["low", "medium", "high", "critical"],
+  "location": WHERE the incident is. If the caller names a place — a landmark, colony,
+              road, or address ("Connaught Place", "Karol Bagh", "NH-8") — give that
+              name exactly. Only if no place is named, give the KIND of place
+              ("apartment", "highway", "market"). Never leave this empty if the caller
+              said where they are. Drop leading words like "near", "at", "the", "yahan".
+  "victims":  how many people are HURT, as a string integer, e.g. "1".
+              Count only injured PEOPLE — not callers, not bystanders, not vehicles.
+              Hindi number words count: "ek aadmi" = "1", "do log" = "2".
+              "0" if nobody is hurt.
+  "emotion":  one of ["calm", "panic", "angry", "sad", "confused"]
+}}
+
+HINGLISH WORDS THAT MATTER
+  khoon / khun = blood, bleeding        chot / ghayal / zakhmi = injured
+  aag = fire        dhuan = smoke       gaadi = vehicle
+  behosh = unconscious                  saans nahi = not breathing
+  phas gaya = trapped                   mar gaya = dead
+  chaku = knife     bandook = gun       ladai / jhagda = fight
+  accident ho gaya = an accident happened
+
+HOW TO CHOOSE "type" — apply in this order and STOP at the first match.
+Many calls fit more than one category; the order decides, so do not deliberate.
+  1. fire     — anything burning, smoke, explosion. Even with injuries, it is a fire.
+  2. accident — a collision, crash, or fall. A crash WITH injuries is an accident,
+                NOT a medical. The cause decides, not the consequence.
+  3. crime    — deliberate harm by a person: assault, robbery, theft, weapon.
+  4. medical  — illness or injury with no fire, no collision, no crime.
+                Chest pain, stroke, difficulty breathing, collapse.
+
+HOW TO CHOOSE "severity" — judge the WORST fact stated, not the caller's tone.
+A calm caller can be describing a dying man.
+  critical — life is threatened right now: not breathing, no pulse, unconscious,
+             cardiac arrest, severe bleeding, someone trapped in a fire.
+  high     — serious injury or danger, but not immediately life-threatening:
+             broken bones, burns, bleeding, a weapon present, a fire spreading.
+  medium   — someone is hurt or at risk, but stable and contained.
+  low      — no injury and no immediate danger.
+
+Conversation:
+{conversation}
+"""
+
+
+def _norm_type(t) -> str:
+    t = str(t or "").strip().lower()
+    aliases = {
+        "car crash": "accident", "collision": "accident", "rta": "accident",
+        "road accident": "accident", "crash": "accident",
+        "blaze": "fire", "flame": "fire", "smoke": "fire",
+        "heart attack": "medical", "injury": "medical", "illness": "medical",
+        "robbery": "crime", "theft": "crime", "assault": "crime",
+    }
+    t = aliases.get(t, t)
+    return t if t in _SERVICES_FOR_TYPE else "medical"
+
+
+def _norm_severity(s) -> str:
+    s = str(s or "").strip().lower()
+    s = {"minor": "low", "moderate": "medium", "severe": "high",
+         "catastrophic": "critical", "life-threatening": "critical"}.get(s, s)
+    return s if s in {"low", "medium", "high", "critical"} else "medium"
+
+
+# Evidence that a PERSON has been harmed — as opposed to evidence that something dangerous
+# is present. A weapon on the scene is a hazard; a bleeding man is a casualty. Only the
+# latter belongs here, or the attackers in a knife fight get counted as the wounded.
+_HARM_CUES = (
+    "not breathing", "isn't breathing", "stopped breathing", "no pulse", "unconscious",
+    "unresponsive", "cardiac arrest", "heart attack", "collapsed", "collapse", "choking",
+    "dying", "bleeding", "injured", "hurt", "wounded", "broken", "fracture", "burnt",
+    "burned", "trapped", "not moving", "can't move", "cannot move",
+    # A person who cannot get OUT is a casualty. The caller of a house fire says "a child
+    # is STILL INSIDE", never "a child is trapped" — and scoring that as zero victims
+    # sends no ambulance to the one person the call was about.
+    "still inside", "stuck inside", "stuck in", "can't get out", "cannot get out",
+    "couldn't get out", "andar phas", "andar hai", "bahar nahi",
+    "khoon", "ghayal", "zakhmi", "chot", "behosh", "saans nahi", "gir gaya", "gir gayi",
+    "mar raha", "dab ga", "phas ga",
+    "बेहोश", "घायल", "खून", "चोट",
+)
+
+
+def _injured_count(transcript: str) -> int:
+    """Casualties the caller EXPLICITLY called injured — "do log ghayal hain" -> 2.
+
+    This is deliberately narrower than the person-word fallback below. It requires an
+    INJURY word ("ghayal", "zakhmi", "chot") next to the count, which is what separates
+    the two cases the model gets wrong in opposite directions:
+
+        "do log GHAYAL hain"                  -> 2 injured   (a real casualty count)
+        "do aadmi chaku leke LADAI kar rahe"  -> 0 injured   (two men fighting; nobody hurt)
+
+    Only the first has an injury word, so only the first is counted. That distinction is
+    what makes it safe to let this number RAISE the model's answer: it fires on stated
+    injuries, never on the mere presence of people.
+    """
+    t = (transcript or "").lower()
+    if not t:
+        return 0
+    injury = r"(?:ghayal|ghaayal|zakhmi|zakhm|chot|injured|hurt|घायल|जख्मी|चोट)"
+    best = 0
+    # Both orders occur: "do log ghayal" and "ghayal do log".
+    for pat in (rf"(\w+)\s+{_PERSON_WORDS}\s+\w*\s*{injury}",
+                rf"{injury}\s+(\w+)\s+{_PERSON_WORDS}"):
+        for m in re.finditer(pat, t):
+            tok = m.group(1)
+            n = int(tok) if tok.isdigit() else _HINDI_NUMBERS.get(tok, 0)
+            best = max(best, n)
+    return best
+
+
+_NO_INJURY = (
+    "not hurt", "nobody hurt", "nobody is hurt", "no one is hurt", "no one hurt",
+    "no injuries", "no injury", "nobody injured", "no one injured", "not injured",
+    "i am fine", "i'm fine", "we are fine", "we're fine", "everyone is fine",
+    "koi ghayal nahi", "koi ghayal nhi", "koi chot nahi", "koi zakhmi nahi",
+    "kisi ko chot nahi", "main theek hoon", "hum theek hain",
+    "कोई घायल नहीं", "कोई चोट नहीं",
+)
+
+
+def _explicitly_no_injury(transcript: str) -> bool:
+    """Did the caller SAY nobody is hurt?
+
+    This is the one rule allowed to LOWER the casualty count, so it is deliberately hard
+    to trigger. Under-dispatch is the dangerous direction: a rule that zeroes victims on a
+    guess could cancel an ambulance someone needs. So it fires only when the caller states
+    it outright AND there is no injury evidence anywhere else in the call — "I am not hurt
+    but my friend is bleeding" keeps its casualty, because `_injured_count` and the injury
+    cues still see the friend.
+
+    Without it, "someone snatched my phone and ran away, I am NOT hurt" dispatched an
+    ambulance to a phone theft.
+    """
+    t = (transcript or "").lower()
+    if not any(p in t for p in _NO_INJURY):
+        return False
+    if _injured_count(t) > 0:
+        return False
+    # Any un-negated injury/emergency cue anywhere overrides the denial.
+    for cue in _CRITICAL_CUES + _HIGH_CUES:
+        if cue in t and not _negated(t, cue):
+            return False
+    return True
+
+
+def _parse_victims(raw, transcript: str = "") -> str:
+    """How many people are hurt.
+
+    The model's own answer wins when it gives one — EXCEPT when the caller explicitly
+    stated a larger number of injured people, in which case the caller wins.
+
+    That exception is not a general "trust the transcript" rule; those are dangerous. It
+    is specifically for the failure seen live: "ek aadmi ka khoon nikal raha hai ... DO LOG
+    GHAYAL HAIN" (one man is bleeding ... TWO people are injured) came back as 1 victim.
+    The model latched onto the first clause and dropped the count. Under-counting
+    casualties under-dispatches, which is the dangerous direction, so an explicit stated
+    injury count is allowed to raise the number — never to lower it.
+
+    When the model gives nothing at all, fall back to a Hindi number word attached to a
+    word for a PERSON. The person-word requirement matters: "ek gaadi" is one CAR, not one
+    casualty, and counting vehicles as victims would over-triage every road accident.
+    """
+    if _explicitly_no_injury(transcript):
+        return "0"
+    if isinstance(raw, (int, float)):
+        return str(max(int(raw), _injured_count(transcript)))
+    s = str(raw or "").strip().lower()
+    # A model that says "0" is ANSWERING, not failing. Treating "0" as missing and then
+    # scanning the transcript ourselves is how "do aadmi chaku leke ladai kar rahe hain"
+    # (two men FIGHTING with knives — nobody hurt) became "2 victims": the fallback
+    # counted the attackers as casualties and overrode a correct answer with a worse one.
+    # Only fall back when the model genuinely gave us nothing. `_injured_count` is safe to
+    # apply even to a "0", because it demands an injury word that a fight has not got.
+    if s and s not in {"none", "null", "unknown", "nan", ""}:
+        m = re.findall(r"-?\d+", s)
+        if m:
+            return str(max(int(m[0]), _injured_count(transcript)))
+        for word, val in _HINDI_NUMBERS.items():
+            if re.search(rf"\b{re.escape(word)}\b", s):
+                return str(max(val, _injured_count(transcript)))
+
+    t = (transcript or "").lower()
+    if not t:
+        return "0"
+
+    # HARM MUST BE PRESENT BEFORE ANY PERSON IS COUNTED AS A CASUALTY.
+    #
+    # "two people" is a count of PEOPLE, not of the WOUNDED. Counting the former as the
+    # latter is how "do aadmi chaku leke ladai kar rahe hain" — two men FIGHTING with
+    # knives, nobody hurt — became two victims and pulled an ambulance to a brawl. A knife
+    # is a hazard; a bleeding man is a casualty. The distinction is the entire job.
+    harmed = any(c in t and not _negated(t, c) for c in _HARM_CUES)
+    if not harmed:
+        return "0"
+
+    if re.search(r"\d+\s*" + _PERSON_WORDS, t):
+        return re.search(r"(\d+)\s*" + _PERSON_WORDS, t).group(1)
+    for word, val in _HINDI_NUMBERS.items():
+        if re.search(rf"\b{re.escape(word)}\s+{_PERSON_WORDS}", t):
+            return str(val)
+
+    # A NAMED PERSON WHO IS HARMED IS ONE CASUALTY, even with no number attached.
+    # Callers do not count: they say "my FATHER has COLLAPSED and he is NOT BREATHING".
+    # Requiring a numeral scored that cardiac arrest as ZERO victims. A person plus
+    # evidence of harm is one victim — the minimum a human call-taker would write down.
+    #
+    # Harm cues only. A WEAPON is not harm: "two men with a knife" is a fight, and
+    # counting the attackers as casualties is the exact error `_parse_victims` already
+    # documents. So knife/gun/weapon are deliberately excluded here.
+    if re.search(_PERSON_WORDS, t):
+        return "1"
+    return "0"
+
+
+# Negations, so a cue inside "koi ghayal NAHI hai" (nobody is injured) is not read as an
+# injury. Hindi puts its negation AFTER the word it negates — "ghayal nahi" — which an
+# English-shaped "look backwards for 'not'" check would miss entirely.
+_NEGATIONS = ("nahi", "nahin", "nhi", "not", "no one", "koi nahi", "nobody",
+              "none", "नहीं", "koi bhi nahi")
+
+
+def _negated(text: str, cue: str) -> bool:
+    """Is this cue negated — "koi ghayal NAHI hai", nobody is injured?
+
+    Three rules, and the ordering of them is a safety decision, not a style one.
+
+    1. **A cue that CONTAINS a negation is never itself negated.** "saans nahi" IS the
+       emergency — it means *not breathing*. The first version of this function saw the
+       `nahi` inside the cue, concluded the cue was negated, and silently downgraded a
+       non-breathing patient from `critical` to `medium`. That is under-triage, the one
+       direction of error that kills people. This rule exists because that bug shipped
+       into a test run and only a deliberate test case caught it.
+
+    2. **The window is tight and one-sided.** Hindi negates AFTER the word — "ghayal
+       nahi" — so we look forward, narrowly. A wide window let the `nahi` from "saans
+       nahi" leak backwards and suppress `behosh` 15 characters away.
+
+    3. **When in doubt, NOT negated.** Suppressing a real cue causes under-triage;
+       failing to suppress a negated one merely sends an ambulance that wasn't needed.
+       Those costs are not symmetric, so the tie goes to escalation.
+    """
+    if any(n in cue for n in _NEGATIONS):
+        return False                                   # rule 1
+
+    for m in re.finditer(re.escape(cue), text):
+        after = text[m.end(): m.end() + 12]            # rule 2: forward, narrow
+        before = text[max(0, m.start() - 8): m.start()]
+        if not any(re.search(rf"\b{re.escape(n)}\b", after) for n in _NEGATIONS) and \
+           not any(re.search(rf"\b{re.escape(n)}\b", before) for n in _NEGATIONS):
+            return False                               # an un-negated mention -> real
+    return True
+
+
+def _escalate(severity: str, transcript: str) -> str:
+    """Raise severity when the caller states something unambiguous.
+
+    Only ever raises, never lowers. Under-triage — sending too little — is the error that
+    kills people; over-triage merely costs money. The asymmetry belongs in the code.
+
+    But "unambiguous" has to survive negation. "Koi ghayal nahi hai" means NOBODY is
+    injured, and a naive substring match on `ghayal` escalated exactly that call to
+    `high`. Over-triage is the safe direction, so this was never dangerous — but it was
+    still wrong, and a system that cries wolf on every no-injury call gets ignored on the
+    one that matters.
+    """
+    t = (transcript or "").lower()
+    order = ["low", "medium", "high", "critical"]
+
+    if any(c in t and not _negated(t, c) for c in _CRITICAL_CUES):
+        return "critical"
+    if any(c in t and not _negated(t, c) for c in _HIGH_CUES):
+        return severity if order.index(severity) >= order.index("high") else "high"
+    return severity
+
+
+def post_process(raw: dict, transcript: str = "") -> dict:
+    """Turn the model's answer into a complete, schema-valid incident.
+
+    The model is asked for five fields. `services` and `hazards` are derived here from
+    `type`, because they are policy, not perception — an LLM asked to re-derive a lookup
+    table on every call will eventually get it wrong, and there is no upside.
+    """
+    # Pin the type BEFORE services/hazards are derived from it — they are a lookup on
+    # `type`, so a wrong type silently sends the wrong service.
+    itype = _pin_type(_norm_type(raw.get("type")), transcript)
+    severity = _escalate(_norm_severity(raw.get("severity")), transcript)
+
+    victims = _parse_victims(raw.get("victims"), transcript)
+
+    location = str(raw.get("location") or "").strip()
+    location = re.sub(r"^(near|at|in|on|the|our|my)\s+", "", location, flags=re.I).strip()
+
+    emotion = str(raw.get("emotion") or "").strip().lower()
+    if emotion not in {"calm", "panic", "angry", "sad", "confused"}:
+        emotion = "panic"
+
+    return {
+        "type": itype,
+        "severity": severity,
+        "location": location,
+        "services": list(_SERVICES_FOR_TYPE[itype]),   # derived
+        # Type-derived hazards are the FLOOR (every crash has traffic); what the caller
+        # reports is added on top (only this crash has petrol pouring out). Deriving alone
+        # meant the answer to "is anything dangerous there?" was silently discarded.
+        "hazards": list(dict.fromkeys(list(_HAZARDS_FOR_TYPE[itype])
+                                      + _reported_hazards(transcript))),
+        "victims": victims,
+        "emotion": emotion,
+    }

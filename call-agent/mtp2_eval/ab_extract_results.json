@@ -1,0 +1,33 @@
+{
+  "model": "gemma3_7b",
+  "n": 30,
+  "held_out": "odd-indexed calls",
+  "old_prompt": {
+    "per_field": {
+      "type": 0.9,
+      "severity": 0.43333333333333335,
+      "location": 0.9666666666666667,
+      "services": 0.8,
+      "victims": 0.9,
+      "hazards": 0.23333333333333334,
+      "emotion": 0.03333333333333333
+    },
+    "accuracy": 0.6095238095238095,
+    "task_success": 0.26666666666666666
+  },
+  "new_prompt": {
+    "per_field": {
+      "type": 0.7666666666666667,
+      "severity": 0.8666666666666667,
+      "location": 0.9,
+      "services": 0.9666666666666667,
+      "victims": 0.8666666666666667,
+      "hazards": 0.8,
+      "emotion": 0.4
+    },
+    "accuracy": 0.7952380952380953,
+    "task_success": 0.6333333333333333
+  },
+  "delta_task_success": 0.3667,
+  "delta_accuracy": 0.1857
+}

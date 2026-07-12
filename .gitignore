@@ -28,3 +28,6 @@ call-agent/frontend/overrides/
 # OS
 Thumbs.db
 .DS_Store
+
+# Eval run logs (regenerated on every run)
+*.log

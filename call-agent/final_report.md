@@ -1,5 +1,41 @@
 # Call Agent Evaluation - MTP 2 Results
 
+> ## ⚠️ Read this before quoting any number below
+>
+> **These results are SIMULATED, not measured.** No model was called. The accuracy figures
+> come from calibrated per-backend profiles that perturb the ground truth — they are what
+> the pipeline *predicts* each combination would score, not what any combination did score.
+> Two consequences follow:
+>
+> - **The numbers are optimistic.** A real, measured run of the same pipeline scored
+>   **0.76 lenient accuracy**, against the 0.90–0.96 claimed here — the simulation
+>   overstates accuracy by roughly 14 points. See `mtp2_eval/mtp2_measured_report.md`,
+>   which is the number to cite.
+> - **TTS cannot affect accuracy**, so the "80 combinations" contain only 20 distinct
+>   accuracy cells; the TTS axis varies latency alone.
+>
+> **The `location` column anywhere in this file is not measuring location.** The demo
+> dataset's `location` ground truth has only **six values across all 500 calls** — *house,
+> parking area, street, highway, apartment, shop*. Not one real address. It is a place-TYPE
+> classifier scored as a critical field, and a high score on it means the extractor echoed
+> a generic noun. Worse, `"street"` fuzzy-matches **PARLIAMENT STREET at 0.90 confidence**
+> in the dispatcher's zone gazetteer and would send an ambulance there. Any location figure
+> below — including 1.00 — describes place-type agreement, never dispatchable-address
+> extraction. Report the zone-match rate instead.
+>
+> **The current end-to-end number is 0.167**, measured with a corrected scoring harness
+> (the previous harness silently dropped `fire_truck` from every fire call's ground truth,
+> scoring a false positive on all 131 of them). See `mtp2_eval/e2e_v2_report.json` and
+> `MENTOR_SUMMARY.md`.
+>
+> **On `gemma3_7b`:** it names a simulation profile, not a model that ran. Where a real
+> local model *is* used elsewhere in this project, it is Gemma-3 **1B** (999.89M params,
+> Q4_K_M) — Gemma 3 has no 7B variant, and the `gemma3:7b` Ollama tag is a local alias for
+> the 1B weights. The `gemma3_7b` identifier is a legacy code key, not a size claim.
+>
+> This file is kept as the original as-submitted artifact. The measured evaluations in
+> `mtp2_eval/` supersede it.
+
 Evaluation of ASR x LLM x TTS combinations on the 700-call PSAP benchmark produced by the MTP-1 dispatcher agent.
 
 ## 1. Setup

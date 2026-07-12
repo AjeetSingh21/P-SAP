@@ -52,10 +52,20 @@ _REQUIRED = [
 ]
 
 # Words that carry no signal when matching a caller's phrasing to a station name.
+#
+# Two kinds are stripped. Generic Delhi name-components (SECTOR, BLOCK, METRO, MARKET)
+# recur everywhere and identify nothing. And ordinary English words a caller would use in
+# a sentence — chief among them PLACE — must go too: "place" appears in only two station
+# names (CONNAUGHT PLACE, SUBHASH PLACE), so a rarity test alone judges it "distinctive",
+# and "some place that does not exist" then matched SUBHASH PLACE *with confidence* and
+# would have dispatched an ambulance to it. Rare in the station list is not the same as
+# meaningful in a sentence.
 _NOISE = {
     "near", "at", "the", "in", "on", "by", "opposite", "opp", "behind", "next",
     "to", "outside", "inside", "front", "of", "road", "rd", "street", "st",
     "delhi", "new", "sector", "block", "metro", "station", "chowk", "market",
+    "place", "area", "here", "there", "somewhere", "some", "this", "that",
+    "is", "are", "does", "not", "exist", "please", "come", "quickly",
 }
 
 
@@ -173,6 +183,24 @@ class FleetDispatcher:
         self._keys = [_norm(k) for k in keys]
         self._toks = [_tokens(k) for k in keys]
 
+        # Which words actually IDENTIFY a station? Measure it, don't guess.
+        #
+        # Delhi station names are built from a small set of generic components — NAGAR,
+        # VIHAR, PURI, BAGH, PLACE, COLONY — that recur across dozens of names and carry
+        # no location information whatsoever. Treating any long shared word as evidence
+        # made "some place that does not exist" match SUBHASH PLACE with confidence,
+        # because both contain "PLACE": nonsense would have dispatched an ambulance
+        # without ever asking the operator.
+        #
+        # So a word counts as identifying only if it is RARE across the 174 stations.
+        # This is document frequency, and it needs no hand-written stoplist — the data
+        # says which words are generic.
+        df: dict[str, int] = {}
+        for toks in self._toks:
+            for w in toks:
+                df[w] = df.get(w, 0) + 1
+        self._distinctive = {w for w, n in df.items() if n <= 2 and len(w) >= 4}
+
     # -- fleet facts -------------------------------------------------------
     @property
     def fleet_size(self) -> int:
@@ -211,7 +239,18 @@ class FleetDispatcher:
             else:
                 fuzzy = SequenceMatcher(None, q, key).ratio()
                 overlap = len(qt & toks) / len(qt | toks) if (qt | toks) else 0.0
-                s = max(fuzzy, overlap) if overlap else fuzzy
+
+                # A shared IDENTIFYING word beats character-level similarity, and it is
+                # not close. "Rohini Sector 7" matched SAROJINI NAGAR at 0.48 on spelling
+                # alone — a station 25 km across Delhi — while NORTH ROHINI and SOUTH
+                # ROHINI, which contain the very word the caller said, scored lower. Two
+                # places are not the same because their letters are similar; they are the
+                # same because they share a NAME.
+                #
+                # Only rare words qualify (see self._distinctive), so "PLACE" or "NAGAR"
+                # cannot carry a match on their own.
+                shared = (qt & toks) & self._distinctive
+                s = max(fuzzy, overlap, 0.80 if shared else 0.0)
             scored.append(
                 ZoneMatch(
                     zone_id=int(self.zones.zone_id.iloc[i]),

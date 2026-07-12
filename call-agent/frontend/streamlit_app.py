@@ -31,6 +31,7 @@ import os
 import random
 import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -70,14 +71,23 @@ import fleet_dispatcher as fleet  # noqa: E402
 import override_log               # noqa: E402
 import prearrival                 # noqa: E402
 import baseline                   # noqa: E402
+import sarvam_llm                 # noqa: E402
+import dispatch_policy            # noqa: E402
+import extract_v2                 # noqa: E402
+import question_planner           # noqa: E402
 
 # --------------------------------------------------------------------------
 # Display labels
 # --------------------------------------------------------------------------
 ASR_LABELS = {"deepgram_nova2": "Deepgram Nova-2", "whisper_large": "Whisper large-v3",
               "whisper_base": "Whisper base", "google_asr": "Google ASR"}
+# NOTE ON `gemma3_7b`: the backend's identifier says 7B, but the model actually served
+# is Gemma-3 **1B** (999.89M params, Q4_K_M) — Gemma 3 has no 7B variant at all, and the
+# Ollama tag `gemma3:7b` on this machine is a local alias for the 1B weights. The
+# identifier is a legacy key we cannot change without editing the backend; the LABEL
+# below is what users and readers see, so it states the truth.
 LLM_LABELS = {"gpt4o": "GPT-4o", "gemini_flash_2_5": "Gemini Flash 2.5",
-              "gemma3_7b": "Gemma 3 (7B)", "llama2_7b": "Llama 2 (7B)",
+              "gemma3_7b": "Gemma 3 1B (local)", "llama2_7b": "Llama 2 (7B)",
               "mistral_7b": "Mistral (7B)"}
 TTS_LABELS = {"deepgram_aura": "Deepgram Aura", "google_tts": "Google TTS",
               "gtts": "gTTS", "pyttsx3": "pyttsx3"}
@@ -242,19 +252,44 @@ def rule_based_dispatch(extracted: dict) -> dict:
     except ValueError:
         victims = 0
 
-    # Ambulance — driven by casualties, not just severity.
-    ambulance = 0
-    if "ambulance" in services or itype == "medical" or victims > 0:
-        ambulance = min(max(1, victims), 4)
-        if sev == "critical":
-            ambulance = max(ambulance, 2)
+    # HOW MANY vehicles. WHETHER to send one is decided here (from the extracted
+    # services and hazards); how many to send is never invented here.
+    #
+    # The count used to be `min(max(1, victims), 4)` — one ambulance per casualty. That
+    # is wrong: an ambulance carries more than one patient, so scaling linearly with the
+    # headcount over-dispatches every multi-casualty incident and would strip a district
+    # of vehicles for a single bus crash. No control room works that way, and the real
+    # log proves it: across 77,342 Delhi incidents, 85% got exactly ONE vehicle and the
+    # largest response ever mounted was 7.
+    #
+    # So the number is read out of the data (`training-kit/learn_dispatch_policy.py`)
+    # rather than guessed. `jan2019` is a POLICE MPV log, so it teaches PCR counts and
+    # is silent on ambulances — `dispatch_policy` enforces that split, and the ambulance
+    # count stays on a conservative sublinear fallback until a real ambulance log exists.
+    # The LLM still never picks any of these numbers; a deterministic table does.
+    units = dispatch_policy.units_for(itype, sev, victims)
+
+    # The gate and the count answer different questions, and must not contradict each
+    # other. The table is keyed on incident TYPE, so it returns 0 fire engines for an
+    # `accident` — but a crash with a fuel leak still needs one, and the hazard gate below
+    # is what knows that. Whenever a gate says "send this service", the count floors at 1:
+    # a gated-on service dispatching zero vehicles is the one outcome that must be
+    # impossible here.
+    def n(field: str, send: bool) -> int:
+        return max(1, int(units[field])) if send else 0
+
+    ambulance = n("ambulance", "ambulance" in services or itype == "medical" or victims > 0)
     # Police (PCR) — crimes and anything the extractor flagged for police.
-    pcr = (2 if high else 1) if ("police" in services or itype == "crime") else 0
-    # Fire engine — only genuine fire/gas/explosion incidents (not every crash).
-    fire_triggers = ("fire", "gas", "smoke", "explos", "burn")
-    fire = (2 if high else 1) if (itype == "fire"
-            or any(any(k in h for k in fire_triggers) for h in hazards)) else 0
-    return {"ambulance": ambulance, "pcr": pcr, "fire_engine": fire}
+    pcr = n("pcr", "police" in services or itype == "crime")
+    # Fire engine — genuine fire/gas/explosion incidents, and any FUEL LEAK. A crash with
+    # petrol pouring out of the tank gets an engine on standby in any real control room:
+    # the hazard is ignition, and it is cheaper to stand one down than to summon it late.
+    # (Not every crash — `traffic` alone must never call an engine.)
+    fire_triggers = ("fire", "gas", "smoke", "explos", "burn", "fuel", "petrol", "diesel")
+    fire = n("fire_engine", itype == "fire"
+             or any(any(k in h for k in fire_triggers) for h in hazards))
+    return {"ambulance": ambulance, "pcr": pcr, "fire_engine": fire,
+            "_why": units["why"], "_learned_fields": units["learned_fields"]}
 
 
 # --- Live Gemini (real API) — used for the "working live" demo ----------------
@@ -341,11 +376,38 @@ def transcribe_audio(wav_bytes: bytes) -> str:
 
 
 def extract_from_text(transcript: str, llm_key: str) -> dict:
-    """Run the real LLM extractor on an arbitrary transcript (a recorded call),
-    then clamp the incident type to a valid category."""
-    ex = InformationExtractor(make_real_llm(llm_key, 42)).extract(transcript)
-    ex["type"] = normalize_type(ex.get("type"), ex.get("hazards"), transcript)
-    return ex
+    """Run the real LLM extractor on an arbitrary transcript (a recorded call).
+
+    `sarvam` routes to Sarvam AI, which is built for Hinglish and code-switched Indian
+    speech — the way 112 calls are actually made. Every model here gets the SAME prompt
+    (`EXTRACTION_PROMPT_V2`) and the SAME deterministic post-processing, so choosing
+    between them is a comparison of models, not of scaffolding.
+
+    That parity is the whole point, and it is worth stating why. The v2 prompt gives the
+    model a decision rule for `type` and a rubric for `severity` instead of four bare
+    adjectives; measured head-to-head on 30 held-out calls it lifts task success from
+    0.27 to 0.63 (`mtp2_eval/ab_extract_results.json`). Routing Sarvam through v2 while
+    leaving the local model on the old prompt would have handed Sarvam that +0.37 for
+    free and called it a model difference.
+    """
+    if llm_key == "sarvam":
+        return sarvam_llm.extract(transcript)
+
+    llm = make_real_llm(llm_key, 42)
+    prompt = extract_v2.EXTRACTION_PROMPT_V2.format(conversation=transcript)
+    reply = (llm._request(prompt, "") if hasattr(llm, "_request")
+             else llm.chat("", [], prompt).text)
+
+    raw = extract_v2.parse_json(reply)
+    if not raw:
+        # Fail loudly. post_process() fills unknown fields with defaults, so an
+        # unparseable reply would otherwise sail through as a confident, plausible,
+        # entirely invented incident — the worst failure mode a dispatch system has.
+        raise RuntimeError(
+            f"{llm_key} returned no usable JSON. Extraction cannot proceed on a reply "
+            f"the system could not read: {reply[:200]!r}"
+        )
+    return extract_v2.post_process(raw, transcript)
 
 
 @st.cache_data(show_spinner=False)
@@ -388,13 +450,39 @@ def _ollama_request_json(self, prompt: str, system: str = "") -> str:
     return data.get("response", "")
 
 
-def make_real_llm(llm: str, seed: int):
+def _ollama_request_chat(self, prompt: str, system: str = "") -> str:
+    """Drop-in for the backend's Ollama call for CONVERSATION, not extraction.
+
+    `format:"json"` is right for extraction and catastrophic for dialogue: asked to
+    speak a sentence under constrained JSON decoding, a 1B Gemma emits an open brace and
+    then grinds until the socket times out. Extraction and conversation are different
+    decoding problems and need different clients.
+
+    `num_predict` caps the reply — an operator turn is one short question, and without a
+    cap a small model will monologue until it hits the timeout anyway.
+    """
+    import urllib.request
+    payload = json.dumps({
+        "model": self._model, "prompt": prompt, "system": system,
+        "options": {"temperature": self.temperature, "num_predict": 80},
+        "stream": False,
+    }).encode()
+    req = urllib.request.Request(f"{self._host}/api/generate", data=payload,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode())
+    return data.get("response", "")
+
+
+def make_real_llm(llm: str, seed: int, *, chat: bool = False):
+    """`chat=True` for talking, default for extracting. See `_ollama_request_chat`."""
     if llm == "gemini_flash_2_5":
         return _GeminiFixed(mode="real", seed=seed)
     inst = get_llm(llm, mode="real", seed=seed)
-    if llm in OLLAMA_TAGS:            # local Ollama models -> force valid JSON
+    if llm in OLLAMA_TAGS:            # local Ollama models
         import types
-        inst._request = types.MethodType(_ollama_request_json, inst)
+        fn = _ollama_request_chat if chat else _ollama_request_json
+        inst._request = types.MethodType(fn, inst)
     return inst
 
 
@@ -407,10 +495,42 @@ def build_agent(asr, llm, tts, seed, real_llm=False):
 
 
 def run_call(asr, llm, tts, call, noisy, seed=42, real_llm=False):
+    """Drive the backend pipeline, then re-extract with v2. Backend untouched.
+
+    The backend's own extractor runs the OLD prompt, and it is handed `ground_truth=` —
+    so on a real model it is the weaker extractor, and on a simulated one it is scoring
+    itself against the answer key. Either way this app should not report its output.
+    v2 re-reads `trace.transcript`, which is the ASR'd text the backend actually produced:
+    the ASR degradation is preserved, the extraction LLM is swapped, and ground truth is
+    never in scope. That keeps the measured effect of noisy audio real while removing the
+    two things that made the extraction number untrustworthy.
+
+    Only for `real_llm` — with a simulated LLM there is no live model to re-extract with.
+    """
     agent = build_agent(asr, llm, tts, seed, real_llm=real_llm)
-    return agent.handle_call(clean_conversation=call.clean_conversation,
-                             ground_truth=call.extracted_info,
-                             call_id=call.call_id, noisy=noisy)
+    trace = agent.handle_call(clean_conversation=call.clean_conversation,
+                              ground_truth=call.extracted_info,
+                              call_id=call.call_id, noisy=noisy)
+    # PSAP_EXTRACTOR=v1 leaves the backend's original extraction in place. This exists so
+    # v1 and v2 can be compared through the SAME harness on the SAME transcripts — the
+    # only way to attribute an end-to-end change to the prompt rather than to whatever
+    # else moved. Default is v2.
+    if os.environ.get("PSAP_EXTRACTOR", "v2").lower() == "v1":
+        return trace
+    if real_llm and getattr(trace, "transcript", ""):
+        t0 = time.perf_counter()
+        instance = make_real_llm(llm, seed)
+        prompt = extract_v2.EXTRACTION_PROMPT_V2.format(conversation=trace.transcript)
+        reply = (instance._request(prompt, "") if hasattr(instance, "_request")
+                 else instance.chat("", [], prompt).text)
+        raw = extract_v2.parse_json(reply)
+        if raw:
+            trace.extracted = extract_v2.post_process(raw, trace.transcript)
+            # The extra call is real time the operator would wait for. Count it, so the
+            # latency we report is the latency this pipeline actually costs.
+            trace.total_latency = getattr(trace, "total_latency", 0.0) + (
+                time.perf_counter() - t0)
+    return trace
 
 
 @st.cache_resource(show_spinner=False)
@@ -997,9 +1117,16 @@ def section_baseline():
 
 
 def _live_engine():
-    """Pick a live extraction engine — prefer the local model (offline, no quota)."""
+    """Pick a live extraction engine.
+
+    Sarvam first when a key is present: 112 calls in India are Hinglish and
+    code-switched, which is what it is built for. Otherwise the local model, which
+    needs no key, no quota, and no network — and keeps caller data on the machine.
+    """
+    if sarvam_llm.available():
+        return "sarvam", "Sarvam AI (Hinglish)"
     if ollama_model_available("gemma3:7b"):
-        return "gemma3_7b", "local Gemma-3"
+        return "gemma3_7b", "local Gemma-3 1B"
     if gemini_live_available():
         return "gemini_flash_2_5", "Gemini"
     return None, None
@@ -1050,8 +1177,95 @@ def section_type():
         st.markdown("##### 📝 You reported")
         st.markdown(f'<div class="summary-box">🗣️ {html.escape(rec["text"])}</div>',
                     unsafe_allow_html=True)
+        _clarifying_questions(rec, eng, eng_label)
         _show_incident_and_dispatch(rec["extracted"])
         st.caption("🛰️ Live: read and understood by the local model just now.")
+
+
+def _clarifying_questions(rec: dict, eng: str, eng_label: str,
+                          state_key: str = "typed", base_key: str = "text",
+                          allow_voice: bool = False) -> None:
+    """The agent asks for what it still doesn't know — one question at a time.
+
+    WHICH question is decided by `question_planner` from the fields that are still empty,
+    never by the model. That is the same rule that keeps the LLM away from the ambulance:
+    the model supplies language, a deterministic policy supplies decisions. Left to choose
+    for itself, the local model asked for the address four times running and never asked
+    whether anyone was hurt.
+
+    Every answer is appended to the transcript and the incident is re-extracted, so the
+    operator watches the agent's understanding improve as the caller talks — which is the
+    whole point of a call-taker.
+    """
+    rec.setdefault("asked", [])
+    rec.setdefault("qa", [])            # (slot, question, answer)
+    base = rec[base_key]
+
+    # Evidence is the caller's words ONLY — see question_planner.transcript_for_extraction.
+    evidence = question_planner.transcript_for_extraction(
+        base, [(s, a) for s, _q, a in rec["qa"]])
+
+    if rec["qa"]:
+        st.markdown("##### 💬 The agent asked")
+        for _s, q, a in rec["qa"]:
+            st.markdown(f'<div class="summary-box">🎧 <b>{html.escape(q)}</b><br>'
+                        f'🗣️ {html.escape(a)}</div>', unsafe_allow_html=True)
+
+    slot = question_planner.next_slot(rec["extracted"], evidence, set(rec["asked"]))
+    if slot is None:
+        if rec["qa"]:
+            st.success("✅ The agent has what it needs — no further questions.")
+        return
+
+    q = question_planner.question_for(slot)
+    n = len(rec["qa"])
+    st.markdown("##### ❓ The agent needs one more thing")
+    st.info(f"🎧 **{q}**")
+    st.caption("The agent chose this question because that field is still unknown — "
+               "a deterministic rule, not the model's whim.")
+
+    def _commit(answer: str) -> None:
+        rec["qa"].append((slot, q, answer))
+        rec["asked"].append(slot)
+        pairs = [(s, a) for s, _q, a in rec["qa"]]
+        new_evidence = question_planner.transcript_for_extraction(base, pairs)
+        with st.spinner(f"Re-reading the call ({eng_label})…"):
+            ex = extract_from_text(new_evidence, eng)
+        # The caller answered the question directly — that answer wins for its own field.
+        rec["extracted"] = question_planner.apply_answers(ex, pairs)
+        st.session_state[state_key] = rec
+        st.rerun()
+
+    if allow_voice:
+        # She is testing by SPEAKING, so let her answer by speaking. Same Whisper path.
+        reply_audio = st.audio_input("🎤 Answer out loud", key=f"clar_aud_{slot}_{n}")
+        if reply_audio is not None and st.button("↩️  Send spoken answer",
+                                                 key=f"ansaud_{slot}_{n}"):
+            try:
+                with st.spinner("Transcribing your answer…"):
+                    spoken = transcribe_audio(reply_audio.getvalue())
+                if is_junk_transcript(spoken):
+                    st.error("Couldn't make that out — try again, or type it below.")
+                else:
+                    _commit(spoken.strip())
+            except Exception as exc:  # noqa: BLE001
+                st.error(f"Could not process the spoken answer: {exc}")
+
+    ans = st.text_input("Your answer" + (" (or type it)" if allow_voice else ""),
+                        key=f"clar_{slot}_{n}",
+                        placeholder="Answer as the caller would…")
+    c1, c2 = st.columns([1, 1])
+    if c1.button("↩️  Answer", key=f"ans_{slot}_{n}"):
+        if ans.strip():
+            try:
+                _commit(ans.strip())
+            except Exception as exc:  # noqa: BLE001
+                st.error(f"Re-extraction failed: {exc}")
+    if c2.button("⏭️  Skip — dispatch now", key=f"skip_{slot}_{n}"):
+        # The operator can always overrule the agent and dispatch on what it has.
+        rec["asked"].append(slot)
+        st.session_state[state_key] = rec
+        st.rerun()
 
 
 def section_record():
@@ -1099,6 +1313,9 @@ def section_record():
         st.markdown("##### 📝 Transcript (Whisper, from your audio)")
         st.markdown(f'<div class="summary-box">🎙️ {html.escape(rec["transcript"])}</div>',
                     unsafe_allow_html=True)
+        # The agent asks for what the caller left out — and she can answer OUT LOUD.
+        _clarifying_questions(rec, eng, eng_label, state_key="rec",
+                              base_key="transcript", allow_voice=True)
         st.markdown("##### 📋 Extracted incident")
         cols = st.columns(len(REQUIRED_FIELDS))
         for col, f in zip(cols, REQUIRED_FIELDS):

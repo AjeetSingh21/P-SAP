@@ -9,12 +9,14 @@ Agent 2 (Dispatch / allocation): decides which services to send. Measured
 Everything runs through the exact functions the Streamlit app uses.
 """
 from __future__ import annotations
-import json, random, sys, time
+import json, os, random, sys, time
 from pathlib import Path
 
-APP = Path("/Users/prishakanodia/Desktop/PSAP/PSAP/frontend")
-BE = Path("/Users/prishakanodia/Desktop/PSAP/PSAP/call_agent_system")
-sys.path[:0] = [str(BE), str(APP), str(Path("/Users/prishakanodia/Desktop/PSAP/PSAP/mtp2_eval"))]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+APP = ROOT / "frontend"
+BE = ROOT / "call_agent_system"
+sys.path[:0] = [str(BE), str(APP), str(HERE)]
 
 import warnings; warnings.filterwarnings("ignore")
 import streamlit_app as app
@@ -24,6 +26,29 @@ from measure import score_lenient
 
 N = 30
 SERVICES = ("ambulance", "police", "fire")
+# Which extraction prompt this run measures: "v1" = the backend's original, "v2" =
+# frontend/extract_v2. Both arms run the SAME calls through the SAME scoring, so a
+# difference is attributable to the prompt and to nothing else.
+ARM = os.environ.get("PSAP_EXTRACTOR", "v2").lower()
+
+# The dataset spells the fire service "fire_truck"; the dispatcher spells it "fire".
+# Intersecting ground truth with SERVICES without reconciling that silently DROPPED
+# "fire_truck" from every fire call's label, leaving gt={'ambulance'} — so a dispatcher
+# that correctly sent an engine to a fire scored a false positive on all 131 of them.
+# The vocabularies must be reconciled, not intersected.
+_SERVICE_ALIASES = {"fire_truck": "fire", "fire_engine": "fire", "fire_brigade": "fire",
+                    "pcr": "police", "ambulance": "ambulance", "police": "police",
+                    "fire": "fire"}
+
+
+def norm_services(raw) -> set:
+    """Ground-truth service names -> the dispatcher's vocabulary."""
+    out = set()
+    for x in (raw or []):
+        v = _SERVICE_ALIASES.get(str(x).strip().lower())
+        if v:
+            out.add(v)
+    return out
 
 
 def dispatch_services(extracted) -> set:
@@ -55,11 +80,12 @@ def main():
     iso_tp = iso_fp = iso_fn = 0; iso_exact = 0
     e2e_tp = e2e_fp = e2e_fn = 0; e2e_exact = 0
     e2e_task = 0
+    misses: list[dict] = []
     t0 = time.time()
 
     for k, call in enumerate(sample, 1):
         gt = call.extracted_info
-        gt_serv = {str(x).lower() for x in (gt.get("services") or [])} & set(SERVICES)
+        gt_serv = norm_services(gt.get("services"))
 
         # ---- Agent 2 in isolation: dispatch from the GROUND-TRUTH incident ----
         iso = dispatch_services(gt)
@@ -80,6 +106,21 @@ def main():
         e2e_tp += len(pred & gt_serv); e2e_fp += len(pred - gt_serv); e2e_fn += len(gt_serv - pred)
         e2e_exact += (pred == gt_serv)
         e2e_task += (scl["critical_ok"] and pred == gt_serv)
+
+        # Keep the losing cases so a miss can be DIAGNOSED, not just counted. Three
+        # crime calls came back as `fire` in the previous run; a scalar score cannot
+        # tell you why, and re-running a live model to find out is a wasted 15 minutes.
+        misses.append({
+            "call": k,
+            "gt_type": gt.get("type"), "live_type": trace.extracted.get("type"),
+            "gt_services": sorted(gt_serv), "live_services": sorted(pred),
+            "gt_severity": gt.get("severity"),
+            "live_severity": trace.extracted.get("severity"),
+            "gt_location": gt.get("location"),
+            "live_location": trace.extracted.get("location"),
+            "critical_ok": bool(scl["critical_ok"]),
+            "transcript": (trace.transcript or "")[:600],
+        })
         print(f"  [{k}/{N}] gt={gt.get('type')}/{sorted(gt_serv)}  "
               f"live={trace.extracted.get('type')}/{sorted(pred)}  "
               f"crit={'ok' if scl['critical_ok'] else 'x'}", flush=True)
@@ -87,6 +128,7 @@ def main():
     n = len(sample)
     res = {
         "n_calls": n, "engine": "Agent1=local Gemma-3 (live) · Agent2=rule-based dispatch",
+        "extractor": ARM,
         "secs": round(time.time() - t0),
         "AGENT1_extraction": {
             "field_acc_strict": round(a1_strict_fields / n, 3),
@@ -106,8 +148,18 @@ def main():
             "exact_set_match": round(e2e_exact / n, 3)},
         "END_TO_END_task_success (extraction crit + correct services)": round(e2e_task / n, 3),
     }
-    (Path(__file__).resolve().parent / "e2e_live_report.json").write_text(json.dumps(res, indent=2))
+    # Filenames carry the arm. Two arms writing one filename is how a v1 run silently
+    # overwrote a v2 report and made both look identical.
+    out = Path(__file__).resolve().parent
+    (out / f"e2e_{ARM}_report.json").write_text(json.dumps(res, indent=2))
+    (out / f"e2e_{ARM}_calls.json").write_text(json.dumps(misses, indent=2))
     print("\n" + json.dumps(res, indent=2))
+
+    wrong = [m for m in misses if m["gt_type"] != m["live_type"]]
+    print(f"\n  type errors: {len(wrong)}/{n}")
+    for m in wrong:
+        print(f"    call {m['call']:>2}: {m['gt_type']} -> {m['live_type']}")
+    print(f"  per-call detail written to {out / 'e2e_live_calls.json'}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,61 @@
+{
+  "source": "jan2019.xlsx",
+  "n_rows_used": 77342,
+  "percentile": 75,
+  "unit_kind": "police_vehicle",
+  "has_severity": false,
+  "has_victims": false,
+  "policy": {
+    "accident|unknown|0": 1,
+    "crime|unknown|0": 1,
+    "fire|unknown|0": 3,
+    "medical|unknown|0": 2
+  },
+  "fallback_by_type": {
+    "accident": 1,
+    "crime": 1,
+    "fire": 3,
+    "medical": 2
+  },
+  "under_dispatch_rate": 0.1403,
+  "naive_rule_under_dispatch_rate": null,
+  "max_units_ever_sent": 7,
+  "cells": [
+    {
+      "type": "accident",
+      "severity": "unknown",
+      "victims": "0",
+      "n": 8886,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 5
+    },
+    {
+      "type": "crime",
+      "severity": "unknown",
+      "victims": "0",
+      "n": 66478,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 7
+    },
+    {
+      "type": "fire",
+      "severity": "unknown",
+      "victims": "0",
+      "n": 741,
+      "median": 2.0,
+      "chosen": 3,
+      "max": 7
+    },
+    {
+      "type": "medical",
+      "severity": "unknown",
+      "victims": "0",
+      "n": 1237,
+      "median": 1.0,
+      "chosen": 2,
+      "max": 5
+    }
+  ]
+}

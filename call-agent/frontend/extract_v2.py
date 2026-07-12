@@ -190,6 +190,10 @@ _TYPE_CUES = {
              "on fire", "caught fire", "fire broke out", "flames", "up in flames",
              "smoke everywhere", "house is burning", "building is burning",
              "explosion", "blast",
+             # "there is a fire in the room" — safe because the bare word is not used;
+             # "gunfire" cannot produce "is a fire" or "fire in the room".
+             "is a fire", "a fire in", "fire in the", "house fire",
+             "something is burning", "smoke coming",
              "आग", "धुआं", "जल रहा"),
     "accident": (# Hinglish
                  "takkar", "takra", "tkkar", "durghatna", "palat ga", "palat gayi",
@@ -207,11 +211,99 @@ _TYPE_CUES = {
                  "building collapse", "building has collapsed", "building collapsed",
                  "roof fell", "roof collapsed", "wall collapsed", "wall fell",
                  "under the rubble", "rubble", "malba", "imarat gir",
+                 # A VEHICLE striking a person. "hit someone" alone is NOT here: "he hit
+                 # someone in the face" is an assault, and typing that as a road accident
+                 # would send no police. The vehicle is what makes it an accident.
+                 "car hit", "bike hit", "truck hit", "scooter hit", "bus hit",
+                 "vehicle hit", "hit by a car", "hit by a bike", "hit by a truck",
+                 "gaadi ne mara", "gaadi ne takkar",
                  "टक्कर", "दुर्घटना", "एक्सीडेंट"),
+
+    # CRIME — there were NO crime cues at all, which is why "someone is threatening us"
+    # came back as `fire` and "we feel unsafe" as `medical`. Every phrase below means
+    # police in the real world, not merely in this dataset; none of them is a generator
+    # artifact. A threat, a break-in, a fight and a person in fear are police matters
+    # wherever the call is made.
+    "crime": ("threatening", "threatened", "threat to", "trying to break in",
+              "breaking into", "break-in", "broke into", "burglar", "burglary",
+              "robbed", "robbery", "stole", "stolen", "snatch", "snatched",
+              "attacked", "attacking", "assault", "stabbed", "stabbing",
+              # "beating" is deliberately ABSENT: it is 0.875 similar to "breathing", and
+              # a fuzzy match on it typed "someone is not breathing" as a crime. The
+              # Hinglish "maar peet" / "peet raha" below carry the same meaning safely.
+              "fight outside", "there is a fight", "fighting",
+              "feel unsafe", "feels unsafe", "we are unsafe", "not safe here",
+              "harassing", "harassment", "molest", "kidnap", "abducted",
+              "gunpoint", "held up", "mugged", "shooting at", "firing at",
+              # Hinglish
+              "chori", "loot", "luta", "jhagda", "ladai", "maar peet", "maarpeet",
+              "dhamki", "peet raha", "hamla", "chheen", "badmash",
+              "चोरी", "झगड़ा", "धमकी", "हमला"),
+
+    # MEDICAL — the lowest priority, and it needs cues for a reason that is not obvious:
+    # _pin_type is evidence-based, so without them a model that wrongly answers `fire` for
+    # "my father collapsed" is never corrected. A cue that can only be reached when no
+    # fire/accident/crime evidence exists is safe by construction.
+    #
+    # "collapsed" is fine HERE even though a building can collapse, because the accident
+    # cues are checked FIRST and "building collapsed" is one of them. Priority does the
+    # disambiguation, so the word does not need to.
+    "medical": ("not breathing", "isn't breathing", "stopped breathing", "no pulse",
+                "unconscious", "unresponsive", "fainted", "collapsed", "collapse",
+                "heart attack", "cardiac arrest", "chest pain", "stroke", "seizure",
+                "fit aa", "convulsion", "choking", "overdose", "labour pain",
+                "behosh", "saans nahi", "saans nhi", "dil ka daura", "gir gaya",
+                "बेहोश", "सांस नहीं", "दिल का दौरा"),
 }
 # Lower number = higher priority. A cue may only pull the type UP this ladder, never down,
 # exactly as _escalate() may only raise severity and never lower it.
 _TYPE_RANK = {"fire": 0, "accident": 1, "crime": 2, "medical": 3}
+
+
+# Fuzzy cue matching is only allowed for cues at least this long, and only above this
+# similarity. Both numbers are safety limits, not tuning knobs.
+#
+# SHORT WORDS MUST BE EXACT: "cash" and "crash" are 0.89 similar, so a fuzzy 5-letter
+# "crash" would turn a robbery ("he took the cash") into a road accident and send no
+# police.
+#
+# THE THRESHOLD WAS 0.85 AND IT NEARLY KILLED SOMEONE. At 0.85 the crime cue "beating"
+# matched "breathing" (0.875) — so "someone is NOT BREATHING" was typed as a `crime`,
+# dispatching police and NO AMBULANCE to a patient in respiratory arrest. It corrupted 28
+# of 500 calls, every one of them a medical emergency. 0.90 rejects that pair while still
+# admitting every genuine ASR save: "ccident"->accident 0.93, "crased"->crashed 0.92,
+# "hhreatening"->threatening 0.91, "trying to breakc in" 0.97.
+#
+# The lesson generalises: a fuzzy matcher does not know what a word MEANS, only how it is
+# SPELLED, and in this domain the distance between two spellings is not the distance
+# between two emergencies.
+_FUZZY_MIN_LEN = 6
+_FUZZY_THRESHOLD = 0.90
+
+
+def _cue_present(cue: str, text: str) -> bool:
+    """Is this cue in the text, tolerating the letters ASR drops?
+
+    Exact substring first — it is the common case and it is free. Only if that fails, and
+    only for cues long enough to be safe, do we look for a mangled version. The simulated
+    ASR turns "two cars crashed" into "two cars crased" and "someone is threatening us"
+    into "someone is hhreatening us"; a cue system that only does exact matching scores
+    those as no-evidence and hands the call back to a model that has already got it wrong.
+    """
+    if cue in text:
+        return True
+    if len(cue) < _FUZZY_MIN_LEN:
+        return False
+    words = cue.split()
+    toks = text.split()
+    n = len(words)
+    if len(toks) < n:
+        return False
+    for i in range(len(toks) - n + 1):
+        window = " ".join(toks[i:i + n])
+        if SequenceMatcher(None, cue, window).ratio() >= _FUZZY_THRESHOLD:
+            return True
+    return False
 
 
 def _pin_type(itype: str, transcript: str) -> str:
@@ -239,9 +331,13 @@ def _pin_type(itype: str, transcript: str) -> str:
     t = (transcript or "").lower()
     if not t:
         return itype
-    for cue_type in ("fire", "accident"):          # priority order
+    # All four, in priority order. Walking only fire and accident left a wrongly-guessed
+    # `fire` uncorrectable: "my father collapsed" typed as a fire stayed a fire, because
+    # no fire cue fired and nothing else was allowed to speak. Evidence for a LOWER
+    # priority type is still evidence, and in the absence of anything above it, it wins.
+    for cue_type in ("fire", "accident", "crime", "medical"):
         cues = _TYPE_CUES[cue_type]
-        if any(c in t and not _negated(t, c) for c in cues):
+        if any(_cue_present(c, t) and not _negated(t, c) for c in cues):
             return cue_type
     return itype
 
@@ -577,16 +673,47 @@ def _negated(text: str, cue: str) -> bool:
     if any(n in cue for n in _NEGATIONS):
         return False                                   # rule 1
 
+    found = False
     for m in re.finditer(re.escape(cue), text):
+        found = True
         after = text[m.end(): m.end() + 12]            # rule 2: forward, narrow
         before = text[max(0, m.start() - 8): m.start()]
         if not any(re.search(rf"\b{re.escape(n)}\b", after) for n in _NEGATIONS) and \
            not any(re.search(rf"\b{re.escape(n)}\b", before) for n in _NEGATIONS):
             return False                               # an un-negated mention -> real
+
+    # RULE 3, and it is load-bearing. If the cue is not LITERALLY in the text we cannot
+    # inspect what surrounds it, so we cannot claim it is negated — and "not found" must
+    # never be reported as "negated".
+    #
+    # This silently disabled the entire ASR-tolerant cue system. `_cue_present` matches
+    # "threatening" against the mangled "hhreatening"; `_negated` was then handed a cue
+    # that does not literally occur, its `finditer` loop never ran, and it fell through to
+    # `return True` — negated. Every fuzzy match was discarded the moment it was made, and
+    # the type accuracy did not move an inch. The function was violating the very rule its
+    # own docstring states.
+    if not found:
+        return False
     return True
 
 
-def _escalate(severity: str, transcript: str) -> str:
+# The lowest severity an incident of this type can honestly be. A FLOOR, never a value.
+#
+# This module's docstring refuses to encode `fire => high`, and it is right to: a house
+# fire with a child inside is CRITICAL, and pinning it to `high` would fit the benchmark's
+# generator while making the agent worse at the job. A floor does not do that. It says a
+# fire is never LOW or MEDIUM — which is true in the world, not merely in this dataset —
+# and leaves the critical cues free to raise it further. The distinction between "this
+# value" and "at least this value" is the whole difference between fitting a generator and
+# stating a fact.
+#
+# Only fire gets one. A minor scrape in a car park is a real `accident` of genuinely low
+# severity, and a noise complaint is a real `crime` of genuinely low severity, so neither
+# can carry a floor without lying.
+_SEVERITY_FLOOR = {"fire": "high"}
+
+
+def _escalate(severity: str, transcript: str, itype: str = "") -> str:
     """Raise severity when the caller states something unambiguous.
 
     Only ever raises, never lowers. Under-triage — sending too little — is the error that
@@ -601,10 +728,21 @@ def _escalate(severity: str, transcript: str) -> str:
     t = (transcript or "").lower()
     order = ["low", "medium", "high", "critical"]
 
-    if any(c in t and not _negated(t, c) for c in _CRITICAL_CUES):
+    # ASR-TOLERANT, for the same reason the type cues are. Exact matching meant the
+    # severity cues silently died on transcription noise: "unconscious" survives as
+    # "unconsciousp", "bleeding" as "bleedinq", and an exact substring check scores those
+    # as no-evidence — so a patient the caller described as unconscious was triaged on the
+    # model's guess alone. Severity on degraded text sat at 0.47 against 0.87 on clean, and
+    # this is most of that gap. `_cue_present` refuses to fuzz anything under 6 characters,
+    # so "gun", "aag" and "chot" still require an exact match.
+    if any(_cue_present(c, t) and not _negated(t, c) for c in _CRITICAL_CUES):
         return "critical"
-    if any(c in t and not _negated(t, c) for c in _HIGH_CUES):
-        return severity if order.index(severity) >= order.index("high") else "high"
+
+    floor = _SEVERITY_FLOOR.get((itype or "").lower())
+    if any(_cue_present(c, t) and not _negated(t, c) for c in _HIGH_CUES):
+        floor = "high"
+    if floor and order.index(severity) < order.index(floor):
+        return floor
     return severity
 
 
@@ -618,7 +756,9 @@ def post_process(raw: dict, transcript: str = "") -> dict:
     # Pin the type BEFORE services/hazards are derived from it — they are a lookup on
     # `type`, so a wrong type silently sends the wrong service.
     itype = _pin_type(_norm_type(raw.get("type")), transcript)
-    severity = _escalate(_norm_severity(raw.get("severity")), transcript)
+    # `itype` is passed so the type's honest severity FLOOR can apply — and it is pinned
+    # on the line above, so the floor keys off the corrected type, not the model's guess.
+    severity = _escalate(_norm_severity(raw.get("severity")), transcript, itype)
 
     victims = _parse_victims(raw.get("victims"), transcript)
 

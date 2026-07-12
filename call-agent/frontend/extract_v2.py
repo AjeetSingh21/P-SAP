@@ -751,6 +751,23 @@ def _negated(text: str, cue: str) -> bool:
 # can carry a floor without lying.
 _SEVERITY_FLOOR = {"fire": "high"}
 
+# THE SHORTCUT WE REFUSE. In demo_dataset.json, severity is a near-deterministic function of
+# (type, emotion): accident and crime are calm->medium / panic->high, 235 for 235, and fire is
+# always high. Only medical is genuinely mixed. Predicting `severity = f(type, emotion)` scores
+# 0.920 here against the 0.633 we actually get, so anyone measuring this benchmark will find
+# that rule sooner or later. Do not take it.
+#
+# It scores because the generator drew severity and composure from one template, and it cashes
+# out in the world as "a calm caller's crash is at most medium" — which downgrades the composed
+# caller describing a serious accident, the one person on the line whose clarity should be
+# trusted. The generator will not even apply it to medical calls: there, most calm callers are
+# CRITICAL. It is the `beating`/`breathing` mistake wearing a better suit — a number bought with
+# a rule that hurts someone.
+#
+# Severity is raised by what the CALLER SAYS HAPPENED, never by how composed they sound. That
+# also means severity and emotion are not two independent scores on this benchmark: severity
+# partly re-measures emotion, and no severity ceiling should be quoted here without saying so.
+
 
 def _escalate(severity: str, transcript: str, itype: str = "") -> str:
     """Raise severity when the caller states something unambiguous.

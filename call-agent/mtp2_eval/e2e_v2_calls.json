@@ -29,10 +29,10 @@
       "ambulance"
     ],
     "gt_severity": "critical",
-    "live_severity": "high",
+    "live_severity": "critical",
     "gt_location": "apartment",
     "live_location": "apartment",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! my father colapsed in cour apartment.\nOperator: Emergency services, what is your emergency?\nCaller: Ig am not sure,t they look very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thyy look vory weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sured they leok very weak.\nOperator: Is there any fire or immediate hazard?\nCaller: I m not sure, they loiok very weak.\nOperator: How many people need assistance?"
   },
   {
@@ -55,47 +55,50 @@
   {
     "call": 4,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "street",
-    "live_location": "Connaught Place",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Helglc, I wannt to veport soqethingy hwo cars crashedoon the street.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sdmeoee is hurt.\nOperator: What is your exact location?\nCaller: Ys, someonie is hurt.\nOperator: Are there any injuries or victims?\nCaller: Yes, someloneris hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yys, somehne is hurt.\nOperator: How many people need assistance?"
   },
   {
     "call": 5,
     "gt_type": "crime",
-    "live_type": "medical",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "medium",
     "gt_location": "house",
-    "live_location": "apartment",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: I ceed hvlp, qleahe. we feel unsafe a my housec.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, I tyink oo.\nOperator: What is your exact location?\nCaller: Yes, Idthiek so.\nOperator: Are there any injuries or victims?"
   },
   {
     "call": 6,
     "gt_type": "crime",
-    "live_type": "medical",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "medium",
@@ -107,18 +110,18 @@
   {
     "call": 7,
     "gt_type": "crime",
-    "live_type": "fire",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "medium",
     "gt_location": "parking area",
-    "live_location": "Connaught Place",
+    "live_location": "parking area",
     "critical_ok": false,
     "transcript": "Caller: Helpc Pleasne comevfast! someone is hhreatening us in a parking area.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },
@@ -150,10 +153,10 @@
       "ambulance"
     ],
     "gt_severity": "critical",
-    "live_severity": "high",
+    "live_severity": "critical",
     "gt_location": "street",
     "live_location": "street",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: I need hvlp, pleahe. someone is not beathing ocn the street.\nOperator: Emergency services, what is your emergency?\nCaller: Ig am not sure,t they look very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thyy look vory weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sured they leok very weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -178,16 +181,16 @@
   {
     "call": 11,
     "gt_type": "crime",
-    "live_type": "fire",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "highway",
     "live_location": "NH-8",
     "critical_ok": false,
@@ -207,7 +210,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "Karol Bagh, Delhi",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! someone got ijured at cmy house.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sotmeone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someone is hurtn.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
@@ -239,62 +242,65 @@
       "ambulance"
     ],
     "gt_severity": "critical",
-    "live_severity": "high",
+    "live_severity": "critical",
     "gt_location": "apartment",
-    "live_location": "Karol Bagh, Delhi",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: I need hvlp, pleahe. my father collaped in ourc apartment.\nOperator: Emergency services, what is your emergency?\nCaller: Ig am not sure,t they look very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thyy look vory weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sured they leok very weak.\nOperator: Is there any fire or immediate hazard?\nCaller: I m not sure, they loiok very weak.\nOperator: How many people need assistance?"
   },
   {
     "call": 15,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "Karol Bagh, Delhi",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! a bike hit someone at mcy house.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, snomeone is hurt.\nOperator: Are there any injuries or victims?"
   },
   {
     "call": 16,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
     "live_location": "a shop",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! a bike hit someone nearc a shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, snomeone is hurt.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
   {
     "call": 17,
     "gt_type": "crime",
-    "live_type": "medical",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "medium",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "street",
-    "live_location": "Connaught Place",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Hellc, I wannt to veport something. he feel unsafe on the street.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, Idthink so.\nOperator: How many people need assistance?"
   },
@@ -337,31 +343,32 @@
   {
     "call": 20,
     "gt_type": "crime",
-    "live_type": "fire",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
     "live_location": "shop",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: I ngeed hvlph pleahe. someone is trying to breakc in oear a shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, Idthiek so.\nOperator: What is your exact location?\nCaller: Ys, I thinik so.\nOperator: Are there any injuries or victims?\nCaller: Yes, I thlinkrso.\nOperator: Is there any fire or immediate hazard?"
   },
   {
     "call": 21,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "medium",
     "live_severity": "high",
@@ -403,7 +410,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "highway",
-    "live_location": "the highwsy",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport something. homeone got injuredanear the highwsy.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, snomeone is hurt.\nOperator: What is your exact location?\nCaller: wes, someone is hurt.\nOperator: Are there any injuries or victims?\nCaller: Yes, sdmeone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, someonie is hurt.\nOperator: How many people need assistance?"
   },
@@ -418,29 +425,29 @@
       "ambulance"
     ],
     "gt_severity": "critical",
-    "live_severity": "high",
+    "live_severity": "critical",
     "gt_location": "apartment",
-    "live_location": "Karol Bagh, Delhi",
-    "critical_ok": false,
+    "live_location": "apartment",
+    "critical_ok": true,
     "transcript": "Caller: Hello, I waht to veport something. homeone is not breaahing in our apsrtment.\nOperator: Emergency services, what is your emergency?\nCaller: I am not surne they look very weak.\nOperator: What is your exact location?\nCaller: w am not sure, they look veiy weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sure, they lcoklvery weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
     "call": 25,
     "gt_type": "accident",
-    "live_type": "fire",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "street",
     "live_location": "street",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! there was an ccident ocn the street.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sotmeone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someone is hurtn.\nOperator: Are there any injuries or victims?"
   },
   {
@@ -454,45 +461,46 @@
       "ambulance"
     ],
     "gt_severity": "critical",
-    "live_severity": "high",
+    "live_severity": "critical",
     "gt_location": "street",
-    "live_location": "street",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: I ceed hvlp, qleahe. my father collaped on thec street.\nOperator: Emergency services, what is your emergency?\nCaller: I am not sre,they look very weak\nOperator: What is your exact location?\nCaller: I m not sure, they lcioklvery weak.\nOperator: Are there any injuries or victims?\nCaller: I am not surb,cthely lookrvery weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
     "call": 27,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "apartment",
     "live_location": "apartment",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! two cars crased in ourc apartment.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sotmeone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someone is hurtn.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
   {
     "call": 28,
     "gt_type": "crime",
-    "live_type": "fire",
+    "live_type": "crime",
     "gt_services": [
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "high",
-    "live_severity": "high",
+    "live_severity": "medium",
     "gt_location": "house",
-    "live_location": "Karol Bagh",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! we feel unsafe at my hocuse.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, I think so.\nOperator: What is your exact location?\nCaller: Yes, In think so.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },
@@ -510,7 +518,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "Karol Bagh, Delhi",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Helglc, I wannt to veport soqethingy homeone got injuoed at my house.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sdmeoee is hurt.\nOperator: What is your exact location?\nCaller: Ys, someonie is hurt.\nOperator: Are there any injuries or victims?"
   },
@@ -529,7 +537,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "street",
-    "live_location": "Connaught Place",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport something. hhere is a fire in ahe room on thesstreet.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, tnhere issmoke everywhere.\nOperator: What is your exact location?\nCaller: wes, there isismoke everywhere.\nOperator: Are there any injuries or victims?"
   }

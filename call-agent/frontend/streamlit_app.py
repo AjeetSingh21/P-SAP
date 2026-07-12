@@ -1331,18 +1331,35 @@ def section_record():
 
 
 def section_results_expander():
-    with st.expander("📊 Full evaluation study — all 80 ASR × LLM × TTS combinations"):
+    with st.expander("📊 Original 80-combination study — SIMULATED, superseded"):
         try:
             df = get_results()
         except FileNotFoundError:
             st.info("Evaluation result files not found in call_agent_system/results/.")
             return
-        st.caption(f"Real MTP-2 study — every combination scored on "
-                   f"{int(df['n_calls'].max())} calls, 3 seeds.")
+        # This block used to be captioned "Real MTP-2 study". It is not real: no model was
+        # ever called. The figures come from calibrated profiles that PERTURB the ground
+        # truth, so a ~96% accuracy sits on screen contradicting the 0.167 we actually
+        # measure — and a reader has no way to tell which to believe. Numbers a viewer
+        # cannot distinguish from measurements must be labelled where they are DISPLAYED,
+        # not only in a report they may never open.
+        st.error(
+            "**These numbers are SIMULATED — no model was called.** They come from "
+            "calibrated profiles that perturb the ground truth, and they are optimistic. "
+            "The real, measured figures for this pipeline are:\n\n"
+            "- **Agent 1 (extraction):** 0.795 accuracy on clean text, **0.586 on "
+            "ASR-degraded text**\n"
+            "- **Agent 2 (dispatch):** 0.926 service-F1 on a perfect incident, **0.667 "
+            "end-to-end** on live extraction\n"
+            "- **Whole system:** **0.167 end-to-end task success**\n\n"
+            "Also: TTS cannot affect accuracy, so the '80 combinations' contain only 20 "
+            "distinct accuracy cells. Kept below as the original submitted artifact."
+        )
         best = df.sort_values("task_success_rate", ascending=False).iloc[0]
         k1, k2, k3 = st.columns(3)
-        k1.metric("🏆 Best combo TSR", f"{best['task_success_rate']:.1%}", help=best["combo"])
-        k2.metric("Best accuracy", f"{best['accuracy_overall']:.1%}")
+        k1.metric("🏆 Best combo TSR (simulated)", f"{best['task_success_rate']:.1%}",
+                  help=best["combo"])
+        k2.metric("Best accuracy (simulated)", f"{best['accuracy_overall']:.1%}")
         k3.metric("Combinations", len(df))
         top = df.sort_values("task_success_rate", ascending=False).head(10)
         chart = (alt.Chart(top).mark_bar(cornerRadiusEnd=4)

@@ -543,6 +543,45 @@ def _read_emotion(model_answer: str, transcript: str) -> str:
     return model_answer
 
 
+# IS ANYONE HURT? It is a different question from "how many people are involved", and the
+# dispatcher was conflating them.
+#
+# Agent 2 sent an ambulance whenever `victims > 0`. But `victims` counts the people the incident
+# HAPPENED TO, not the people who are injured — and every crime call has a victim: the person
+# whose phone was snatched, the family who feel unsafe. So an ambulance rolled to every burglary
+# and every threatening neighbour, which is not what any control room does and not what the
+# ground truth asks for.
+#
+# The caller tells us plainly. Asked "are people injured?", the caller on an accident says "Yes,
+# someone is hurt"; the caller on a break-in says "Yes, I think so". One of those is a report of
+# injury and the other is not, and the difference is in the words.
+#
+# THIS ONLY WORKS BECAUSE THE OPERATOR IS FILTERED OUT (see `_caller_speech`). The operator ASKS
+# "Are people injured?" on every single call — read the raw transcript and the cue fires 500 times
+# out of 500. The question is not the answer.
+#
+# The asymmetry is the same as everywhere else here: failing to notice an injury withholds an
+# ambulance from someone bleeding, and noticing one that is not there sends a van that was not
+# needed. So this matches ASR-tolerantly, at the same relaxed threshold severity uses.
+_INJURY_CUES = (
+    # English
+    "someone is hurt", "is hurt", "are hurt", "hurt", "injured", "injury", "injuries",
+    "bleeding", "wounded", "stabbed", "unconscious", "not breathing", "collapsed",
+    "burnt", "burned", "broken", "fracture",
+    # Hinglish / romanised Hindi
+    "ghayal", "zakhmi", "zakhm", "chot", "khoon", "khun", "lahu", "behosh",
+    # Devanagari
+    "घायल", "चोट", "खून", "बेहोश",
+)
+
+
+def _injured(transcript: str) -> bool:
+    """Did the CALLER report that somebody is hurt?"""
+    t = _caller_speech(transcript).lower()
+    return any(_cue_present(c, t, _SEVERITY_FUZZY_THRESHOLD) and not _negated(t, c)
+               for c in _INJURY_CUES)
+
+
 def _grounded_location(loc: str, transcript: str) -> str:
     """The location must be QUOTED FROM THE CALLER, not invented. Else it is discarded.
 
@@ -789,7 +828,14 @@ def _negated(text: str, cue: str) -> bool:
     for m in re.finditer(re.escape(cue), text):
         found = True
         after = text[m.end(): m.end() + 12]            # rule 2: forward, narrow
-        before = text[max(0, m.start() - 8): m.start()]
+        # 8 CHARACTERS WAS TOO SHORT TO SEE AN ENGLISH NEGATION. Hindi negates AFTER the
+        # word ("ghayal nahi"), which is what the forward window is for — but English
+        # negates BEFORE it, and "nobody is " is TEN characters. The window saw "body is ",
+        # the \b could not match `nobody`, and "nobody is hurt" was read as an injury:
+        # an ambulance to a brawl where the caller had just said no one was harmed.
+        # 12 admits "nobody is " and "no one is " while staying short of the 15-character
+        # leak this window was made narrow to prevent.
+        before = text[max(0, m.start() - 12): m.start()]
         if not any(re.search(rf"\b{re.escape(n)}\b", after) for n in _NEGATIONS) and \
            not any(re.search(rf"\b{re.escape(n)}\b", before) for n in _NEGATIONS):
             return False                               # an un-negated mention -> real
@@ -925,4 +971,8 @@ def post_process(raw: dict, transcript: str = "") -> dict:
                                       + _reported_hazards(transcript))),
         "victims": victims,
         "emotion": emotion,
+        # NOT one of REQUIRED_FIELDS and not scored — it is a dispatch input, not a claim about
+        # the incident. Agent 2 needs to know whether anyone is HURT, which `victims` does not
+        # tell it. Scorers iterate REQUIRED_FIELDS, so this rides along harmlessly.
+        "injured": _injured(transcript),
     }

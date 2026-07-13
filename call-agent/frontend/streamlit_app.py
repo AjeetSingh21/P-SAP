@@ -278,7 +278,23 @@ def rule_based_dispatch(extracted: dict) -> dict:
     def n(field: str, send: bool) -> int:
         return max(1, int(units[field])) if send else 0
 
-    ambulance = n("ambulance", "ambulance" in services or itype == "medical" or victims > 0)
+    # AN AMBULANCE GOES WHERE SOMEONE IS HURT — not where someone merely had something happen
+    # to them. The gate used to be `victims > 0`, and `victims` counts the people the incident
+    # HAPPENED TO, not the people who are injured. Every crime call has a victim — the person
+    # whose phone was snatched, the family who feel unsafe — so an ambulance rolled to every
+    # burglary and every threatening neighbour. That was 7 of the 10 service errors on the live
+    # 30-call run, and no control room works that way.
+    #
+    # `injured` is what the CALLER reported (extract_v2._injured): asked whether anyone is hurt,
+    # the caller on a crash says "yes, someone is hurt" and the caller on a break-in says "yes, I
+    # think so". The stabbing victim still gets an ambulance, because the caller says so — which
+    # is the whole point, and why this is not simply `itype != "crime"`.
+    #
+    # It deliberately does NOT key off severity. Severity on this benchmark partly re-encodes the
+    # caller's COMPOSURE, so gating an ambulance on it would decide whether to send one from how
+    # panicked the caller sounded. That is the one rule this system must never have.
+    ambulance = n("ambulance", "ambulance" in services or itype == "medical"
+                  or bool(extracted.get("injured")))
     # Police (PCR) — crimes and anything the extractor flagged for police.
     pcr = n("pcr", "police" in services or itype == "crime")
     # Fire engine — genuine fire/gas/explosion incidents, and any FUEL LEAK. A crash with

@@ -111,7 +111,9 @@ def _reported_hazards(transcript: str) -> list[str]:
     t = (transcript or "").lower()
     out = []
     for hazard, cues in _HAZARD_CUES.items():
-        if any(c in t and not _negated(t, c) for c in cues):
+        # Word-anchored, not a bare substring: `aag` must not fire inside "maagne". See
+        # _starts_word — the same flaw let a crime cue fire inside an unrelated word.
+        if any(_exact_present(c, t) and not _negated(t, c) for c in cues):
             out.append(hazard)
     return out
 
@@ -236,7 +238,21 @@ _TYPE_CUES = {
               "harassing", "harassment", "molest", "kidnap", "abducted",
               "gunpoint", "held up", "mugged", "shooting at", "firing at",
               # Hinglish
-              "chori", "loot", "luta", "jhagda", "ladai", "maar peet", "maarpeet",
+              #
+              # "loot" IS DELETED, AND IT WAS KILLING PEOPLE. It is ONE character away from
+              # "look" — and every medical call in this corpus contains "they LOOK very weak".
+              # A single ASR substitution turns that into "they LOOT very weak", the crime cue
+              # matches EXACTLY (no fuzzing required, it is a real word), and an unconscious
+              # patient is retyped `crime`: police, and NO AMBULANCE. It fired on 3 of 5,000
+              # degraded transcripts, every one of them a medical emergency.
+              #
+              # No matching rule can save this cue. Word boundaries do not help — the corrupted
+              # "loot" IS a whole word. A higher threshold does not help — the match is exact.
+              # The only fix is to stop asking a 4-letter cue to carry a meaning that one dropped
+              # keystroke turns into its opposite. The longer forms below say the same thing and
+              # are not reachable from "look": a caller reports "mera phone loot liya", not "loot".
+              "loot liya", "loot li", "loot ke", "lootne", "lut gaya", "lut gayi",
+              "chori", "luta", "jhagda", "ladai", "maar peet", "maarpeet",
               "dhamki", "peet raha", "hamla", "chheen", "badmash",
               "चोरी", "झगड़ा", "धमकी", "हमला"),
 
@@ -308,10 +324,51 @@ _FUZZY_THRESHOLD = 0.90
 _SEVERITY_FUZZY_THRESHOLD = 0.78
 
 
+def _starts_word(cue: str, text: str) -> bool:
+    """Is `cue` present AT THE START OF A WORD? Not merely somewhere inside one.
+
+    A BARE SUBSTRING TEST WAS FIRING SHORT CUES INSIDE UNRELATED WORDS. `gun` matched
+    "beGUNn", `chot` matched "aCHOTe", `aag` matched "mAAGne" — a cue system that reads "the
+    engine had begun to smoke" as a weapon is not reading, it is pattern-matching noise.
+
+    The boundary is at the START only, deliberately. Hindi verbs inflect at the END and this
+    file matches on STEMS for exactly that reason: "phas ga" must still match "phas gayA" /
+    "phas gayE", and "lut ga" must still reach "lut gayI". Anchoring both ends would silently
+    kill every stem cue in the list. `str.isalnum()` is used rather than `\\b` because the cues
+    include Devanagari, which `\\w` handles inconsistently across Python builds.
+    """
+    i = text.find(cue)
+    while i != -1:
+        if i == 0 or not text[i - 1].isalnum():
+            return True
+        i = text.find(cue, i + 1)
+    return False
+
+
+def _exact_present(cue: str, text: str) -> bool:
+    """Exact-match a cue, word-anchored ONLY where the anchor is worth what it costs.
+
+    The anchor is not free. THE SIMULATED ASR DELETES SPACES, so "wo behosh hai" arrives as
+    "wobehosh hai" — the cue is at a real word start in the caller's mouth, and only a dropped
+    keystroke buried it. Anchoring every cue rejected those and cost 9 critical calls in 752:
+    under-triage, the one error that kills. Anchoring only the SHORT cues costs nothing there
+    and keeps every collision fix, because every collision found was a short cue inside a
+    longer word (`gun`/begun, `chot`/achote, `aag`/maagne).
+
+    Long cues do not need it: they are protected by their own length, and when ASR does maul
+    them the fuzzy matcher — which tokenises on whitespace and so sees the merged word whole —
+    picks them up anyway. Short cues never reach the fuzzy path (`_FUZZY_MIN_LEN`), so the
+    anchor is the only guard they have.
+    """
+    if len(cue) >= _FUZZY_MIN_LEN:
+        return cue in text
+    return _starts_word(cue, text)
+
+
 def _cue_present(cue: str, text: str, threshold: float = _FUZZY_THRESHOLD) -> bool:
     """Is this cue in the text, tolerating the letters ASR drops?
 
-    Exact substring first — it is the common case and it is free. Only if that fails, and
+    Exact match first — it is the common case and it is free. Only if that fails, and
     only for cues long enough to be safe, do we look for a mangled version. The simulated
     ASR turns "two cars crashed" into "two cars crased" and "someone is threatening us"
     into "someone is hhreatening us"; a cue system that only does exact matching scores
@@ -319,7 +376,7 @@ def _cue_present(cue: str, text: str, threshold: float = _FUZZY_THRESHOLD) -> bo
 
     `threshold` defaults to the strict 0.90 the TYPE ladder needs. Only severity lowers it.
     """
-    if cue in text:
+    if _exact_present(cue, text):
         return True
     if len(cue) < _FUZZY_MIN_LEN:
         return False
@@ -724,9 +781,10 @@ def _explicitly_no_injury(transcript: str) -> bool:
         return False
     if _injured_count(t) > 0:
         return False
-    # Any un-negated injury/emergency cue anywhere overrides the denial.
+    # Any un-negated injury/emergency cue anywhere overrides the denial. Word-anchored: a
+    # bare substring test fired `gun` inside "begun" and overrode a truthful "nobody is hurt".
     for cue in _CRITICAL_CUES + _HIGH_CUES:
-        if cue in t and not _negated(t, cue):
+        if _exact_present(cue, t) and not _negated(t, cue):
             return False
     return True
 
@@ -777,7 +835,7 @@ def _parse_victims(raw, transcript: str = "") -> str:
     # latter is how "do aadmi chaku leke ladai kar rahe hain" — two men FIGHTING with
     # knives, nobody hurt — became two victims and pulled an ambulance to a brawl. A knife
     # is a hazard; a bleeding man is a casualty. The distinction is the entire job.
-    harmed = any(c in t and not _negated(t, c) for c in _HARM_CUES)
+    harmed = any(_exact_present(c, t) and not _negated(t, c) for c in _HARM_CUES)
     if not harmed:
         return "0"
 

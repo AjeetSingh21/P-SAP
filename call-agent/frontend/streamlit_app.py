@@ -293,8 +293,23 @@ def rule_based_dispatch(extracted: dict) -> dict:
     # It deliberately does NOT key off severity. Severity on this benchmark partly re-encodes the
     # caller's COMPOSURE, so gating an ambulance on it would decide whether to send one from how
     # panicked the caller sounded. That is the one rule this system must never have.
-    ambulance = n("ambulance", "ambulance" in services or itype == "medical"
-                  or bool(extracted.get("injured")))
+    #
+    # ABSENT IS NOT FALSE, AND CONFLATING THEM WITHHELD THE AMBULANCE.
+    # `injured` is set ONLY by extract_v2.post_process. Several live paths never go through it:
+    # the "Simulated" run mode (run_call re-extracts only when real_llm=True), the PSAP_EXTRACTOR=v1
+    # arm, an LLM reply that fails to parse, and e2e_live's isolated arm, which dispatches straight
+    # from the ground-truth dict. All of them hand this function an incident with NO `injured` key —
+    # and `dict.get` returns None, which is falsy, so the gate silently collapsed to
+    # "ambulance in services or medical". A stabbing with two casualties came back
+    # ambulance=0, pcr=1: police, and NO AMBULANCE, to two bleeding people. Deleting the old
+    # `victims > 0` net without giving those producers an `injured` key is what did it.
+    #
+    # So: TRUST the signal when it exists, and FALL BACK when it does not. A missing field means
+    # "this extractor cannot tell me", not "nobody is hurt" — and the safe answer to "I don't know
+    # whether anyone is hurt" is the one that sends the ambulance.
+    injured = extracted.get("injured")
+    hurt = (victims > 0) if injured is None else bool(injured)
+    ambulance = n("ambulance", "ambulance" in services or itype == "medical" or hurt)
     # Police (PCR) — crimes and anything the extractor flagged for police.
     pcr = n("pcr", "police" in services or itype == "crime")
     # Fire engine — genuine fire/gas/explosion incidents, and any FUEL LEAK. A crash with

@@ -194,6 +194,47 @@ CASES = [
      {"type": "fire", "severity": "high", "victims": "3"},
      "Caller: gas cylinder blast! three people are burnt badly!",
      all_of(needs_fire, needs_ambulance, is_critical)),
+
+    # ---------------------------------------------------------------- found by code review
+    # Four ways the ambulance was silently withheld. Every one of them shipped.
+    ("Negation from ANOTHER clause: 'he is bleeding, NOBODY is helping him'",
+     {"type": "crime", "severity": "high", "victims": "1"},
+     "Caller: someone attacked my brother with a knife, he is bleeding, nobody is helping him.",
+     all_of(needs_police, needs_ambulance)),
+
+    ("A colon in real speech must not delete the words before it",
+     {"type": "medical", "severity": "medium", "victims": "1"},
+     "he is bleeding, hurry: come fast",
+     needs_ambulance),
+
+    ("Our OWN hazard question must not invent hazards the caller denied",
+     {"type": "accident", "severity": "medium", "victims": "1"},
+     "Caller: two cars crashed, someone is hurt.\n"
+     "Operator: Is there anything dangerous there right now — fire, smoke, a weapon, leaking fuel?\n"
+     "Caller: Nothing dangerous.",
+     lambda inc, d: None if d["fire_engine"] == 0
+     else "rolled a FIRE ENGINE because our own question said 'fire, smoke, fuel'"),
+]
+
+# ------------------------------------------------------------------------------------------
+# Dispatch must survive incidents that never went through extract_v2.post_process.
+# The "Simulated" run mode, the PSAP_EXTRACTOR=v1 arm, an unparseable LLM reply, and
+# e2e_live's isolated arm all hand rule_based_dispatch a dict with NO `injured` key — and a
+# missing field is NOT a claim that nobody is hurt.
+RAW_DISPATCH_CASES = [
+    ("v1 extractor: stabbing, 2 casualties, services=[police]",
+     {"type": "crime", "severity": "high", "services": ["police"], "victims": "2"},
+     needs_ambulance),
+    ("v1 extractor: 4-casualty crash, services=[police]",
+     {"type": "accident", "severity": "critical", "victims": "4", "services": ["police"],
+      "hazards": [], "emotion": "panic"},
+     needs_ambulance),
+    ("ground-truth dict: medical, 1 victim",
+     {"type": "medical", "severity": "critical", "services": ["ambulance"], "victims": "1"},
+     needs_ambulance),
+    ("ground-truth dict: crime, victim but nobody hurt -> police only is fine either way",
+     {"type": "crime", "severity": "medium", "services": ["police"], "victims": "0"},
+     all_of(needs_police, no_ambulance)),
 ]
 
 
@@ -224,8 +265,27 @@ def main() -> int:
             print(f"  ok     {name}")
             print(f"         -> {inc['type']}/{inc['severity']}  hurt={inc.get('injured')}  [{veh}]")
 
+    print("\n  --- dispatch on incidents that never saw extract_v2 (no `injured` key) ---")
+    for name, inc, check in RAW_DISPATCH_CASES:
+        try:
+            d = app.rule_based_dispatch(dict(inc))
+        except Exception as exc:                       # noqa: BLE001
+            failures.append((name, f"CRASHED: {type(exc).__name__}: {exc}"))
+            print(f"  CRASH  {name}\n         {type(exc).__name__}: {exc}")
+            continue
+        problem = check(inc, d)
+        veh = " ".join(f"{k}={v}" for k, v in
+                       (("amb", d["ambulance"]), ("pol", d["pcr"]), ("fire", d["fire_engine"]))
+                       if v) or "NOTHING"
+        if problem:
+            failures.append((name, problem))
+            print(f"  FAIL   {name}\n         [{veh}]\n         !! {problem}")
+        else:
+            print(f"  ok     {name}\n         [{veh}]")
+
+    total = len(CASES) + len(RAW_DISPATCH_CASES)
     print("\n" + "=" * 94)
-    print(f"{len(CASES) - len(failures)}/{len(CASES)} passed")
+    print(f"{total - len(failures)}/{total} passed")
     if failures:
         print(f"\n{len(failures)} FAILURE(S):")
         for n, p in failures:

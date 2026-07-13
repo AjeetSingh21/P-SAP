@@ -20,6 +20,7 @@ sys.path[:0] = [str(BE), str(APP), str(HERE)]
 
 import warnings; warnings.filterwarnings("ignore")
 import streamlit_app as app
+import extract_v2
 from data.dataset import load_dataset
 from evaluation.metrics import score_call
 from measure import score_lenient
@@ -88,7 +89,15 @@ def main():
         gt_serv = norm_services(gt.get("services"))
 
         # ---- Agent 2 in isolation: dispatch from the GROUND-TRUTH incident ----
-        iso = dispatch_services(gt)
+        # The ground-truth dict carries no `injured` flag — the DATASET does not label whether
+        # anyone is hurt, only how many people were involved. Handing that dict straight to the
+        # dispatcher measured Agent 2 while WITHHOLDING the injury signal it always has in
+        # production, which is not Agent 2's logic, it is a missing field. So the arm supplies
+        # the one thing extraction would: whether the caller said someone is hurt. Every other
+        # field stays exactly as labelled — this is the isolated arm, and it must stay isolated.
+        iso_incident = dict(gt)
+        iso_incident.setdefault("injured", extract_v2._injured(call.transcript))
+        iso = dispatch_services(iso_incident)
         iso_tp += len(iso & gt_serv); iso_fp += len(iso - gt_serv); iso_fn += len(gt_serv - iso)
         iso_exact += (iso == gt_serv)
 

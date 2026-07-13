@@ -107,8 +107,19 @@ _HAZARD_CUES = {
 
 
 def _reported_hazards(transcript: str) -> list[str]:
-    """Dangers the caller actually named. Negation-aware: "no gas leak" is not a gas leak."""
-    t = (transcript or "").lower()
+    """Dangers the caller actually named. Negation-aware: "no gas leak" is not a gas leak.
+
+    THE CALLER'S TURNS ONLY — because WE ASK ABOUT HAZARDS BY NAMING THEM. question_planner's
+    hazard question is, verbatim: "Is there anything dangerous there right now — fire, smoke, a
+    weapon, leaking fuel?". Scanning the raw transcript matched `smoke`, `weapon` and `fuel` in
+    our OWN QUESTION, so a caller who answered "nothing dangerous" was recorded as reporting a
+    fuel leak, smoke and a weapon — and `fire_triggers` in rule_based_dispatch then rolled a fire
+    engine to a call with no fire. The system was answering its own question.
+
+    `_escalate` and `_injured` already read `_caller_speech`. This did not, and it is the same
+    bug they were fixed for.
+    """
+    t = _caller_speech(transcript).lower()
     out = []
     for hazard, cues in _HAZARD_CUES.items():
         # Word-anchored, not a bare substring: `aag` must not fire inside "maagne". See
@@ -419,10 +430,33 @@ def _cue_present(cue: str, text: str, threshold: float = _FUZZY_THRESHOLD) -> bo
 # The tag may be MULTI-WORD: question_planner labels dialogue answers "Caller, asked about
 # injuries: ...". A single-word pattern fails on the comma, the whole line — TAG INCLUDED —
 # falls through to the cue scan, and the tag's own word "injuries" reads as a reported injury:
-# an ambulance to a phone snatching because of how we labelled the evidence. The tag must be
-# stripped whether or not we recognise the speaker. Letters/spaces/commas only, so a colon in
-# real speech ("at 3:30") never eats the caller's words as a false tag.
+# an ambulance to a phone snatching because of how we labelled the evidence.
 _SPEAKER_RE = re.compile(r"\s*([a-zA-Z][a-zA-Z ,]{0,40})\s*:\s*(.*)$")
+
+
+def _speaker_of(line: str) -> tuple[str, str]:
+    """(speaker, what was said). Speaker is "caller", "operator", or "" when unattributable.
+
+    A COLON IS NOT A SPEAKER TAG, AND TREATING IT AS ONE DELETED THE CALLER'S WORDS.
+    The pattern above matches any letters-and-commas prefix before a colon, and the old code
+    stripped that prefix whether or not it recognised the speaker. So a caller who simply spoke
+    a colon — "he is bleeding, hurry: come fast", a Whisper transcript with no speaker tags at
+    all — had everything BEFORE the colon thrown away. The bleeding went with it: `_injured`
+    returned False and the ambulance was never sent.
+
+    A prefix is only a tag if it NAMES a speaker we know. Anything else is speech, and speech is
+    kept whole. The tag is matched on its first word so question_planner's "Caller, asked about
+    injuries:" still resolves to the caller, and loosely so ASR damage ("cadler:") still resolves
+    — the tags get mangled exactly like the words do.
+    """
+    m = _SPEAKER_RE.match(line)
+    if not m:
+        return "", line
+    head = m.group(1).split(",")[0].strip().lower()
+    for name in ("operator", "caller"):
+        if SequenceMatcher(None, head, name).ratio() >= 0.7:
+            return name, m.group(2)
+    return "", line                              # not a speaker we know — it is the caller talking
 
 
 def _caller_speech(transcript: str) -> str:
@@ -444,10 +478,10 @@ def _caller_speech(transcript: str) -> str:
     for line in (transcript or "").splitlines():
         if not line.strip():
             continue
-        m = _SPEAKER_RE.match(line)
-        if m and SequenceMatcher(None, m.group(1).lower(), "operator").ratio() >= 0.7:
+        speaker, said = _speaker_of(line)
+        if speaker == "operator":
             continue                             # confidently the operator's script — not evidence
-        kept.append(m.group(2) if m else line)
+        kept.append(said)                        # caller's line, or an unattributable one, whole
     out = " ".join(kept).strip()
     # Never return empty. A transcript we failed to parse must not silence every cue —
     # that would be under-triage by accident, which is the one outcome we never accept.
@@ -903,15 +937,27 @@ def _negated(text: str, cue: str) -> bool:
     found = False
     for m in re.finditer(re.escape(cue), text):
         found = True
-        after = text[m.end(): m.end() + 12]            # rule 2: forward, narrow
         # 8 CHARACTERS WAS TOO SHORT TO SEE AN ENGLISH NEGATION. Hindi negates AFTER the
         # word ("ghayal nahi"), which is what the forward window is for — but English
         # negates BEFORE it, and "nobody is " is TEN characters. The window saw "body is ",
         # the \b could not match `nobody`, and "nobody is hurt" was read as an injury:
         # an ambulance to a brawl where the caller had just said no one was harmed.
-        # 12 admits "nobody is " and "no one is " while staying short of the 15-character
-        # leak this window was made narrow to prevent.
+        after = text[m.end(): m.end() + 12]
         before = text[max(0, m.start() - 12): m.start()]
+
+        # A NEGATION IN ANOTHER CLAUSE IS NOT ABOUT THIS CUE, AND READING IT AS ONE WITHHELD
+        # THE AMBULANCE. "he is bleeding, NOBODY is helping him" — the `nobody` belongs to the
+        # clause about who is helping, not to the bleeding. It sat inside the 12-character
+        # forward window, `bleeding` was scored negated, `_injured` returned False, and a
+        # stabbing victim who was actively bleeding got police and no ambulance.
+        #
+        # Negation binds within a clause. So the window STOPS at the clause boundary: nothing
+        # past a comma or a full stop can negate this cue. It costs nothing real — Hindi puts
+        # the negation flush against the word it negates ("ghayal nahi hai", "saans nahi aa
+        # rahi"), with no punctuation between, so every genuine suppression still lands.
+        after = re.split(r"[,.;!?]", after, maxsplit=1)[0]
+        before = re.split(r"[,.;!?]", before)[-1]
+
         if not any(re.search(rf"\b{re.escape(n)}\b", after) for n in _NEGATIONS) and \
            not any(re.search(rf"\b{re.escape(n)}\b", before) for n in _NEGATIONS):
             return False                               # an un-negated mention -> real

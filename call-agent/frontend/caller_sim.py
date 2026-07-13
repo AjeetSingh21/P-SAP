@@ -99,7 +99,12 @@ def _facts_block(gt: dict, narrative: str) -> str:
     hazards = [str(h) for h in (gt.get("hazards") or [])]
     lines = [f"- What you first said: {narrative.strip()}"]
     lines.append(f"- Where you are: {gt.get('location') or 'you are not sure'}")
-    if victims and victims not in {"0", "none", ""}:
+    # Victims are only HURT if the scenario itself sends an ambulance — on a crime the
+    # "victim" is the person the crime happened to, and telling the caller they are injured
+    # makes the instrument assert something its own ground truth denies. See
+    # FaithfulCaller._victims for the full account.
+    servs = {str(s).lower() for s in (gt.get("services") or [])}
+    if victims and victims not in {"0", "none", ""} and any("ambulance" in s for s in servs):
         lines.append(f"- People hurt: {victims}. Describe them as injured people, "
                      f"not as a statistic.")
     else:
@@ -156,7 +161,16 @@ class FaithfulCaller:
     def _victims(self) -> str:
         raw = str(self.gt.get("victims") or "0").strip()
         n = int(re.sub(r"[^0-9]", "", raw) or 0)
-        if n == 0:
+        # A VICTIM IS NOT AN INJURED PERSON, and this line was asserting otherwise. On a
+        # crime call the scenario says victims=1 AND services=[police]: the "victim" is the
+        # person whose phone was snatched, and the scenario's own service list says no one
+        # needs medical help. Translating that 1 into "One person is hurt" made the
+        # instrument claim an injury its own ground truth denies — the agent then (rightly)
+        # believed the caller, sent an ambulance, and was scored WRONG for it. Whether
+        # anyone is hurt is encoded in the scenario as whether an ambulance is sent, so
+        # that is what a faithful caller reads out.
+        servs = {str(s).lower() for s in (self.gt.get("services") or [])}
+        if n == 0 or not any("ambulance" in s for s in servs):
             return "Nobody is hurt."
         if n == 1:
             return "One person is hurt."

@@ -2,21 +2,21 @@
   "arm": "responsive",
   "n": 30,
   "llm": "gemma3_7b",
-  "secs": 745,
-  "avg_turns": 2.47,
+  "secs": 653,
+  "avg_turns": 2.4,
   "LABEL_LEAKS": 0,
   "leaked_words": [],
   "per_field": {
-    "type": 0.633,
-    "severity": 0.733,
-    "location": 0.967,
-    "services": 0.7,
-    "victims": 1.0,
-    "hazards": 0.6,
-    "emotion": 0.533
+    "type": 0.933,
+    "severity": 0.633,
+    "location": 0.9,
+    "services": 1.0,
+    "victims": 0.767,
+    "hazards": 0.667,
+    "emotion": 1.0
   },
-  "field_acc": 0.738,
-  "service_f1": 0.702,
-  "exact_services": 0.433,
-  "END_TO_END_task_success": 0.433
+  "field_acc": 0.843,
+  "service_f1": 0.894,
+  "exact_services": 0.667,
+  "END_TO_END_task_success": 0.467
 }

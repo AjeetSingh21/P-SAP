@@ -347,7 +347,13 @@ def _cue_present(cue: str, text: str, threshold: float = _FUZZY_THRESHOLD) -> bo
 #
 # So severity reads the CALLER's turns only, which is also the rule `_read_emotion` already
 # follows: what matters is what the caller reported, not what we asked them.
-_SPEAKER_RE = re.compile(r"\s*([a-zA-Z]+)\s*:\s*(.*)$")
+# The tag may be MULTI-WORD: question_planner labels dialogue answers "Caller, asked about
+# injuries: ...". A single-word pattern fails on the comma, the whole line — TAG INCLUDED —
+# falls through to the cue scan, and the tag's own word "injuries" reads as a reported injury:
+# an ambulance to a phone snatching because of how we labelled the evidence. The tag must be
+# stripped whether or not we recognise the speaker. Letters/spaces/commas only, so a colon in
+# real speech ("at 3:30") never eats the caller's words as a false tag.
+_SPEAKER_RE = re.compile(r"\s*([a-zA-Z][a-zA-Z ,]{0,40})\s*:\s*(.*)$")
 
 
 def _caller_speech(transcript: str) -> str:

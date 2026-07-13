@@ -362,7 +362,22 @@ def whisper_available() -> bool:
 
 @st.cache_resource(show_spinner=False)
 def get_whisper_model():
-    import whisper
+    # SAY WHAT IS WRONG AND HOW TO FIX IT. Whisper lives in the project venv and not in a
+    # system Python, so running this with the wrong interpreter raised a bare ModuleNotFoundError
+    # five frames deep inside Streamlit's cache internals — a stack trace that names
+    # `cache_utils.py` and never once mentions the venv. Anyone cloning this repo and running
+    # `python pipeline_test.py` hit that wall with no idea what to do about it.
+    try:
+        import whisper
+    except ImportError as exc:
+        raise RuntimeError(
+            "Whisper is not installed in the Python running this code.\n"
+            "  You are probably using a system Python instead of the project's virtual "
+            "environment.\n"
+            "  Use:  call-agent\\.venv\\Scripts\\python.exe  (Windows)\n"
+            "        call-agent/.venv/bin/python             (macOS/Linux)\n"
+            "  Or install it:  pip install openai-whisper"
+        ) from exc
     return whisper.load_model("base.en")
 
 

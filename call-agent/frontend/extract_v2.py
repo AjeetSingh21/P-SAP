@@ -132,6 +132,18 @@ _CRITICAL_CUES = (
     "unconscious", "unresponsive", "cardiac arrest", "heart attack",
     "choking", "bleeding badly", "bleeding heavily", "severe bleeding",
     "trapped", "dying", "collapsed",
+    # A SEVERE BURN COULD NOT REACH `critical`, AND THAT IS A HOSPITAL THAT DOES NOT PREPARE.
+    # `burn` and `burning` were HIGH cues and there was nothing above them, so "gas cylinder
+    # blast, three people are BURNT BADLY" was triaged `high` — the vehicles still rolled, but
+    # severity is what the pre-arrival notification tells the hospital, and `high` does not put
+    # a resuscitation bay and a burns team on standby. `critical` does.
+    #
+    # Only the SEVERITY-QUALIFIED forms are here, deliberately. A burnt hand from a kitchen pan
+    # is a real burn and is not critical; the cue must key on how bad the caller says it is, not
+    # on the word "burn". Same shape as "bleeding" (high) vs "bleeding badly" (critical) above.
+    "burnt badly", "badly burnt", "burned badly", "badly burned",
+    "severe burns", "severely burnt", "severely burned", "burns everywhere",
+    "buri tarah jal", "bahut jal ga", "poori tarah jal",
     # Hinglish / romanised Hindi.
     # STEMS, not full forms: Hindi verbs agree with gender and number, so "phas gaya"
     # (m.sg.) / "phas gayi" (f.sg.) / "phas gaye" (pl.) are all the same emergency.

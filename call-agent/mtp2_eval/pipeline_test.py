@@ -46,6 +46,40 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "call_agent_system"), str(ROOT / "frontend"), str(HERE)]
 
+
+def _preflight() -> None:
+    """FAIL FAST, AND SAY WHY. This test drives real speech through real Whisper, and Whisper
+    lives in the project venv — not in a system Python. Run it with the wrong interpreter and
+    it used to die HALFWAY THROUGH SCENARIO 1 with a bare ModuleNotFoundError raised five
+    frames deep inside Streamlit's cache internals, naming a file called `cache_utils.py` and
+    never once mentioning the venv. The reader is then debugging Streamlit instead of running
+    the test. A missing dependency should be the first thing you are told, not the last.
+    """
+    missing = []
+    for mod, why in (("whisper", "speech recognition (openai-whisper)"),
+                     ("torch", "the model backend Whisper runs on")):
+        try:
+            __import__(mod)
+        except ImportError:
+            missing.append(f"{mod}  — {why}")
+    if missing:
+        venv = ROOT / ".venv" / ("Scripts" if os.name == "nt" else "bin") / "python.exe"
+        print("This test cannot run: required packages are missing from this Python.\n")
+        for m in missing:
+            print(f"    MISSING  {m}")
+        print(f"\n  Python in use : {sys.executable}")
+        print(f"  Project venv  : {venv}")
+        print(f"  venv present  : {'yes' if venv.exists() else 'NO'}\n")
+        if venv.exists():
+            print("  Run it with the project's virtual environment instead:\n")
+            print(f"      {venv} pipeline_test.py\n")
+        else:
+            print("  Install them:  pip install openai-whisper torch\n")
+        raise SystemExit(2)
+
+
+_preflight()
+
 import streamlit_app as app          # noqa: E402
 import fleet_dispatcher as fleet     # noqa: E402
 import question_planner as qp        # noqa: E402

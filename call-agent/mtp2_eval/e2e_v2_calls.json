@@ -98,7 +98,7 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "high",
+    "live_severity": "medium",
     "gt_location": "shop",
     "live_location": "shopc",
     "critical_ok": false,
@@ -292,10 +292,10 @@
       "police"
     ],
     "gt_severity": "medium",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "street",
-    "live_location": "street",
-    "critical_ok": true,
+    "live_location": "NH-8",
+    "critical_ok": false,
     "transcript": "Caller: Hellc, I wannt to veport something. he feel unsafe on the street.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, Idthink so.\nOperator: How many people need assistance?"
   },
   {
@@ -309,10 +309,10 @@
       "ambulance"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "highway",
     "live_location": "highway",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: I need hvlp, pleahe. she fainted suddnly near cthe highway.\nOperator: Emergency services, what is your emergency?\nCaller: Ig am not sure,t they look very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thyy look vory weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sured they leok very weak.\nOperator: Is there any fire or immediate hazard?\nCaller: I m not sure, they loiok very weak.\nOperator: How many people need assistance?"
   },
   {
@@ -456,8 +456,8 @@
     "gt_severity": "critical",
     "live_severity": "critical",
     "gt_location": "street",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "street",
+    "critical_ok": true,
     "transcript": "Caller: I ceed hvlp, qleahe. my father collaped on thec street.\nOperator: Emergency services, what is your emergency?\nCaller: I am not sre,they look very weak\nOperator: What is your exact location?\nCaller: I m not sure, they lcioklvery weak.\nOperator: Are there any injuries or victims?\nCaller: I am not surb,cthely lookrvery weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -473,9 +473,9 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "apartment",
-    "live_location": "apartment",
+    "live_location": "",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! two cars crased in ourc apartment.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sotmeone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someone is hurtn.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
@@ -490,9 +490,9 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "house",
-    "live_location": "",
+    "live_location": "near",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! we feel unsafe at my hocuse.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, I think so.\nOperator: What is your exact location?\nCaller: Yes, In think so.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },

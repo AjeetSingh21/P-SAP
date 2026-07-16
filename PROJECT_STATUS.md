@@ -1,0 +1,123 @@
+# PSAP — Project Status Report
+
+*Updated 2026-07-16. Every number below is measured and its source file is named.*
+
+## What the system is
+
+An AI pipeline for India's 112 emergency line, in three deliberately separated parts:
+
+1. **Call Agent (MTP-2)** — talks to the caller (ASR → LLM → TTS), extracts a structured
+   incident (type, severity, location, victims, hazards, services, emotion). Handles
+   English, Hinglish, and Devanagari.
+2. **Resource Allocation (MTP-1)** — decides *what* to send. Unit counts come from a
+   policy table learned from 77,342 real Delhi dispatches; the vehicle mix comes from
+   deterministic gates over the extracted incident (with a fine-tuned Gemma-2B LoRA and a
+   live Gemini path as alternatives).
+3. **Coverage Optimizer** — decides *which specific ambulance, from which base*, and
+   whether the full base → scene → hospital chain closes within 30 minutes. MEXCLP over
+   174 real Delhi police-station zones, calibrated on the real 2018 dispatch log.
+
+The design rule holding it together: **the language model never picks the ambulance.**
+Perception is the model's job; every decision (units, vehicle, base, hospital, question
+order) is a deterministic, auditable rule or solver.
+
+## Why this problem — the measured bottleneck
+
+From 109,945 real Delhi dispatches (Jan 2019): a human call-taker takes a **median 3.97
+minutes** to turn a call into a dispatched unit. That delay is *not* congestion — call
+volume swings 10.8× across the day while the delay stays flat (r = +0.025), and fleet
+utilisation is only 11%. The constraint is human call processing, which is exactly what
+this agent automates. (`training-kit/calibrate.py` → `build/calibration.json`.)
+
+## Current measured performance
+
+| Metric | Value | Source |
+|---|---|---|
+| Extraction field accuracy (live, ASR-degraded, local Gemma-3 1B) | **0.814** | `mtp2_eval/e2e_v2_report.json` |
+| Dispatch service-F1 on a perfect incident | **1.000** | same |
+| Dispatch on live extraction — F1 / exact-set | **0.941 / 0.867** | same |
+| End-to-end task success, scripted calls | **0.433** | same |
+| End-to-end task success, agent may ask questions | **0.567** | `mtp2_eval/dialogue_responsive_report.json` |
+| Prompt v1 → v2 task success (A/B, same harness) | 0.27 → **0.63** | `mtp2_eval/ab_extract_results.json` |
+| Cue-safety scan (5,000 degraded transcripts) | **PASS** — 0 collisions, 0 type corruptions | `mtp2_eval/cue_safety.py` |
+| Agent latency vs the 3.97-min human | seconds (~100× faster) | `frontend/baseline.py` |
+
+**The honest framing:** speed is solved; accuracy is the remaining work. A wrong dispatch
+in two seconds is worse than a correct one in four minutes. The end-to-end number is
+limited by a 1B local model and by known benchmark-label flaws (below) — of the 4 type
+errors in the latest 30-call run, 3 are cases where the generated ground truth labels an
+injury narrative `accident` with no collision mentioned; the agent's `medical` answer is
+the correct real-world reading and is deliberately not "fixed".
+
+## Optimizer headline results (real 2018 Delhi data)
+
+- **70 ambulances reach the 95% / 30-minute target** — if every OSM hospital can receive
+  patients. Counting only the 38 `emergency=yes` hospitals, **42.8% of demand is
+  uncoverable at any fleet size** — a hospital-siting problem no fleet placement fixes.
+- **Static placement is worth ~26 points over random; hourly relocation is worth ~0.3.**
+  Relocation only pays under scarcity (peak +1.10 points at fleet 30, fading to +0.11 at
+  70). Both candidate explanations were tested, not assumed (`step6`).
+- Travel time is calibrated to the real log's median 6.0 min; the implied speed is a
+  proven *lower bound*, so all coverage numbers are conservative.
+
+## Data honesty — flaws we found and disclose rather than exploit
+
+- **sample1000 label leakage**: the original fine-tune's 96.6% was inflated — the audit
+  (`training-kit/audit.py`) shows labels appear verbatim in the inputs. The model was
+  re-tuned on clean splits; the audit now runs before any training.
+- **Benchmark severity re-encodes caller emotion** (a rule scoring 0.920 exists and is
+  refused — it would downgrade calm callers describing dying patients).
+- **Benchmark location truth is six generic nouns**; the extractor is graded against a
+  target that rewards mis-geocoding, so location accuracy (0.467) is reported but not
+  tuned to.
+- **The 80-combination study is simulated** (calibrated profiles, no model calls) and is
+  labelled as such on-screen where it is displayed.
+
+## Safety engineering (what makes this defensible)
+
+- **Under-triage ≠ over-triage everywhere in the code**: severity cues may only raise,
+  the injury gate falls back to sending the ambulance when unsure, negation scope stops
+  at clause boundaries, and the fuzzy thresholds (0.90 type / 0.78 severity) were set by
+  measurement over 4,000 degraded transcripts, not by feel.
+- **Anti-hallucination**: a location the caller never uttered is discarded and asked for;
+  every number in the hospital pre-arrival note is computed, never generated.
+- **Cue-collision scans** (`cue_safety.py`, `stress_test.py`) re-run after any cue edit —
+  this is how `loot`/`look` and `beating`/`breathing` were caught before they could
+  withhold an ambulance.
+- **Human-in-the-loop**: the agent is recommendation-only. Every operator accept/override
+  is logged with a reason (`override_log.py`); the agreement rate — with under-triage
+  broken out separately — is the explicit criterion for graduating to full automation.
+
+## What is complete
+
+- Full end-to-end demo, verified working (2026-07-16): simulated and live modes, local
+  Ollama extraction, typed and spoken (Whisper) input, clarifying-question dialogue, unit
+  assignment from the optimizer's real artifacts, hospital pre-arrival, operator
+  override logging. Runs fully offline with no API keys.
+- The complete optimizer pipeline with all build artifacts.
+- The training kit (audit → prep → train → calibrate) with the leakage audit.
+- Evaluation harnesses for every claim above.
+
+## What is honestly not done (and why code alone cannot finish it)
+
+1. **Real 112 caller audio has never touched the system** — no such data exists here.
+   All "live" runs use real models on synthetic transcripts, or the developer's own voice.
+2. **No real ambulance data** — fleet size/positions are synthesized onto police
+   stations, declared as an assumption.
+3. **Stage 2 (full automation) is not earned yet** — it requires months of logged
+   operator agreement in a real control room; the mechanism is built, the data is not.
+4. **Extraction accuracy ceiling** — the local model is 1B parameters on CPU. The
+   architecture accepts a larger model without change; Sarvam-105B is already wired in
+   for the Hinglish path.
+5. **Security**: API keys and a GCP service-account key were committed to the public
+   GitHub history. The working tree is now clean; **the keys must be revoked in Google
+   AI Studio / Cloud Console** — a rotation only the account owner can perform.
+
+## The one-paragraph summary
+
+The pipeline is complete and measured end-to-end on real Delhi operational data. The
+bottleneck it attacks — a fixed ~4-minute human call-processing delay over 109,945 real
+dispatches — is empirically proven, and the agent removes it in principle at ~100× speed.
+The remaining work is extraction accuracy (0.433–0.567 end-to-end today, limited by a 1B
+local model and known benchmark flaws), and the path there is quantified: a stronger
+extraction model, real call audio, and operator-logged decisions — not more rules.

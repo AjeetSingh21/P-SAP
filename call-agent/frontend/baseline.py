@@ -40,8 +40,12 @@ _FALLBACK = {
 CALLS_PER_MONTH = 137_791
 
 # What the Call Agent scores today. Latency is not the bottleneck; accuracy is.
-AGENT_FIELD_ACCURACY = 0.76      # mtp2_eval — lenient, local Gemma-3, n=40
-AGENT_E2E_TASK_SUCCESS = 0.133   # mtp2_eval/e2e_live_report.json — n=30
+# Updated 2026-07-16 from the latest measured runs:
+#   field accuracy  — mtp2_eval/e2e_v2_report.json (lenient, local Gemma-3, n=30)
+#   task success    — same report, 0.433 scripted; the responsive-dialogue arm
+#                     (dialogue_responsive_report.json) reaches 0.567.
+AGENT_FIELD_ACCURACY = 0.814     # mtp2_eval/e2e_v2_report.json — lenient, n=30
+AGENT_E2E_TASK_SUCCESS = 0.433   # mtp2_eval/e2e_v2_report.json — n=30 (0.567 with dialogue)
 
 
 @lru_cache(maxsize=1)

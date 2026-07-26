@@ -42,6 +42,30 @@ node_modules/
 resource-allocation/emergency-dashboard/frontend/build/
 simulation/emergency-sim-full/dist/
 
+# RESEARCH DATA — kept on disk, never on the internet.
+#
+# Removed from the git history on 2026-07-26. The repo held 990 police FIR documents and
+# case diaries (Guwahati, Dispur, Peenya, Delhi North) alongside the accident and dispatch
+# spreadsheets. An FIR names the complainant, the accused and their addresses — that is
+# personal data about real people under India's DPDP Act, and it was one "make repository
+# public" click away from being permanently indexed.
+#
+# The repo being private was the only thing containing it, and privacy settings are a
+# weaker guarantee than the data simply not being there.
+#
+# None of it is needed to run anything: no file under call-agent/ or coverage-optimizer/
+# reads these paths. The demo's own sample calls (call-agent/frontend/demo_dataset.json)
+# and the optimizer's base/hospital tables are deliberately NOT here — those are synthetic
+# or public OSM data, and the app does not start without them.
+datasets/
+text-analyzer/Data/
+resource-allocation/DATA/
+resource-allocation/accident_conversations_200.xlsx
+resource-allocation/emergency_logs.xlsx
+resource-allocation/psap_calls.db
+resource-allocation/Models Predictions.csv
+text-analyzer/SMP*.pdf
+
 # TRAINED MODELS AND LARGE MEDIA — kept on disk, deliberately out of the repo.
 #
 # These were removed from the git history on 2026-07-26. Together they were 1,026 MB of

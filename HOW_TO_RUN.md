@@ -58,14 +58,23 @@ The app opens at http://localhost:8501. A guided demo walkthrough is in
 
 ### Running the tests
 
-All test commands, what each one proves, and expected results are in
-[call-agent/RUNBOOK.md](call-agent/RUNBOOK.md). The short version (Ollama must be running):
+One command runs them all in order and prints a pass/fail summary (Ollama must be
+running — the script checks and tells you if it isn't):
+
+```
+call-agent\.venv\Scripts\python.exe call-agent\run_tests.py
+```
+
+Add `--full` to also score 30 calls for accuracy (~11 min more).
+
+To run them one at a time instead — what each proves and the expected result is in
+[call-agent/RUNBOOK.md](call-agent/RUNBOOK.md):
 
 ```
 cd call-agent\mtp2_eval
-..\.venv\Scripts\python.exe pipeline_test.py   # full chain, voice in -> ambulance out (~4 min, expect 8/8)
-..\.venv\Scripts\python.exe stress_test.py     # 28 hostile cases (~10 s, expect 28/28)
-..\.venv\Scripts\python.exe cue_safety.py      # 5,000 ASR-degraded transcripts (~3 min, expect PASS)
+..\.venv\Scripts\python.exe pipeline_test.py   # full chain, voice in -> ambulance out (~3 min, expect 8/8)
+..\.venv\Scripts\python.exe stress_test.py     # 28 hostile cases (~5 s, expect 28/28)
+..\.venv\Scripts\python.exe cue_safety.py      # 5,000 ASR-degraded transcripts (~6 min, expect PASS)
 ..\.venv\Scripts\python.exe e2e_live.py        # accuracy on 30 calls (~11 min)
 ```
 
@@ -79,6 +88,7 @@ demand. Not needed for the demo (the demo reads its pre-built artifacts from
 
 ```
 cd coverage-optimizer
+pip install -r requirements.txt   # first time only
 python step1_build_demand.py
 python step2_fetch_hospitals.py
 python step3_traveltime.py
@@ -110,16 +120,53 @@ Vite prints a local URL (usually http://localhost:5173) — open it in a browser
 
 ## 4. Emergency dashboard (`resource-allocation/emergency-dashboard/`)
 
-A FastAPI + React dashboard for tracking calls and dispatches, part of the MTP-1
-resource-allocation work. It has its own Docker setup:
+A FastAPI service for logging calls and dispatches, part of the MTP-1 resource-allocation
+work. Run the backend on its own — no Docker needed:
 
 ```
-cd resource-allocation\emergency-dashboard
-docker-compose up
+cd resource-allocation\emergency-dashboard\backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 
-See [resource-allocation/emergency-dashboard/README.md](resource-allocation/emergency-dashboard/README.md)
-for the non-Docker setup.
+Port 8000 is what the React frontend expects by default — keep it unless you also set
+`REACT_APP_API_URL`. Then open http://127.0.0.1:8000/docs for the interactive API page, or:
+
+```
+curl -X POST http://127.0.0.1:8000/api/v1/calls/ -H "Content-Type: application/json" ^
+     -d "{\"location\":\"Rohini\",\"injured_count\":2,\"fire_involved\":true}"
+curl http://127.0.0.1:8000/api/v1/calls/
+```
+
+Storage is in-memory, so the list empties when you stop the server — it is a demo
+surface, not a system of record.
+
+**The React frontend**, in a second terminal:
+
+```
+cd resource-allocation\emergency-dashboard\frontend
+npm install
+npm start
+```
+
+It opens at http://localhost:3000 and reads the API at `http://localhost:8000/api/v1`.
+Log a call with the `curl` above and it appears in the list. Pages: current calls (`/`),
+previous (`/previous`), dispatches (`/dispatches`), and a detail page at
+`/call/<event_id>`.
+
+> **None of this had ever run.** `requirements.txt` asked pip for `json`, `wave`,
+> `tempfile` and `subprocess` — all part of Python itself, so pip stopped on the first one
+> and the Docker build died with it. Underneath that: imports naming classes that did not
+> exist (`Call` in the models module, `Dispatcher` in the services module),
+> `pydantic.BaseSettings` moved packages at pydantic v2, a required `SECRET_KEY` nothing
+> supplied, an entry point written for React 18 against a React 17 pin, two source files
+> that were never committed, and an API module whose exported names matched none of the
+> ones its pages imported. All fixed. The `docker compose up` path is *not* verified —
+> Docker is not installed on this machine — but the underlying build failure is gone.
+
+The dispatch page is deliberately empty: `DispatcherService` exists in the backend but was
+never wired to a route, so the frontend says so rather than showing a broken list.
 
 ---
 

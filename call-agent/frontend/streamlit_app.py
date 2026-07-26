@@ -83,11 +83,12 @@ ASR_LABELS = {"deepgram_nova2": "Deepgram Nova-2", "whisper_large": "Whisper lar
               "whisper_base": "Whisper base", "google_asr": "Google ASR"}
 # NOTE ON `gemma3_7b`: the backend's identifier says 7B, but the model actually served
 # is Gemma-3 **1B** (999.89M params, Q4_K_M) — Gemma 3 has no 7B variant at all, and the
-# Ollama tag `gemma3:7b` on this machine is a local alias for the 1B weights. The
-# identifier is a legacy key we cannot change without editing the backend; the LABEL
-# below is what users and readers see, so it states the truth.
+# Ollama tag `gemma3:7b` is a local alias — for the 1B weights on Mac, the 4B on Windows.
+# The identifier is a legacy key we cannot change without editing the backend, and the size
+# is not knowable from a constant, so the label below stays size-free. `local_model_label()`
+# asks Ollama what is actually loaded and that is what the live banner shows.
 LLM_LABELS = {"gpt4o": "GPT-4o", "gemini_flash_2_5": "Gemini Flash 2.5",
-              "gemma3_7b": "Gemma 3 1B (local)", "llama2_7b": "Llama 2 (7B)",
+              "gemma3_7b": "Gemma 3 (local)", "llama2_7b": "Llama 2 (7B)",
               "mistral_7b": "Mistral (7B)"}
 TTS_LABELS = {"deepgram_aura": "Deepgram Aura", "google_tts": "Google TTS",
               "gtts": "gTTS", "pyttsx3": "pyttsx3"}
@@ -347,6 +348,42 @@ def ollama_model_available(tag: str = "gemma3:7b") -> bool:
         return tag in names
     except Exception:
         return False
+
+
+def _ollama_param_size(tag: str) -> str:
+    """Parameter count Ollama reports for a tag, tidied: '999.89M' -> '1B', '4.3B' -> '4B'.
+
+    Empty string when the server is down or the tag is absent — callers fall back to a
+    size-free label rather than guessing.
+    """
+    try:
+        import urllib.request
+        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=1.5) as r:
+            models = json.load(r).get("models", [])
+    except Exception:
+        return ""
+    raw = next((( m.get("details") or {}).get("parameter_size", "")
+                for m in models if m.get("name") == tag), "")
+    try:
+        num, unit = float(raw[:-1]), raw[-1].upper()
+    except (ValueError, IndexError):
+        return raw
+    billions = num / 1000 if unit == "M" else num
+    return f"{billions:.0f}B" if billions >= 0.5 else raw
+
+
+def local_model_label(llm_key: str = "gemma3_7b") -> str:
+    """Name the project's local model from what Ollama actually holds, not from a constant.
+
+    ``gemma3:7b`` is a legacy tag the backend asks for; everywhere it is an alias — the
+    Windows bootstrap points it at the 4B weights, the Mac instructions at the 1B. A
+    hardcoded size is therefore wrong on one platform or the other, so the size is read
+    back. Other models keep their static label; only this one is aliased.
+    """
+    if llm_key != "gemma3_7b":
+        return LLM_LABELS.get(llm_key, llm_key)
+    size = _ollama_param_size(OLLAMA_TAGS["gemma3_7b"])
+    return f"Gemma 3 {size} (local)" if size else "Gemma 3 (local)"
 
 
 def gemini_live_dispatch(transcript: str) -> dict:
@@ -686,8 +723,9 @@ def section_configure(calls):
             st.warning(f"⚠️ {LLM_LABELS[llm]}: {real_llm_status(llm)[1]} — using Simulated.")
         real_llm = False
     elif real_llm and is_local_llm:
-        st.caption(f"🛰️ **Live (local):** extraction runs on **{LLM_LABELS[llm]} via "
-                   "Ollama** — no API key, no quota. (ASR/TTS simulated — calls are text.)")
+        st.caption(f"🛰️ **Live (local):** extraction runs on **{local_model_label(llm)} via "
+                   "Ollama** — no API key, no quota, nothing leaves this computer. "
+                   "(ASR/TTS simulated — calls are text.)")
     elif real_llm:
         eng = "gemini-2.5-flash" if llm == "gemini_flash_2_5" else LLM_LABELS[llm]
         st.caption(f"🛰️ **Live:** the extracted incident is produced by a real "
@@ -702,7 +740,7 @@ def section_configure(calls):
     if st.button("🔴 Run call — LIVE" if real_llm else "▶️  Run call",
                  type="primary", width="stretch"):
         try:
-            with st.spinner("Contacting Gemini live…" if real_llm
+            with st.spinner(f"Contacting {LLM_LABELS[llm]} live…" if real_llm
                             else "Running ASR → LLM → TTS …"):
                 trace = run_call(asr, llm, tts, call, noisy, seed=seed, real_llm=real_llm)
             st.session_state.trace = trace
@@ -942,7 +980,7 @@ def section_unit_assignment():
             "ETA to scene": f"{a.eta_min:.1f} min",
             "Can still make 30 min": "✅" if a.within_budget else "❌",
         } for a in d.assignments]),
-        hide_index=True, use_container_width=True)
+        hide_index=True, width="stretch")
 
     if d.shortfall:
         st.error(f"🚨 **{d.shortfall} of {int(n_amb)} ambulances could not be assigned** — "
@@ -1017,12 +1055,12 @@ def _operator_decision(extracted: dict, d, n_amb: int, call_id):
 
     c1, c2 = st.columns(2)
 
-    if c1.button("✅ Accept recommendation", use_container_width=True):
+    if c1.button("✅ Accept recommendation", width="stretch"):
         override_log.record_agreement(state, agent_decision)
         st.session_state[logged_key] = "Recommendation accepted — logged as agreement."
         st.rerun()
 
-    with c2.popover("✏️ Override the agent", use_container_width=True):
+    with c2.popover("✏️ Override the agent", width="stretch"):
         st.markdown("**What are you sending instead?**")
         o1, o2, o3 = st.columns(3)
         h_amb = o1.number_input("🚑", 0, 8, n_amb, key="ov_amb")
@@ -1185,20 +1223,49 @@ def section_baseline():
         f"not latency.")
 
 
-def _live_engine():
-    """Pick a live extraction engine.
+def _live_engine(allow_cloud: bool = False):
+    """Pick a live extraction engine — the local model first.
 
-    Sarvam first when a key is present: 112 calls in India are Hinglish and
-    code-switched, which is what it is built for. Otherwise the local model, which
-    needs no key, no quota, and no network — and keeps caller data on the machine.
+    The local model needs no key, no quota and no network, and the caller's words never
+    leave the machine. For emergency calls that is the property worth defaulting to, so
+    it is the default here and on the voice path both.
+
+    Sarvam previously took priority whenever a key was present, on the argument that 112
+    calls in India are Hinglish and code-switched — which is true, and it is genuinely
+    built for that. But nothing in this repo measures it against the local model:
+    `mtp2_eval/ab_extract_results.json` compares two PROMPTS on the local model, not two
+    models. An unmeasured preference is not worth sending emergency-call text to another
+    company by default, so Sarvam is now a deliberate choice (`allow_cloud`) that the
+    screen always names.
+
+    Cloud engines still answer when there is no local model, so the app keeps working
+    without Ollama — but their labels say `cloud`, never `offline`.
     """
-    if sarvam_llm.available():
-        return "sarvam", "Sarvam AI (Hinglish)"
+    if allow_cloud and sarvam_llm.available():
+        return "sarvam", "Sarvam AI (Hinglish, cloud)"
     if ollama_model_available("gemma3:7b"):
-        return "gemma3_7b", "local Gemma-3 1B"
+        return "gemma3_7b", local_model_label("gemma3_7b")
     if gemini_live_available():
-        return "gemini_flash_2_5", "Gemini"
+        return "gemini_flash_2_5", "Gemini (cloud)"
+    if sarvam_llm.available():
+        return "sarvam", "Sarvam AI (Hinglish, cloud)"
     return None, None
+
+
+def _cloud_opt_in(key: str) -> bool:
+    """Offer the cloud model as a deliberate choice, never as a silent default."""
+    if not sarvam_llm.available():
+        return False
+    on = st.checkbox(
+        "☁️ Use Sarvam AI instead — better at Hinglish, but sends the call text off this computer",
+        value=False, key=f"cloud_{key}",
+        help="Sarvam is built for Hinglish and code-switched Indian speech. Turning it on "
+             "sends the words of this call to Sarvam's servers. Left off, everything stays "
+             "on this machine.")
+    if on:
+        st.warning("☁️ This call's text will be sent to Sarvam's servers. Fine for demo and "
+                   "synthetic calls — not for real caller data.")
+    return on
 
 
 def _show_incident_and_dispatch(extracted: dict):
@@ -1217,13 +1284,15 @@ def _show_incident_and_dispatch(extracted: dict):
 def section_type():
     st.markdown('<div class="sec">⌨️ Describe an emergency (type it)</div>',
                 unsafe_allow_html=True)
-    eng, eng_label = _live_engine()
+    eng, eng_label = _live_engine(_cloud_opt_in("type"))
     if eng is None:
         st.warning("No live model available — start Ollama (`ollama run gemma3:7b`) "
                    "or add a GEMINI_API_KEY to .env.")
         return
+    where = ("Nothing leaves this computer." if eng == "gemma3_7b"
+             else "☁️ This engine runs in the cloud — the call text leaves this computer.")
     st.caption(f"⌨️ Type what's happening → **{eng_label}** reads it and extracts the incident "
-               "→ dispatch. Fully offline with the local model.")
+               f"→ dispatch. {where}")
     text = st.text_area(
         "What's the emergency?",
         placeholder="e.g. There's a car accident on the highway near exit 12, two people "
@@ -1344,18 +1413,17 @@ def section_record():
         st.warning("Voice input needs Whisper. Install once in the venv:\n\n"
                    f"```\n{pip} install openai-whisper\n```")
         return
-    # Pick a live extraction engine — prefer the local model (offline, no quota).
-    if ollama_model_available("gemma3:7b"):
-        eng, eng_label = "gemma3_7b", "local Gemma-3"
-    elif gemini_live_available():
-        eng, eng_label = "gemini_flash_2_5", "Gemini"
-    else:
+    # Same engine policy as the typed path: local first, cloud only if asked for.
+    eng, eng_label = _live_engine(_cloud_opt_in("record"))
+    if eng is None:
         st.warning("No live model available — start Ollama (`ollama run gemma3:7b`) "
                    "or add a GEMINI_API_KEY to .env.")
         return
 
+    where = ("Nothing leaves this computer." if eng == "gemma3_7b"
+             else "☁️ The transcript leaves this computer — Whisper still runs locally.")
     st.caption(f"🎙️ Your voice → **Whisper** transcribes (local) → **{eng_label}** extracts "
-               "the incident → dispatch. Fully offline with the local model.")
+               f"the incident → dispatch. {where}")
     audio = st.audio_input("Tap to record, describe the emergency, tap again to stop")
     if audio is None:
         st.info("Try saying: “There's a car accident on the highway, two people are injured.”")
@@ -1442,7 +1510,7 @@ def section_results_expander():
                                   alt.Tooltip("task_success_rate:Q", format=".3f"),
                                   alt.Tooltip("accuracy_overall:Q", format=".3f")])
                  .properties(height=320, title="Top 10 combinations by Task Success Rate"))
-        st.altair_chart(chart, use_container_width=True)
+        st.altair_chart(chart, width="stretch")
 
 
 # --------------------------------------------------------------------------

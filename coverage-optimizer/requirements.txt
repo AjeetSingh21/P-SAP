@@ -1,0 +1,24 @@
+# Coverage optimizer — step1 … step8.
+#
+# Install with:  pip install -r coverage-optimizer/requirements.txt
+#
+# These steps run under the system Python, not the call-agent virtualenv: they are a
+# separate offline pipeline that builds the artifacts in build/ and figures/, and the
+# demo only ever reads those artifacts back.
+
+numpy
+pandas
+scipy
+matplotlib
+
+# The MILP solver. pulp ships CBC, which is what these steps fall back to; the committed
+# results were produced with HiGHS. Both reach the same answer here — the two disagree
+# only in the fifth decimal place and on which of two equally-good bases they pick.
+pulp
+
+# step2 pulls hospital locations from the OpenStreetMap Overpass API.
+requests
+
+# Optional — only step4's interactive map (figures/coverage_map.html) needs it. Without
+# folium the step still prints its numbers and writes the PNG; it just skips the map.
+folium

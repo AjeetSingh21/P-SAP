@@ -1,6 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, scoped_session
-from backend.app.core.config import settings
+# Relative, not `backend.app.core.config`: the Dockerfile copies this tree in as `app`,
+# so a `backend.` prefix names a package that does not exist at runtime.
+from ..core.config import settings
 
 # Create a new SQLAlchemy engine instance
 engine = create_engine(settings.DATABASE_URL)

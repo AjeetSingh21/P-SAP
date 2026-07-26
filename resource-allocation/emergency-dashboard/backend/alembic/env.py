@@ -2,7 +2,10 @@ from logging.config import fileConfig
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from alembic import context
-from backend.app.db.base import Base
+
+# Same fix as db/session.py and models/call.py: the tree is imported as `app`, so a
+# `backend.` prefix names a package that does not exist and `alembic` dies on startup.
+from app.db.base import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

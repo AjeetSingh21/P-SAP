@@ -168,7 +168,7 @@ def main():
     print(f"\n  type errors: {len(wrong)}/{n}")
     for m in wrong:
         print(f"    call {m['call']:>2}: {m['gt_type']} -> {m['live_type']}")
-    print(f"  per-call detail written to {out / 'e2e_live_calls.json'}")
+    print(f"  per-call detail written to {out / f'e2e_{ARM}_calls.json'}")
 
 
 if __name__ == "__main__":

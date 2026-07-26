@@ -1,19 +1,21 @@
+# What app/ actually imports. The previous list asked pip for `json`, `wave`, `tempfile`
+# and `subprocess` — those four are part of Python itself and have no packages to install,
+# so pip stopped on the first one and the Docker build died with it. The heavy entries
+# (torch, transformers, bitsandbytes, pyaudio, the google-cloud SDKs, pandas) were not
+# imported anywhere under app/ either; the speech and model work lives in the Call Agent,
+# not in this dashboard.
+
 fastapi
-uvicorn
+uvicorn[standard]
+
+# BaseSettings moved out of pydantic itself at v2, into this separate package.
 pydantic
+pydantic-settings
+
 sqlalchemy
 alembic
 python-dotenv
-webrtcvad
-pyaudio
-google-cloud-speech
-google-cloud-texttospeech
-google-genai
-pandas
-wave
-json
-tempfile
-subprocess
-torch
-transformers
-bitsandbytes
+
+# Only needed if DATABASE_URL points at the Postgres service in docker-compose.yml.
+# The default SQLite URL needs nothing extra.
+psycopg2-binary

@@ -1,4 +1,5 @@
-version: '3.8'
+# Note: not verified by running — Docker is not installed on the development machine.
+# The failures fixed here were found by reading it against the Dockerfiles and the app.
 
 services:
   backend:
@@ -6,12 +7,14 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     volumes:
-      - ./backend/app:/app
+      # Must be /app/app, not /app. The Dockerfile sets WORKDIR /app and copies the
+      # package to /app/app, so mounting over /app hid the package entirely and
+      # `uvicorn app.main:app` could not import it.
+      - ./backend/app:/app/app
     ports:
       - "8000:8000"
     environment:
       - DATABASE_URL=sqlite:///./test.db
-      - OTHER_ENV_VARIABLE=value
     depends_on:
       - db
 
@@ -24,10 +27,14 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - REACT_APP_API_URL=http://backend:8000/api/v1
+      # localhost, not `backend`. This URL is fetched by the user's browser on the host,
+      # not from inside the compose network, so the service name does not resolve.
+      - REACT_APP_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
 
   db:
-    image: postgres:latest
+    image: postgres:16
     environment:
       POSTGRES_DB: emergency_calls
       POSTGRES_USER: user

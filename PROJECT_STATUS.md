@@ -33,10 +33,10 @@ this agent automates. (`training-kit/calibrate.py` → `build/calibration.json`.
 
 | Metric | Value | Source |
 |---|---|---|
-| Extraction field accuracy (live, ASR-degraded, local Gemma-3 1B) | **0.814** | `mtp2_eval/e2e_v2_report.json` |
-| Dispatch service-F1 on a perfect incident | **1.000** | same |
-| Dispatch on live extraction — F1 / exact-set | **0.941 / 0.867** | same |
-| End-to-end task success, scripted calls | **0.433** | same |
+| Extraction field accuracy (live, ASR-degraded, local Gemma 3) | **0.79–0.84** (5 runs) | `mtp2_eval/e2e_v2_report.json` |
+| Dispatch service-F1 on a perfect incident | **1.000** — every run, it is a table | same |
+| Dispatch on live extraction — F1 / exact-set | **0.941–0.965 / 0.867–0.900**, tracking extraction quality | same |
+| End-to-end task success, scripted calls | **0.37–0.47** (5 runs: 0.433 / 0.400 / 0.367 / 0.400 / 0.467) | same |
 | End-to-end task success, agent may ask questions | **0.567** | `mtp2_eval/dialogue_responsive_report.json` |
 | Prompt v1 → v2 task success (A/B, same harness) | 0.27 → **0.63** | `mtp2_eval/ab_extract_results.json` |
 | Cue-safety scan (5,000 degraded transcripts) | **PASS** — 0 collisions, 0 type corruptions | `mtp2_eval/cue_safety.py` |
@@ -93,7 +93,8 @@ the correct real-world reading and is deliberately not "fixed".
 - Full end-to-end demo, verified working (2026-07-16): simulated and live modes, local
   Ollama extraction, typed and spoken (Whisper) input, clarifying-question dialogue, unit
   assignment from the optimizer's real artifacts, hospital pre-arrival, operator
-  override logging. Runs fully offline with no API keys.
+  override logging. Runs fully offline with no API keys — Sarvam AI is available as an
+  opt-in tickbox for Hinglish, never as a default, and the screen says when it is on.
 - The complete optimizer pipeline with all build artifacts.
 - The training kit (audit → prep → train → calibrate) with the leakage audit.
 - Evaluation harnesses for every claim above.
@@ -118,6 +119,6 @@ the correct real-world reading and is deliberately not "fixed".
 The pipeline is complete and measured end-to-end on real Delhi operational data. The
 bottleneck it attacks — a fixed ~4-minute human call-processing delay over 109,945 real
 dispatches — is empirically proven, and the agent removes it in principle at ~100× speed.
-The remaining work is extraction accuracy (0.433–0.567 end-to-end today, limited by a 1B
+The remaining work is extraction accuracy (0.37–0.57 end-to-end today, limited by a 1B
 local model and known benchmark flaws), and the path there is quantified: a stronger
 extraction model, real call audio, and operator-logged decisions — not more rules.

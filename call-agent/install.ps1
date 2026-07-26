@@ -3,7 +3,7 @@
 #
 #  In VS Code's terminal (or PowerShell), paste this single line and press Enter:
 #
-#      irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/install.ps1 | iex
+#      irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/call-agent/install.ps1 | iex
 #
 #  It installs Git (if needed), downloads the project, then installs
 #  Python, Ollama, all packages and the local model, and starts the app.

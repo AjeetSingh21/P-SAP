@@ -24,6 +24,14 @@ coverage-optimizer/build/queueing_results.json
 
 # Runtime output
 call-agent/frontend/overrides/
+# The dashboard recreates its SQLite file on every start.
+resource-allocation/emergency-dashboard/backend/*.db
+
+# Node build output and installed packages. (simulation/emergency-sim-full/node_modules
+# was committed before this rule and stays tracked — git ignores only untracked files.)
+resource-allocation/emergency-dashboard/frontend/node_modules/
+resource-allocation/emergency-dashboard/frontend/build/
+simulation/emergency-sim-full/dist/
 
 # OS
 Thumbs.db

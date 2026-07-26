@@ -104,10 +104,25 @@ differs):
 | Original prompt | 0.000 |
 | **Improved prompt** | **0.167** |
 
-**0.167 is low, and it is the number we report.** Error compounds across the Agent-1 ->
-Agent-2 handoff: the dispatch is only ever as good as the extraction feeding it. That
-compounding loss is the real systems result, and the remaining work is *accuracy*, not
-latency or plumbing.
+That table is the prompt A/B, held at the harness of the time. **On the current harness the
+figure is 0.37–0.47**, and the range is what we report, not the best run. Five runs over
+the same 30 calls gave **0.433, 0.400, 0.367, 0.400 and 0.467**; a 1B model is not
+deterministic, and at n=30 one call is worth 3.3 points, so that spread is about three
+calls. Re-measure with `call-agent\run_tests.py --full`.
+
+**~0.4 is still low.** Error compounds across the Agent-1 -> Agent-2 handoff, and the runs
+show that compounding directly:
+
+| run | extraction field acc | Agent-2 end-to-end F1 |
+|---|---|---|
+| 1–4 | 0.786 – 0.814 | 0.941 |
+| 5 | 0.843 | 0.965 |
+
+Agent 2 given a **clean** incident scores exactly **1.000** service-F1 in every run — that
+half is a lookup table and never fails on its own. Its *end-to-end* score moves only
+because the extraction feeding it moved. Same dispatch code, same 30 calls; better reading
+in, better dispatch out. The loss is in the reading, not the deciding — and the remaining
+work is *accuracy*, not latency or plumbing.
 
 ## Two flaws we found in our own benchmark
 Both distort results, and both are reported rather than exploited.
@@ -147,12 +162,13 @@ The full chain — **spoken call -> understanding -> clarifying questions -> dis
 -> a specific ambulance, a specific hospital, inside 30 minutes** — runs live and offline,
 and is verified end to end by an automated voice test.
 
-The measured end-to-end task success is **0.167**. The opportunity is real and large — the
+The measured end-to-end task success is **0.37–0.43**. The opportunity is real and large — the
 independent finding from 109,945 real dispatches is that Delhi's bottleneck is a **fixed
 ~4-minute human call-processing cost**, not vehicle queueing, which is exactly what this
 agent automates — but **the agent is not yet accurate enough to take it.** Saying that
 plainly, and having found the two flaws in our own benchmark that would otherwise have
 hidden it, is the contribution.
 
-*Artifacts: `mtp2_eval/pipeline_test.py` (voice, end-to-end, 4/4), `ab_extract_results.json`,
+*Artifacts: `run_tests.py` (all gates in one command), `mtp2_eval/pipeline_test.py`
+(voice, end-to-end, 8/8), `ab_extract_results.json`,
 `e2e_v1_report.json` / `e2e_v2_report.json`, `training-kit/build/dispatch_policy.json`.*

@@ -1,0 +1,28 @@
+/* CallDetail.tsx imports this file, and it was never committed — the build failed on the
+   missing module. Follows the card/border vocabulary already in styles/globals.css. */
+
+.call-detail {
+    max-width: 640px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.call-detail h2 {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4CAF50;
+}
+
+.call-detail p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.call-detail strong {
+    display: inline-block;
+    min-width: 140px;
+    color: #333;
+}

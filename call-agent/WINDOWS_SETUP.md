@@ -1,13 +1,18 @@
 # PSAP Call Agent — Windows 11
 
+> **The repository is private.** The GitHub links on this page work only for accounts that
+> have been given access — everyone else gets a 404. If someone sent you this project, they
+> most likely sent a ZIP of the folder; extract that and skip to Step 3.
+
 ## ⭐ Easiest way (no coding — just download and double-click)
 
-**Step 1 — Download the project**
-Go to <https://github.com/AjeetSingh21/PSAP> → click the green **`< > Code`** button →
-**Download ZIP**. Then **right-click the downloaded ZIP → Extract All**.
+**Step 1 — Get the project**
+If you have repo access: go to <https://github.com/AjeetSingh21/PSAP> → click the green
+**`< > Code`** button → **Download ZIP**. Otherwise use the ZIP you were sent. Then
+**right-click the ZIP → Extract All**.
 
 **Step 2 — Open the folder**
-Open the extracted folder (it's called `PSAP-main`).
+Open the extracted folder.
 
 **Step 3 — Double-click `START_HERE.bat`**
 That's it. It automatically installs everything it needs (Python, Ollama, the
@@ -24,24 +29,29 @@ model, all packages) and then opens the app in your browser.
 **To stop the app:** close the black window.
 **To run it again later:** double-click `START_HERE.bat` again (it'll be quick).
 
-Everything runs **locally on your PC** — no accounts, no API keys, no cloud.
+Everything runs **locally on your PC** — no accounts, no API keys, no cloud. (Sarvam AI
+appears as an opt-in tickbox only if you add a `SARVAM_API_KEY` to `.env`; leave it alone
+and nothing leaves the machine.)
 
 ---
 
 ## 💻 Or: one command in a terminal (VS Code / PowerShell)
 
-If you'd rather use a terminal, you don't need to download anything first.
-Open **VS Code** (or Windows **PowerShell**), open a terminal, then paste this
-**one line** and press Enter:
+With the folder already extracted, open **VS Code** (or Windows **PowerShell**), open a
+terminal in that folder, then paste this **one line** and press Enter:
 
 ```powershell
-irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/install.ps1 | iex
+powershell -ExecutionPolicy Bypass -File call-agent\bootstrap.ps1
 ```
 
-That single command downloads the project and installs **Git, Python, Ollama,
-all packages, and the model**, then opens the app in your browser. Keep the
-terminal open while it runs. (In VS Code, use a **PowerShell** terminal — the
-default on Windows.)
+That installs **Python, Ollama, all packages, and the model**, then opens the app in your
+browser. Keep the terminal open while it runs. (In VS Code, use a **PowerShell** terminal —
+the default on Windows.)
+
+> There is also a `call-agent\install.ps1`, meant to be fetched straight off the web with
+> `irm … | iex` so it downloads the project for you as well. That cannot work while the
+> repository is private — the raw URL 404s — so it is kept for the day the repo is
+> published rather than used today.
 
 ---
 

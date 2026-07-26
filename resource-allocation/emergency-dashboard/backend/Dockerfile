@@ -1,4 +1,6 @@
-FROM python:3.9-slim
+# 3.9 reached end-of-life in October 2025; this matches the interpreter the app is
+# developed and tested against locally.
+FROM python:3.12-slim
 
 # Set the working directory
 WORKDIR /app

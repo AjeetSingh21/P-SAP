@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { fetchPreviousCalls } from '../services/api';
+import { fetchPreviousCalls, EmergencyCall } from '../services/api';
 import CallList from '../components/CallList';
 
 const PreviousCalls: React.FC = () => {
-    const [calls, setCalls] = useState([]);
+    // Untyped useState([]) infers never[], so assigning real calls to it is a type error.
+    const [calls, setCalls] = useState<EmergencyCall[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         const getPreviousCalls = async () => {
             try {
-                const response = await fetchPreviousCalls();
-                setCalls(response.data);
+                // fetchPreviousCalls already unwraps the axios response.
+                setCalls(await fetchPreviousCalls());
             } catch (err) {
                 setError('Failed to fetch previous calls.');
             } finally {

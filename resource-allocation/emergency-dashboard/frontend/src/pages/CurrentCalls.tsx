@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { fetchCurrentCalls } from '../services/api';
+import { fetchCurrentCalls, EmergencyCall } from '../services/api';
 import CallList from '../components/CallList';
 
-const CurrentCalls = () => {
-    const [calls, setCalls] = useState([]);
+const CurrentCalls: React.FC = () => {
+    // Untyped useState([]) infers never[], so assigning real calls to it is a type error.
+    const [calls, setCalls] = useState<EmergencyCall[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         const getCurrentCalls = async () => {
             try {
-                const data = await fetchCurrentCalls();
-                setCalls(data);
+                setCalls(await fetchCurrentCalls());
             } catch (err) {
-                setError(err.message);
+                setError(err instanceof Error ? err.message : 'Could not reach the API');
             } finally {
                 setLoading(false);
             }

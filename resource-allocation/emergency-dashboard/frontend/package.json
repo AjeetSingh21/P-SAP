@@ -10,17 +10,18 @@
     "eject": "react-scripts eject"
   },
   "dependencies": {
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-scripts": "4.0.3",
-    "axios": "^0.21.1",
-    "react-router-dom": "^5.2.0",
-    "socket.io-client": "^4.0.0"
+    "@types/react-router-dom": "^5.3.3",
+    "axios": "^1.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^5.3.4",
+    "react-scripts": "5.0.1",
+    "socket.io-client": "^4.7.0"
   },
   "devDependencies": {
-    "typescript": "^4.1.2",
-    "@types/react": "^17.0.2",
-    "@types/react-dom": "^17.0.2"
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.9.0"
   },
   "eslintConfig": {
     "extends": [

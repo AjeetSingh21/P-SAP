@@ -23,13 +23,21 @@
    loads the model into memory and takes ~30 seconds; every one after is fast. Warm it up
    or the demo opens with a 30-second stall.
 
-4. *(Optional, 5 min)* Prove the whole chain still works before she walks in:
+4. *(Recommended, ~10 min)* Prove the whole chain still works before she walks in:
    ```
-   cd D:\PSAP\call-agent\mtp2_eval
-   ..\.venv\Scripts\python.exe pipeline_test.py
+   D:\PSAP\call-agent\.venv\Scripts\python.exe D:\PSAP\call-agent\run_tests.py
    ```
-   It drives four spoken scenarios through voice -> Agent 1 -> Agent 2 -> optimizer and
-   should print **4/4 scenarios pass**.
+   This runs all three gates in order and prints a summary. Expect:
+
+   ```
+     PASS     stress_test.py         4.6s
+     PASS     cue_safety.py        349.3s
+     PASS     pipeline_test.py     172.4s
+     All gates pass.
+   ```
+
+   `pipeline_test.py` alone drives **eight** spoken scenarios through
+   voice -> Agent 1 -> Agent 2 -> optimizer and prints **8/8 scenarios pass**.
 
 ---
 
@@ -74,8 +82,8 @@ hospital, with the **30-minute chain** broken down leg by leg.
 > The **LLM never picks the ambulance**: understanding the call is the model's job,
 > selecting a vehicle is a geo-engine's job, and the number of vehicles comes from a table
 > learned from 77,342 real dispatches.
-> Measured end-to-end task success is **0.167** — it works, but it is not yet accurate
-> enough to deploy, and that is the honest headline."
+> Measured end-to-end task success is **0.37–0.47** across five runs — it works, but it
+> is not yet accurate enough to deploy, and that is the honest headline."
 
 ---
 
@@ -91,11 +99,30 @@ hospital, with the **30-minute chain** broken down leg by leg.
   → *"Yes — that's real microphone audio through Whisper, running locally. You just spoke
   into it."*
 
-- **"Why is end-to-end accuracy only 0.167?"**
+- **"Why is end-to-end accuracy only ~0.4?"**
   → *"Error compounds across the handoff: the dispatch is only as good as the extraction
-  feeding it, and this is a 1-billion-parameter model running on a laptop. The remaining
-  work is accuracy, not plumbing. I'd rather report 0.167 honestly than a number I can't
-  defend."*
+  feeding it, and this is a 1-billion-parameter model running on a laptop. Agent 2 on its
+  own is perfect — 1.000 service-F1 on a clean incident — so the loss is all in the
+  reading, not the deciding. The remaining work is accuracy, not plumbing."*
+
+- **"Show me it's really the extraction's fault."**
+  → *"Compare two runs. The run where extraction scored 0.79 gave a 0.941 end-to-end
+  dispatch F1; the run where extraction scored 0.84 gave 0.965. Same dispatch code, same
+  30 calls — the only thing that changed was what it was handed."*
+
+- **"Is that number stable?"**  ← **expect this one, and lead with it**
+  → *"No, and I'd rather say so than quote you my best run. Five runs on the same 30 calls
+  gave 0.433, 0.400, 0.367, 0.400 and 0.467. It's a 1B model, so it isn't deterministic,
+  and at n=30 a single call is worth 3.3 points — so that spread is about three calls. I
+  quote the range, 0.37 to 0.47."*
+
+- **"Then what IS stable?"** — the honest answer, and the better one:
+  → *"Agent 2 given a clean incident scores exactly 1.000 service-F1, in every single run,
+  because that half is a lookup table, not a model. What moves is Agent 2's END-TO-END
+  score — 0.941 to 0.965 — and it moves because it's being fed by the extraction. When the
+  reading was better, the dispatch got better with it. That's the compounding-error thesis
+  showing up directly in the measurements: the deciding half never fails on its own, it
+  only fails on what it's handed."*
 
 - **"Your earlier report said location accuracy was 1.00 — what changed?"**
   → *"I found the metric was broken. The dataset's `location` ground truth is six generic
@@ -119,9 +146,12 @@ hospital, with the **30-minute chain** broken down leg by leg.
 ---
 
 ## 4. The one number to remember
-**End-to-end task success = 0.167**, on a fully offline 1B model — plus the two flaws I
-found in **my own benchmark** (a scoring bug that punished correct fire dispatches, and a
-location label that rewards mis-geocoding). Finding those is the contribution; hiding them
-would have been the failure.
+**End-to-end task success = 0.37–0.47** (five runs), on a fully offline 1B model — plus
+the flaws I found
+in **my own benchmark** (a scoring bug that punished correct fire dispatches, a location
+label that rewards mis-geocoding, and a severity label that re-encodes the caller's
+emotion). Finding those is the contribution; hiding them would have been the failure.
+
+Re-measure it live with `run_tests.py --full` if she wants to watch.
 
 *(Full numbers: `MENTOR_SUMMARY.md`. Voice end-to-end test: `mtp2_eval/pipeline_test.py`.)*

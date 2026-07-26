@@ -1,35 +1,24 @@
 import React from 'react';
+import { EmergencyCall } from '../services/api';
+
+// CallList renders this as `<CallCard call={call} />`, but the props were declared as
+// seven flat fields, so the two never type-checked against each other. One `call` object
+// is the shape the caller actually passes.
 
 interface CallCardProps {
-    callId: string;
-    location: string;
-    injuredCount: number;
-    deathCount: number;
-    fireInvolved: boolean;
-    vehiclesInvolved: number;
-    timestamp: string;
+    call: EmergencyCall;
 }
 
-const CallCard: React.FC<CallCardProps> = ({
-    callId,
-    location,
-    injuredCount,
-    deathCount,
-    fireInvolved,
-    vehiclesInvolved,
-    timestamp,
-}) => {
-    return (
-        <div className="call-card">
-            <h3>Call ID: {callId}</h3>
-            <p><strong>Location:</strong> {location}</p>
-            <p><strong>Injured Count:</strong> {injuredCount}</p>
-            <p><strong>Death Count:</strong> {deathCount}</p>
-            <p><strong>Fire Involved:</strong> {fireInvolved ? 'Yes' : 'No'}</p>
-            <p><strong>Vehicles Involved:</strong> {vehiclesInvolved}</p>
-            <p><strong>Timestamp:</strong> {new Date(timestamp).toLocaleString()}</p>
-        </div>
-    );
-};
+const CallCard: React.FC<CallCardProps> = ({ call }) => (
+    <div className="card call-card">
+        <h3>Call ID: {call.eventId}</h3>
+        <p><strong>Location:</strong> {call.location}</p>
+        <p><strong>Injured Count:</strong> {call.injuredCount ?? '—'}</p>
+        <p><strong>Death Count:</strong> {call.deathCount ?? '—'}</p>
+        <p><strong>Fire Involved:</strong> {call.fireInvolved ? 'Yes' : 'No'}</p>
+        <p><strong>Vehicles Involved:</strong> {call.vehicleCount ?? '—'}</p>
+        <p><strong>Timestamp:</strong> {new Date(call.timestamp).toLocaleString()}</p>
+    </div>
+);
 
 export default CallCard;

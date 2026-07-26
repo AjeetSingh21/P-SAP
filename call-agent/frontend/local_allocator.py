@@ -60,8 +60,29 @@ def build_prompt(transcript: str) -> str:
     )
 
 
+def base_model_cached() -> bool:
+    """True if the base weights are already on disk.
+
+    Asked with ``local_files_only`` so that merely checking whether the button will work
+    can never kick off a multi-gigabyte download.
+    """
+    try:
+        from huggingface_hub import snapshot_download
+        snapshot_download(BASE_MODEL, local_files_only=True)
+        return True
+    except Exception:
+        return False
+
+
 def check_requirements() -> tuple[bool, str]:
-    """Return (ready, message). Ready only if deps + adapter files are present."""
+    """Return (ready, message). Ready only if deps, adapter AND base weights are present.
+
+    The adapter is a LoRA layer — a few megabytes that only mean something bolted onto
+    ``BASE_MODEL``. Reporting "Ready." on the adapter alone sent the operator to a button
+    that could only fail, and fail late, after a spinner. The base weights are a gated
+    download, so their absence is the normal case on a fresh machine and deserves a
+    message that says what to do about it.
+    """
     missing = []
     # protobuf is imported as ``google.protobuf`` but installed as ``protobuf``;
     # transformers needs it to convert Gemma's sentencepiece tokenizer.
@@ -83,6 +104,16 @@ def check_requirements() -> tuple[bool, str]:
         )
     if not ADAPTER_DIR.exists():
         return False, f"LoRA adapter folder not found at {ADAPTER_DIR}."
+    if not base_model_cached():
+        return False, (
+            f"The base model `{BASE_MODEL}` is not on this machine. The adapter in "
+            f"`{ADAPTER_DIR.name}` is only the fine-tuned layer — it has to sit on top of "
+            "those base weights, so it cannot run alone.\n\n"
+            f"It is a gated download (~5 GB): open https://huggingface.co/{BASE_MODEL}, "
+            "accept Google's licence, then run `hf auth login` followed by "
+            f"`hf download {BASE_MODEL}`.\n\n"
+            "Until then use **⚡ Quick** — it needs no model at all."
+        )
     return True, "Ready."
 
 

@@ -5,7 +5,10 @@ One unified project. Two AI agents and an optimizer:
 1. **Call Agent (MTP-2)** — answers a 112/911 call: ASR → LLM → TTS, extracts a
    structured incident, checks it against ground truth.
 2. **Resource Allocation Agent (MTP-1)** — decides what to dispatch
-   (ambulance / PCR / fire engine) using a fine-tuned Gemma model.
+   (ambulance / PCR / fire engine). In the demo this is a **deterministic table** whose
+   counts were learned from 77,342 real Delhi dispatches, not a model. A fine-tuned Gemma
+   is also wired in as an alternative, but it is not the default and not what the numbers
+   below measure.
 3. **Coverage Optimizer** — decides *which* ambulance goes, from *which* base, and
    whether the whole 30-minute chain (base → scene → hospital) still closes.
 
@@ -16,16 +19,28 @@ goes. An LLM has no basis for choosing a vehicle, and a solver has no basis for
 reading a transcript.
 
 Everything runs **locally on your computer** — no accounts, no API keys, no cloud.
+The one exception is opt-in and clearly marked: if you put a `SARVAM_API_KEY` in `.env`,
+a tickbox appears offering Sarvam AI for Hinglish calls. Leave it unticked and nothing
+leaves the machine. Tick it and the screen tells you the call text is being sent out.
 
 ---
 
 ## 🚀 Run it on your computer
 
+> **Getting a copy.** This repository is **private**, so the download links below only
+> work for accounts that have been given access — to anyone else GitHub returns a 404.
+> If you are sharing this with someone, either add them as a collaborator, or send them
+> a ZIP of the folder directly (right-click the `PSAP` folder → **Send to → Compressed
+> folder**). Making the repo public would fix the links, but do not do that until the
+> Google service-account key in `resource-allocation/` has been rotated and scrubbed
+> from the git history — publishing exposes it permanently.
+
 ### Windows (easiest — no coding at all)
 
-1. **Download the project:** click the green **`< > Code`** button at the top of
-   this page → **Download ZIP** → right-click the ZIP → **Extract All**.
-2. **Open the extracted folder** (it's called `PSAP-main`).
+1. **Get the project folder** onto the machine (see the note above — a ZIP is fine;
+   from GitHub it is the green **`< > Code`** button → **Download ZIP** → right-click →
+   **Extract All**).
+2. **Open the folder.**
 3. **Double-click `call-agent\START_HERE.bat`.** That's it.
 
 What to expect:
@@ -42,12 +57,16 @@ What to expect:
 **To stop:** close the black window. **To run again later:** double-click
 `START_HERE.bat` again (it'll be quick).
 
-Prefer a terminal? One line in PowerShell does the whole thing — download,
-install, and launch:
+Prefer a terminal? With the folder already on the machine, this does the setup and
+launch without the double-click:
 
 ```powershell
-irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/install.ps1 | iex
+powershell -ExecutionPolicy Bypass -File call-agent\bootstrap.ps1
 ```
+
+(`call-agent\install.ps1` is the download-and-install version, meant to be fetched over
+the web with `irm … | iex`. It cannot work while the repository is private — the raw URL
+returns 404 — so it is kept for the day the repo is published, not for use today.)
 
 ### Mac / Linux
 
@@ -60,15 +79,20 @@ Open Terminal and paste these blocks one at a time.
 brew install ollama
 ```
 
-**2. Get the project and the model:**
+**2. Get the project and the model.** The `git clone` line needs access to the private
+repo (see the note above); with a ZIP, just `cd` into the extracted folder instead.
 
 ```bash
 git clone https://github.com/AjeetSingh21/PSAP.git
 cd PSAP
 ollama serve &                     # start the model runner in the background
-ollama pull gemma3:1b              # ~815 MB download
-ollama cp gemma3:1b gemma3:7b      # the code asks for this tag — this makes it resolve
+ollama pull gemma3:4b              # ~3.3 GB; the Windows installer pulls this one too
+ollama cp gemma3:4b gemma3:7b      # the code asks for this tag — this makes it resolve
 ```
+
+`gemma3:1b` works as well and is a much smaller download (~815 MB) if the machine is
+short on memory — alias it the same way. The app reads the size back from Ollama and
+names whichever one is actually loaded, so the screen never claims the wrong model.
 
 **3. Run the app:**
 
@@ -90,16 +114,26 @@ A guided 5-minute walkthrough is in [`call-agent/DEMO_SCRIPT.md`](call-agent/DEM
 
 ### The tests (live, nothing mocked)
 
-Every claim in the reports can be re-run on your machine. The full list of test
-commands — what each proves and the expected result — is in
-[`call-agent/RUNBOOK.md`](call-agent/RUNBOOK.md). Highlights:
+Every claim in the reports can be re-run on your machine. With Ollama running, one
+command runs the lot and prints a pass/fail summary:
+
+```
+call-agent\.venv\Scripts\python.exe call-agent\run_tests.py
+```
+
+Add `--full` to also score 30 calls for accuracy (~11 min more). Individual commands,
+and what each one proves, are in [`call-agent/RUNBOOK.md`](call-agent/RUNBOOK.md).
 
 | Test | What it does | Expect |
 |---|---|---|
-| `pipeline_test.py` | voice in → ambulance out, 8 scenarios, real speech through real Whisper | 8/8 pass (~4 min) |
-| `stress_test.py` | 28 hostile cases — garbage input, contradictions, Hindi, "nobody is hurt" | 28/28 pass (~10 s) |
-| `cue_safety.py` | 5,000 ASR-degraded transcripts scanned for dangerous cue collisions | PASS (~3 min) |
+| `pipeline_test.py` | voice in → ambulance out, 8 scenarios, real speech through real Whisper | 8/8 pass (~3 min) |
+| `stress_test.py` | 28 hostile cases — garbage input, contradictions, Hindi, "nobody is hurt" | 28/28 pass (~5 s) |
+| `cue_safety.py` | 5,000 ASR-degraded transcripts scanned for dangerous cue collisions | PASS (~6 min) |
 | `e2e_live.py` | full accuracy scoring on 30 calls against ground truth | report (~11 min) |
+
+The first three are gates — they fail the run. The fourth is a measurement with no
+pass mark: a 1B model moves a point or two between runs, so it reports rather than
+judges.
 
 More detail: [`HOW_TO_RUN.md`](HOW_TO_RUN.md) covers every runnable component in
 the repo (optimizer pipeline, city simulation, dashboard, training kit), and
@@ -114,7 +148,7 @@ troubleshooting.
 |---|---|---|
 | `call-agent/` | **MTP-2 Call Agent** — Streamlit demo app, ASR×LLM×TTS backend, launchers, eval scripts + reports (`mtp1_eval/`, `mtp2_eval/`), `MTP2_Report.pdf`, `Media/` (demo video, validation docs) | `psap/` |
 | `coverage-optimizer/` | **Ambulance coverage optimizer** — positions the fleet so the 30-min chain closes for 95% of demand. `step1…step6` build `build/` + `figures/`; the demo reads those artifacts through `call-agent/frontend/fleet_dispatcher.py` | new |
-| `resource-allocation/` | **MTP-1 allocator** — `Agent_allocator.PY`, `Predict.py`, fine-tuned `gemma_psap_finetuned/` model, `DATA/` (cleaned FIR dataset), `emergency-dashboard/` (FastAPI + React) | `PSAP II/PSAP/` |
+| `resource-allocation/` | **MTP-1 allocator** — `Agent_allocator.PY`, `Predict.py`, fine-tuned `gemma_psap_finetuned/` model, `DATA/` (cleaned FIR dataset), `emergency-dashboard/` (FastAPI + React, both runnable) | `PSAP II/PSAP/` |
 | `text-analyzer/` | Severity/text model training — notebooks, `Models/`, training checkpoints in `results/` (~4 GB), plus its own wired copy of `emergency-sim-full/` (socket.io backend version) | `PSAP II/Text Analyzer/` |
 | `voice-assistant/` | Voice assistant Colab notebook | `PSAP II/Voice Assistant/` |
 | `simulation/` | Standalone React city simulation (`emergency-sim-full/`, no backend needed) | `PSAP II/emergency-sim-full/` |
@@ -123,6 +157,23 @@ troubleshooting.
 
 *(Formerly two separate folders — `psap` and `PSAP II` — merged and reorganized
 on 2026-07-05. Nothing was deleted; everything was relocated as mapped above.)*
+
+## Known limits
+
+- **"🤖 Fine-tuned Gemma"** in the demo's dispatch section needs Google's
+  `gemma-2b-it` base weights under the LoRA adapter. That is a gated ~5 GB download
+  needing a Hugging Face account and Google's licence, so the button reports what is
+  missing rather than pretending to be ready. **⚡ Quick** needs no model at all and is
+  the default — the demo does not depend on this button.
+- **The dashboard has no dispatch endpoint.** `DispatcherService` exists in the backend
+  but was never wired to a route, so that page says so instead of showing a broken list.
+  Everything else in it — logging a call, listing, detail, update, delete — works; see
+  [`HOW_TO_RUN.md`](HOW_TO_RUN.md#4-emergency-dashboard-resource-allocationemergency-dashboard).
+  Its `docker compose up` path is unverified because Docker is not installed here.
+- **The accuracy numbers come from a synthetic benchmark**, not real 112 calls, and
+  three of that benchmark's labels are broken in ways documented in
+  [`call-agent/RUNBOOK.md`](call-agent/RUNBOOK.md). Real call audio and real ambulance
+  logs are the next piece of work, and they need data, not code.
 
 ## Notes on duplicates (intentional, kept on purpose)
 

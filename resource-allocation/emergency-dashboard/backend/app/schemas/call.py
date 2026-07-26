@@ -1,6 +1,8 @@
-from pydantic import BaseModel
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict
+
 
 class CallBase(BaseModel):
     location: str
@@ -9,17 +11,24 @@ class CallBase(BaseModel):
     fire_involved: Optional[bool] = None
     vehicle_count: Optional[int] = None
 
+
 class CallCreate(CallBase):
     pass
 
+
 class CallUpdate(CallBase):
-    pass
+    # An update sends only the fields it changes, so location is optional here too —
+    # inheriting it as required made every partial update a 422.
+    location: Optional[str] = None
+
 
 class Call(CallBase):
+    # `orm_mode` was renamed `from_attributes` in pydantic v2.
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     event_id: str
     created_at: datetime
-    updated_at: datetime
-
-    class Config:
-        orm_mode = True
+    # The table has no updated_at column, so this stays optional rather than failing
+    # validation on every response for a field that nothing sets.
+    updated_at: Optional[datetime] = None

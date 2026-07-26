@@ -23,15 +23,22 @@
 > below — including 1.00 — describes place-type agreement, never dispatchable-address
 > extraction. Report the zone-match rate instead.
 >
-> **The current end-to-end number is 0.167**, measured with a corrected scoring harness
+> **The current end-to-end number is 0.37–0.47**, measured with a corrected scoring harness
 > (the previous harness silently dropped `fire_truck` from every fire call's ground truth,
-> scoring a false positive on all 131 of them). See `mtp2_eval/e2e_v2_report.json` and
-> `MENTOR_SUMMARY.md`.
+> scoring a false positive on all 131 of them). It is reported as a range because it is
+> one: five runs over the same 30 calls gave **0.433, 0.400, 0.367, 0.400 and 0.467**. A 1B
+> model is not deterministic, and at n=30 one call is worth 3.3 points. Agent 2 on a
+> **clean** incident scores 1.000 service-F1 in every run — that half is a table. Its
+> end-to-end score does move (0.941 → 0.965), but only in step with the extraction feeding
+> it, which is the compounding-error result stated as a measurement rather than a claim. Re-measure with `run_tests.py --full`. See `mtp2_eval/e2e_v2_report.json`
+> and `MENTOR_SUMMARY.md`.
 >
 > **On `gemma3_7b`:** it names a simulation profile, not a model that ran. Where a real
-> local model *is* used elsewhere in this project, it is Gemma-3 **1B** (999.89M params,
-> Q4_K_M) — Gemma 3 has no 7B variant, and the `gemma3:7b` Ollama tag is a local alias for
-> the 1B weights. The `gemma3_7b` identifier is a legacy code key, not a size claim.
+> local model *is* used elsewhere in this project it is Gemma 3, but **not always the same
+> size** — Gemma 3 has no 7B variant, and `gemma3:7b` is a local alias pointing at the 1B
+> weights under the Mac instructions and the 4B under the Windows bootstrap. The
+> `gemma3_7b` identifier is a legacy code key, not a size claim; the app reads the real
+> size back from Ollama and shows that.
 >
 > This file is kept as the original as-submitted artifact. The measured evaluations in
 > `mtp2_eval/` supersede it.

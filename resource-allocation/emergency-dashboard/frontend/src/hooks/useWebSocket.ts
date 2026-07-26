@@ -1,32 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
 
-const useWebSocket = (url) => {
-    const [messages, setMessages] = useState([]);
-    const [error, setError] = useState(null);
-    const socketRef = useRef(null);
+// This file is .ts, so untyped parameters are a compile error, not a warning. The socket
+// ref also needed a type — and the cleanup closed `socketRef.current` as it stood at
+// teardown rather than the socket this effect actually opened, which drops the wrong one
+// whenever `url` changes.
+
+const useWebSocket = (url: string) => {
+    const [messages, setMessages] = useState<unknown[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const socketRef = useRef<WebSocket | null>(null);
 
     useEffect(() => {
-        socketRef.current = new WebSocket(url);
+        const socket = new WebSocket(url);
+        socketRef.current = socket;
 
-        socketRef.current.onopen = () => {
+        socket.onopen = () => {
             console.log('WebSocket connection established');
         };
 
-        socketRef.current.onmessage = (event) => {
+        socket.onmessage = (event: MessageEvent) => {
             const newMessage = JSON.parse(event.data);
             setMessages((prevMessages) => [...prevMessages, newMessage]);
         };
 
-        socketRef.current.onerror = (event) => {
-            setError(`WebSocket error: ${event.message}`);
+        socket.onerror = () => {
+            // The error event carries no message field — reading event.message gave
+            // "WebSocket error: undefined" every time.
+            setError(`WebSocket error on ${url}`);
         };
 
-        socketRef.current.onclose = () => {
+        socket.onclose = () => {
             console.log('WebSocket connection closed');
         };
 
         return () => {
-            socketRef.current.close();
+            socket.close();
         };
     }, [url]);
 

@@ -75,6 +75,7 @@ import sarvam_llm                 # noqa: E402
 import dispatch_policy            # noqa: E402
 import extract_v2                 # noqa: E402
 import question_planner           # noqa: E402
+import handoff                    # noqa: E402
 
 # --------------------------------------------------------------------------
 # Display labels
@@ -490,7 +491,11 @@ def extract_from_text(transcript: str, llm_key: str) -> dict:
             f"{llm_key} returned no usable JSON. Extraction cannot proceed on a reply "
             f"the system could not read: {reply[:200]!r}"
         )
-    return extract_v2.post_process(raw, transcript)
+    out = extract_v2.post_process(raw, transcript)
+    # Keep the model's own answer. It is what lets a clarifying answer be folded in by
+    # re-deriving locally instead of paying for another model round-trip — see `_commit`.
+    out["_raw"] = raw
+    return out
 
 
 @st.cache_data(show_spinner=False)
@@ -1320,6 +1325,44 @@ def section_type():
         st.caption("🛰️ Live: read and understood by the local model just now.")
 
 
+_TRANSFER_TITLE = {
+    "caller_asked":         "📞 The caller asked to speak to a person",
+    "not_understood":       "❓ The AI could not understand this call",
+    "unsupported_language": "🌐 The call is in a language the AI does not answer in",
+    "repeat_caller":        "🔁 The caller has rung again about a dispatched incident",
+    "stalled":              "⏳ The AI stopped making progress",
+    "location_unconfirmed": "📍 The location could not be confirmed",
+}
+
+
+def _render_transfer(d) -> None:
+    """The hand-back screen. What the operator picking up this call needs to see.
+
+    It leads with WHY, because an operator who does not know why the machine gave up
+    starts by re-asking everything the caller has already answered — which is the version
+    of a transfer that makes the caller worse off than no automation at all.
+    """
+    st.error(f"### {_TRANSFER_TITLE.get(d.code, '🔔 Transferring to a human operator')}\n\n"
+             f"**{d.reason}**")
+    known = {k: v for k, v in d.carry_over.items()
+             if v not in (None, "", [], "unknown", "unknown/none")}
+    if known:
+        st.markdown("##### 🤝 Handed over to the operator")
+        def _fmt(v):
+            # Lists reach here as hazards and questions_asked. `str(['traffic'])` puts
+            # Python list syntax on an operator's screen mid-emergency; join them.
+            return ", ".join(str(x) for x in v) if isinstance(v, (list, tuple)) else str(v)
+
+        rows = "".join(
+            f"<div><b>{html.escape(str(k).replace('_', ' ').title())}:</b> "
+            f"{html.escape(_fmt(v))}</div>" for k, v in known.items())
+        st.markdown(f'<div class="summary-box">{rows}</div>', unsafe_allow_html=True)
+        st.caption("The AI stops asking questions here. Everything it established is "
+                   "carried over so the operator does not restart the call from nothing.")
+    else:
+        st.caption("The AI established nothing usable — the operator starts fresh.")
+
+
 def _clarifying_questions(rec: dict, eng: str, eng_label: str,
                           state_key: str = "typed", base_key: str = "text",
                           allow_voice: bool = False) -> None:
@@ -1349,6 +1392,22 @@ def _clarifying_questions(rec: dict, eng: str, eng_label: str,
             st.markdown(f'<div class="summary-box">🎧 <b>{html.escape(q)}</b><br>'
                         f'🗣️ {html.escape(a)}</div>', unsafe_allow_html=True)
 
+    # STAGE 2: before asking anything else, decide whether this call still belongs to the
+    # AI. Deterministic, and checked every turn — a call can become a human's partway
+    # through, which is the only way "quickly pass on to the operator" means anything.
+    decision = handoff.assess(
+        rec.get("extracted"),
+        evidence,
+        asked=set(rec["asked"]),
+        language=rec.get("language", ""),
+        needs_location_confirmation=bool(rec.get("needs_location_confirmation")),
+        prior_calls=int(rec.get("prior_calls", 0)),
+        prior_call_dispatched=bool(rec.get("prior_call_dispatched")),
+    )
+    if decision.transfer:
+        _render_transfer(decision)
+        return
+
     slot = question_planner.next_slot(rec["extracted"], evidence, set(rec["asked"]))
     if slot is None:
         if rec["qa"]:
@@ -1367,8 +1426,42 @@ def _clarifying_questions(rec: dict, eng: str, eng_label: str,
         rec["asked"].append(slot)
         pairs = [(s, a) for s, _q, a in rec["qa"]]
         new_evidence = question_planner.transcript_for_extraction(base, pairs)
-        with st.spinner(f"Re-reading the call ({eng_label})…"):
-            ex = extract_from_text(new_evidence, eng)
+
+        # DO NOT re-run the model here. Everything a clarifying answer can change is
+        # derived from the transcript in `post_process`, in code, not by the model:
+        # `_pin_type` re-reads the incident type from evidence, `_escalate` the severity,
+        # `_reported_hazards` the hazards, `_parse_victims` the count, `_read_emotion` the
+        # caller's composure, `_injured` whether anyone is hurt. The model's contribution
+        # is its reading of the OPENING call, and that has not changed — so re-asking it
+        # costs a full round-trip (~15s on Sarvam, which reasons for ~5,500 characters
+        # before answering) to be told the same thing.
+        #
+        # Three questions used to mean three of those round-trips: about a minute of dead
+        # air on an emergency line. Silence is not a neutral cost here — a caller who
+        # thinks the line has gone dead hangs up and redials, which is the exact behaviour
+        # `handoff.assess` then has to treat as a distressed repeat caller.
+        raw = (rec.get("extracted") or {}).get("_raw")
+        if raw:
+            ex = extract_v2.post_process(raw, new_evidence)
+            ex["_raw"] = raw
+            # The stored reading predates these answers, so its victim count is STALE —
+            # and `_parse_victims` treats a model-supplied number as the floor, which caps
+            # the result at the old value. Measured: a caller who answered "two people"
+            # came back as 1, because the opening call had only said "some people are
+            # hurt". Re-derive from the transcript (still gated by the harm cue, so a
+            # brawl is not counted as casualties) and keep the HIGHER of the two.
+            # Raising a casualty count over-dispatches; lowering one under-dispatches,
+            # and those are not symmetric.
+            fresh = extract_v2._parse_victims(None, new_evidence)
+            def _n(v):
+                return int(re.sub(r"[^0-9]", "", str(v or "0")) or 0)
+            if _n(fresh) > _n(ex.get("victims")):
+                ex["victims"] = str(_n(fresh))
+        else:
+            # No stored reading (an older session, or an engine that did not keep one).
+            # Fall back to the model rather than guess.
+            with st.spinner(f"Re-reading the call ({eng_label})…"):
+                ex = extract_from_text(new_evidence, eng)
         # The caller answered the question directly — that answer wins for its own field.
         rec["extracted"] = question_planner.apply_answers(ex, pairs)
         st.session_state[state_key] = rec

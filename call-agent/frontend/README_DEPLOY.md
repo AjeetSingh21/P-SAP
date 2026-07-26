@@ -97,9 +97,11 @@ To use the page:
    ```bash
    python frontend/run_allocator_server.py
    ```
-   It reads your `GEMINI_API_KEY` from `PSAP/.env`, starts the existing
-   `Agent_allocator.PY` unchanged on **http://127.0.0.1:8000**, and keeps the
-   allocator folder as its working directory so its credential path resolves.
+   It reads `GEMINI_API_KEY` from the repo-root `.env` (i.e. `PSAP/.env`, beside
+   this repo's `README.md`), starts the existing `Agent_allocator.PY` unchanged on
+   **http://127.0.0.1:8000**, and keeps the allocator folder as its working
+   directory so its credential path resolves. If the key is missing it says so on
+   startup and tells you which file to put it in.
    *(Or just press "🔌 Start the allocator server for me" on the page.)*
 3. In the app: run a call on **🎧 Live Call Demo**, then open **🚑 Resource
    Allocation** and press **Allocate resources**. The dispatch decision comes
@@ -161,15 +163,20 @@ in the Live Demo actually call a model:
    pip install -r frontend/requirements-real.txt
    ```
 2. Provide an API key:
-   - **Locally:** put it in the project's `.env` file (already git-ignored). The
-     app auto-loads it. Your `GEMINI_API_KEY` is already there, so **Gemini Flash
-     2.5** works in real mode once the package above is installed.
+   - **Locally:** put it in the repo-root `.env` file (already git-ignored) as
+     `GEMINI_API_KEY=your_key_here`. The app auto-loads it. Free keys come from
+     [Google AI Studio](https://aistudio.google.com/apikey). The `.env` is **not**
+     committed, so a fresh clone starts with no keys at all — every one you want
+     has to be added by hand.
    - **On Streamlit Cloud:** add it under **App → Settings → Secrets**, e.g.
      `GEMINI_API_KEY = "..."`. (Also add the package to `requirements.txt` there.)
 3. Per engine in real mode:
-   - **Gemini Flash 2.5** → `google-generativeai` + `GEMINI_API_KEY` ✅ (key present)
+   - **Gemini Flash 2.5** → `google-generativeai` + `GEMINI_API_KEY`
    - **GPT-4o** → `openai` + `OPENAI_API_KEY`
-   - **Gemma / Llama / Mistral** → a local **Ollama** server (e.g. `ollama run gemma3:7b`)
+   - **Gemma / Llama / Mistral** → a local **Ollama** server (e.g. `ollama run gemma3:7b`;
+     see the repo `README.md` for the `gemma3:7b` alias — Gemma 3 has no real 7B build)
+
+   None of these ship with a key. Whoever runs the app supplies their own.
 
 Real ASR needs real audio, so real mode applies to the **LLM** (dispatcher replies
 + extraction); ASR/TTS stay simulated because the sample calls are text transcripts.

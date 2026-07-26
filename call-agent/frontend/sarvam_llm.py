@@ -162,6 +162,9 @@ def extract(transcript: str) -> dict:
     out = post_process(parsed, transcript)
     out["_latency"] = time.perf_counter() - t0
     out["_backend"] = f"sarvam:{MODEL}"
+    # Kept so a clarifying answer can be folded in locally rather than costing another
+    # 15-second round-trip. This model reasons for ~5,500 characters before it answers.
+    out["_raw"] = parsed
     return out
 
 

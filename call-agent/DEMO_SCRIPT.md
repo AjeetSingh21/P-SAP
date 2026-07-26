@@ -7,10 +7,13 @@
    ```
    If it errors, open the Ollama app (or run `ollama serve`).
 
-   > If the tag is missing: `ollama pull gemma3:1b` then `ollama cp gemma3:1b gemma3:7b`.
+   > If the tag is missing: `ollama pull gemma3:4b` then `ollama cp gemma3:4b gemma3:7b`
+   > (or the 1B, `ollama pull gemma3:1b`, on a machine short on memory).
    > The backend hardcodes the tag `gemma3:7b`, but Gemma 3 has **no 7B variant** — the
-   > model is actually **Gemma-3 1B** (999.89M params). If asked in the demo, say so
-   > plainly: it is a 1B model running offline on a laptop, which is the point.
+   > tag is a local alias for whichever weights you pulled. Check which one is loaded with
+   > `ollama list`: 815 MB is the 1B, 3.3 GB is the 4B. The app also names the real model
+   > on screen. If asked in the demo, say so plainly: it is a small model running offline
+   > on a laptop, which is the point. The report's local-model numbers came from the 1B.
 
 2. **Start the app** (Windows):
    ```

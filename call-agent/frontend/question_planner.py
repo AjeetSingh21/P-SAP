@@ -166,7 +166,18 @@ def apply_answers(ex: dict, qa: list) -> dict:
                     continue
                 # Use the real parser — it knows that "my father, not breathing" is one
                 # casualty and that two men with a knife are none.
-                said = int(extract_v2._parse_victims(None, answer) or 0)
+                #
+                # The answer is framed as harm before parsing, because the PARSER REQUIRES
+                # A HARM CUE before it counts anybody, and the harm here was supplied by
+                # the QUESTION ("how many people are hurt?"), not by the answer. Asked
+                # that, a caller says "two people" — and bare, that parses to 0, because
+                # "two people" on its own is a count of people, not of the wounded. That
+                # guard is right in a transcript and wrong in an answer to this question,
+                # so the question's own premise is restored before parsing.
+                #
+                # Denials are unaffected: they are caught by `_explicitly_no_injury` above,
+                # and "nobody is hurt" still parses to 0 with or without the framing.
+                said = int(extract_v2._parse_victims(None, f"{answer} are hurt") or 0)
                 prior = int(re.sub(r"[^0-9]", "", str(ex.get("victims") or "0")) or 0)
                 if max(said, prior) > 0:
                     ex["victims"] = str(max(said, prior))

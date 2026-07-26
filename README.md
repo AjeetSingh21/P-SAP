@@ -93,6 +93,12 @@ ollama cp gemma3:4b gemma3:7b      # the code asks for this tag — this makes i
 `gemma3:1b` works as well and is a much smaller download (~815 MB) if the machine is
 short on memory — alias it the same way. The app reads the size back from Ollama and
 names whichever one is actually loaded, so the screen never claims the wrong model.
+Check which one the tag points at with `ollama list`: 815 MB is the 1B, 3.3 GB the 4B.
+
+> Gemma 3 has **no 7B variant** — it ships as 1B / 4B / 12B / 27B. `gemma3:7b` is a local
+> alias for whichever weights you pulled, and `gemma3_7b` in the code is an identifier,
+> not a size claim. Note that the local-model numbers in the reports were measured on the
+> **1B**; the 4B will not reproduce them exactly and should score higher.
 
 **3. Run the app:**
 

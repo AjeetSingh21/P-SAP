@@ -11,10 +11,18 @@ call-agent/.venv/
 .venv/
 venv/
 
-# Data the user keeps local (never leaves the machine)
-training-kit/*.xlsx
-training-kit/*.csv
+# Data the user keeps local (never leaves the machine).
+# Every format config.py accepts, at any depth — .xls and .parquet were missing, and a
+# file dropped into a subfolder was not covered at all. Confidential call records must
+# not be one `git add -A` away from a private-but-permanent history.
+training-kit/**/*.xlsx
+training-kit/**/*.xls
+training-kit/**/*.csv
+training-kit/**/*.parquet
+training-kit/**/*.json
+!training-kit/**/requirements*.txt
 training-kit/build/
+training-kit/data/
 
 # Derived from the private police dispatch log — per-station call counts and unit
 # allocations. Safe to hold locally, not to publish. The figure built from them is

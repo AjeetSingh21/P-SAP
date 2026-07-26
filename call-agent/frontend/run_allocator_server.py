@@ -7,14 +7,14 @@ frontend-side convenience script only — no file under `resource-allocation/` (
 `call_agent_system/` (MTP-2) is modified.
 
 What it does:
-  * reads GEMINI_API_KEY from this repo's .env  (D:/PSAP/PSAP/.env),
+  * reads GEMINI_API_KEY from the repo's .env (searched for, see ENV_CANDIDATES),
   * changes the working directory to the allocator folder so the server's
     relative `load_dotenv()` and credential-file path resolve correctly,
   * loads Agent_allocator.PY by its exact path (its extension is upper-case
     `.PY`, which a plain `uvicorn Agent_allocator:app` import can trip over),
   * serves it with uvicorn.
 
-Usage (from the repo root, D:/PSAP/PSAP):
+Usage (from the call-agent folder):
     python frontend/run_allocator_server.py
 
 Then the Streamlit app's "Resource Allocation" page can reach it on
@@ -28,18 +28,27 @@ import sys
 from pathlib import Path
 
 FRONTEND_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FRONTEND_DIR.parent                      # D:/PSAP/call-agent
-ALLOCATOR_DIR = REPO_ROOT.parent / "resource-allocation"  # D:/PSAP/resource-allocation
+CALL_AGENT_DIR = FRONTEND_DIR.parent                 # D:/PSAP/call-agent
+REPO_ROOT = CALL_AGENT_DIR.parent                    # D:/PSAP
+ALLOCATOR_DIR = REPO_ROOT / "resource-allocation"    # D:/PSAP/resource-allocation
 ALLOCATOR_FILE = ALLOCATOR_DIR / "Agent_allocator.PY"
+
+# The .env has lived in more than one place across checkouts, so try each in order
+# rather than assuming one. First hit wins.
+ENV_CANDIDATES = (REPO_ROOT / ".env", CALL_AGENT_DIR / ".env", FRONTEND_DIR / ".env")
 
 HOST = os.environ.get("ALLOCATOR_HOST", "127.0.0.1")
 PORT = int(os.environ.get("ALLOCATOR_PORT", "8000"))
 
 
 def _load_key_from_repo_env() -> None:
-    """Copy keys from D:/PSAP/PSAP/.env into the environment (does not overwrite)."""
-    envf = REPO_ROOT / ".env"
-    if not envf.exists():
+    """Copy keys from the repo's .env into the environment (does not overwrite).
+
+    Returns quietly if no .env is found anywhere — main() reports the missing key,
+    which is the message that actually helps.
+    """
+    envf = next((p for p in ENV_CANDIDATES if p.exists()), None)
+    if envf is None:
         return
     for line in envf.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -74,8 +83,11 @@ def main() -> None:
 
     _load_key_from_repo_env()
     if not os.environ.get("GEMINI_API_KEY"):
-        print("WARNING: GEMINI_API_KEY is not set — the allocator will fail to "
-              "authenticate with Gemini.", file=sys.stderr)
+        print(f"WARNING: GEMINI_API_KEY is not set — the allocator will fail to "
+              f"authenticate with Gemini.\n"
+              f"         Put a line `GEMINI_API_KEY=your_key_here` in {REPO_ROOT / '.env'}\n"
+              f"         (get a key at https://aistudio.google.com/apikey), then re-run.",
+              file=sys.stderr)
 
     # The backend uses a *relative* credentials path and load_dotenv(), so it must
     # run with the allocator folder as CWD.

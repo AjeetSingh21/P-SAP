@@ -116,9 +116,9 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "high",
+    "live_severity": "medium",
     "gt_location": "parking area",
-    "live_location": "",
+    "live_location": "parking area",
     "critical_ok": false,
     "transcript": "Caller: Helpc Pleasne comevfast! someone is hhreatening us in a parking area.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },
@@ -276,10 +276,10 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "shop",
     "live_location": "a shop",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! a bike hit someone nearc a shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, snomeone is hurt.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
   {
@@ -295,8 +295,8 @@
     "gt_severity": "medium",
     "live_severity": "medium",
     "gt_location": "street",
-    "live_location": "street",
-    "critical_ok": true,
+    "live_location": "NH-8",
+    "critical_ok": false,
     "transcript": "Caller: Hellc, I wannt to veport something. he feel unsafe on the street.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, Idthink so.\nOperator: How many people need assistance?"
   },
   {
@@ -367,7 +367,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "parking area",
-    "live_location": "parkiang",
+    "live_location": "parkiang asw",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport somehing. h bike hit someone an a parkiang asw.\nOperator: Emergency services, what is your emergency?\nCaller: wes, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someocelis hurt.\nOperator: Are there any injuries or victims?\nCaller: Ys, someone is humt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, someone is huwtl.\nOperator: How many people need assistance?"
   },

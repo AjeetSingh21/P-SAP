@@ -118,24 +118,36 @@ ollama serve
 Leave that running, and open a **second** Terminal tab for the next commands
 (remember to `cd ~/PSAP-project/PSAP` and `source .venv/bin/activate` in the new tab).
 
-**B2. Download a model** (Gemma 3 1B — ~815 MB):
+**B2. Download a model** (Gemma 3 4B — ~3.3 GB). This is the same model the Windows
+installer pulls, so both platforms measure the same thing:
 ```bash
-ollama pull gemma3:1b
-ollama cp gemma3:1b gemma3:7b     # the backend hardcodes the tag `gemma3:7b`
+ollama pull gemma3:4b
+ollama cp gemma3:4b gemma3:7b     # the backend hardcodes the tag `gemma3:7b`
 # optional, to compare more local models later:
 # ollama pull llama2:7b
 # ollama pull mistral:7b
 ```
 
+On a machine short on memory, use the 1B instead (~815 MB) and alias it the same way:
+```bash
+ollama pull gemma3:1b
+ollama cp gemma3:1b gemma3:7b
+```
+
 > **Why the `cp`.** The backend asks Ollama for a model tagged `gemma3:7b`, but **no such
 > model exists** — Gemma 3 ships as 1B / 4B / 12B / 27B and there is no 7B. `ollama pull
 > gemma3:7b` therefore fails. The second line creates a local alias so the backend's
-> hardcoded tag resolves to the 1B weights (999.89M params, Q4_K_M).
+> hardcoded tag resolves to whichever weights you pulled.
 >
-> So the local model in this project is **Gemma-3 1B**, not 7B. `gemma3_7b` is a code
-> identifier, not a size claim. Every "local model" number in the reports was produced by
-> the 1B. If you have RAM to spare, `ollama pull gemma3:4b` and alias that instead — it
-> should score higher.
+> So `gemma3_7b` is a code identifier, not a size claim, and the local model in this
+> project is whatever you aliased. The app reads the real size back from Ollama and
+> names it on screen, so the display never claims the wrong model.
+>
+> **Which one produced the published numbers.** Every "local model" figure in the reports
+> was produced by the **1B** (999.89M params, Q4_K_M) — that was what was aliased when the
+> evaluations were run. Running the 4B will *not* reproduce those numbers; it should score
+> higher. If you are checking the reported figures, alias the 1B. If you want the system at
+> its best, alias the 4B.
 
 **B3. Run the measured evaluation** — no quota, so use a real sample size:
 ```bash

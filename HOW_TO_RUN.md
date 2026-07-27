@@ -1,8 +1,39 @@
 # How to run this project
 
-This repo contains one main runnable app — the **Call Agent demo** in `call-agent/` —
-plus several supporting components that can be run on their own. Start with the demo;
-everything else is optional.
+## One command installs everything
+
+From the repository root. This installs Python 3.11, the virtualenv, every Python
+dependency, Ollama, the local AI model, Node.js and the npm packages — then starts the
+Call Agent demo.
+
+**Windows**
+
+```
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+**macOS / Linux**
+
+```
+bash setup.sh
+```
+
+**Windows, without a terminal:** double-click `START_HERE.bat` in the project root.
+
+- The **first** run takes **10–20 minutes** and needs internet — it's downloading the
+  tools and the ~3.3 GB local model. Later runs start in seconds.
+- A browser tab opens by itself at **http://localhost:8501** when it's ready. Keep the
+  terminal (or black window) open — the app runs inside it.
+- If Windows shows a blue **"Windows protected your PC"** box, click
+  **More info → Run anyway**.
+- Re-running is safe: every step checks first and skips whatever is already installed.
+
+Flags: `-DemoOnly` / `--demo-only` installs just the Call Agent demo and skips the Node
+and side components. `-NoLaunch` / `--no-launch` installs without starting the app.
+
+> **Copied this folder from another machine?** Delete `call-agent/.venv` first, or just
+> run the installer — it detects a virtualenv whose base interpreter belongs to a
+> different computer (the `No Python at '...'` error) and rebuilds it automatically.
 
 ---
 
@@ -12,25 +43,11 @@ A live 112/911 call demo: it listens to (or reads) an emergency call, extracts t
 incident, decides what to dispatch, and picks which ambulance goes from which base.
 Everything runs locally — no accounts, no API keys, no cloud.
 
-### Easiest way (Windows, no coding)
+The one command above already sets this up and launches it. The sections below are for
+running the pieces by hand.
 
-Double-click:
-
-```
-call-agent\START_HERE.bat
-```
-
-- The **first** run installs everything (Python, Ollama, the local AI model, all
-  packages). It takes **10–20 minutes** and needs internet. Later runs start in seconds.
-- A black window appears — that's normal, the app runs inside it. **Keep it open.**
-- A browser tab opens by itself at **http://localhost:8501** when it's ready.
-- If Windows shows a blue **"Windows protected your PC"** box, click
-  **More info → Run anyway**.
-
-**To stop:** close the black window. **To run again:** double-click `START_HERE.bat` again.
-
-Full beginner walkthrough (including a one-line terminal install): [call-agent/WINDOWS_SETUP.md](call-agent/WINDOWS_SETUP.md)
-Mac/Linux: run `call-agent/run.sh` — details in [call-agent/MAC_SETUP.md](call-agent/MAC_SETUP.md)
+Full beginner walkthrough: [call-agent/WINDOWS_SETUP.md](call-agent/WINDOWS_SETUP.md) ·
+Mac/Linux notes: [call-agent/MAC_SETUP.md](call-agent/MAC_SETUP.md)
 
 ### Manual way (if everything is already installed)
 
@@ -86,15 +103,18 @@ Positions the ambulance fleet so the 30-minute emergency chain closes for 95% of
 demand. Not needed for the demo (the demo reads its pre-built artifacts from
 `coverage-optimizer/build/`), but the pipeline can be re-run step by step:
 
+The installer already put these dependencies in the project virtualenv, so use its
+Python (`call-agent\.venv\Scripts\python.exe`, or `call-agent/.venv/bin/python` on
+Mac/Linux):
+
 ```
 cd coverage-optimizer
-pip install -r requirements.txt   # first time only
-python step1_build_demand.py
-python step2_fetch_hospitals.py
-python step3_traveltime.py
-python step4_coverage_map.py      # headline result
-python step5_optimize.py
-python step6_why_relocation_fails.py
+..\call-agent\.venv\Scripts\python.exe step1_build_demand.py
+..\call-agent\.venv\Scripts\python.exe step2_fetch_hospitals.py
+..\call-agent\.venv\Scripts\python.exe step3_traveltime.py
+..\call-agent\.venv\Scripts\python.exe step4_coverage_map.py      REM headline result
+..\call-agent\.venv\Scripts\python.exe step5_optimize.py
+..\call-agent\.venv\Scripts\python.exe step6_why_relocation_fails.py
 ```
 
 Each step writes to `build/` and `figures/` and prints what it found. See
@@ -174,13 +194,14 @@ never wired to a route, so the frontend says so rather than showing a broken lis
 
 For training a dispatch model on your own data (the data never leaves your machine):
 
+Dependencies are already installed by the setup command. Edit `config.py` first — point
+`DATA_PATH` at your file and map your column names — then:
+
 ```
 cd training-kit
-pip install -r requirements.txt
-# edit config.py — point DATA_PATH at your file, map your column names
-python audit.py     # do not skip this
-python prep.py
-python train.py
+..\call-agent\.venv\Scripts\python.exe audit.py     REM do not skip this
+..\call-agent\.venv\Scripts\python.exe prep.py
+..\call-agent\.venv\Scripts\python.exe train.py
 ```
 
 Why the audit step is mandatory is explained in [training-kit/README.md](training-kit/README.md).
@@ -191,12 +212,16 @@ Why the audit step is mandatory is explained in [training-kit/README.md](trainin
 
 | Problem | Fix |
 |---|---|
+| `No Python at 'C:\Users\<someone-else>\...'` | The `.venv` was copied from another machine. Delete `call-agent\.venv` and re-run the installer — it now detects and rebuilds this automatically |
+| `The token '&&' is not a valid statement separator` | Windows PowerShell 5.1 has no `&&`. Use `;` or put each command on its own line |
+| Double-clicking `START_HERE.bat` does nothing at all | Check your antivirus quarantine (the file calls `powershell -ExecutionPolicy Bypass`, a common heuristic trigger); make sure you **extracted** the ZIP rather than running from inside it; run `Get-ChildItem -Recurse \| Unblock-File` in the folder |
 | Blue "Windows protected your PC" box | **More info → Run anyway** |
-| "winget is missing" | Install **App Installer** from the Microsoft Store, re-run `START_HERE.bat` |
-| Python not found right after installing | Close the window, double-click `START_HERE.bat` once more |
+| "winget is missing" | Install **App Installer** from the Microsoft Store, then re-run |
+| Python not found right after installing | Close the window and run the installer once more (PATH needs a fresh process) |
 | Browser didn't open | Go to http://localhost:8501 manually |
-| Nothing at that address / "Live" greyed out | Make sure the black window is still open and setup finished; check Ollama is running |
+| Nothing at that address / "Live" greyed out | Make sure the window is still open and setup finished; check Ollama is running |
 | Whisper errors / "no module named whisper" | You ran the wrong Python — use `call-agent\.venv\Scripts\python.exe` |
+| `torch` / `whisper` wheels fail to build | You're on Python 3.13+ (often the Microsoft Store alias). The installer requires a real 3.10–3.12 and skips the Store stub |
 
 More detail: [call-agent/WINDOWS_SETUP.md](call-agent/WINDOWS_SETUP.md) and
 [call-agent/RUNBOOK.md](call-agent/RUNBOOK.md).

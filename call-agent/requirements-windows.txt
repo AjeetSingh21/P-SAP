@@ -18,10 +18,18 @@ sentencepiece>=0.2
 protobuf>=4.0
 
 # --- live voice input: real microphone audio -> local transcription ---
-# The app decodes the WAV itself (wave + numpy) and hands Whisper an array, so ffmpeg
-# is NOT required despite Whisper's usual dependency on it. Without this package the
-# "Record your own" page silently degrades to an install warning and does nothing.
+# The app decodes the WAV itself (wave + numpy) and hands the backend an array, so ffmpeg
+# is NOT required despite Whisper's usual dependency on it. Without these the
+# "Record your own" page degrades to a warning and does nothing.
 openai-whisper>=20231117
+
+# Second, numba-free speech backend. openai-whisper (above) pulls in numba, whose
+# _dispatcher .pyd is unsigned; Windows Smart App Control — on by default on fresh
+# Windows 11 — blocks unsigned binaries outright, so `import whisper` dies with
+# "An Application Control policy has blocked this file" even though pip succeeded.
+# faster-whisper uses CTranslate2, has no numba in its chain, and loads on those
+# machines. The app tries openai-whisper first and falls back to this automatically.
+faster-whisper>=1.0
 
 # --- reading the Delhi datasets (.xlsx) ---
 openpyxl>=3.1

@@ -1,0 +1,11 @@
+# headless = true stops Streamlit opening its own browser tab. The installer opens
+# one itself, and without this you get two tabs for the same app. It also skips the
+# "Welcome to Streamlit! Email:" onboarding prompt on a fresh machine, which otherwise
+# sits there looking like the install has hung.
+[server]
+headless = true
+port = 8501
+
+# Nothing about this project needs to phone home.
+[browser]
+gatherUsageStats = false

@@ -405,12 +405,48 @@ def gemini_live_dispatch(transcript: str) -> dict:
 
 
 # --- Voice input: record -> local Whisper transcription (offline, no ffmpeg) --
-def whisper_available() -> bool:
+# Two interchangeable backends, tried in order:
+#
+#   1. openai-whisper  — the original. It imports numba, and numba ships an
+#      UNSIGNED _dispatcher .pyd. Windows Smart App Control (on by default on
+#      fresh Windows 11) refuses to load unsigned binaries, so this dies with
+#      "ImportError: DLL load failed ... An Application Control policy has
+#      blocked this file" on machines where pip reported a clean install.
+#   2. faster-whisper  — CTranslate2 based, no numba anywhere in the chain, and
+#      it loads fine under Smart App Control. Same base.en weights, and it takes
+#      the identical 16 kHz mono float32 array, so nothing downstream changes.
+#
+# The old check caught only ImportError and reported "not installed", which sent
+# people off to re-run a pip install that had already succeeded. Distinguish
+# "missing" from "installed but blocked" — they need completely different fixes.
+_ASR_BACKENDS = ("openai-whisper", "faster-whisper")
+
+
+def _probe_asr_backend(name: str):
+    """(importable, reason_if_not) — never raises."""
     try:
-        import whisper  # noqa: F401
-        return True
-    except ImportError:
-        return False
+        if name == "openai-whisper":
+            import whisper  # noqa: F401
+        else:
+            from faster_whisper import WhisperModel  # noqa: F401
+        return True, ""
+    except Exception as exc:                      # ImportError, OSError, DLL blocks
+        return False, f"{type(exc).__name__}: {exc}"
+
+
+def whisper_status():
+    """(usable_backend_or_None, {backend_name: why_it_failed})."""
+    problems = {}
+    for name in _ASR_BACKENDS:
+        ok, why = _probe_asr_backend(name)
+        if ok:
+            return name, problems
+        problems[name] = why
+    return None, problems
+
+
+def whisper_available() -> bool:
+    return whisper_status()[0] is not None
 
 
 @st.cache_resource(show_spinner=False)
@@ -420,18 +456,23 @@ def get_whisper_model():
     # five frames deep inside Streamlit's cache internals — a stack trace that names
     # `cache_utils.py` and never once mentions the venv. Anyone cloning this repo and running
     # `python pipeline_test.py` hit that wall with no idea what to do about it.
-    try:
-        import whisper
-    except ImportError as exc:
+    backend, problems = whisper_status()
+    if backend is None:
         raise RuntimeError(
-            "Whisper is not installed in the Python running this code.\n"
-            "  You are probably using a system Python instead of the project's virtual "
+            "No speech-recognition backend could be loaded.\n"
+            "  You may be using a system Python instead of the project's virtual "
             "environment.\n"
             "  Use:  call-agent\\.venv\\Scripts\\python.exe  (Windows)\n"
             "        call-agent/.venv/bin/python             (macOS/Linux)\n"
-            "  Or install it:  pip install openai-whisper"
-        ) from exc
-    return whisper.load_model("base.en")
+            + "".join(f"  {k}: {v}\n" for k, v in problems.items())
+        )
+    if backend == "openai-whisper":
+        import whisper
+        return backend, whisper.load_model("base.en")
+    from faster_whisper import WhisperModel
+    # int8 on CPU: the demo runs on laptops with no GPU, and base.en is small
+    # enough that quantisation costs nothing noticeable on 112-call audio.
+    return backend, WhisperModel("base.en", device="cpu", compute_type="int8")
 
 
 def _wav_to_16k_mono(wav_bytes: bytes):
@@ -455,8 +496,13 @@ def _wav_to_16k_mono(wav_bytes: bytes):
 
 
 def transcribe_audio(wav_bytes: bytes) -> str:
-    return get_whisper_model().transcribe(_wav_to_16k_mono(wav_bytes),
-                                          fp16=False)["text"].strip()
+    backend, model = get_whisper_model()
+    audio = _wav_to_16k_mono(wav_bytes)
+    if backend == "openai-whisper":
+        return model.transcribe(audio, fp16=False)["text"].strip()
+    # faster-whisper streams segments instead of returning one dict
+    segments, _info = model.transcribe(audio)
+    return "".join(seg.text for seg in segments).strip()
 
 
 def extract_from_text(transcript: str, llm_key: str) -> dict:
@@ -1501,10 +1547,28 @@ def _clarifying_questions(rec: dict, eng: str, eng_label: str,
 
 def section_record():
     st.markdown('<div class="sec">🎤 Speak a call (live voice)</div>', unsafe_allow_html=True)
-    if not whisper_available():
-        pip = r".venv\Scripts\pip" if os.name == "nt" else ".venv/bin/pip"
-        st.warning("Voice input needs Whisper. Install once in the venv:\n\n"
-                   f"```\n{pip} install openai-whisper\n```")
+    backend, problems = whisper_status()
+    if backend is None:
+        py = r".venv\Scripts\python.exe" if os.name == "nt" else ".venv/bin/python"
+        blocked = any("Application Control policy" in v for v in problems.values())
+        if blocked:
+            # Telling someone to pip install a package they already have is worse
+            # than saying nothing, so name the real cause.
+            st.warning(
+                "**Voice input is blocked by Windows, not missing.** Both speech "
+                "backends are installed, but Smart App Control is refusing to load "
+                "their unsigned binaries.\n\n"
+                "Sample calls and typed calls work normally — only the microphone "
+                "path is affected. To allow it, turn off Smart App Control in "
+                "**Windows Security → App & browser control**. Note that this is "
+                "permanent: Windows cannot re-enable it without a system reset.")
+        else:
+            st.warning(
+                "Voice input needs a speech backend. Install one into the venv:\n\n"
+                f"```\n{py} -m pip install faster-whisper\n```")
+        with st.expander("What exactly failed"):
+            for name, why in problems.items():
+                st.markdown(f"- `{name}` — {why}")
         return
     # Same engine policy as the typed path: local first, cloud only if asked for.
     eng, eng_label = _live_engine(_cloud_opt_in("record"))

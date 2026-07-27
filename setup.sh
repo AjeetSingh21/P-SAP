@@ -233,8 +233,16 @@ else
     for proj in "simulation/emergency-sim-full" "resource-allocation/emergency-dashboard/frontend"; do
       [ -f "$ROOT/$proj/package.json" ] || continue
       say "  npm install in $proj ..."
-      ( cd "$ROOT/$proj" && npm install --no-fund --no-audit --loglevel=error ) \
-        && good "$proj" || warn "npm install failed in $proj - the demo does not need it"
+      # emergency-dashboard/frontend pins react-scripts 5.0.1, whose peerOptional
+      # typescript is "^3.2.1 || ^4" while the project asks for ^5.9. npm 7+ calls
+      # that fatal; the pair actually works, so fall back the way npm suggests.
+      if ( cd "$ROOT/$proj" && npm install --no-fund --no-audit --loglevel=error ); then
+        good "$proj"
+      elif ( cd "$ROOT/$proj" && npm install --no-fund --no-audit --loglevel=error --legacy-peer-deps ); then
+        good "$proj (needed --legacy-peer-deps)"
+      else
+        warn "npm install failed in $proj - the demo does not need it"
+      fi
     done
   else
     warn "Node.js unavailable - React components skipped (the main demo is unaffected)"

@@ -57,6 +57,51 @@ function Refresh-Path {
 
 function Have ($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 
+function Invoke-Native {
+    <#
+      Run a native exe and hand back its exit code and output, WITHOUT letting
+      PowerShell 5.1 turn stderr into a terminating error.
+
+      In 5.1, redirecting a native command's stderr inside PowerShell wraps every
+      line in a NativeCommandError ErrorRecord. With $ErrorActionPreference =
+      'Stop' that aborts the entire script even when the exe exited 0. Half the
+      checks in this installer are "does this import work?", which writes a
+      traceback to stderr on purpose, so this has to be neutralised or the
+      installer dies mid-run with a traceback and no explanation.
+    #>
+    param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @())
+
+    $errFile = Join-Path $env:TEMP ('psap_' + [guid]::NewGuid().ToString('N') + '.err')
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    $out  = ''
+    $code = 1
+    try {
+        $out  = (& $Exe @Arguments 2>$errFile | Out-String)
+        $code = $LASTEXITCODE
+    } catch {
+        $out = "$_"
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+
+    $err = ''
+    if (Test-Path $errFile) {
+        $err = Get-Content $errFile -Raw -ErrorAction SilentlyContinue
+        Remove-Item $errFile -Force -ErrorAction SilentlyContinue
+    }
+    if ($null -eq $err) { $err = '' }
+    if ($null -eq $out) { $out = '' }
+
+    return [pscustomobject]@{ ExitCode = $code; Out = $out; Err = $err; All = ($out + $err) }
+}
+
+function Last-Line ($text) {
+    $lines = ("$text" -split "`n") | Where-Object { $_.Trim() }
+    if ($lines) { return ($lines | Select-Object -Last 1).Trim() }
+    return ''
+}
+
 # ---------------------------------------------------------------------
 #  Python discovery
 #
@@ -72,11 +117,10 @@ function Test-PythonExe ($exe) {
     if ($exe -like '*\WindowsApps\*') { return $null }
     try { if ((Get-Item $exe).Length -eq 0) { return $null } } catch { return $null }
 
-    try   { $out = & $exe -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null }
-    catch { return $null }
-    if ($LASTEXITCODE -ne 0 -or -not $out) { return $null }
+    $r = Invoke-Native $exe @('-c', "import sys; print('%d.%d' % sys.version_info[:2])")
+    if ($r.ExitCode -ne 0 -or -not $r.Out.Trim()) { return $null }
 
-    $parts = "$out".Trim().Split('.')
+    $parts = $r.Out.Trim().Split('.')
     if ($parts.Count -lt 2) { return $null }
     $minor = 0
     if (-not [int]::TryParse($parts[1], [ref]$minor)) { return $null }
@@ -91,11 +135,9 @@ function Find-Python {
     # 1. the py launcher's own inventory (most reliable when present)
     $pyExe = Join-Path $env:SystemRoot 'py.exe'
     if (Test-Path $pyExe) {
-        try {
-            foreach ($line in (& $pyExe -0p 2>$null)) {
-                if ("$line" -match '([A-Za-z]:\\[^\r\n]*python\.exe)') { $candidates.Add($Matches[1]) }
-            }
-        } catch { }
+        foreach ($line in ((Invoke-Native $pyExe @('-0p')).All -split "`n")) {
+            if ("$line" -match '([A-Za-z]:\\[^\r\n]*python\.exe)') { $candidates.Add($Matches[1]) }
+        }
     }
 
     # 2. standard per-user and machine-wide install locations
@@ -139,9 +181,7 @@ function Test-VenvHealthy ($venvDir) {
             if (-not (Test-Path $Matches[1])) { return $false }   # base interpreter gone
         }
     }
-    try   { & $py -c "import sys" 2>$null | Out-Null }
-    catch { return $false }
-    return ($LASTEXITCODE -eq 0)
+    return ((Invoke-Native $py @('-c', 'import sys')).ExitCode -eq 0)
 }
 
 function New-Venv ($venvDir, $basePython) {
@@ -204,23 +244,21 @@ Pip-Install $VenvPy (Join-Path $CallAgent 'requirements-windows.txt') 'call-agen
 # binaries. pip reports success, so this only shows up later as the app's
 # "Voice input needs Whisper - pip install openai-whisper" hint, which is wrong
 # and sends people round in circles reinstalling something already installed.
-$owErr = (& $VenvPy -c "import whisper"                            2>&1 | Out-String)
-$owOk  = ($LASTEXITCODE -eq 0)
-$fwErr = (& $VenvPy -c "from faster_whisper import WhisperModel"  2>&1 | Out-String)
-$fwOk  = ($LASTEXITCODE -eq 0)
+$ow = Invoke-Native $VenvPy @('-c', 'import whisper')
+$fw = Invoke-Native $VenvPy @('-c', 'from faster_whisper import WhisperModel')
 
-if     ($owOk) { Good "voice input available (openai-whisper)" }
-elseif ($fwOk) { Good "voice input available (faster-whisper - openai-whisper is blocked here)" }
+if     ($ow.ExitCode -eq 0) { Good "voice input available (openai-whisper)" }
+elseif ($fw.ExitCode -eq 0) { Good "voice input available (faster-whisper - openai-whisper will not load here)" }
 else {
     Warn "voice input unavailable - neither speech backend will load."
     Warn "  Sample calls and typed calls are unaffected; only the microphone is."
-    if (($owErr + $fwErr) -match 'Application Control policy') {
+    if (($ow.All + $fw.All) -match 'Application Control policy') {
         Warn "  Cause: Windows Smart App Control is blocking unsigned binaries."
         Warn "  It is in Windows Security > App & browser control. Turning it off is"
         Warn "  PERMANENT - Windows cannot re-enable it without a system reset."
     } else {
-        Warn "  openai-whisper: $((($owErr -split "`n") | Where-Object { $_.Trim() } | Select-Object -Last 1).Trim())"
-        Warn "  faster-whisper: $((($fwErr -split "`n") | Where-Object { $_.Trim() } | Select-Object -Last 1).Trim())"
+        Warn "  openai-whisper: $(Last-Line $ow.All)"
+        Warn "  faster-whisper: $(Last-Line $fw.All)"
     }
 }
 
@@ -233,7 +271,10 @@ if ((Test-Path $adapter) -and ((Get-Item $adapter).Length -lt 10000)) {
     if (Have git) {
         Warn "  fetching it with git lfs ..."
         Push-Location $Root
-        try { & git lfs install 2>$null | Out-Null; & git lfs pull 2>$null | Out-Null } finally { Pop-Location }
+        try {
+            Invoke-Native 'git' @('lfs', 'install') | Out-Null
+            Invoke-Native 'git' @('lfs', 'pull')    | Out-Null
+        } finally { Pop-Location }
         if ((Get-Item $adapter).Length -gt 10000) { Good "LFS weights fetched" }
         else { Warn "  still a pointer - install Git LFS from https://git-lfs.com then run: git lfs pull" }
     } else {
@@ -255,24 +296,23 @@ if (-not (Have ollama)) {
 }
 if (-not (Have ollama)) { Die "Ollama installed but is not on PATH yet. Close this window and run the command once more." }
 
-$ollamaUp = $false
-try { & ollama list *> $null; if ($LASTEXITCODE -eq 0) { $ollamaUp = $true } } catch { }
-if (-not $ollamaUp) {
+if ((Invoke-Native 'ollama' @('list')).ExitCode -ne 0) {
     Warn "starting the Ollama background server"
     Start-Process -FilePath 'ollama' -ArgumentList 'serve' -WindowStyle Hidden
     Start-Sleep -Seconds 6
 }
 
-$models = ''
-try { $models = (& ollama list 2>$null) -join "`n" } catch { }
+$models = (Invoke-Native 'ollama' @('list')).All
 if ($models -match 'gemma3:4b') {
     Good "gemma3:4b already downloaded"
 } else {
     Warn "downloading gemma3:4b (~3.3 GB, one time)"
+    # Not through Invoke-Native: the pull prints a live progress bar, and
+    # capturing it would leave the user staring at a frozen screen for minutes.
     & ollama pull gemma3:4b
     if ($LASTEXITCODE -ne 0) { Die "downloading the model failed - check your internet connection and re-run." }
 }
-if ($models -notmatch 'gemma3:7b') { & ollama cp gemma3:4b gemma3:7b 2>$null | Out-Null }
+if ($models -notmatch 'gemma3:7b') { Invoke-Native 'ollama' @('cp', 'gemma3:4b', 'gemma3:7b') | Out-Null }
 Good "local model ready"
 
 # --- 4. the other Python components ---------------------------------
@@ -311,6 +351,15 @@ if ($DemoOnly) {
             Push-Location $dir
             try {
                 & npm install --no-fund --no-audit --loglevel=error
+                if ($LASTEXITCODE -ne 0) {
+                    # emergency-dashboard/frontend pins react-scripts 5.0.1, whose
+                    # peerOptional typescript is "^3.2.1 || ^4" while the project
+                    # itself asks for ^5.9. npm 7+ treats that as fatal. The pair
+                    # works fine together - CRA just never widened the range - so
+                    # retry the way the npm error message itself recommends.
+                    Warn "peer-dependency conflict - retrying with --legacy-peer-deps"
+                    & npm install --no-fund --no-audit --loglevel=error --legacy-peer-deps
+                }
                 if ($LASTEXITCODE -ne 0) { Warn "npm install failed in $proj - the demo does not need it" }
                 else { Good $proj }
             } finally { Pop-Location }

@@ -496,6 +496,7 @@ def _wav_to_16k_mono(wav_bytes: bytes):
 
 
 def transcribe_audio(wav_bytes: bytes) -> str:
+    """Transcribe a WAV recorded by st.audio_input."""
     backend, model = get_whisper_model()
     audio = _wav_to_16k_mono(wav_bytes)
     if backend == "openai-whisper":
@@ -503,6 +504,33 @@ def transcribe_audio(wav_bytes: bytes) -> str:
     # faster-whisper streams segments instead of returning one dict
     segments, _info = model.transcribe(audio)
     return "".join(seg.text for seg in segments).strip()
+
+
+# Uploading a file is the portable path. st.audio_input needs getUserMedia, which
+# the browser can refuse for reasons the app cannot see or fix — a denied
+# permission, a locked-down profile, no input device — and all the user gets is
+# the widget's own "An error has occurred, please try again." A file upload needs
+# no permission and no microphone, so the live-voice demo still works anywhere.
+AUDIO_UPLOAD_TYPES = ["wav", "mp3", "m4a", "ogg", "flac", "webm", "mp4"]
+
+
+def transcribe_any(file_bytes: bytes, filename: str = "recording.wav") -> str:
+    """Transcribe recorded OR uploaded audio, in whatever format it arrived."""
+    import io
+    backend, model = get_whisper_model()
+    if backend == "faster-whisper":
+        # PyAV ships with faster-whisper and decodes every format above
+        # in-process, so no ffmpeg has to be on PATH.
+        segments, _info = model.transcribe(io.BytesIO(file_bytes))
+        return "".join(seg.text for seg in segments).strip()
+    # openai-whisper shells out to ffmpeg for anything it has not already been
+    # handed as an array, so here only WAV (which we decode ourselves) is safe.
+    if filename.lower().endswith(".wav"):
+        return transcribe_audio(file_bytes)
+    raise RuntimeError(
+        f"The active backend (openai-whisper) needs ffmpeg to read {filename!r}. "
+        "Upload a .wav instead, or install the other backend:\n"
+        "  .venv\\Scripts\\python.exe -m pip install faster-whisper")
 
 
 def extract_from_text(transcript: str, llm_key: str) -> dict:
@@ -1581,15 +1609,34 @@ def section_record():
              else "☁️ The transcript leaves this computer — Whisper still runs locally.")
     st.caption(f"🎙️ Your voice → **Whisper** transcribes (local) → **{eng_label}** extracts "
                f"the incident → dispatch. {where}")
-    audio = st.audio_input("Tap to record, describe the emergency, tap again to stop")
-    if audio is None:
+    mic_tab, file_tab = st.tabs(["🎤 Record with microphone", "📁 Upload an audio file"])
+    with mic_tab:
+        audio = st.audio_input("Tap to record, describe the emergency, tap again to stop")
+        st.caption(
+            "Seeing “An error has occurred, please try again.”? That is the browser "
+            "refusing microphone access, not this app. Click the padlock / 🎤 icon in "
+            "the address bar and allow the mic for localhost, then reload — or just "
+            "use the upload tab, which needs no permission at all.")
+    with file_tab:
+        upload = st.file_uploader("Pick a recording of a call",
+                                  type=AUDIO_UPLOAD_TYPES)
+        st.caption(f"Works on any machine — no microphone and no browser permission "
+                   f"needed. Accepts {', '.join(AUDIO_UPLOAD_TYPES)}. Record on your "
+                   f"phone and drop the file here if you like.")
+
+    # Whichever tab produced audio wins; a live recording takes precedence.
+    if audio is not None:
+        src_bytes, src_name = audio.getvalue(), "recording.wav"
+    elif upload is not None:
+        src_bytes, src_name = upload.getvalue(), upload.name
+    else:
         st.info("Try saying: “There's a car accident on the highway, two people are injured.”")
         return
 
     if st.button("▶️  Transcribe & process", type="primary", width="stretch"):
         try:
-            with st.spinner("Transcribing your audio (local Whisper)…"):
-                transcript = transcribe_audio(audio.getvalue())
+            with st.spinner("Transcribing your audio (local, on this machine)…"):
+                transcript = transcribe_any(src_bytes, src_name)
             if is_junk_transcript(transcript):
                 st.error("Couldn't make out a clear emergency — record again, speaking a "
                          "full sentence a bit louder / closer to the mic.")

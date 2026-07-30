@@ -26,8 +26,13 @@ import pandas as pd
 RESULTS = Path("E:/PSAP/docs/analysis-2026-07/results")
 PRIVATE = RESULTS / "private"
 
-# Files that contain FIR-extracted addresses.
-FIR_FILES = ["fir_agent1_results.csv", "fir_agent1_results_after_fix.csv"]
+# Files that contain FIR-extracted addresses. One per run — see fir_agent1_test.py
+# for why earlier runs are never overwritten.
+FIR_FILES = [
+    "fir_agent1_results.csv",
+    "fir_agent1_results_after_fix.csv",
+    "fir_agent1_results_v3_spellingfix.csv",
+]
 
 
 def sanitise(name: str) -> None:

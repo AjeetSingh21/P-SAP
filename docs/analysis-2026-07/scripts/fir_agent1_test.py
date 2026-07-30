@@ -52,10 +52,13 @@ COLUMNS = ["file", "label", "valid", "type", "sev", "locout", "deva"]
 # length. Writing here rather than to the public path is what stops a re-run
 # quietly putting addresses back into a committed file.
 #
-# The pre-fix run lives in fir_agent1_results.csv and is the baseline the Hindi
-# fire bug was found on — it is evidence, so it is never written over. This run
-# lands in its own file.
-RESULTS = OUT / "private" / "fir_agent1_results_after_fix.csv"
+# Each run lands in its own file, because every earlier run is the baseline for
+# the change that came after it and overwriting one destroys the comparison:
+#
+#   fir_agent1_results.csv                 before any Hindi fix   105/154 accident
+#   fir_agent1_results_after_fix.csv       after aag/aage fix     142/154
+#   fir_agent1_results_v3_spellingfix.csv  after एक्सीडेन्ट etc   this run
+RESULTS = OUT / "private" / "fir_agent1_results_v3_spellingfix.csv"
 
 
 def ask(prompt: str) -> str:

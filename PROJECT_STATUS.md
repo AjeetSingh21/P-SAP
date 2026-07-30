@@ -45,7 +45,7 @@ this agent automates. (`training-kit/calibrate.py` → `build/calibration.json`.
 | End-to-end task success, agent may ask questions | **0.567** | `mtp2_eval/dialogue_responsive_report.json` |
 | Prompt v1 → v2 task success (A/B, same harness) | 0.27 → **0.63** | `mtp2_eval/ab_extract_results.json` |
 | Cue-safety scan (5,000 degraded transcripts) | **PASS** — 0 collisions, 0 type corruptions | `mtp2_eval/cue_safety.py` |
-| Agent latency vs the 3.97-min human | seconds (~100× faster) | `frontend/baseline.py` |
+| Agent latency vs the 3.97-min human | **~30 s/call on a 7.4 GB laptop, ~8× faster** | `frontend/baseline.py` |
 
 **The honest framing:** speed is solved; accuracy is the remaining work. A wrong dispatch
 in two seconds is worse than a correct one in four minutes.
@@ -141,7 +141,9 @@ was 105/154, with 41 crashes misread as **fires** because the Hindi for "fire" (
 
 The pipeline is complete and measured end-to-end on real Delhi operational data. The
 bottleneck it attacks — a fixed ~4-minute human call-processing delay over 109,945 real
-dispatches — is empirically proven, and the agent removes it in principle at ~100× speed.
+dispatches — is empirically proven, and the agent removes it at ~30 s/call on a 7.4 GB
+laptop (~8× faster; the earlier ~100× figure was the 1B model, and the app now computes
+this live from the actual run rather than quoting a stored number).
 The remaining work is extraction accuracy (**0.667** end-to-end today, up from 0.433 once
 the model that was actually running was corrected from 1B to 4B, and limited now by known
 benchmark-label flaws rather than by model size), and the path there is quantified: real

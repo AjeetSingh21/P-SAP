@@ -68,7 +68,38 @@ if (-not $ollamaUp) {
 
 # 3. Python environment + packages
 Write-Host "[3/5] Creating environment and installing packages (a few minutes) ..." -ForegroundColor Yellow
-if (-not (Test-Path ".\.venv\Scripts\python.exe")) { & $py -m venv .venv }
+
+# A .venv copied from another machine - or restored from a backup, or committed by
+# accident - still has a working-LOOKING Scripts\python.exe. Its pyvenv.cfg points at
+# a base interpreter that does not exist here, so every call dies with
+# "No Python at '<some other user>\python.exe'". Testing only that the file exists is
+# what lets that through, and it aborts the install with a message naming a stranger's
+# home directory. Test that the interpreter actually RUNS. Same check as setup.ps1.
+function Test-VenvHealthy ($venvDir) {
+    $vpy = Join-Path $venvDir 'Scripts\python.exe'
+    $cfg = Join-Path $venvDir 'pyvenv.cfg'
+    if (-not (Test-Path $vpy)) { return $false }
+    if (-not (Test-Path $cfg)) { return $false }
+    foreach ($line in (Get-Content $cfg)) {
+        if ("$line" -match '^\s*home\s*=\s*(.+?)\s*$') {
+            if (-not (Test-Path $Matches[1])) { return $false }   # base interpreter gone
+        }
+    }
+    & $vpy -c 'import sys' *> $null
+    return ($LASTEXITCODE -eq 0)
+}
+
+if (-not (Test-VenvHealthy ".\.venv")) {
+    if (Test-Path ".\.venv") {
+        Write-Host "    existing environment is unusable - rebuilding it" -ForegroundColor Yellow
+        Remove-Item -Recurse -Force ".\.venv"
+    }
+    & $py -m venv .venv
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[X] Could not create the Python environment." -ForegroundColor Red
+        Read-Host "Press Enter to close"; exit 1
+    }
+}
 $venvPy = ".\.venv\Scripts\python.exe"
 & $venvPy -m pip install --upgrade pip | Out-Null
 & $venvPy -m pip install -r requirements-windows.txt

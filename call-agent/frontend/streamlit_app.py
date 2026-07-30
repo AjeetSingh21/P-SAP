@@ -466,13 +466,29 @@ def get_whisper_model():
             "        call-agent/.venv/bin/python             (macOS/Linux)\n"
             + "".join(f"  {k}: {v}\n" for k, v in problems.items())
         )
+    # `base`, NOT `base.en`. The .en weights are English-ONLY, and this is a 112 agent
+    # for India: real callers speak Hindi and code-switch constantly. Fed Hindi, the .en
+    # model does not fail loudly — it forces the sounds into English words and returns
+    # confident nonsense, which is the worst failure mode available, because the
+    # transcript looks fine and the incident is wrong.
+    #
+    # pipeline_test.py already assumed this. Its note says Hinglish enters as text
+    # because "Whisper is multilingual; an en-US TTS is not" — true of `base`, false of
+    # the `base.en` that was actually loaded here. The code contradicted its own test's
+    # stated reasoning.
+    #
+    # Same parameter count as base.en, so no extra memory on a 7.4 GB laptop. Language is
+    # deliberately NOT pinned to Hindi: a 112 line takes both languages, often in one
+    # sentence, and Whisper's own detection is what handles that. Accuracy on Hindi at
+    # this size is moderate — good enough to demo, not good enough to claim a number on
+    # without measuring against real audio, which this repo does not have.
     if backend == "openai-whisper":
         import whisper
-        return backend, whisper.load_model("base.en")
+        return backend, whisper.load_model("base")
     from faster_whisper import WhisperModel
-    # int8 on CPU: the demo runs on laptops with no GPU, and base.en is small
+    # int8 on CPU: the demo runs on laptops with no GPU, and base is small
     # enough that quantisation costs nothing noticeable on 112-call audio.
-    return backend, WhisperModel("base.en", device="cpu", compute_type="int8")
+    return backend, WhisperModel("base", device="cpu", compute_type="int8")
 
 
 def _wav_to_16k_mono(wav_bytes: bytes):

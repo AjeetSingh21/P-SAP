@@ -142,9 +142,23 @@ The optimizer itself has not been improved — only connected and made honest.
    asks "which vehicles were assigned?" but 42% of the answers are the vehicles that
    *crashed* — e.g. "Haryana Roadways Volvo Bus" for a bus that hit a pedestrian. That
    model's numbers cannot be trusted until this is fixed.
-2. **The operator override log is fake.** 199 entries, every one with the identical
-   reason text. It is generated test data, but the project describes it as the evidence
-   for eventually trusting the system to run automatically.
+2. ~~**The operator override log is fake.**~~ **Dealt with 30 July — and it was worse
+   than "fake", it was actively damaging.** 199 entries, all with the identical reason,
+   all `operator: unknown`, all `escalated`, not one de-escalation, zero notes.
+
+   The assumption was that invented data flatters the project. It did the opposite. Fed
+   through `agreement_stats()`, those 199 rows reported **agreement rate 0%** and
+   **under-triage rate 100%** — a system that never agrees with a human and always sends
+   too few vehicles. Anyone opening that panel in a demo saw a catastrophic failure rate
+   computed entirely from invented rows.
+
+   Moved aside to `overrides.SYNTHETIC-DO-NOT-USE.jsonl.bak` (kept, not deleted; the
+   folder is gitignored so this is local-only). The panel now reads *"No decisions logged
+   yet"*, which is the truth and matches what `PROJECT_STATUS.md` already says: the
+   mechanism is built, the data is not.
+
+   **If you want the demo to show an agreement rate, it has to come from real operator
+   clicks.** There is no honest shortcut.
 3. **Two different response times were being confused.** The well-filled column is the
    local police station's arrival (median 58 minutes). The emergency vehicle's actual
    time is 5–6 minutes but only 5% filled.

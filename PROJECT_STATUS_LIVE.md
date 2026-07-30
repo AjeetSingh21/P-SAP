@@ -281,15 +281,50 @@ Note: the bundled `call-agent/.venv` is broken — it points at another machine'
    No code change; the warning was already built. See "Decisions already taken".
 3. ~~Decide a safety setting.~~ **Decided 30 July — p90.** Under-dispatch 11.4% -> 2.9%,
    at the cost of over-sending on 73% of calls. Built and installed, 28/28 tests pass.
-4. **Use the detailed incident categories.** Real dispatchers sent 2.9 vans to shootings
-   and 2.0 to robberies; we currently send 2 for both. The detail exists and is unused.
-   *Buildable today — the data is already on disk.*
-5. **Fix the vehicle-allocation training data** (problem 1 above).
-   *Biggest job left. 42% of the training answers are the vehicles that crashed, not the
-   vehicles sent, so the label has to be rebuilt before that model means anything.*
+4. ~~Use the detailed incident categories.~~ **Already done — the note was stale.**
+   The severity-from-type work solved this as a side effect. The policy is keyed on
+   type AND severity, so a shooting (`crime|critical`) gets 3 vans and a robbery
+   (`crime|high`) gets 2, rather than 2 for both. Confirmed end to end by the dispatch
+   stress test: a critical crime call yields `pol=3`, a theft call `pol=2`.
+5. ~~Fix the vehicle-allocation training data.~~ **Done 30 July — it was fixable.** See
+   below.
 
-Both decisions are done. What remains is 4 (a contained build) and 5 (the one that could
-overrun). If time runs short tonight, carry 5 over — nothing else depends on it.
+Everything on the list is now closed.
+
+### The allocator label — rebuilt, not retired (30 July)
+
+The obvious conclusion was that this could not be fixed: an FIR describes the crash, not
+the dispatch, so the right answer was never recorded. **That was wrong.** Delhi FIRs
+routinely name the unit that attended, because the officer has to account for how the
+injured reached hospital:
+
+> "...जो मौका पर CAT एंबुलैंस व PCR VAN हाजिर मौका आई..."
+> *(a CATS ambulance and PCR van attended the spot)*
+
+A responder is named in **112 of the 154** narratives.
+
+| | Old Gemini column | **Rebuilt from FIR text** |
+|---|---|---|
+| Rows with a usable label | 36 (23%) | **112 (73%)** |
+| Rows naming the *crashed* vehicle instead | 111 | **0** |
+| Blank / no responder named | 7 | 42 (marked `has_label=0`) |
+
+Rebuild with `scripts/rebuild_allocator_label.py` -> `results/allocator_label_rebuilt.csv`.
+
+**The honest limits, which matter more than the headline:**
+
+- **It is thin.** 86 of the 112 are police-only. A model trained on this mostly learns
+  "send a PCR van", which is true and nearly useless. Ambulance is named in just 17%.
+- **The ambulance signal is weak.** Named in 19% of fatal cases vs 12% of non-fatal —
+  a real difference but a small one, on small numbers.
+- **It recovers WHICH service, never HOW MANY.** FIRs say "PCR van", almost never "two
+  PCR vans". Counts must keep coming from `dispatch_policy.json`, learned from 77,342
+  real incidents where counts are actually recorded.
+- **The 42 unlabelled rows must be excluded, not filled in.** Guessing at a missing label
+  is precisely what created this bug.
+
+So the target is now correct where it was wrong before. That does not by itself make the
+allocator worth trusting — it makes it worth re-training and re-measuring.
 
 ### Known loose ends, not yet on the list
 

@@ -157,12 +157,29 @@ this teaches the wrong question.
 reason string**, operator `unknown`, all escalated. Generated test data.
 `PROJECT_STATUS.md` cites this mechanism as the route to full automation.
 
-### 4.3 Response times measure two different things
+### 4.3 Response times measure three different things
 
-`LP Difference` is 95.8% filled with a **median of 58 minutes** — that is the *local
-police station's* arrival. `MPV Difference` (the emergency vehicle's reach time) has a
-median of **5–6 minutes** but is only **5% filled**. The optimizer calibrated on the
-right one; the well-populated column is not a substitute.
+*Re-measured 30 July from the timestamps themselves — `scripts/response_time_columns.py`.
+The source spreadsheet's column headings are shifted relative to their contents, so
+heading names cannot be trusted. Two figures below correct earlier estimates.*
+
+| | What it is | Median | Filled |
+|---|---|---|---|
+| **A -> B** | call answered -> vehicle assigned — the *human processing gap* | **3.97 min** | 79.8% |
+| **B -> C** | vehicle assigned -> vehicle reaches scene — *the real response time* | **7.78 min** | **2.1%** |
+| **D -> E** | DCR raised -> local police station arrives — *not a response time* | **58.23 min** | 95.9% |
+
+**Corrections to what was written here before:** B->C is **7.78 min**, not "5–6", and is
+**2.1%** filled, not 5%. Its mean is 23.88 min and p90 is 63.88 — a long tail the median
+hides, so quote the median with the p90 beside it.
+
+**The trap:** the column that is nearly always populated (D->E) is the one you least
+want. Quoting it as response time overstates the real figure **7x**.
+
+**Nothing in the codebase makes that mistake.** `baseline.py`'s headline reproduces
+exactly — A->B median 3.97 min over 110,556 calls, against its claimed 3.97 over 109,945.
+That figure is the *human processing gap the agent removes*, not how long help takes to
+arrive, and `baseline.py` says so in its own docstring. The optimizer calibrated on B->C.
 
 ---
 

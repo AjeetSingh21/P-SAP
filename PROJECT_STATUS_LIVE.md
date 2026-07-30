@@ -159,9 +159,25 @@ The optimizer itself has not been improved — only connected and made honest.
 
    **If you want the demo to show an agreement rate, it has to come from real operator
    clicks.** There is no honest shortcut.
-3. **Two different response times were being confused.** The well-filled column is the
-   local police station's arrival (median 58 minutes). The emergency vehicle's actual
-   time is 5–6 minutes but only 5% filled.
+3. ~~**Two different response times were being confused.**~~ **Checked 30 July — the code
+   was right all along, and there are three timings, not two.**
+
+   | | What it is | Median | Filled |
+   |---|---|---|---|
+   | A -> B | call answered -> vehicle assigned (the delay the agent removes) | **3.97 min** | 80% |
+   | B -> C | vehicle assigned -> arrives at scene (**the real response time**) | **7.78 min** | **2%** |
+   | D -> E | local police station arrives (**not** a response time) | **58.2 min** | 96% |
+
+   The trap is that the nearly-always-filled column is the one you least want — quoting
+   it as response time overstates the truth **7x**.
+
+   **No code makes that mistake.** `baseline.py`'s headline 3.97 minutes reproduces
+   exactly from the raw timestamps, and it is honest about being the *human processing
+   gap*, not how long help takes to arrive. The optimizer used the right column too.
+
+   Two numbers written down earlier were slightly off and are now corrected: the real
+   response time is **7.78 min, not "5–6"**, and it is **2% filled, not 5%**. Its mean is
+   23.9 min and p90 is 63.9, so quote the median with the p90 beside it — the tail is long.
 
 ---
 

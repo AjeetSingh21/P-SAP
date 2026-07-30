@@ -191,6 +191,34 @@ There is no gentle middle. p80 and p85 were measured and barely move the shortfa
 and 10%); it only collapses at p90. So this was effectively the only setting that buys
 the safety gain.
 
+**Does the gain survive the fleet being shared?** Measured, because the 2.9% is worked out
+one incident at a time, as if each call were the only one in Delhi. Replaying all 77,342
+January 2019 incidents in real arrival order against a finite fleet
+(`scripts/fleet_contention_test.py`):
+
+| Vehicles on shift | history | p75 | **p90** |
+|---|---|---|---|
+| 818 (every call-sign in the log) | 0.0% | 0.0% | **0.0%** |
+| 600 | 0.0% | 0.0% | **1.2%** |
+| 450 | 0.1% | 0.0% | **7.1%** |
+| 300 | 4.5% | 3.2% | **23.6%** |
+| 200 | 18.3% | 15.3% | **44.6%** |
+
+*(% of incidents that could not be fully served, 45 minutes per job)*
+
+**The gain survives.** At the fleet the log actually shows, and any job length up to 45
+minutes, p90 runs out of vehicles on 0.0% of calls. The worry that it would drain the
+fleet was wrong at this fleet size.
+
+**But it is fragile, and it fails in the direction that matters.** p90 degrades far faster
+than p75 as vehicles get scarce: below roughly 600 on shift it is worse than the 2.9% it
+promises, and at 300 it delivers 23.6% — worse than p75 has ever been. It is generous when
+there is slack and collapses when there is not, which is exactly when you need it.
+
+Two numbers would settle it and neither is in the data: how many vans are genuinely on
+shift at once, and how long one stays busy per job. The log has no clear/release time at
+all. Worth asking whoever owns the data.
+
 Regenerate with `--percentile 90` on `learn_dispatch_policy.py`, then copy
 `training-kit/build/dispatch_policy.json` over `call-agent/frontend/dispatch_policy.json`.
 All 28 dispatch stress tests pass on the new policy.

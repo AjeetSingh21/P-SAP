@@ -1,19 +1,19 @@
 {
   "source": "jan2019__Sheet1.csv",
   "n_rows_used": 77342,
-  "percentile": 75,
+  "percentile": 90,
   "unit_kind": "police_vehicle",
   "has_severity": true,
   "has_victims": false,
   "policy": {
-    "accident|critical|0": 2,
-    "accident|high|0": 1,
-    "accident|medium|0": 1,
-    "crime|critical|0": 2,
+    "accident|critical|0": 3,
+    "accident|high|0": 2,
+    "accident|medium|0": 2,
+    "crime|critical|0": 3,
     "crime|high|0": 2,
     "crime|low|0": 1,
-    "crime|medium|0": 1,
-    "crime|unknown|0": 1,
+    "crime|medium|0": 2,
+    "crime|unknown|0": 2,
     "fire|critical|0": 3,
     "fire|high|0": 2,
     "fire|unknown|0": 2,
@@ -21,12 +21,12 @@
     "medical|high|0": 2
   },
   "fallback_by_type": {
-    "accident": 1,
-    "crime": 1,
+    "accident": 2,
+    "crime": 2,
     "fire": 3,
     "medical": 2
   },
-  "under_dispatch_rate": 0.1135,
+  "under_dispatch_rate": 0.0293,
   "naive_rule_under_dispatch_rate": null,
   "max_units_ever_sent": 7,
   "cells": [
@@ -36,7 +36,7 @@
       "victims": "0",
       "n": 56,
       "median": 2.0,
-      "chosen": 2,
+      "chosen": 3,
       "max": 5
     },
     {
@@ -45,7 +45,7 @@
       "victims": "0",
       "n": 2245,
       "median": 1.0,
-      "chosen": 1,
+      "chosen": 2,
       "max": 5
     },
     {
@@ -54,7 +54,7 @@
       "victims": "0",
       "n": 6585,
       "median": 1.0,
-      "chosen": 1,
+      "chosen": 2,
       "max": 5
     },
     {
@@ -63,7 +63,7 @@
       "victims": "0",
       "n": 816,
       "median": 2.0,
-      "chosen": 2,
+      "chosen": 3,
       "max": 7
     },
     {
@@ -90,7 +90,7 @@
       "victims": "0",
       "n": 51193,
       "median": 1.0,
-      "chosen": 1,
+      "chosen": 2,
       "max": 7
     },
     {
@@ -99,7 +99,7 @@
       "victims": "0",
       "n": 29,
       "median": 1.0,
-      "chosen": 1,
+      "chosen": 2,
       "max": 2
     },
     {

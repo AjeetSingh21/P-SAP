@@ -160,6 +160,41 @@ The optimizer itself has not been improved — only connected and made honest.
   laptop cannot do.
 - **No fine-tuning.** No suitable training data exists, and the laptop cannot train.
 
+### Hospitals: route to the nearest, warn loudly (decided 30 July)
+
+The system keeps sending ambulances to the nearest hospital, and keeps telling the
+operator plainly when that hospital cannot admit the patient, where the nearest one that
+can is, and how far over the time limit that puts them.
+
+This was chosen over routing only to the 38 real emergency hospitals, which would have
+left **42.8% of Delhi uncoverable at any fleet size**. Recorded here because it is a
+deliberate trade-off, not an oversight: the reported journey times are optimistic for any
+area whose nearest hospital cannot take emergencies, and the warning is what keeps that
+honest rather than hidden.
+
+### Safety setting: p90 (decided 30 July)
+
+The policy now sends the 90th percentile of what real dispatchers sent, up from the 75th.
+
+| | p75 (before) | **p90 (now)** |
+|---|---|---|
+| Under-sent — too few vehicles | 11.4% | **2.9%** |
+| Over-sent | 5% | **73%** |
+| Exactly right | 84% | **24%** |
+| Surplus vehicles across the year | 3,738 | **57,165** |
+
+Chosen deliberately: under-dispatch can kill someone, over-dispatch costs fuel, and those
+are not symmetric. **The over-send figure is the honest cost and should be quoted with
+the 2.9%, not instead of it.**
+
+There is no gentle middle. p80 and p85 were measured and barely move the shortfall (11%
+and 10%); it only collapses at p90. So this was effectively the only setting that buys
+the safety gain.
+
+Regenerate with `--percentile 90` on `learn_dispatch_policy.py`, then copy
+`training-kit/build/dispatch_policy.json` over `call-agent/frontend/dispatch_policy.json`.
+All 28 dispatch stress tests pass on the new policy.
+
 ---
 
 ## The Hindi test — DONE, and the fixes hold up
@@ -214,25 +249,19 @@ Note: the bundled `call-agent/.venv` is broken — it points at another machine'
 **Plan for 30 July: work through the rest of this list and close it out tonight.**
 
 1. ~~Finish the Hindi test.~~ **Done 30 July — the fixes hold up on real data.** See above.
-2. **Decide the hospital question.** Right now the system warns that most hospitals
-   cannot take the patient, but still routes to them. The alternative — routing only to
-   the 38 real emergency hospitals — makes 42.8% of Delhi uncoverable. Someone has to
-   choose, and it should be the project owner.
-   *Needs a decision, not code. Blocks nothing else.*
-3. **Use the detailed incident categories.** Real dispatchers sent 2.9 vans to shootings
+2. ~~Decide the hospital question.~~ **Decided 30 July — nearest hospital, warn loudly.**
+   No code change; the warning was already built. See "Decisions already taken".
+3. ~~Decide a safety setting.~~ **Decided 30 July — p90.** Under-dispatch 11.4% -> 2.9%,
+   at the cost of over-sending on 73% of calls. Built and installed, 28/28 tests pass.
+4. **Use the detailed incident categories.** Real dispatchers sent 2.9 vans to shootings
    and 2.0 to robberies; we currently send 2 for both. The detail exists and is unused.
    *Buildable today — the data is already on disk.*
-4. **Fix the vehicle-allocation training data** (problem 1 above).
-   *Biggest job of the five. 42% of the training answers are the vehicles that crashed,
-   not the vehicles sent, so the label has to be rebuilt before the model means anything.*
-5. **Decide a safety setting.** Sending fewer vehicles leaves 11.4% under-dispatched;
-   sending more cuts that to 2.9% but uses 57,165 extra vehicles. A judgement call, not
-   a technical one.
-   *Needs a decision, not code.*
+5. **Fix the vehicle-allocation training data** (problem 1 above).
+   *Biggest job left. 42% of the training answers are the vehicles that crashed, not the
+   vehicles sent, so the label has to be rebuilt before that model means anything.*
 
-Realistically 2 and 5 are yours to call and take minutes once decided; 3 is a contained
-build; 4 is the one that could overrun. If time runs short, 4 is the one to carry over —
-it is the only item nothing else depends on.
+Both decisions are done. What remains is 4 (a contained build) and 5 (the one that could
+overrun). If time runs short tonight, carry 5 over — nothing else depends on it.
 
 ### Known loose ends, not yet on the list
 

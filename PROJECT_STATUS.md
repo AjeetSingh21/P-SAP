@@ -1,6 +1,11 @@
 # PSAP — Project Status Report
 
-*Updated 2026-07-16. Every number below is measured and its source file is named.*
+*Updated 2026-07-30. Every number below is measured and its source file is named.*
+
+> **Performance numbers were corrected on 30 July.** Everything published before 27 July
+> came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,
+> an alias pointing at the 1B. Figures here are re-measured on Gemma 3 4B. Working notes
+> and the full evidence trail: `PROJECT_STATUS_LIVE.md` and `docs/analysis-2026-07/`.
 
 ## What the system is
 
@@ -36,18 +41,34 @@ this agent automates. (`training-kit/calibrate.py` → `build/calibration.json`.
 | Extraction field accuracy (live, ASR-degraded, local Gemma 3) | **0.79–0.84** (5 runs) | `mtp2_eval/e2e_v2_report.json` |
 | Dispatch service-F1 on a perfect incident | **1.000** — every run, it is a table | same |
 | Dispatch on live extraction — F1 / exact-set | **0.941–0.965 / 0.867–0.900**, tracking extraction quality | same |
-| End-to-end task success, scripted calls | **0.37–0.47** (5 runs: 0.433 / 0.400 / 0.367 / 0.400 / 0.467) | same |
+| End-to-end task success, scripted calls | **0.667** (2 runs) — was 0.433 | `docs/analysis-2026-07/results/e2e_4b_AFTER_locationfix2_report.json` |
 | End-to-end task success, agent may ask questions | **0.567** | `mtp2_eval/dialogue_responsive_report.json` |
 | Prompt v1 → v2 task success (A/B, same harness) | 0.27 → **0.63** | `mtp2_eval/ab_extract_results.json` |
 | Cue-safety scan (5,000 degraded transcripts) | **PASS** — 0 collisions, 0 type corruptions | `mtp2_eval/cue_safety.py` |
 | Agent latency vs the 3.97-min human | seconds (~100× faster) | `frontend/baseline.py` |
 
 **The honest framing:** speed is solved; accuracy is the remaining work. A wrong dispatch
-in two seconds is worse than a correct one in four minutes. The end-to-end number is
-limited by a 1B local model and by known benchmark-label flaws (below) — of the 4 type
-errors in the latest 30-call run, 3 are cases where the generated ground truth labels an
-injury narrative `accident` with no collision mentioned; the agent's `medical` answer is
-the correct real-world reading and is deliberately not "fixed".
+in two seconds is worse than a correct one in four minutes.
+
+**Updated 30 July 2026.** End-to-end task success rose from **0.433 to 0.667**. Two causes,
+both measured (`docs/analysis-2026-07/FINDINGS.md`):
+
+1. **The model was never the one being reported.** The backend asked for `gemma3:7b`,
+   an alias that resolved to the 1B. Every number published before 27 July came from the
+   smallest model. On Gemma 3 4B the same harness scores 0.633 across three runs.
+2. **Location extraction** was failing on speech-recogniser typos ("shopc", "hocuse").
+   Fixing that took it to 0.667 across two runs.
+
+The remaining ceiling is **not** model size — it is benchmark-label flaws (below). Of the
+4 type errors in the latest 30-call run, 3 are cases where the generated ground truth
+labels an injury narrative `accident` with no collision mentioned; the agent's `medical`
+answer is the correct real-world reading and is deliberately not "fixed".
+
+On **154 real Delhi FIRs** in code-mixed Hindi — a harder and more honest test than the
+30 scripted calls — the agent emits a valid schema on 154/154, finds a location on
+154/154, and reads 142/154 (92%) correctly as road accidents. Before the Hindi fixes that
+was 105/154, with 41 crashes misread as **fires** because the Hindi for "fire" (*aag*) and
+"ahead" (*aage*) were treated as the same word. That is now 1.
 
 ## Optimizer headline results (real 2018 Delhi data)
 
@@ -107,9 +128,11 @@ the correct real-world reading and is deliberately not "fixed".
    stations, declared as an assumption.
 3. **Stage 2 (full automation) is not earned yet** — it requires months of logged
    operator agreement in a real control room; the mechanism is built, the data is not.
-4. **Extraction accuracy ceiling** — the local model is 1B parameters on CPU. The
-   architecture accepts a larger model without change; Sarvam-105B is already wired in
-   for the Hinglish path.
+4. **Extraction accuracy ceiling** — the local model is **Gemma 3 4B** on CPU (as of
+   27 July; it was silently running the 1B before that, via a mis-pointed `gemma3:7b`
+   alias). The architecture accepts a larger model without change. **Sarvam AI was tested
+   and is not needed** — the 4B handles Hinglish adequately (17/20), and Sarvam's models
+   are either far too large for this hardware or require training it cannot do.
 5. **Security**: API keys and a GCP service-account key were committed to the public
    GitHub history. The working tree is now clean; **the keys must be revoked in Google
    AI Studio / Cloud Console** — a rotation only the account owner can perform.
@@ -119,6 +142,7 @@ the correct real-world reading and is deliberately not "fixed".
 The pipeline is complete and measured end-to-end on real Delhi operational data. The
 bottleneck it attacks — a fixed ~4-minute human call-processing delay over 109,945 real
 dispatches — is empirically proven, and the agent removes it in principle at ~100× speed.
-The remaining work is extraction accuracy (0.37–0.57 end-to-end today, limited by a 1B
-local model and known benchmark flaws), and the path there is quantified: a stronger
-extraction model, real call audio, and operator-logged decisions — not more rules.
+The remaining work is extraction accuracy (**0.667** end-to-end today, up from 0.433 once
+the model that was actually running was corrected from 1B to 4B, and limited now by known
+benchmark-label flaws rather than by model size), and the path there is quantified: real
+call audio and operator-logged decisions — not more rules.

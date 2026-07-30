@@ -1,0 +1,262 @@
+# PSAP — where the project stands right now
+
+**Last updated: 30 July 2026**
+
+Paste this into a new chat to pick up where we left off. Plain English on purpose —
+the technical detail lives in `docs/analysis-2026-07/FINDINGS.md`.
+
+---
+
+## The one-line summary
+
+The system reads an emergency call, decides what to send, and picks which vehicle.
+Over 27–28 July we made the reading part much better, made the deciding part aware of
+how serious an incident is, and found three real bugs — one of which would have sent
+fire engines to car crashes.
+
+---
+
+## The three parts, and how they're doing
+
+| Part | What it does | State |
+|---|---|---|
+| **Agent 1** | Listens to the call, works out what happened | **Much improved** |
+| **Agent 2** | Decides what to send and how many | **Improved** |
+| **Agent 3** | Picks which ambulance, from where | **Untouched** |
+
+---
+
+## Agent 1 — the call reader
+
+**Score went from 43% to 67%** on the 30-call test.
+
+What changed:
+
+1. **Switched to a bigger model.** It was quietly running the smallest one.
+2. **Fixed a naming mix-up.** The system asked for a model called "7b" which actually
+   pointed at the 1B. Every result ever reported was from the small model.
+3. **Stopped the model unloading between calls**, which was wasting 16–31 seconds each time.
+4. **Fixed location typos.** Six of seven location errors were the right place with the
+   speech-recogniser's mistakes attached — "shopc", "hocuse", "cmy house". Location went
+   from 7 errors to 1.
+5. **Fixed a Hindi word confusion.** See below — the biggest find.
+6. **Fixed severity on Hindi.** See below.
+
+### The Hindi "fire" bug
+
+The Hindi word for **fire** (*aag*) and the word for **ahead** (*aage*) are nearly
+identical. The system treated them as the same.
+
+People describing crashes say "ahead" constantly — "the truck ahead of me".
+
+Tested on **154 real Delhi police accident reports**: the system called **41 of them
+fires**. In real life that means sending a fire engine to a car crash.
+
+Fixed. Now 1 instead of 41. Correct answers went from 105 to 142 out of 154.
+
+### The severity bug
+
+The system couldn't tell a fatal crash from a minor injury — it rated both about the
+same. The reason: it was looking for the casual words people speak, but police reports
+use formal words.
+
+We measured which Hindi words actually separate the two, on all 154 reports. The word
+*mrit* (deceased) appears in 53% of fatal reports and **0%** of injury-only ones. The
+word *mara* looked useful but fires on 45% of the survivors — rejected.
+
+Now the system tells fatal from injury **85% vs 34%**, where before there was no
+difference at all. (Measured on the full 154-report run of 30 July. An earlier
+rulebook-only check said 80% vs 24% — that check was too optimistic; use 85/34.)
+
+---
+
+## Agent 2 — the dispatcher
+
+It decides three numbers: how many ambulances, police vans, fire engines.
+
+**What we fixed:** it used to send the same number of police vans no matter how bad the
+incident was. We rebuilt that using **115,696 real Delhi incidents**, which show real
+dispatchers sent roughly twice as many vehicles to fatal crashes.
+
+Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
+
+**What is still hand-written, not learned:**
+
+- **Ambulance numbers.** There is no ambulance data anywhere in your files — all 434,278
+  incidents record police vans only. This cannot be learned and must stay disclosed.
+- **Fire engines** — always 1.
+
+---
+
+## Agent 3 — the optimizer
+
+Two things done on 28 July.
+
+### 1. Agent 3 now talks to Agent 2
+
+Before, Agent 2 decided how many ambulances to send **without knowing whether any were
+available**. Agent 3 would then try, fail, and put a red box on the screen — after the
+decision was already made.
+
+Now the two answers meet before anything is decided. If the incident needs 3 ambulances
+and only 1 can get there, the system says: send 1, and call a human immediately.
+
+It also catches something that was completely invisible before: an ambulance that is
+available but **cannot arrive in time**. That never used to be mentioned at all.
+
+Important detail: it never quietly lowers what was needed. The record says "needed 3,
+sent 1, short 2" — because "one was all there was" and "one was enough" are different
+sentences and only the first is true.
+
+### 2. Found: patients were being sent to hospitals that cannot admit them
+
+The system picks the **nearest** hospital. But of the 990 hospitals in the data, only
+**38** can actually receive emergency patients.
+
+**Only 8 of 174 areas were being routed to one that could.**
+
+And the timing looked fine, which is why nobody noticed. Real example — Delhi Cantt:
+reach the scene 16 min, treat 10 min, hospital 1 min = **27 minutes, "meets the
+standard"**. But that hospital cannot take emergencies. The nearest that can is 13
+minutes away, making the real journey **39 minutes** — nine minutes over.
+
+**The system was reporting success on a journey that fails.**
+
+**What was changed:** only the warning, not the routing. The operator now sees plainly
+that the hospital cannot receive the patient, where the nearest real one is, and how far
+over the time limit that puts them.
+
+**What was deliberately NOT changed:** where ambulances actually go. Routing only to the
+38 real emergency hospitals would make 42.8% of Delhi uncoverable at any fleet size.
+That is a decision for the project owner, not something to change quietly.
+
+### Still not done on Agent 3
+
+The optimizer itself has not been improved — only connected and made honest.
+
+---
+
+## The three problems we found in existing work
+
+1. **The vehicle-allocation model was trained on the wrong answer.** Its training file
+   asks "which vehicles were assigned?" but 42% of the answers are the vehicles that
+   *crashed* — e.g. "Haryana Roadways Volvo Bus" for a bus that hit a pedestrian. That
+   model's numbers cannot be trusted until this is fixed.
+2. **The operator override log is fake.** 199 entries, every one with the identical
+   reason text. It is generated test data, but the project describes it as the evidence
+   for eventually trusting the system to run automatically.
+3. **Two different response times were being confused.** The well-filled column is the
+   local police station's arrival (median 58 minutes). The emergency vehicle's actual
+   time is 5–6 minutes but only 5% filled.
+
+---
+
+## Decisions already taken
+
+- **Model: Gemma 3 4B**, on your laptop and your mentor's. Same model both places so the
+  numbers match. Needs other apps closed — it uses 2.9 GB of your 7.4 GB.
+- **Sarvam AI: not needed.** Tested and measured — the current model handles Hindi well
+  enough (17 of 20 correct). Sarvam's models are either far too big or need training this
+  laptop cannot do.
+- **No fine-tuning.** No suitable training data exists, and the laptop cannot train.
+
+---
+
+## The Hindi test — DONE, and the fixes hold up
+
+Re-run overnight 29–30 July on an idle machine, 3h 37m, all 154 reports. The earlier
+attempt was lost because the script only saved at the very end; it now saves each answer
+as it arrives and resumes if interrupted, so re-running the command is always safe.
+
+| | Before fix | After fix |
+|---|---|---|
+| Read correctly as accidents | 105 (68%) | **142 (92%)** |
+| Wrongly called **fires** | **41** | **1** |
+| Produced usable output | 154/154 | 154/154 |
+| Found the location | — | 154/154 |
+
+Severity, measured on these real reports — **use these numbers, not the earlier ones**:
+
+- fatal cases rated most urgent: **85%** (105 cases)
+- injury-only cases rated most urgent: **34%** (47 cases)
+
+That is a real separation where there was none before, but the gap is 51 points, not the
+56 implied by the earlier rulebook-only check. The 80%/24% figures quoted before came
+from that faster check and should not be used.
+
+Results: `docs/analysis-2026-07/results/fir_agent1_results_after_fix.csv`.
+The pre-fix run stays at `fir_agent1_results.csv` as the baseline — do not overwrite it.
+
+**Addresses are stripped from both.** Each row came out of an FIR carrying the street
+address the model extracted, and filename + address + "fatal" identifies a real death.
+The committed copies hold the address *length* instead, which still reproduces the
+"found a location 154/154" score. Full versions live in `results/private/`, gitignored,
+and never leave this machine. The test writes there directly, so a re-run cannot put
+addresses back into a committed file.
+
+**Still wrong: 12 of 154.** Eleven are called `crime` instead of `accident`, and seven of
+those eleven are fatal crashes. Far less dangerous than the fire bug, but not harmless —
+"crime" sends police where an ambulance is needed. Worth attention, not urgent.
+
+To re-run:
+
+```
+python docs/analysis-2026-07/scripts/fir_agent1_test.py
+```
+
+Note: the bundled `call-agent/.venv` is broken — it points at another machine's Python
+(`C:\Users\Satvik\...`). Use the system Python, which has the packages needed.
+
+---
+
+## What to do next, in order
+
+**Plan for 30 July: work through the rest of this list and close it out tonight.**
+
+1. ~~Finish the Hindi test.~~ **Done 30 July — the fixes hold up on real data.** See above.
+2. **Decide the hospital question.** Right now the system warns that most hospitals
+   cannot take the patient, but still routes to them. The alternative — routing only to
+   the 38 real emergency hospitals — makes 42.8% of Delhi uncoverable. Someone has to
+   choose, and it should be the project owner.
+   *Needs a decision, not code. Blocks nothing else.*
+3. **Use the detailed incident categories.** Real dispatchers sent 2.9 vans to shootings
+   and 2.0 to robberies; we currently send 2 for both. The detail exists and is unused.
+   *Buildable today — the data is already on disk.*
+4. **Fix the vehicle-allocation training data** (problem 1 above).
+   *Biggest job of the five. 42% of the training answers are the vehicles that crashed,
+   not the vehicles sent, so the label has to be rebuilt before the model means anything.*
+5. **Decide a safety setting.** Sending fewer vehicles leaves 11.4% under-dispatched;
+   sending more cuts that to 2.9% but uses 57,165 extra vehicles. A judgement call, not
+   a technical one.
+   *Needs a decision, not code.*
+
+Realistically 2 and 5 are yours to call and take minutes once decided; 3 is a contained
+build; 4 is the one that could overrun. If time runs short, 4 is the one to carry over —
+it is the only item nothing else depends on.
+
+### Known loose ends, not yet on the list
+
+- **12 of 154 FIRs still misread** (11 as `crime`, 7 of those fatal). See above.
+- **`call-agent/.venv` is broken** — points at another machine's Python. Either rebuild it
+  or delete it so nobody trusts it.
+
+---
+
+## Where everything is saved
+
+- `docs/analysis-2026-07/FINDINGS.md` — every measured number with its source
+- `docs/analysis-2026-07/results/` — all raw results (model comparisons, Hindi tests, FIRs)
+- `docs/analysis-2026-07/scripts/` — every analysis, so any number can be re-run
+
+**Nothing is only in chat.** All of it is on disk.
+
+---
+
+## Things to be careful about
+
+- **Don't quote old numbers.** Anything measured before 27 July came from the small model.
+- **Your laptop has 7.4 GB RAM and no graphics card.** Close other apps before running tests.
+- **Some data files contain real people's names, phone numbers and addresses.** The folders
+  marked "deidentified" have those removed — use those.
+- **The 30-call test is synthetic**, and three of its answers are known to be wrong. The
+  154 real police reports are the more honest test.

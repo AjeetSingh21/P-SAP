@@ -58,6 +58,11 @@ simulation/emergency-sim-full/dist/
 # and the optimizer's base/hospital tables are deliberately NOT here — those are synthetic
 # or public OSM data, and the app does not start without them.
 datasets/
+# The Agent 1 test results with the street addresses still in them. The publishable
+# copies alongside carry the address LENGTH instead, which reproduces the "found a
+# location" score without naming where anyone died.
+# Regenerate with docs/analysis-2026-07/scripts/sanitise_fir_results.py
+docs/analysis-2026-07/results/private/
 text-analyzer/Data/
 resource-allocation/DATA/
 resource-allocation/accident_conversations_200.xlsx

@@ -1,15 +1,24 @@
 {
-  "source": "jan2019.xlsx",
+  "source": "jan2019__Sheet1.csv",
   "n_rows_used": 77342,
   "percentile": 75,
   "unit_kind": "police_vehicle",
-  "has_severity": false,
+  "has_severity": true,
   "has_victims": false,
   "policy": {
-    "accident|unknown|0": 1,
+    "accident|critical|0": 2,
+    "accident|high|0": 1,
+    "accident|medium|0": 1,
+    "crime|critical|0": 2,
+    "crime|high|0": 2,
+    "crime|low|0": 1,
+    "crime|medium|0": 1,
     "crime|unknown|0": 1,
-    "fire|unknown|0": 3,
-    "medical|unknown|0": 2
+    "fire|critical|0": 3,
+    "fire|high|0": 2,
+    "fire|unknown|0": 2,
+    "medical|critical|0": 2,
+    "medical|high|0": 2
   },
   "fallback_by_type": {
     "accident": 1,
@@ -17,45 +26,126 @@
     "fire": 3,
     "medical": 2
   },
-  "under_dispatch_rate": 0.1403,
+  "under_dispatch_rate": 0.1135,
   "naive_rule_under_dispatch_rate": null,
   "max_units_ever_sent": 7,
   "cells": [
     {
       "type": "accident",
-      "severity": "unknown",
+      "severity": "critical",
       "victims": "0",
-      "n": 8886,
+      "n": 56,
+      "median": 2.0,
+      "chosen": 2,
+      "max": 5
+    },
+    {
+      "type": "accident",
+      "severity": "high",
+      "victims": "0",
+      "n": 2245,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 5
+    },
+    {
+      "type": "accident",
+      "severity": "medium",
+      "victims": "0",
+      "n": 6585,
       "median": 1.0,
       "chosen": 1,
       "max": 5
     },
     {
       "type": "crime",
-      "severity": "unknown",
+      "severity": "critical",
       "victims": "0",
-      "n": 66478,
+      "n": 816,
+      "median": 2.0,
+      "chosen": 2,
+      "max": 7
+    },
+    {
+      "type": "crime",
+      "severity": "high",
+      "victims": "0",
+      "n": 4096,
+      "median": 1.0,
+      "chosen": 2,
+      "max": 6
+    },
+    {
+      "type": "crime",
+      "severity": "low",
+      "victims": "0",
+      "n": 10344,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 5
+    },
+    {
+      "type": "crime",
+      "severity": "medium",
+      "victims": "0",
+      "n": 51193,
       "median": 1.0,
       "chosen": 1,
       "max": 7
     },
     {
-      "type": "fire",
+      "type": "crime",
       "severity": "unknown",
       "victims": "0",
-      "n": 741,
+      "n": 29,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 2
+    },
+    {
+      "type": "fire",
+      "severity": "critical",
+      "victims": "0",
+      "n": 616,
       "median": 2.0,
       "chosen": 3,
       "max": 7
     },
     {
-      "type": "medical",
-      "severity": "unknown",
+      "type": "fire",
+      "severity": "high",
       "victims": "0",
-      "n": 1237,
+      "n": 93,
       "median": 1.0,
       "chosen": 2,
       "max": 5
+    },
+    {
+      "type": "fire",
+      "severity": "unknown",
+      "victims": "0",
+      "n": 32,
+      "median": 1.0,
+      "chosen": 2,
+      "max": 3
+    },
+    {
+      "type": "medical",
+      "severity": "critical",
+      "victims": "0",
+      "n": 721,
+      "median": 2.0,
+      "chosen": 2,
+      "max": 5
+    },
+    {
+      "type": "medical",
+      "severity": "high",
+      "victims": "0",
+      "n": 516,
+      "median": 1.0,
+      "chosen": 2,
+      "max": 4
     }
   ]
 }

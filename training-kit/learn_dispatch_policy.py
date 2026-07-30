@@ -91,11 +91,65 @@ TYPE_MAP = {
 }
 
 
+# SEVERITY WHEN THE LOG HAS NO SEVERITY COLUMN
+# --------------------------------------------
+# Delhi's log does not carry a severity field, which is why the shipped policy says
+# `has_severity: false` and collapses to one number per type. But the severity is not
+# missing — it is written into the category NAME, and dispatchers plainly acted on it:
+#
+#     ACCIDENT              1.17 vehicles     ACCIDENT WITH INJURY  1.28
+#     ACCIDENT FATAL        1.91              FIRE MINOR            1.59
+#     FIRE MAJOR            2.20              FIRING                2.91
+#
+# Flattening those into "accident -> 1" throws away a 63% difference that 115,696 real
+# incidents demonstrate. Each mapping below is placed by the measured mean units for that
+# category, so the table stays a reading of what humans did rather than a judgement call.
+#
+# Matched as SUBSTRINGS, first key wins, so specific keys MUST precede general ones
+# ("accident fatal" before "accident", "fire major" before "fire", "att. to sucide"
+# before "sucide"). Unmatched -> "unknown", which behaves exactly as it does today.
+SEVERITY_MAP = {
+    # --- critical: dispatchers sent ~2+ vehicles ---
+    "accident fatal": "critical", "fire major": "critical", "firing": "critical",
+    "shootout": "critical", "stabbing": "critical", "murder": "critical",
+    "rape": "critical", "dacoity": "critical", "kidnapping": "critical",
+    "att. to sucide": "critical", "att. to suicide": "critical", "suicide": "critical",
+    "sucide": "critical", "building collapse": "critical", "burn injured": "critical",
+    "unconscious": "critical", "dead body": "critical", "terrorists": "critical",
+    "bomb": "critical", "car jacking": "critical",
+    # --- high ---
+    "accident with injury": "high", "robbery": "high", "snatching": "high",
+    "medical emergency": "high", "molestation": "high", "fire minor": "high",
+    "att. to murder": "high", "hurt": "high", "child distress": "high",
+    "women abuse": "high", "sr. citizen abuse": "high",
+    # --- medium ---
+    "accident": "medium", "quarrel": "medium", "domestic violence": "medium",
+    "eve teasing": "medium", "burglary": "medium", "road rage": "medium",
+    "women threat": "medium", "stalking": "medium", "dowry": "medium",
+    "cow related": "medium", "violance": "medium", "violence": "medium",
+    # --- low ---
+    "m.v.theft": "low", "theft": "low", "pick pocket": "low", "gambling": "low",
+    "excise": "low", "drunkard": "low", "loud speaker": "low", "traffic jam": "low",
+    "unclaimed": "low", "unauth": "low", "illegal construction": "low",
+}
+
+
 def band(n: float) -> str:
     for lo, hi, name in BANDS:
         if lo <= n <= hi:
             return name
     return "10+"
+
+
+def to_severity(v) -> str:
+    """Severity read out of the category name. 'unknown' when nothing matches."""
+    s = str(v or "").strip().lower()
+    if not s or s == "nan":
+        return "unknown"
+    for k, sev in SEVERITY_MAP.items():
+        if k in s:
+            return sev
+    return "unknown"
 
 
 def to_type(v) -> str | None:
@@ -145,6 +199,11 @@ def main() -> None:
                          "fire_engine. Recorded in the output so the app cannot silently "
                          "read police counts as ambulance counts.")
     ap.add_argument("--severity-col", default=None)
+    ap.add_argument("--severity-from-type", action="store_true",
+                    help="derive severity from the category NAME when the log has no "
+                         "severity column (ACCIDENT FATAL -> critical, FIRE MINOR -> "
+                         "high, ...). See SEVERITY_MAP. Without this the table is keyed "
+                         "on type alone and a fatal crash is treated like a scrape.")
     ap.add_argument("--victims-col", default=None)
     ap.add_argument("--percentile", type=int, default=75,
                     help="75 = cover 75%% of historical cases (default). "
@@ -188,8 +247,15 @@ def main() -> None:
         "type_raw": df[args.type_col],
         "units": units,
     })
-    d["severity"] = (df[args.severity_col].astype(str).str.strip().str.lower()
-                     if args.severity_col else "unknown")
+    if args.severity_col:
+        d["severity"] = df[args.severity_col].astype(str).str.strip().str.lower()
+    elif args.severity_from_type:
+        d["severity"] = d["type_raw"].map(to_severity)
+        known = (d["severity"] != "unknown").mean()
+        print(f"  severity derived from the category name for {known:.0%} of rows "
+              f"(the rest stay 'unknown' and fall back to the type-only cell)")
+    else:
+        d["severity"] = "unknown"
     d["victims"] = num(df[args.victims_col]) if args.victims_col else 0
     d["victims"] = d["victims"].fillna(0)
 
@@ -322,7 +388,12 @@ def main() -> None:
            # Reading one as the other is the kind of silent provenance error that a
            # dispatch system must make structurally impossible.
            "unit_kind": args.unit_kind,
-           "has_severity": bool(args.severity_col),
+           # Whether the table VARIES on a dimension, not whether a flag was passed.
+           # Keying this off `args.severity_col` alone meant a table derived with
+           # --severity-from-type wrote `has_severity: false`, and the reader then
+           # skipped the keyed lookup entirely and fell through to fallback_by_type —
+           # a severity-aware policy that silently behaved like a flat one.
+           "has_severity": bool(args.severity_col) or bool(args.severity_from_type),
            "has_victims": bool(args.victims_col),
            "policy": policy, "fallback_by_type": fallback,
            "under_dispatch_rate": round(u / len(d), 4),

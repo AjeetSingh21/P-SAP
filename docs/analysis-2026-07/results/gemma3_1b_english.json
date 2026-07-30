@@ -1,0 +1,12 @@
+{
+  "engine": "gemma",
+  "file": "hinglish_calls.xlsx",
+  "n": 20,
+  "devanagari_calls": 0,
+  "romanised_hindi_calls": 15,
+  "valid_json_rate": 1.0,
+  "location_rate": 0.85,
+  "valid_type_rate": 1.0,
+  "type_accuracy": 1.0,
+  "failures": 0
+}

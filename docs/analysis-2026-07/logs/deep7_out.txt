@@ -1,0 +1,121 @@
+
+============================================================================================
+A. Delhi_Accident_2018_data.xlsx — 99,489 crash records
+============================================================================================
+rows 139,685  cols 26
+key='CR.D.D.No.' vehicle='Call Passed to MPV No.\n(Call-Sign)' nature='Nature of Call'
+
+unique incidents: 115,696
+vehicles per incident: mean 1.21  p75 1.0  max 11
+
+nature of call:
+Nature of Call
+ACCIDENT                98319
+ACCIDENT WITH INJURY    39193
+ACCIDENT FATAL           2173
+
+-- vehicles per incident BY severity (this file's 3 categories) --
+                      count      mean  median  p75  max
+nat                                                    
+ACCIDENT              83939  1.171315     1.0  1.0    8
+ACCIDENT FATAL         1135  1.914537     2.0  2.0    7
+ACCIDENT WITH INJURY  30622  1.279897     1.0  1.0   11
+
+-- does it overlap the 2018 severity files? --
+   overlap with injury2018: 30,622
+
+-- response-time columns, fill rates --
+   Time of Call Dispatched to MPV
+(B)       fill=100.0%  median=1.529106568e+18
+   MPV Reach Time
+(C)                       fill= 5.3%  median=-9.223372036854776e+18
+   MPV Differen-ce
+(Min.)
+(C-B)             fill= 5.0%  median=5.0
+   DCR Time
+(D)                             fill=16.0%  median=8.0
+   LP Reach Time
+(E)                        fill=98.9%  median=1.52893869e+18
+   LP Differen-ce (Min.)
+(E-D)              fill=84.1%  median=57.0
+   Time_Stamp                               fill=81.7%  median=nan
+
+============================================================================================
+B. coverage-optimizer/build — what Agent 3 runs on
+============================================================================================
+
+-- bases.csv  rows=174  cols=['base_id', 'station_name', 'lat', 'lon']
+   base_id       station_name      lat      lon
+0        0       DELHI CANTT.  28.5998  77.1264
+1        1  VASANT KUNJ SOUTH  28.5363  77.1648
+2        2    SUNLIGHT COLONY  28.5777  77.2613
+
+-- demand_hourly.csv  rows=3,862  cols=['zone_id', 'hour', 'calls', 'rate_per_hour']
+   zone_id  hour  calls  rate_per_hour
+0        0     0     79       0.216438
+1        0     1     58       0.158904
+2        0     2     21       0.057534
+
+-- hospitals.csv  rows=990  cols=['hospital_id', 'osm_id', 'osm_type', 'name', 'lat', 'lon', 'emergency', 'beds', 'operator']
+   hospital_id      osm_id osm_type       name        lat        lon emergency  beds operator healthcare  has_emergency_tag
+0            0   266510300      way  (unnamed)  28.468493  77.084441       NaN   NaN      NaN   hospital              False
+1            1  9872198149     node  (unnamed)  28.613417  76.995111       NaN   NaN      NaN   hospital              False
+2            2   351567938      way  (unnamed)  28.621497  77.081674       NaN   NaN      NaN   hospital              False
+
+-- response_times.csv  rows=5,074  cols=['response_min']
+   response_min
+0           2.0
+1           8.0
+2           6.0
+
+-- zone_hospital_time.csv  rows=174  cols=['zone_id', 'station_name', 'lat', 'lon', 'demand_weight', 'nearest_hospital_id', 'nearest_hospital_name', 'hospital_time_min', 'time_budget_Ti_min']
+   zone_id       station_name      lat      lon  demand_weight  nearest_hospital_id  nearest_hospital_name  hospital_time_min  time_budget_Ti_min
+0        0       DELHI CANTT.  28.5998  77.1264       0.023636                  231  Delhi Cantonment G...           1.137871           18.862129
+1        1  VASANT KUNJ SOUTH  28.5363  77.1648       0.023069                   20              (unnamed)           7.046943           12.953057
+2        2    SUNLIGHT COLONY  28.5777  77.2613       0.015140                  370  Guru Harkrishan Ho...           2.446004           17.553996
+
+-- zones.csv  rows=174  cols=['zone_id', 'station_name', 'key', 'lat', 'lon', 'calls_2018', 'demand_weight', 'calls_per_hour', 'psll_incidents']
+   zone_id       station_name                key      lat      lon  calls_2018  demand_weight  calls_per_hour  psll_incidents
+0        0       DELHI CANTT.        DELHI CANTT  28.5998  77.1264        1583       0.023636        0.180708            1583
+1        1  VASANT KUNJ SOUTH  VASANT KUNJ SOUTH  28.5363  77.1648        1545       0.023069        0.176370            1545
+2        2    SUNLIGHT COLONY    SUNLIGHT COLONY  28.5777  77.2613        1014       0.015140        0.115753            1014
+
+============================================================================================
+C. call_flow_feb2019 — the 95.8%-filled response times
+============================================================================================
+usable response times: 223,311
+  median 58.0 min | mean 67.1 | p90 121.0 | p95 151.0
+  within 10 min: 2.5%   within 30 min: 14.1%
+
+-- response time BY incident type --
+                               count  median       mean
+Nature of Call                                         
+QUARREL                        81164    61.0  70.619450
+MISCELLANEOUS                  46871    55.0  61.880651
+ACCIDENT                       12251    55.0  63.403641
+DOMESTIC VIOLENCE              11149    63.0  73.426765
+THEFT                          10862    54.0  60.938501
+SNATCHING                       7126    52.0  63.089391
+NOISE POLLUTION                 6652    66.0  77.262177
+LOUD SPEAKER FROM 10PM TO 6AM   5544    67.0  79.088384
+M.V.THEFT                       5514    52.0  60.620783
+ACCIDENT WITH INJURY            4912    59.0  68.148412
+ROBBERY                         2881    58.0  67.522388
+UNCLAIMED VEHICLE               2671    53.0  57.813927
+FIRE MAJOR                      2250    48.0  59.856000
+ROAD RAGE                       1832    55.0  62.783297
+EVE TEASING                     1430    59.5  69.813287
+
+-- police stations: how many, and how uneven? --
+  196 stations | busiest 3,629 calls | quietest 1
+Police Station
+UTTAM NAGAR          3629
+MANGOL PURI          3488
+MEHRAULI             3174
+NARELA               3051
+AMAN VIHAR           2867
+VIJAY VIHAR          2729
+VASANT KUNJ SOUTH    2635
+RANHOLA              2634
+SHAHBAD DAIRY        2593
+BURARI               2578

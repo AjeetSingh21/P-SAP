@@ -604,6 +604,15 @@ def _ollama_request_json(self, prompt: str, system: str = "") -> str:
         "model": self._model, "prompt": prompt, "system": system,
         "options": {"temperature": self.temperature},
         "format": "json", "stream": False,
+        # KEEP THE MODEL RESIDENT BETWEEN CALLS. Ollama evicts an idle model after five
+        # minutes by default, and the next call then pays a full reload: measured at 7 s
+        # for the 1B and 16-31 s for the 4B on an 8 GB machine. That reload is what makes
+        # the 4B look ten times slower than it is — generation itself is 14 s vs 7 s.
+        # An operator pausing between calls must not be charged a cold start, so the
+        # lifetime is set per-request rather than via OLLAMA_KEEP_ALIVE: an env var only
+        # helps on a machine somebody remembered to configure, and this has to be right
+        # on the mentor's laptop too.
+        "keep_alive": "30m",
     }).encode()
 
     # 30 SECONDS WAS TOO TIGHT AND IT KILLED A CLEAN RUN AT CALL 22 OF 30. Constrained
@@ -644,6 +653,7 @@ def _ollama_request_chat(self, prompt: str, system: str = "") -> str:
         "model": self._model, "prompt": prompt, "system": system,
         "options": {"temperature": self.temperature, "num_predict": 80},
         "stream": False,
+        "keep_alive": "30m",            # see `_ollama_request_json` — same reason
     }).encode()
     last: Exception | None = None
     for attempt in (1, 2):                          # same retry as the JSON client
@@ -1061,9 +1071,25 @@ def section_unit_assignment():
         } for a in d.assignments]),
         hide_index=True, width="stretch")
 
-    if d.shortfall:
-        st.error(f"🚨 **{d.shortfall} of {int(n_amb)} ambulances could not be assigned** — "
-                 f"the fleet of {fd.fleet_size} has none left within reach.")
+    # --- reconcile NEEDED against REACHABLE ---------------------------------
+    # The policy said how many this incident warrants; the optimizer has just said how
+    # many can physically get there. Those two answers used to pass each other without
+    # meeting: a shortfall surfaced as a red box AFTER the decision, and a unit that
+    # arrived too late to close the 30-minute chain was not remarked on at all.
+    # `reconcile` is where the two are put together and a human is called if they differ.
+    rec = dispatch_policy.reconcile(
+        needed=int(n_amb),
+        reachable=len(d.assignments),
+        within_budget=sum(1 for a in d.assignments if a.within_budget),
+        budget_min=d.time_budget_min,
+    )
+    if rec["escalate"]:
+        icon = {"total": "🚨", "partial": "🚨", "late": "⚠️"}.get(rec["severity_of_gap"], "⚠️")
+        st.error(f"{icon} **Operator action required**\n\n"
+                 + "\n\n".join(f"- {r}" for r in rec["reasons"])
+                 + (f"\n\n*Fleet of {fd.fleet_size}; "
+                    f"{rec['send']} of {rec['needed']} despatched.*"))
+    st.session_state["last_reconcile"] = rec
 
     # --- the 30-minute chain ----------------------------------------------
     st.markdown("##### ⏱️ The 30-minute chain")
@@ -1081,8 +1107,26 @@ def section_unit_assignment():
                f"this zone's time budget to *reach* the scene is "
                f"**T_i = {d.time_budget_min:.1f} min**.")
 
+    # NEAREST IS NOT THE SAME AS ABLE TO RECEIVE. The chain above is timed against the
+    # nearest hospital, and only 38 of the 990 hospitals in the build are tagged as
+    # emergency-capable — so for most zones that green tick is measured against a door
+    # the ambulance would be turned away from. Say so before claiming the standard is met.
+    if not d.hospital_can_receive and d.ed_name:
+        ed_total = d.travel_to_scene + fleet.ON_SCENE_MIN + d.ed_min
+        st.warning(
+            f"🏥 **{d.hospital_name} is not tagged as able to receive emergencies.**\n\n"
+            f"Nearest emergency-capable hospital is **{d.ed_name}**, "
+            f"**{d.ed_min:.1f} min** from the scene — a real chain of "
+            f"**{ed_total:.1f} min**"
+            + (f", which is **{ed_total - 30:.1f} min over** the standard."
+               if ed_total > 30 else ", still inside the standard.")
+            + "\n\nOnly 38 of 990 hospitals in the build carry an emergency tag. "
+              "Confirm the destination with the operator before committing.")
+
     if d.meets_standard:
-        st.success(f"✅ **Chain closes in {d.total_min:.1f} min** — inside the 30-minute standard.")
+        qualifier = "" if d.hospital_can_receive else " — but see the hospital warning above"
+        st.success(f"✅ **Chain closes in {d.total_min:.1f} min** — inside the 30-minute "
+                   f"standard{qualifier}.")
     else:
         st.error(f"❌ **Chain takes {d.total_min:.1f} min — over the 30-minute standard.** "
                  f"No fleet placement fixes this; the nearest receiving hospital is too far.")

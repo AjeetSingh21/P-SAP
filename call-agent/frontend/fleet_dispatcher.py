@@ -93,6 +93,15 @@ def available() -> bool:
 # ---------------------------------------------------------------------------
 # location -> zone
 # ---------------------------------------------------------------------------
+def _haversine_km(lat1, lon1, lat2, lon2):
+    """Great-circle km. Vectorised over the second point so a whole hospital list fits."""
+    r = 6371.0
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    dp, dl = p2 - p1, np.radians(np.asarray(lon2) - lon1)
+    a = np.sin(dp / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dl / 2) ** 2
+    return 2 * r * np.arcsin(np.sqrt(a))
+
+
 def _norm(s: str) -> str:
     s = re.sub(r"[^A-Za-z0-9 ]+", " ", str(s or "")).upper()
     return re.sub(r"\s+", " ", s).strip()
@@ -132,6 +141,20 @@ class Dispatch:
     time_budget_min: float          # T_i: minutes available to REACH the scene
     alternatives: list[ZoneMatch] = field(default_factory=list)
     shortfall: int = 0              # ambulances asked for but not available anywhere
+    # CAN THE NAMED HOSPITAL ACTUALLY TAKE THE PATIENT?
+    #
+    # `zone_hospital_time.csv` holds the NEAREST hospital, and nearest is not the same as
+    # able to receive. Of 990 hospitals in the build only 38 carry an emergency tag, and
+    # only 8 of 174 zones are nearest to one of those — so for 166 zones this dispatcher
+    # has been naming a destination that cannot admit an emergency. The 30-minute chain
+    # then closes on paper against a hospital that would turn the ambulance away.
+    #
+    # The coverage consequence was already known and disclosed in PROJECT_STATUS (42.8%
+    # of demand uncoverable when only emergency hospitals count). What was never changed
+    # is what the OPERATOR is told mid-call. These fields say it plainly.
+    hospital_can_receive: bool = False
+    ed_name: str = ""               # nearest hospital that IS emergency-capable
+    ed_min: float = float("nan")    # minutes to it — routinely much further
 
     @property
     def lead(self) -> Assignment | None:
@@ -177,6 +200,25 @@ class FleetDispatcher:
         self.alloc = np.load(BUILD / "alloc_static.npy")          # (n_bases,) ambulances per base
         self.tt = np.load(BUILD / "tt_base_to_zone.npy")          # (n_bases, n_zones) minutes
         self.Ti = np.load(BUILD / "time_budget_Ti.npy")           # (n_zones,) minutes to reach
+
+        # Emergency-capable hospitals, and the travel speed the build itself used.
+        # The speed is recovered from the build's own numbers rather than assumed, so the
+        # ED distance is quoted on exactly the same basis as every other time on screen.
+        self._ed = None
+        try:
+            h = pd.read_csv(BUILD / "hospitals.csv")
+            self._ed = h[h.get("has_emergency_tag") == True].reset_index(drop=True)  # noqa: E712
+            hh = h.set_index("hospital_id")
+            d, t = [], []
+            for _, r in self.zh.reset_index().iterrows():
+                hid = r["nearest_hospital_id"]
+                if hid in hh.index and r["hospital_time_min"] > 0:
+                    d.append(_haversine_km(r["lat"], r["lon"],
+                                           hh.loc[hid, "lat"], hh.loc[hid, "lon"]))
+                    t.append(r["hospital_time_min"])
+            self._kmh = float(np.mean(np.array(d) / (np.array(t) / 60))) if d else 10.4
+        except Exception:                       # a missing hospitals.csv must not break dispatch
+            self._ed, self._kmh = None, 10.4
 
         # Match against the pre-normalised key the optimizer already built.
         keys = self.zones["key"] if "key" in self.zones else self.zones["station_name"]
@@ -322,6 +364,8 @@ class FleetDispatcher:
         if hosp in ("(unnamed)", "nan", ""):
             hosp = f"Hospital #{int(row['nearest_hospital_id'])} (unnamed in OpenStreetMap)"
 
+        can_receive, ed_name, ed_min = self._emergency_hospital(row)
+
         return Dispatch(
             zone=zone or ZoneMatch(
                 zone_id=zone_id,
@@ -335,7 +379,31 @@ class FleetDispatcher:
             time_budget_min=Ti,
             alternatives=alternatives or [],
             shortfall=max(0, n - len(assignments)),
+            hospital_can_receive=can_receive,
+            ed_name=ed_name,
+            ed_min=ed_min,
         )
+
+    def _emergency_hospital(self, row) -> tuple[bool, str, float]:
+        """Is the nearest hospital emergency-capable, and if not, where is the nearest one?
+
+        Returns (can_receive, ed_name, ed_minutes). On any missing data it returns
+        (False, "", nan) — unknown is reported as unknown, never as a reassuring yes.
+        """
+        if self._ed is None or self._ed.empty:
+            return False, "", float("nan")
+        try:
+            hid = int(row["nearest_hospital_id"])
+            can = bool((self._ed["hospital_id"] == hid).any())
+            d = _haversine_km(row["lat"], row["lon"],
+                              self._ed["lat"].values, self._ed["lon"].values)
+            j = int(np.argmin(d))
+            name = str(self._ed.iloc[j]["name"])
+            if name in ("(unnamed)", "nan", ""):
+                name = f"Hospital #{int(self._ed.iloc[j]['hospital_id'])} (unnamed in OSM)"
+            return can, name, float(d[j] / self._kmh * 60)
+        except Exception:
+            return False, "", float("nan")
 
     def dispatch_for(self, location: str, n_ambulances: int = 1) -> Dispatch | None:
         """Convenience path: free-text location straight through to an assignment."""

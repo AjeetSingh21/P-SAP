@@ -1,0 +1,122 @@
+
+============================================================================================
+1. Police Data_Delhi — the 3 sheets I never opened
+============================================================================================
+vehicledetails: 3,209 rows over 1,086 crashes
+
+vehicles per crash:
+1     470
+2     315
+3      38
+4      11
+5      14
+6      33
+7      64
+8      70
+9      46
+10     18
+11      4
+12      2
+13      1
+
+mean vehicles per crash: 2.95
+
+vehicle types involved:
+Vehicle Type
+Motorised Two-wheeler    1023
+Unknown                   589
+Car/Jeep/Van/Taxi         516
+Truck/Lorry               405
+Bus                       193
+Tempo/Tractor             163
+Auto rickshaw             123
+Bicycle                    73
+Others                     58
+Cycle rickshaw             48
+Hand drawn cart             8
+Nil                         4
+
+otherpersoninvolved: 2,386 rows
+injury outcome of non-drivers:
+Injury type
+Fatal                                1544
+Grevious Injury (hospitalisation)     580
+No Injury                             130
+Minor Injury (no hospitalisation)     128
+Unknown                                 4
+
+driverdetails: 3,209 rows
+injury outcome of drivers:
+Injury type
+No Injury                            1890
+Fatal                                 973
+Grevious Injury (hospitalisation)     220
+Minor Injury (no hospitalisation)      65
+Unknown                                51
+-select-                               10
+
+============================================================================================
+2. call_log_2019_challan — 15,601 rows
+============================================================================================
+rows 15,601  cols ['challan_no', 'Time_Stamp', 'incident_addr', 'complaint', 'ps_name', 'District_Name', 'commentstimestamp', 'TagChallanNo', 'cli_id', 'extn_no_id']
+
+complaint:
+complaint
+ACCIDENT                11331
+ACCIDENT WITH INJURY     4187
+ACCIDENT FATAL             83
+
+unique challan_no: 15,601  (rows 15,601)
+districts: 21   police stations: 187
+
+is there any vehicle/unit column? -> NONE
+
+============================================================================================
+3. The Delhi_Accident derived files — new data or slices?
+============================================================================================
+
+-- Delhi_Accident_2018_data_cleaned.xlsx: rows=139,685 cols=['crash_id', 'Nature of call', 'MPV assigned', 'diff_minutes', 'vehicle_count']
+Nature of call
+ACCIDENT                98319
+ACCIDENT WITH INJURY    39193
+ACCIDENT FATAL           2173
+   MPV assigned: 18 distinct
+   vehicle_count: {1: 96027, 2: 32672, 3: 7908, 4: 2024, 5: 600, 6: 300, 7: 119, 8: 24, 11: 11}
+
+-- Delhi_Accident_Filtered.xlsx: rows=137,679 cols=['District_Name', 'Police\nStation', 'Call Passed to MPV No.\n(Call-Sign)']
+
+-- Delhi_Accident_Grouped.xlsx: rows=175 cols=['Police\nStation', 'Call Passed to MPV No.\n(Call-Sign)', 'incidents_number']
+
+============================================================================================
+4. overrides.jsonl — real operator decisions?
+============================================================================================
+rows: 199
+keys: ['ts', 'operator', 'state', 'agent_decision', 'human_decision', 'direction', 'reason', 'note']
+  operator                                 {'unknown': 199}
+  direction                                {'escalated': 199}
+  reason                                   {'Caller sounded worse than the transcript suggests.': 199}
+  note                                     {'': 199}
+  state.type                               {'accident': 71, 'fire': 51, 'crime': 50, 'medical': 27}
+  state.severity                           {'critical': 126, 'high': 73}
+Traceback (most recent call last):
+  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\deep8.py", line 76, in <module>
+    if df[c].nunique() < 12:
+       ^^^^^^^^^^^^^^^
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\base.py", line 1063, in nunique
+    uniqs = self.unique()
+            ^^^^^^^^^^^^^
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 2407, in unique
+    return super().unique()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\base.py", line 1025, in unique
+    result = algorithms.unique1d(values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\algorithms.py", line 401, in unique
+    return unique_with_mask(values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\algorithms.py", line 440, in unique_with_mask
+    uniques = table.unique(values)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7248, in pandas._libs.hashtable.PyObjectHashTable.unique
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7195, in pandas._libs.hashtable.PyObjectHashTable._unique
+TypeError: unhashable type: 'list'

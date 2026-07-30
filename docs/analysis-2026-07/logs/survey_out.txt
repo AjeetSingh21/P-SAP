@@ -1,0 +1,781 @@
+
+====================================================================================================
+### training-kit/jan2019.xlsx   (34.4 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=120000 (capped)  cols=32
+    S. No                                  fill= 0.1%  uniq=    141  avglen=    5  [id/num]
+    CR.D.D.No.                             fill=100.0%  uniq=  97945  avglen=   13  [id/num]
+    Nature of Call                         fill=100.0%  uniq=     91  avglen=   10  [id/num]
+    Column1                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  93224  avglen=   18  [id/num]
+    Column2                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    816  avglen=    7  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  79200  avglen=   18  [id/num]
+    Column3                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    MPV Reach Time
+(C)                     fill= 2.0%  uniq=   1582  avglen=   18  [id/num]
+    Column4                                fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill= 2.0%  uniq=    128  avglen=    1  [id/num]
+    DCR No.                                fill=100.0%  uniq=  79200  avglen=   18  [id/num]
+    DCR Time
+(D)                           fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Column5                                fill=96.0%  uniq=  66297  avglen=   18  [id/num]
+    LP Reach Time
+(E)                      fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Column6                                fill=95.9%  uniq=    430  avglen=    2  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=100.0%  uniq=    187  avglen=   11  [id/num]
+    Police
+Station                         fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Unnamed: 19                            fill= 8.5%  uniq=   8020  avglen=   14  [id/num]
+    Time_Stamp                             fill= 8.5%  uniq=   7994  avglen=    0  [id/num]
+    Name                                   fill= 8.5%  uniq=   4048  avglen=    9  [id/num]
+    Add_info                               fill= 8.5%  uniq=   4329  avglen=   41  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    incident_addr                          fill= 8.5%  uniq=   7071  avglen=   43  [TEXT]
+        e.g.: SAI NARSING HOME JANAKPURI
+    complaint                              fill= 8.5%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(7399); ACCIDENT WITH INJURY(2750); ACCIDENT FATAL(76)
+    ps_name                                fill= 8.5%  uniq=    177  avglen=   11  [id/num]
+    District_Name                          fill= 8.5%  uniq=     20  avglen=    8  [LABEL]
+        top: SOUTH WEST1(1246); WEST1(817); DWARKA1(752); NORTH(626); NORTH EAST1(595); EAST1(558)
+    Extn_No                                fill= 8.5%  uniq=     66  avglen=    0  [id/num]
+    CLI                                    fill= 8.5%  uniq=   6741  avglen=    0  [id/num]
+    dcrNo                                  fill= 8.5%  uniq=      1  avglen=    0  [id/num]
+    commentstimestamp                      fill= 8.5%  uniq=   7642  avglen=   18  [id/num]
+    TagChallanNo                           fill= 8.5%  uniq=   1265  avglen=    3  [id/num]
+
+  -- sheet 'Sheet4'  rows=120000 (capped)  cols=32
+    S. No                                  fill= 0.1%  uniq=    141  avglen=    5  [id/num]
+    CR.D.D.No.                             fill=100.0%  uniq=  97945  avglen=   13  [id/num]
+    Nature of Call                         fill=100.0%  uniq=     91  avglen=   10  [id/num]
+    Column1                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  93224  avglen=   18  [id/num]
+    Column2                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    816  avglen=    7  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  79200  avglen=   18  [id/num]
+    Column3                                fill= 0.0%  uniq=      1  avglen=    7  [id/num]
+    MPV Reach Time
+(C)                     fill= 2.0%  uniq=   1582  avglen=   18  [id/num]
+    Column4                                fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill= 2.0%  uniq=    128  avglen=    1  [id/num]
+    DCR No.                                fill=100.0%  uniq=  79200  avglen=   18  [id/num]
+    DCR Time
+(D)                           fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Column5                                fill=96.0%  uniq=  66297  avglen=   18  [id/num]
+    LP Reach Time
+(E)                      fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Column6                                fill=95.9%  uniq=    430  avglen=    2  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=100.0%  uniq=    187  avglen=   11  [id/num]
+    Police
+Station                         fill= 0.0%  uniq=      1  avglen=    8  [id/num]
+    Unnamed: 19                            fill= 8.5%  uniq=   8020  avglen=   14  [id/num]
+    Time_Stamp                             fill= 8.5%  uniq=   7994  avglen=    0  [id/num]
+    Name                                   fill= 8.5%  uniq=   4048  avglen=    9  [id/num]
+    Add_info                               fill= 8.5%  uniq=   4329  avglen=   41  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    incident_addr                          fill= 8.5%  uniq=   7071  avglen=   42  [TEXT]
+        e.g.: SAI NARSING HOME JANAKPURI
+    complaint                              fill= 8.5%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(7399); ACCIDENT WITH INJURY(2750); ACCIDENT FATAL(76)
+    ps_name                                fill= 8.5%  uniq=    177  avglen=   11  [id/num]
+    District_Name                          fill= 8.5%  uniq=     20  avglen=    8  [LABEL]
+        top: SOUTH WEST1(1246); WEST1(817); DWARKA1(752); NORTH(626); NORTH EAST1(595); EAST1(558)
+    Extn_No                                fill= 8.5%  uniq=     66  avglen=    0  [id/num]
+    CLI                                    fill= 8.5%  uniq=   6741  avglen=    0  [id/num]
+    dcrNo                                  fill= 8.5%  uniq=      1  avglen=    0  [id/num]
+    commentstimestamp                      fill= 8.5%  uniq=   7642  avglen=   18  [id/num]
+    TagChallanNo                           fill= 8.5%  uniq=   1265  avglen=    3  [id/num]
+
+====================================================================================================
+### training-kit/call_log_2019_challan.xlsx   (1.6 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=15601  cols=13
+    challan_no                             fill=100.0%  uniq=  15601  avglen=   14  [id/num]
+    Time_Stamp                             fill=100.0%  uniq=  15531  avglen=    0  [id/num]
+    Name                                   fill=64.2%  uniq=   7191  avglen=   14  [id/num]
+    Add_info                               fill=63.1%  uniq=   7997  avglen=   65  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    incident_addr                          fill=99.9%  uniq=  13471  avglen=   42  [TEXT]
+        e.g.: JAKIR  HUSSSAIN  MARG OFFICER MESS AIR FORCE , INDIA GATE  KE PASS
+    complaint                              fill=100.0%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(11331); ACCIDENT WITH INJURY(4187); ACCIDENT FATAL(83)
+    ps_name                                fill=99.5%  uniq=    187  avglen=   11  [id/num]
+    District_Name                          fill=99.5%  uniq=     21  avglen=    8  [LABEL]
+        top: SOUTH WEST1(1849); WEST1(1241); DWARKA1(1228); NORTH(905); NORTH EAST1(902); EAST1(864)
+    Extn_No                                fill=100.0%  uniq=     69  avglen=    0  [id/num]
+    CLI                                    fill=99.9%  uniq=  12644  avglen=   10  [id/num]
+    dcrNo                                  fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    commentstimestamp                      fill=99.9%  uniq=  14731  avglen=    0  [id/num]
+    TagChallanNo                           fill=20.3%  uniq=   2453  avglen=   14  [id/num]
+
+====================================================================================================
+### training-kit/C.Files/call_flow_report_feb2019.xlsx   (52.9 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=65466  cols=22
+    DELHI POLICE CONTROL ROOM              fill=21.4%  uniq=  12253  avglen=    5  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10533  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     65  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=  10082  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    711  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8677  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.5%  uniq=    303  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.4%  uniq=     82  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.5%  uniq=   8677  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.1%  uniq=   7231  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.1%  uniq=    249  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    183  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Unnamed: 21                            fill= 0.9%  uniq=    590  avglen=   11  [id/num]
+
+  -- sheet 'Sheet2'  rows=65480  cols=22
+    Unnamed: 0                             fill=21.3%  uniq=  12197  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.5%  uniq=  10379  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.5%  uniq=     64  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.4%  uniq=   9858  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.5%  uniq=    691  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.4%  uniq=   8478  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    204  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.2%  uniq=     67  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.4%  uniq=   8478  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.9%  uniq=   6999  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.9%  uniq=    354  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.5%  uniq=    181  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 591 of                            fill= 0.9%  uniq=    589  avglen=   12  [id/num]
+
+  -- sheet 'Sheet3'  rows=65453  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12304  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10630  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     67  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=  10166  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    704  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8913  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    203  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     75  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8913  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7429  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.0%  uniq=    270  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    181  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 1181 of                           fill= 0.9%  uniq=    589  avglen=   13  [id/num]
+
+  -- sheet 'Sheet4'  rows=65531  cols=22
+    Unnamed: 0                             fill=21.3%  uniq=  12193  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.5%  uniq=  10487  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.5%  uniq=     65  avglen=   11  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.4%  uniq=   9891  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.5%  uniq=    687  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.4%  uniq=   8257  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    190  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.2%  uniq=     72  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.4%  uniq=   8257  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.8%  uniq=   6862  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.8%  uniq=    319  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.5%  uniq=    183  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 1771 of                           fill= 0.9%  uniq=    592  avglen=   13  [id/num]
+
+  -- sheet 'Sheet5'  rows=65525  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12221  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.5%  uniq=  10594  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.5%  uniq=     71  avglen=   11  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=  10151  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.5%  uniq=    697  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8603  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.5%  uniq=    260  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.4%  uniq=     75  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.5%  uniq=   8603  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7276  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.0%  uniq=    254  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.5%  uniq=    181  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 2364 of                           fill= 0.9%  uniq=    590  avglen=   13  [id/num]
+
+  -- sheet 'Sheet6'  rows=65440  cols=22
+    Unnamed: 0                             fill=21.1%  uniq=  12030  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.3%  uniq=  10402  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.3%  uniq=     66  avglen=   12  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.2%  uniq=   9821  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.3%  uniq=    684  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.2%  uniq=   8328  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    199  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     90  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.2%  uniq=   8328  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.6%  uniq=   6979  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.6%  uniq=    419  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.3%  uniq=    182  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 2955 of                           fill= 0.9%  uniq=    597  avglen=   13  [id/num]
+
+  -- sheet 'Sheet7'  rows=65447  cols=22
+    Unnamed: 0                             fill=21.2%  uniq=  12105  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.4%  uniq=  10493  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.4%  uniq=     67  avglen=   11  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.3%  uniq=   9932  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.4%  uniq=    687  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.3%  uniq=   8260  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    164  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.2%  uniq=     69  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.3%  uniq=   8260  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.6%  uniq=   6907  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.6%  uniq=    341  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.4%  uniq=    180  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 3553 of                           fill= 0.9%  uniq=    594  avglen=   13  [id/num]
+
+  -- sheet 'Sheet8'  rows=65476  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12245  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10608  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     60  avglen=   10  [LABEL]
+        top: QUARREL(4432); MISCELLANEOUS(2736); ACCIDENT(741); THEFT(673); Nature of Call(592); DOMESTIC VIOLENCE(585)
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=  10044  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    690  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8596  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.5%  uniq=    254  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.4%  uniq=     93  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.5%  uniq=   8596  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.8%  uniq=   7240  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.8%  uniq=    359  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    183  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 4148 of                           fill= 0.9%  uniq=    591  avglen=   13  [id/num]
+
+  -- sheet 'Sheet9'  rows=65515  cols=22
+    Unnamed: 0                             fill=21.3%  uniq=  12199  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.5%  uniq=  10393  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.5%  uniq=     71  avglen=   11  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.4%  uniq=   9875  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.5%  uniq=    742  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.4%  uniq=   8494  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.7%  uniq=    334  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.6%  uniq=    129  avglen=   11  [id/num]
+    Unnamed: 14                            fill=20.4%  uniq=   8494  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.9%  uniq=   7034  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.8%  uniq=    334  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.5%  uniq=    187  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 4740 of                           fill= 0.9%  uniq=    592  avglen=   13  [id/num]
+
+  -- sheet 'Sheet10'  rows=65494  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12244  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10327  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     71  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=   9862  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    727  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8333  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    175  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.2%  uniq=     52  avglen=   13  [LABEL]
+        top: To :(589); MPV Differen-ce
+(Min.)
+(C-(589); 6(24); 5(19); 4(19); 8(18)
+    Unnamed: 14                            fill=20.5%  uniq=   8333  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.8%  uniq=   6828  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.8%  uniq=    313  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    183  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 5333 of                           fill= 0.9%  uniq=    588  avglen=   13  [id/num]
+
+  -- sheet 'Sheet11'  rows=65463  cols=22
+    Unnamed: 0                             fill=21.3%  uniq=  12151  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.5%  uniq=  10490  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.5%  uniq=     69  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.4%  uniq=   9950  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.5%  uniq=    689  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.4%  uniq=   8491  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    232  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     81  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.4%  uniq=   8491  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.9%  uniq=   7087  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.9%  uniq=    369  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.5%  uniq=    188  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 5922 of                           fill= 0.9%  uniq=    592  avglen=   13  [id/num]
+
+  -- sheet 'Sheet12'  rows=65456  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12291  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10532  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     65  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=   9942  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    690  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8217  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    243  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     88  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8217  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.1%  uniq=   6820  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.1%  uniq=    356  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    183  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 6515 of                           fill= 0.9%  uniq=    586  avglen=   13  [id/num]
+
+  -- sheet 'Sheet13'  rows=65475  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12299  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10494  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     65  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=   9967  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    698  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8599  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    239  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     78  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8599  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7091  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.0%  uniq=    322  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    189  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 7102 of                           fill= 0.9%  uniq=    586  avglen=   13  [id/num]
+
+  -- sheet 'Sheet14'  rows=65524  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12263  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10559  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     65  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=  10063  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    690  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8581  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    226  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     82  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.5%  uniq=   8581  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7160  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.0%  uniq=    362  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    185  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 7689 of                           fill= 0.9%  uniq=    584  avglen=   13  [id/num]
+
+  -- sheet 'Sheet15'  rows=65476  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12267  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10617  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     65  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=  10052  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    696  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8506  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.7%  uniq=    376  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.6%  uniq=    138  avglen=   11  [id/num]
+    Unnamed: 14                            fill=20.5%  uniq=   8506  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7106  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.0%  uniq=    296  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    187  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 8274 of                           fill= 0.9%  uniq=    585  avglen=   13  [id/num]
+
+  -- sheet 'Sheet16'  rows=65471  cols=22
+    Unnamed: 0                             fill=21.4%  uniq=  12273  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.6%  uniq=  10628  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.6%  uniq=     64  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.5%  uniq=   9991  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.6%  uniq=    691  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.5%  uniq=   8260  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.2%  uniq=    167  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.1%  uniq=     57  avglen=   13  [LABEL]
+        top: To :(586); MPV Differen-ce
+(Min.)
+(C-(586); 6(14); 5(13); 3(12); 8(12)
+    Unnamed: 14                            fill=20.5%  uniq=   8260  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.9%  uniq=   6848  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.9%  uniq=    390  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.6%  uniq=    189  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 8860 of                           fill= 0.9%  uniq=    585  avglen=   13  [id/num]
+
+  -- sheet 'Sheet17'  rows=65486  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12327  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10671  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     68  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=  10148  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    689  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8798  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.4%  uniq=    232  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.3%  uniq=     81  avglen=   12  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8798  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.1%  uniq=   7398  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.1%  uniq=    365  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    185  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 9446 of                           fill= 0.9%  uniq=    587  avglen=   13  [id/num]
+
+  -- sheet 'Sheet18'  rows=65496  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12306  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10527  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     63  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=   9972  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    694  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8270  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.6%  uniq=    259  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.5%  uniq=     81  avglen=   11  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8270  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=17.9%  uniq=   6874  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.9%  uniq=    300  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    190  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 10034 of                          fill= 0.9%  uniq=    587  avglen=   14  [id/num]
+
+  -- sheet 'Sheet19'  rows=65441  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=  12291  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=  10658  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     66  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=  10174  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    702  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   8606  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.3%  uniq=    207  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.2%  uniq=     70  avglen=   13  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   8606  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.0%  uniq=   7213  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=17.9%  uniq=    270  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    184  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 10622 of                          fill= 0.9%  uniq=    586  avglen=   14  [id/num]
+
+  -- sheet 'Sheet20'  rows=27514  cols=22
+    Unnamed: 0                             fill=21.5%  uniq=   5168  avglen=    6  [id/num]
+    Unnamed: 1                             fill=19.7%  uniq=   4547  avglen=   13  [id/num]
+    Unnamed: 2                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 3                             fill=19.7%  uniq=     62  avglen=   10  [id/num]
+    Unnamed: 4                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 5                             fill=20.6%  uniq=   4312  avglen=   19  [id/num]
+    Unnamed: 6                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 7                             fill=19.7%  uniq=    641  avglen=    8  [id/num]
+    Unnamed: 8                             fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 9                             fill=20.6%  uniq=   3768  avglen=   19  [id/num]
+    Unnamed: 10                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 11                            fill= 1.7%  uniq=    166  avglen=   18  [id/num]
+    Unnamed: 12                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Unnamed: 13                            fill= 2.6%  uniq=     72  avglen=   11  [id/num]
+    Unnamed: 14                            fill=20.6%  uniq=   3768  avglen=   18  [id/num]
+    Unnamed: 15                            fill= 0.9%  uniq=      1  avglen=   12  [id/num]
+    Unnamed: 16                            fill=18.3%  uniq=   3220  avglen=    0  [id/num]
+    Unnamed: 17                            fill= 0.9%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 18                            fill=18.2%  uniq=    254  avglen=    0  [id/num]
+    Unnamed: 19                            fill=19.7%  uniq=    185  avglen=   11  [id/num]
+    Unnamed: 20                            fill= 0.9%  uniq=      1  avglen=   14  [id/num]
+    Page 11209 of                          fill= 0.9%  uniq=    246  avglen=   14  [id/num]
+
+====================================================================================================
+### training-kit/C.Files/2018.xlsx   (40.4 MB)
+====================================================================================================
+
+  -- sheet 'fatal2018'  rows=2173  cols=24
+    S. No                                  fill=51.4%  uniq=   1118  avglen=    0  [id/num]
+    CR.D.D.No.                             fill=100.0%  uniq=   1135  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=      1  avglen=   14  [id/num]
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=   1134  avglen=    0  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    513  avglen=    6  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=   1720  avglen=    0  [id/num]
+    MPV Reach Time
+(C)                     fill=18.3%  uniq=    286  avglen=    0  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill=18.3%  uniq=     39  avglen=    0  [LABEL]
+        top: 6.0(58); 5.0(47); 4.0(46); 3.0(33); 2.0(27); 8.0(27)
+    DCR No.                                fill=100.0%  uniq=   1720  avglen=    0  [id/num]
+    DCR Time
+(D)                           fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    LP Reach Time
+(E)                      fill=98.4%  uniq=    914  avglen=    0  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=98.0%  uniq=    241  avglen=    0  [id/num]
+    Police
+Station                         fill=100.0%  uniq=    152  avglen=   11  [id/num]
+    Time_Stamp                             fill=100.0%  uniq=   1135  avglen=    0  [id/num]
+    Name                                   fill=99.9%  uniq=    632  avglen=    9  [id/num]
+    Add_info                               fill=100.0%  uniq=    612  avglen=   39  [id/num]
+    incident_addr                          fill=100.0%  uniq=   1044  avglen=   47  [TEXT]
+        e.g.: MUKANPUR FLAYOVER K UPER
+    ps_name                                fill=100.0%  uniq=    152  avglen=   11  [id/num]
+    District_Name                          fill=100.0%  uniq=     20  avglen=    7  [LABEL]
+        top: SOUTH WEST1(202); NORTH(198); WEST1(183); ROHINI2(182); NORTH EAST1(182); DWARKA1(154)
+    Extn_No                                fill=100.0%  uniq=     57  avglen=    0  [LABEL]
+        top: 135(75); 110(74); 126(68); 147(66); 134(64); 115(61)
+    CLI                                    fill=100.0%  uniq=    997  avglen=    0  [id/num]
+    dcrNo                                  fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    commentstimestamp                      fill=100.0%  uniq=   1111  avglen=    0  [id/num]
+    TagChallanNo                           fill=100.0%  uniq=    276  avglen=    5  [id/num]
+
+  -- sheet 'all2018'  rows=120000 (capped)  cols=27
+    sno                                    fill=100.0%  uniq= 120000  avglen=    0  [id/num]
+    CR.D.D.No.                             fill=100.0%  uniq=  99489  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(85406); ACCIDENT WITH INJURY(32659); ACCIDENT FATAL(1935)
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  99156  avglen=    0  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    898  avglen=    6  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  94537  avglen=    0  [id/num]
+    MPV Reach Time
+(C)                     fill= 5.2%  uniq=   4636  avglen=    0  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill= 5.1%  uniq=   1286  avglen=    5  [id/num]
+    DCR No.                                fill=45.5%  uniq=  42149  avglen=   18  [id/num]
+    DCR Time
+(D)                           fill=13.3%  uniq=  11103  avglen=   16  [id/num]
+    LP Reach Time
+(E)                      fill=99.0%  uniq=  85305  avglen=    0  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=86.9%  uniq=  36992  avglen=   10  [id/num]
+    Police
+Station                         fill=98.8%  uniq=    778  avglen=    6  [id/num]
+    Time_Stamp                             fill=84.2%  uniq=  26680  avglen=   13  [id/num]
+    Name                                   fill=99.7%  uniq=  85758  avglen=   16  [id/num]
+    Add_info                               fill=99.7%  uniq=  48532  avglen=   19  [id/num]
+    incident_addr                          fill=99.7%  uniq=  64582  avglen=   43  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    ps_name                                fill=99.7%  uniq=  62391  avglen=   33  [id/num]
+    District_Name                          fill=99.7%  uniq=    195  avglen=   10  [id/num]
+    Extn_No                                fill=99.7%  uniq=    104  avglen=    6  [id/num]
+    CLI                                    fill=99.7%  uniq=  22624  avglen=    0  [id/num]
+    dcrNo                                  fill=99.7%  uniq=  58755  avglen=    0  [id/num]
+    commentstimestamp                      fill=99.7%  uniq=  25347  avglen=    6  [id/num]
+    TagChallanNo                           fill=99.7%  uniq=  71632  avglen=   14  [id/num]
+    Unnamed: 24                            fill=70.8%  uniq=  12190  avglen=    3  [id/num]
+    Unnamed: 25                            fill= 0.0%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 26                            fill= 0.0%  uniq=      1  avglen=   12  [id/num]
+
+  -- sheet 'injury2018'  rows=39193  cols=24
+    S. No                                  fill=100.0%  uniq=      6  avglen=    6  [LABEL]
+        top: sheet4(6564); sheet3(6558); sheet6(6534); sheet5(6532); sheet2(6518); sheet1(6487)
+    CR.D.D.No.                             fill=100.0%  uniq=  30622  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=      1  avglen=   20  [id/num]
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  30580  avglen=    0  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    856  avglen=    6  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  31016  avglen=    0  [id/num]
+    MPV Reach Time
+(C)                     fill=10.2%  uniq=   2963  avglen=    0  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill=10.2%  uniq=    109  avglen=    0  [id/num]
+    DCR No.                                fill=100.0%  uniq=  31016  avglen=    0  [id/num]
+    DCR Time
+(D)                           fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    LP Reach Time
+(E)                      fill=98.5%  uniq=  24373  avglen=    0  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=98.2%  uniq=    500  avglen=    0  [id/num]
+    Police
+Station                         fill=100.0%  uniq=    172  avglen=   11  [id/num]
+    Time_Stamp                             fill=100.0%  uniq=  30582  avglen=    0  [id/num]
+    Name                                   fill=100.0%  uniq=  15172  avglen=   10  [id/num]
+    Add_info                               fill=100.0%  uniq=  17584  avglen=   42  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    incident_addr                          fill=100.0%  uniq=  27529  avglen=   46  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    ps_name                                fill=100.0%  uniq=    172  avglen=   11  [id/num]
+    District_Name                          fill=100.0%  uniq=     20  avglen=    8  [LABEL]
+        top: SOUTH WEST1(3485); NORTH(2808); NORTH EAST1(2621); DWARKA1(2596); WEST1(2592); EAST1(2506)
+    Extn_No                                fill=100.0%  uniq=     86  avglen=    0  [id/num]
+    CLI                                    fill=100.0%  uniq=  26055  avglen=    0  [id/num]
+    dcrNo                                  fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    commentstimestamp                      fill=100.0%  uniq=  29282  avglen=   18  [id/num]
+    TagChallanNo                           fill=100.0%  uniq=   5441  avglen=    4  [id/num]
+
+  -- sheet 'accident2018'  rows=98319  cols=25
+    sno                                    fill=100.0%  uniq=  98319  avglen=    0  [id/num]
+    CR.D.D.No.                             fill=100.0%  uniq=  83939  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=      1  avglen=    8  [id/num]
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  83711  avglen=    0  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    913  avglen=    6  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  79179  avglen=    0  [id/num]
+    MPV Reach Time
+(C)                     fill= 3.1%  uniq=   2517  avglen=    0  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill= 2.7%  uniq=   1262  avglen=   10  [id/num]
+    DCR No.                                fill=27.3%  uniq=  20818  avglen=   18  [id/num]
+    DCR Time
+(D)                           fill=22.7%  uniq=  16213  avglen=   17  [id/num]
+    LP Reach Time
+(E)                      fill=99.1%  uniq=  73673  avglen=    0  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=78.2%  uniq=  36906  avglen=   13  [id/num]
+    Police
+Station                         fill=98.4%  uniq=    778  avglen=    4  [id/num]
+    Unnamed: 13                            fill=74.0%  uniq=    174  avglen=   11  [id/num]
+    Time_Stamp                             fill=99.6%  uniq=  83332  avglen=    0  [id/num]
+    Name                                   fill=99.6%  uniq=  37367  avglen=   10  [id/num]
+    Add_info                               fill=99.6%  uniq=  46554  avglen=   42  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    incident_addr                          fill=99.6%  uniq=  71582  avglen=   42  [TEXT]
+Traceback (most recent call last):
+  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 109, in <module>
+    main()
+  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 105, in main
+    describe(df)
+  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 85, in describe
+    print(f"        e.g.: {ex}")
+  File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u23ce' in position 43: character maps to <undefined>

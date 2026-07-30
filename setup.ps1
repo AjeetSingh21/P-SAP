@@ -312,7 +312,21 @@ if ($models -match 'gemma3:4b') {
     & ollama pull gemma3:4b
     if ($LASTEXITCODE -ne 0) { Die "downloading the model failed - check your internet connection and re-run." }
 }
-if ($models -notmatch 'gemma3:7b') { Invoke-Native 'ollama' @('cp', 'gemma3:4b', 'gemma3:7b') | Out-Null }
+# The app asks Ollama for the tag `gemma3:7b`, which is an alias. Checking only that the
+# alias EXISTS is what let this machine run the 1B for weeks while every report said
+# "Gemma 3": an older install had pointed gemma3:7b at the 1B weights, so this line saw
+# the tag, skipped, and the 4B sat on disk unused. Compare the digests instead — if the
+# alias resolves to anything other than gemma3:4b, repoint it.
+$aliasDigest = ((Invoke-Native 'ollama' @('list')).All -split "`n" |
+                Where-Object { $_ -match '^gemma3:7b\s+(\S+)' } |
+                ForEach-Object { $Matches[1] } | Select-Object -First 1)
+$targetDigest = ((Invoke-Native 'ollama' @('list')).All -split "`n" |
+                 Where-Object { $_ -match '^gemma3:4b\s+(\S+)' } |
+                 ForEach-Object { $Matches[1] } | Select-Object -First 1)
+if (-not $aliasDigest -or ($targetDigest -and $aliasDigest -ne $targetDigest)) {
+    Warn "gemma3:7b was missing or pointed at the wrong weights - repointing it at gemma3:4b"
+    Invoke-Native 'ollama' @('cp', 'gemma3:4b', 'gemma3:7b') | Out-Null
+}
 Good "local model ready"
 
 # --- 4. the other Python components ---------------------------------

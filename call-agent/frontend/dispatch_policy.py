@@ -112,8 +112,16 @@ def _lookup(p: dict, itype: str, severity: str, victims: int) -> tuple[int | Non
     # A log with no severity/casualty columns produces a table keyed on type alone.
     # Querying it with a severity would miss every cell and fall through to the
     # fallback, which is the same number by a more confusing route — so key it honestly.
+    #
+    # And query ONLY on the dimensions the table actually varies on. The Delhi log has no
+    # casualty column, so every learned cell is stored under band "0"; asking it for band
+    # "2-3" because this caller reported two victims misses every row and drops to the
+    # type-only fallback — throwing away the severity the table *does* carry. A fatal
+    # crash with two victims would then be dispatched as an ordinary one.
     if p.get("has_severity") or p.get("has_victims"):
-        key = f"{itype}|{severity}|{band(victims)}"
+        sev = severity if p.get("has_severity") else "unknown"
+        vband = band(victims) if p.get("has_victims") else "0"
+        key = f"{itype}|{sev}|{vband}"
         hit = p["policy"].get(key)
         if hit is not None:
             return int(hit), f"learned from real dispatches: policy[{key}]"
@@ -170,3 +178,89 @@ def units_for(itype: str, severity: str, victims: int) -> dict:
     out["learned_fields"] = [k for k, v in why.items() if v.startswith("learned")]
     out["learned"] = bool(out["learned_fields"])
     return out
+
+
+# ---------------------------------------------------------------------------
+# Reconciling what is NEEDED with what is REACHABLE
+# ---------------------------------------------------------------------------
+def reconcile(needed: int, reachable: int, within_budget: int,
+              budget_min: float | None = None) -> dict:
+    """Decide what actually goes, knowing both what the incident needs and what exists.
+
+    WHY THIS FUNCTION HAS TO EXIST
+    ------------------------------
+    `units_for` answers "how many does this incident deserve?" from 77,342 real
+    dispatches. The fleet dispatcher answers "how many can physically get there?" from
+    the optimizer's travel times. Until now nothing put those two answers together: the
+    policy asked for three ambulances, the dispatcher found one, and the shortfall
+    surfaced as a red box on a screen AFTER the decision had already been made.
+
+    A red box is a report, not a decision. The moment the fleet cannot meet the need is
+    exactly the moment a human has to be pulled in — to call mutual aid, to pull a unit
+    from a neighbouring district, to warn the hospital that the patient will arrive late
+    or not at all. Leaving that to whoever happens to read the screen is how a shortfall
+    becomes a death nobody can explain afterwards.
+
+    WHAT IT WILL NOT DO
+    -------------------
+    It never lowers the need. `needed` is what the incident warrants and it stays on the
+    record even when it cannot be met, because "we sent one because one was all there
+    was" and "we decided one was enough" are different sentences, and only the first is
+    true. The shortfall is carried, not absorbed.
+
+    It also does not choose vehicles, bases or hospitals. Those stay with the optimizer.
+    This decides how many go and whether a human must be told — nothing more.
+
+    Args:
+        needed:        what the policy says the incident warrants.
+        reachable:     units the dispatcher actually found, at any ETA.
+        within_budget: of those, how many can still close the 30-minute chain.
+        budget_min:    minutes available to reach the scene, for the operator message.
+
+    Returns a dict with `send`, `shortfall`, `escalate`, `severity_of_gap` and `reasons`.
+    """
+    needed = max(0, int(needed or 0))
+    reachable = max(0, int(reachable or 0))
+    within_budget = max(0, min(int(within_budget or 0), reachable))
+
+    send = min(needed, reachable)
+    shortfall = needed - send
+    late = max(0, send - within_budget)
+
+    reasons: list[str] = []
+    escalate = False
+    gap = "none"
+
+    if needed == 0:
+        reasons.append("the incident does not call for this unit type")
+    elif reachable == 0:
+        gap, escalate = "total", True
+        reasons.append(
+            f"NOTHING AVAILABLE: {needed} needed, none reachable. "
+            f"Escalate now — mutual aid or a neighbouring district.")
+    elif shortfall > 0:
+        # Under-dispatch is the error that kills; it is never allowed to pass quietly.
+        gap, escalate = "partial", True
+        reasons.append(
+            f"SHORTFALL: {needed} needed, only {send} reachable. "
+            f"{shortfall} short — escalate for the remainder.")
+    else:
+        reasons.append(f"all {send} units required are reachable")
+
+    if late > 0:
+        escalate = True
+        gap = "late" if gap == "none" else gap
+        budget = f" (budget {budget_min:.0f} min)" if budget_min is not None else ""
+        reasons.append(
+            f"{late} of {send} cannot close the 30-minute chain{budget} — "
+            f"warn the receiving hospital.")
+
+    return {
+        "needed": needed,
+        "send": send,
+        "shortfall": shortfall,
+        "late": late,
+        "escalate": escalate,
+        "severity_of_gap": gap,          # none | late | partial | total
+        "reasons": reasons,
+    }

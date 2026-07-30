@@ -166,6 +166,22 @@ _CRITICAL_CUES = (
     "dil ka daura", "heart attack",
     # Devanagari
     "बेहोश", "सांस नहीं", "मर गया", "मर गई", "फंस गया",
+    # FORMAL DEATH VOCABULARY. The cues above are how a caller speaks; these are how a
+    # death is RECORDED. On 154 real Delhi FIRs the ladder could not separate a fatal
+    # crash from a bruise (mean severity 2.39 vs 2.32 on a 0-3 scale) because every
+    # Devanagari cue here was conversational and the reports are written formally.
+    #
+    # Each was measured on those 154 before being added — hit-rate on FATAL vs on
+    # INJURY-ONLY, because a cue that fires on both cannot discriminate however sensible
+    # it looks:
+    #     मृत     53% fatal / 0% injury      <- kept
+    #     मृतक    30% fatal / 0% injury      <- kept (and मृत already covers it)
+    #     मौत     10% fatal / 0% injury      <- kept
+    #     मरा     31% fatal / 45% INJURY     <- REJECTED, fires more on the survivors
+    #     शव       2% fatal /  2% injury     <- rejected, no separation
+    # मृत sits inside मृतक / मृत्यु / मृत्य, and every one of those is also a death —
+    # so unlike आग/आगे, this prefix has no collision to guard against.
+    "मृत", "मौत", "brought dead", "declared dead",
 )
 _HIGH_CUES = (
     # English
@@ -174,10 +190,16 @@ _HIGH_CUES = (
     # Hinglish / romanised Hindi
     "khoon", "khun", "lahu", "chot", "ghayal", "zakhmi", "zakhm",
     "haddi tuti", "haddi toot", "tut gayi", "jal raha", "jal rahi", "jal gaya",
-    "aag", "dhuan", "dhuaan", "chaku", "bandook", "goli", "hathiyar",
+    # "aag" and "आग" were bare here too, and carry the SAME collision that mistyped 41 of
+    # 154 real accident FIRs as fires: "aage" / "आगे" mean AHEAD, and a collision account
+    # is full of them. Here the damage is quieter than in the type ladder — severity only
+    # rises, so it is over-triage — but it still raises every "the truck ahead of me" to
+    # `high` on evidence that does not exist. Phrases, for the same reason as everywhere
+    # else in this file.
+    "aag lag", "aag bhad", "dhuan", "dhuaan", "chaku", "bandook", "goli", "hathiyar",
     "gas leak ho", "dhamaka", "blast",
     # Devanagari
-    "खून", "चोट", "घायल", "आग", "धुआं", "चाकू", "बंदूक",
+    "खून", "चोट", "घायल", "आग लग", "में आग", "धुआं", "चाकू", "बंदूक",
 )
 
 # Cues that settle the incident TYPE, in the priority order the prompt already states:
@@ -219,7 +241,20 @@ _TYPE_CUES = {
              # "gunfire" cannot produce "is a fire" or "fire in the room".
              "is a fire", "a fire in", "fire in the", "house fire",
              "something is burning", "smoke coming",
-             "आग", "धुआं", "जल रहा"),
+             # Devanagari — phrases only, for the same reason as English above. Bare "आग"
+             # was here and it typed 41 of 154 REAL Delhi road-accident FIRs as `fire`.
+             # The collision is आगे ("ahead/forward"), which is आग plus a vowel sign and
+             # is ordinary language in any collision account: "ट्रक के आगे चल रहा था" —
+             # "was moving AHEAD of the truck". Across those 154 real FIRs, 39 contained
+             # आगे and only 2 contained आग.
+             #
+             # `_starts_word` cannot catch this. Its anchor is at the START only — correct,
+             # and deliberately so, because Hindi verbs inflect at the end and the stem
+             # cues depend on it. But आगे BEGINS with आग, so the anchor passes. The
+             # `aag`/maagne collision already noted in `_exact_present` was a prefix
+             # collision; this is a suffix one, and start-anchoring is blind to it.
+             # Phrases are the fix that the rest of this list already uses.
+             "आग लग", "आग लगी", "में आग", "आग बुझ", "आगजनी", "धुआं", "जल रहा"),
     "accident": (# Hinglish
                  "takkar", "takra", "tkkar", "durghatna", "palat ga", "palat gayi",
                  "kuchal", "kuchla", "accident ho", "accident hua",
@@ -744,6 +779,120 @@ _LOCATION_STOPWORDS = {
 }
 
 
+# Generic place nouns a caller uses to say WHERE they are. Not a gazetteer: these carry
+# no identity, so repairing a word into one of them cannot invent a destination — it can
+# only turn ASR mush back into the ordinary noun the caller actually said.
+_PLACE_NOUNS = (
+    "house", "home", "apartment", "flat", "building", "shop", "market", "street",
+    "road", "highway", "lane", "parking", "garage", "office", "school", "college",
+    "hospital", "clinic", "hotel", "restaurant", "mall", "park", "factory", "station",
+    "temple", "mosque", "church", "bridge", "crossing", "colony", "society", "gali",
+)
+
+
+# Words that report an EVENT. A place name never contains one, so their presence marks
+# the string as prose. Kept separate from `_HARM_CUES`, which decides whether a person is
+# hurt — a different question, and widening that set to serve this one would be a bug.
+_PROSE_VERBS = (
+    "injured", "hurt", "bleeding", "died", "dead", "collapsed", "unconscious",
+    "burning", "fighting", "stabbed", "crashed", "trapped", "fell", "attacked",
+    "screaming", "breathing", "hit",
+)
+
+
+def _place_from_sentence(loc: str) -> str:
+    """A location that describes the INCIDENT is a sentence, not a place. Take the place.
+
+    Measured: the model returned `location = "homeone got injuoed at my house"`. It had
+    read the call correctly — the caller did say that — but it handed back the sentence
+    instead of the address inside it. Downstream this is worse than it looks: the string
+    is not routable, so the zone match fails and the call falls back to asking, even
+    though the caller already answered.
+
+    A place name never contains a report of injury. So when a harm cue appears inside the
+    location, the string is prose, and the address is what follows the last locative
+    preposition — "... at my house" -> "my house". If there is no preposition to cut on,
+    the value is left alone rather than guessed at: a wrong address is worse than a long
+    one, and `_grounded_location` has already proved the caller said these words.
+    """
+    loc = (loc or "").strip()
+    if not loc or len(loc.split()) <= 3:
+        return loc
+    low = loc.lower()
+
+    # The harm word arrives mangled too — the measured case said "injuoed", not "injured",
+    # so substring matching sees nothing. Compare fuzzily, at the same 0.82 used for place
+    # repair: the transcript is ASR output everywhere, not only where it is convenient.
+    tokens = re.findall(r"[a-z]{3,}", low)
+    prose = any(SequenceMatcher(None, tok, verb).ratio() >= 0.82
+                for tok in tokens for verb in _PROSE_VERBS)
+    if not prose:
+        return loc
+
+    m = list(re.finditer(r"\b(?:at|in|on|near|outside|inside|beside)\s+", low))
+    if not m:
+        return loc
+    tail = loc[m[-1].end():].strip()
+    return tail or loc
+
+
+def _repair_place_words(loc: str) -> str:
+    """Repair ASR damage to ordinary place nouns. Runs AFTER grounding, never before.
+
+    Measured on the 30-call benchmark: six of seven location errors were the right place
+    with the speech-recogniser's noise still attached —
+
+        truth "shop"  -> "shopc"        truth "house" -> "hocuse"
+        truth "shop"  -> "ca shop"      truth "house" -> "cmy house" / "mcy house"
+
+    The model read the transcript correctly; it simply copied the mangling forward. The
+    existing leading-article strip cannot catch these because ASR corrupts the article
+    itself ("my" -> "cmy"), so the regex no longer matches.
+
+    `_grounded_location` already states the principle this extends: correcting ASR
+    spelling "is a service, not a hallucination". It applies that to VERIFYING a location
+    and nothing applies it to the value handed downstream. This does.
+
+    Why this cannot resurrect the hallucination bug: grounding runs first, on the raw
+    string, so an invented place is already gone by the time this is reached. And repair
+    targets only GENERIC nouns — a word may become "shop" or "house", never "Connaught
+    Place". A specific name is left exactly as the caller said it, because a specific name
+    is the one thing that must not be second-guessed.
+
+    Threshold 0.82 is deliberately tighter than grounding's 0.70. Grounding asks "could
+    the caller have said this?", where being generous is safe. Repair asks "should I
+    rewrite what they said?", where being generous is not.
+    """
+    loc = (loc or "").strip()
+    if not loc:
+        return loc
+
+    out, changed = [], False
+    for i, tok in enumerate(loc.split()):
+        bare = re.sub(r"[^\wऀ-ॿ]", "", tok).lower()
+        if not bare:
+            continue
+
+        best, score = None, 0.0
+        for noun in _PLACE_NOUNS:
+            r = SequenceMatcher(None, bare, noun).ratio()
+            if r > score:
+                best, score = noun, r
+
+        if score >= 0.82 and bare != best:
+            out.append(best)                      # "shopc" -> "shop", "hocuse" -> "house"
+            changed = True
+        elif score >= 0.999:
+            out.append(best)                      # already clean
+        elif i == 0 and len(bare) <= 3:
+            changed = True                        # leading ASR crumb ("ca", "cmy") — drop
+        else:
+            out.append(tok)                       # a real name: leave it alone
+
+    repaired = " ".join(out).strip()
+    return repaired if (changed and repaired) else loc
+
+
 def _norm_severity(s) -> str:
     s = str(s or "").strip().lower()
     s = {"minor": "low", "moderate": "medium", "severe": "high",
@@ -1073,6 +1222,11 @@ def post_process(raw: dict, transcript: str = "") -> dict:
     # A location the caller never said is a hallucination, and a routable hallucination
     # sends the ambulance confidently to the wrong part of the city. Drop it and ask.
     location = _grounded_location(location, transcript)
+    # Grounding keeps the caller's own words — including the ASR's damage to them, and
+    # sometimes a whole sentence instead of the address inside it. Recover the place, then
+    # repair ordinary place nouns. Both run AFTER grounding, so no invented place survives.
+    location = _place_from_sentence(location)
+    location = _repair_place_words(location)
 
     emotion = str(raw.get("emotion") or "").strip().lower()
     if emotion not in {"calm", "panic", "angry", "sad", "confused"}:

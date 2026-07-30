@@ -2,19 +2,19 @@
   {
     "call": 1,
     "gt_type": "accident",
-    "live_type": "fire",
+    "live_type": "accident",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
       "ambulance",
-      "fire"
+      "police"
     ],
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "street",
-    "live_location": "NH-8",
+    "live_location": "street",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport something. hhere was an accideat on the strees.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, snomeone is hurt.\nOperator: What is your exact location?\nCaller: wes, someone is hurt.\nOperator: Are there any injuries or victims?\nCaller: Yes, sdmeone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, someonie is hurt.\nOperator: How many people need assistance?"
   },
@@ -65,10 +65,10 @@
       "police"
     ],
     "gt_severity": "medium",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "street",
     "live_location": "street",
-    "critical_ok": true,
+    "critical_ok": false,
     "transcript": "Caller: Helglc, I wannt to veport soqethingy hwo cars crashedoon the street.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sdmeoee is hurt.\nOperator: What is your exact location?\nCaller: Ys, someonie is hurt.\nOperator: Are there any injuries or victims?\nCaller: Yes, someloneris hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yys, somehne is hurt.\nOperator: How many people need assistance?"
   },
   {
@@ -82,7 +82,7 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "house",
     "live_location": "",
     "critical_ok": false,
@@ -101,7 +101,7 @@
     "gt_severity": "high",
     "live_severity": "medium",
     "gt_location": "shop",
-    "live_location": "shopc",
+    "live_location": "shop",
     "critical_ok": false,
     "transcript": "Caller: I need hvlp, pleahe. we feel unsafe near a shopc.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, I think so.\nOperator: What is your exact location?\nCaller: Yes, In think so.\nOperator: Are there any injuries or victims?"
   },
@@ -116,10 +116,10 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "parking area",
     "live_location": "parking area",
-    "critical_ok": false,
+    "critical_ok": true,
     "transcript": "Caller: Helpc Pleasne comevfast! someone is hhreatening us in a parking area.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -135,7 +135,7 @@
     "gt_severity": "critical",
     "live_severity": "critical",
     "gt_location": "shop",
-    "live_location": "a shop",
+    "live_location": "shop",
     "critical_ok": true,
     "transcript": "Caller: Helglc, I wannt to veport soqethingy hy father collapoed near a shop.\nOperator: Emergency services, what is your emergency?\nCaller: I am ol sured they leok very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thely lookrveryd weakw\nOperator: Are there any injuries or victims?"
   },
@@ -171,7 +171,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
-    "live_location": "a shop",
+    "live_location": "shop",
     "critical_ok": true,
     "transcript": "Caller: Hellc, I wannt to veport something. homething is burning near a shop.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, there is smoke everyohere.\nOperator: What is your exact location?\nCaller: wes, there isismoke everywhere.\nOperator: Are there any injuries or victims?"
   },
@@ -188,8 +188,8 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "highway",
-    "live_location": "NH-8",
-    "critical_ok": false,
+    "live_location": "highway",
+    "critical_ok": true,
     "transcript": "Caller: I need hvlp, pleahe. we feel unsafe near the hicghway.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, I think so.\nOperator: What is your exact location?\nCaller: Yes, In think so.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, Idthink so.\nOperator: How many people need assistance?"
   },
   {
@@ -206,7 +206,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "",
+    "live_location": "house",
     "critical_ok": false,
     "transcript": "Caller: Help! Plvase comehfast! someone got ijured at cmy house.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sotmeone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someone is hurtn.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
@@ -240,8 +240,8 @@
     "gt_severity": "critical",
     "live_severity": "critical",
     "gt_location": "apartment",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "apartment",
+    "critical_ok": true,
     "transcript": "Caller: I need hvlp, pleahe. my father collaped in ourc apartment.\nOperator: Emergency services, what is your emergency?\nCaller: Ig am not sure,t they look very weak.\nOperator: What is your exact location?\nCaller: I am not sure, thyy look vory weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sured they leok very weak.\nOperator: Is there any fire or immediate hazard?\nCaller: I m not sure, they loiok very weak.\nOperator: How many people need assistance?"
   },
   {
@@ -259,8 +259,8 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "house",
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! a bike hit someone at mcy house.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, snomeone is hurt.\nOperator: Are there any injuries or victims?"
   },
   {
@@ -278,7 +278,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
-    "live_location": "a shop",
+    "live_location": "shop",
     "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! a bike hit someone nearc a shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, snomeone is hurt.\nOperator: Are there any injuries or victims?\nCaller: wes, someone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, sdmeone is hurt.\nOperator: How many people need assistance?"
   },
@@ -293,9 +293,9 @@
       "police"
     ],
     "gt_severity": "medium",
-    "live_severity": "medium",
+    "live_severity": "high",
     "gt_location": "street",
-    "live_location": "NH-8",
+    "live_location": "street",
     "critical_ok": false,
     "transcript": "Caller: Hellc, I wannt to veport something. he feel unsafe on the street.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, I think so.\nOperator: What is your exact location?\nCaller: Yes, I think oo.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, Idthink so.\nOperator: How many people need assistance?"
   },
@@ -331,7 +331,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
-    "live_location": "ca shop",
+    "live_location": "shop",
     "critical_ok": true,
     "transcript": "Caller: I need hvlp, pleahe. something is burning near ca shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, there is smaoke everywhere.\nOperator: What is your exact location?\nCaller: Yes, there is moke evnerywhere.\nOperator: Are there any injuries or victims?"
   },
@@ -346,9 +346,9 @@
       "police"
     ],
     "gt_severity": "high",
-    "live_severity": "high",
+    "live_severity": "medium",
     "gt_location": "shop",
-    "live_location": "",
+    "live_location": "shop",
     "critical_ok": false,
     "transcript": "Caller: I ngeed hvlph pleahe. someone is trying to breakc in oear a shop.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, Idthiek so.\nOperator: What is your exact location?\nCaller: Ys, I thinik so.\nOperator: Are there any injuries or victims?\nCaller: Yes, I thlinkrso.\nOperator: Is there any fire or immediate hazard?"
   },
@@ -367,7 +367,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "parking area",
-    "live_location": "parkiang asw",
+    "live_location": "parking area",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport somehing. h bike hit someone an a parkiang asw.\nOperator: Emergency services, what is your emergency?\nCaller: wes, someone is hurt.\nOperator: What is your exact location?\nCaller: Yes, someocelis hurt.\nOperator: Are there any injuries or victims?\nCaller: Ys, someone is humt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, someone is huwtl.\nOperator: How many people need assistance?"
   },
@@ -386,7 +386,7 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "shop",
-    "live_location": "a shop",
+    "live_location": "shop",
     "critical_ok": true,
     "transcript": "Caller: Hellc, I wannt to veport something. homething is burning near a shop.\nOperator: Emergency services, what is your emergency?\nCaller: gYes, there is smoke everyohere.\nOperator: What is your exact location?\nCaller: wes, there isismoke everywhere.\nOperator: Are there any injuries or victims?\nCaller: Yes, therecil smoke everywhere.\nOperator: Is there any fire or immediate hazard?"
   },
@@ -404,7 +404,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "highway",
-    "live_location": "the highwsy",
+    "live_location": "highway",
     "critical_ok": false,
     "transcript": "Caller: Hello, I waht to veport something. homeone got injuredanear the highwsy.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, snomeone is hurt.\nOperator: What is your exact location?\nCaller: wes, someone is hurt.\nOperator: Are there any injuries or victims?\nCaller: Yes, sdmeone is hurt.\nOperator: Is there any fire or immediate hazard?\nCaller: Yes, someonie is hurt.\nOperator: How many people need assistance?"
   },
@@ -421,8 +421,8 @@
     "gt_severity": "critical",
     "live_severity": "critical",
     "gt_location": "apartment",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "apartment",
+    "critical_ok": true,
     "transcript": "Caller: Hello, I waht to veport something. homeone is not breaahing in our apsrtment.\nOperator: Emergency services, what is your emergency?\nCaller: I am not surne they look very weak.\nOperator: What is your exact location?\nCaller: w am not sure, they look veiy weak.\nOperator: Are there any injuries or victims?\nCaller: I am not sure, they lcoklvery weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -457,8 +457,8 @@
     "gt_severity": "critical",
     "live_severity": "critical",
     "gt_location": "street",
-    "live_location": "NH-8",
-    "critical_ok": false,
+    "live_location": "street",
+    "critical_ok": true,
     "transcript": "Caller: I ceed hvlp, qleahe. my father collaped on thec street.\nOperator: Emergency services, what is your emergency?\nCaller: I am not sre,they look very weak\nOperator: What is your exact location?\nCaller: I m not sure, they lcioklvery weak.\nOperator: Are there any injuries or victims?\nCaller: I am not surb,cthely lookrvery weak.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -493,8 +493,8 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "house",
+    "critical_ok": true,
     "transcript": "Caller: Help! Plvase comehfast! we feel unsafe at my hocuse.\nOperator: Emergency services, what is your emergency?\nCaller: Yeh, I think so.\nOperator: What is your exact location?\nCaller: Yes, In think so.\nOperator: Are there any injuries or victims?\nCaller: wes, I think so.\nOperator: Is there any fire or immediate hazard?"
   },
   {
@@ -511,7 +511,7 @@
     "gt_severity": "medium",
     "live_severity": "high",
     "gt_location": "house",
-    "live_location": "",
+    "live_location": "house",
     "critical_ok": false,
     "transcript": "Caller: Helglc, I wannt to veport soqethingy homeone got injuoed at my house.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, sdmeoee is hurt.\nOperator: What is your exact location?\nCaller: Ys, someonie is hurt.\nOperator: Are there any injuries or victims?"
   },
@@ -530,8 +530,8 @@
     "gt_severity": "high",
     "live_severity": "high",
     "gt_location": "street",
-    "live_location": "",
-    "critical_ok": false,
+    "live_location": "street",
+    "critical_ok": true,
     "transcript": "Caller: Hello, I waht to veport something. hhere is a fire in ahe room on thesstreet.\nOperator: Emergency services, what is your emergency?\nCaller: Yes, tnhere issmoke everywhere.\nOperator: What is your exact location?\nCaller: wes, there isismoke everywhere.\nOperator: Are there any injuries or victims?"
   }
 ]

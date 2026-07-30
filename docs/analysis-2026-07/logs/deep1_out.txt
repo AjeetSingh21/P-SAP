@@ -1,0 +1,136 @@
+
+============================================================================================
+jan2019__Sheet1.csv  — what IS a row here?
+============================================================================================
+total rows: 138,597   columns: 30
+
+-- 5 real rows, the columns that carry meaning --
+       CR.D.D.No.        Nature of Call Call Received at PA-100\n(A) Call Passed to MPV No.\n(Call-Sign) Time of Call Dispatched to MPV\n(B) Police\nStation
+0  01Jan191010037              ACCIDENT          2019-01-01 03:43:55                              PWR-54                 2019-01-01 03:52:47             NaN
+1  01Jan191032403  ACCIDENT WITH INJURY          2019-01-01 10:01:24                              CMD-52                 2019-01-01 10:03:52             NaN
+2  01Jan191080013              ACCIDENT          2019-01-01 00:12:46                              LBR-61                 2019-01-01 00:16:25             NaN
+3  01Jan191080026              ACCIDENT          2019-01-01 00:28:22                              PWR-34                 2019-01-01 00:30:10             NaN
+4  01Jan191080173  ACCIDENT WITH INJURY          2019-01-01 03:41:14                              EGL-80                 2019-01-01 03:44:26             NaN
+
+-- is one row one call? --
+  rows                     : 138,597
+  unique CR.D.D.No.        : 114,033
+  duplicated CR.D.D.No.    : 24,564
+
+  a repeated case number, all its rows:
+          CR.D.D.No. Nature of Call Call Received at PA-100\n(A) Call Passed to MPV No.\n(Call-Sign) Time of Call Dispatched to MPV\n(B) Police\nStation
+965   01Jan191010059     FIRE MAJOR          2019-01-01 05:29:16                             TGR-55A                 2019-01-01 05:36:38             NaN
+964   01Jan191010059     FIRE MAJOR          2019-01-01 05:29:16                             CORL-62                 2019-01-01 05:36:30             NaN
+6150  01Jan191080003       STABBING          2019-01-01 00:04:38                              TGR-48                 2019-01-01 00:11:45             NaN
+6149  01Jan191080003       STABBING          2019-01-01 00:04:38                              PWR-58                 2019-01-01 00:11:43             NaN
+6148  01Jan191080003       STABBING          2019-01-01 00:04:38                              TGR-43                 2019-01-01 00:03:42             NaN
+3626  01Jan191080030        QUARREL          2019-01-01 00:33:28                             KITE-78                 2019-01-01 00:08:21             NaN
+
+-- real time span --
+  call received                      parsed 52,790/138,597  from 2019-01-01 00:00:00  to 2019-12-01 22:55:54
+  dispatched to vehicle              parsed 52,757/138,597  from 2019-01-01 00:00:05  to 2019-12-01 23:51:29
+
+-- ALL 'Nature of Call' values, with counts --
+  91 distinct values
+Nature of Call
+QUARREL                                          50809
+MISCELLANEOUS                                    29350
+ACCIDENT                                          8166
+THEFT                                             7137
+DOMESTIC VIOLENCE                                 6867
+LOUD SPEAKER FROM 10PM TO 6AM                     6274
+SNATCHING                                         4304
+M.V.THEFT                                         3423
+ACCIDENT WITH INJURY                              3026
+ROBBERY                                           1994
+UNCLAIMED VEHICLE                                 1654
+FIRE MAJOR                                        1353
+ROAD RAGE                                         1054
+EVE TEASING                                        904
+UNAUTH. CONSTRUCTION                               865
+PICK POCKETING                                     725
+BURGLARY                                           723
+MEDICAL EMERGENCY                                  719
+STABBING                                           633
+UNCONSCIOUS                                        629
+TRAFFIC JAM                                        625
+LOUD SPEAKER FROM 6AM TO 10PM                      591
+KIDNAPPING                                         510
+WOMEN ABUSE                                        493
+LOST                                               443
+GAMBLING                                           429
+TSR REFUSED                                        416
+COW RELATED                                        352
+DETECTION OF MISSING VEHICLE (LPR)                 308
+UNCLAIMED PERSON                                   284
+MISSING F                                          263
+MISSING M                                          249
+FIRING                                             236
+RAPE                                               221
+SUICIDE                                            219
+MISSING CHILD                                      208
+WOMEN THREAT                                       177
+ILLEGAL CONSTRUCTION                               160
+ATT. TO SUCIDE  M                                  156
+FIRE MINOR                                         148
+DEAD BODY M                                        142
+MOLESTATION                                        130
+MURDER                                              92
+ATT. TO SUCIDE  F                                   91
+UNCLAIMED PROPERTY                                  90
+ACCIDENT FATAL                                      87
+MOCK DRILL                                          84
+ATT. TO MURDER                                      69
+SR. CITIZEN HELP LINE                               67
+VIOLANCE(FOREIGNER)                                 61
+TSR REFUSAL DRIVER TO WOMAN FROM 8AM TO 8PM         60
+FIRE CRACKERS                                       43
+CRIME AGAINST FOREIGNERS                            38
+DRUNKARD                                            37
+EXCISE                                              36
+FOUND                                               34
+STALKING                                            32
+BUILDING COLLAPSE                                   31
+SHOOTOUT                                            28
+TSR REFUSAL TO WOMAN FROM 8PM TO 8AM                28
+DEAD BODY F                                         27
+DOWRY DEMAND                                        23
+BOMB INFORMATION                                    21
+Column3                                             19
+ATT. TO SUICIDE                                     14
+HURT                                                12
+SOS SR. CITIZEN                                     12
+DACOITY                                             12
+MISSING ANIMAL                                       7
+HIMMAT                                               7
+MAINTENANCE ALLOWANCE                                6
+PIG RELATED                                          5
+CHILD DISTRESS HELPLINE                              5
+CHILD LABOUR                                         5
+TRACED                                               5
+DEMOLITION                                           4
+CAR JACKING                                          4
+SR. CITIZEN ABUSE                                    4
+NEW CURRENCY                                         4
+EXTRA MARITAL RELATION OF HUSBAND                    3
+BHARAT BANDH                                         3
+SNATCHING-PROPERTY                                   3
+TRADE FAIR                                           3
+ADDICTION ALCOHOL/DRUGS AND NEGLECT OF FAMILY        2
+BURN INJURED                                         2
+TERRORISTS ATTACK                                    2
+DOMESTIC MENTAL TORTURE                              2
+JAT AGITATION                                        1
+ODD-EVEN VEHICLE                                     1
+ELECTION ASSEMBLY                                    1
+DEAD BODY ANIMAL                                     1
+
+============================================================================================
+jan2019__Sheet4.csv — different data, or the same sheet twice?
+============================================================================================
+Sheet1 rows 138,597 | Sheet4 rows 138,597
+same columns? True
+case numbers in Sheet1: 114,033
+case numbers in Sheet4: 114,033
+overlap                : 114,033
+byte-identical frames? False

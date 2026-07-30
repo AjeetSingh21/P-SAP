@@ -1,0 +1,542 @@
+
+====================================================================================================
+### text-analyzer/Data/Delhi_Accident_2018_data.xlsx   (28.1 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=120000 (capped)  cols=26
+    CR.D.D.No.                             fill=100.0%  uniq=  99489  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(85406); ACCIDENT WITH INJURY(32659); ACCIDENT FATAL(1935)
+    Call Received at PA-100
+(A)            fill=100.0%  uniq=  99156  avglen=    0  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    898  avglen=    6  [id/num]
+    Time of Call Dispatched to MPV
+(B)     fill=100.0%  uniq=  94537  avglen=    0  [id/num]
+    MPV Reach Time
+(C)                     fill= 5.2%  uniq=   4636  avglen=    0  [id/num]
+    MPV Differen-ce
+(Min.)
+(C-B)           fill= 5.1%  uniq=   1286  avglen=    5  [id/num]
+    DCR No.                                fill=45.5%  uniq=  42149  avglen=   18  [id/num]
+    DCR Time
+(D)                           fill=13.3%  uniq=  11103  avglen=   16  [id/num]
+    LP Reach Time
+(E)                      fill=99.0%  uniq=  85305  avglen=    0  [id/num]
+    LP Differen-ce (Min.)
+(E-D)            fill=86.9%  uniq=  36992  avglen=   10  [id/num]
+    Police
+Station                         fill=98.8%  uniq=    778  avglen=    6  [id/num]
+    Time_Stamp                             fill=84.2%  uniq=  26680  avglen=   13  [id/num]
+    Name                                   fill=99.7%  uniq=  85758  avglen=   16  [id/num]
+    Add_info                               fill=99.7%  uniq=  48532  avglen=   19  [id/num]
+    incident_addr                          fill=99.7%  uniq=  64582  avglen=   43  [TEXT]
+        e.g.: [ADDRESS REDACTED - see datasets/ on disk]
+    ps_name                                fill=99.7%  uniq=  62391  avglen=   33  [id/num]
+    District_Name                          fill=99.7%  uniq=    195  avglen=   10  [id/num]
+    Extn_No                                fill=99.7%  uniq=    104  avglen=    6  [id/num]
+    CLI                                    fill=99.7%  uniq=  22624  avglen=    0  [id/num]
+    dcrNo                                  fill=99.7%  uniq=  58755  avglen=    0  [id/num]
+    commentstimestamp                      fill=99.7%  uniq=  25347  avglen=    6  [id/num]
+    TagChallanNo                           fill=99.7%  uniq=  71632  avglen=   14  [id/num]
+    Unnamed: 23                            fill=70.8%  uniq=  12190  avglen=    3  [id/num]
+    Unnamed: 24                            fill= 0.0%  uniq=      1  avglen=   17  [id/num]
+    Unnamed: 25                            fill= 0.0%  uniq=      1  avglen=   12  [id/num]
+
+====================================================================================================
+### text-analyzer/Data/Delhi_Accident_2018_data_cleaned.xlsx   (3.9 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=120000 (capped)  cols=5
+    crash_id                               fill=100.0%  uniq=  99489  avglen=   14  [id/num]
+    Nature of call                         fill=100.0%  uniq=      3  avglen=   11  [LABEL]
+        top: ACCIDENT(85406); ACCIDENT WITH INJURY(32659); ACCIDENT FATAL(1935)
+    MPV assigned                           fill=100.0%  uniq=     18  avglen=    3  [LABEL]
+        top: ZBR(13083); KITE(12319); EGL(11801); CMD(9946); LBR(9761); PWR(8628)
+    diff_minutes                           fill=100.0%  uniq=   3699  avglen=    0  [id/num]
+    vehicle_count                          fill=100.0%  uniq=      9  avglen=    0  [LABEL]
+        top: 1(82691); 2(27910); 3(6690); 4(1792); 5(495); 6(276)
+
+====================================================================================================
+### text-analyzer/Data/Delhi_Accident_Filtered.xlsx   (1.9 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=120000 (capped)  cols=3
+    District_Name                          fill=100.0%  uniq=    196  avglen=   10  [id/num]
+    Police
+Station                         fill=100.0%  uniq=    738  avglen=    5  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    906  avglen=    6  [id/num]
+
+====================================================================================================
+### text-analyzer/Data/Delhi_Accident_Grouped.xlsx   (0.0 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=175  cols=3
+    Police
+Station                         fill=100.0%  uniq=    175  avglen=   11  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=     14  avglen=    3  [LABEL]
+        top: OSC(16); SGR(16); EGL(15); KITE(15); CMD(14); BKR(13)
+    incidents_number                       fill=100.0%  uniq=    155  avglen=    0  [id/num]
+
+====================================================================================================
+### text-analyzer/Data/Police Data_Delhi.xlsx   (1.0 MB)
+====================================================================================================
+
+  -- sheet 'accidentdetails'  rows=2296  cols=26
+    Crash_id                               fill=100.0%  uniq=    353  avglen=    6  [id/num]
+    Internal coding                        fill=100.0%  uniq=    800  avglen=    0  [id/num]
+    Year                                   fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2018(800); 2017(763); 2016(733)
+    Form Number                            fill=100.0%  uniq=    751  avglen=    0  [id/num]
+    Date of FIR                            fill=100.0%  uniq=    955  avglen=   18  [id/num]
+    FIR Number                             fill=99.7%  uniq=    738  avglen=    0  [id/num]
+    Accident time                          fill=100.0%  uniq=    428  avglen=    7  [id/num]
+    Date of Crash                          fill=97.3%  uniq=    956  avglen=    0  [id/num]
+    Name of place                          fill=100.0%  uniq=   1582  avglen=   24  [id/num]
+    Police Station                         fill=100.0%  uniq=    267  avglen=   11  [id/num]
+    State                                  fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    District                               fill=100.0%  uniq=     16  avglen=   12  [LABEL]
+        top: Nil(316); South West Delhi(277); South East Delhi(262); South Delhi(251); North West Delhi(206); North Delhi(194)
+    Type of Area                           fill=100.0%  uniq=      3  avglen=    4  [LABEL]
+        top: Urban(2285); Rural(9); nil(2)
+    Accident type                          fill=100.0%  uniq=      4  avglen=    5  [LABEL]
+        top: Fatal(2291); Unknown(3); Grievous injury(1); Minor Injury(1)
+    Weather                                fill=100.0%  uniq=      4  avglen=    6  [LABEL]
+        top: Unknown(2276); Others(15); Rainy(3); Foggy/Misty(1)
+    Hit and Run                            fill=100.0%  uniq=      3  avglen=    3  [LABEL]
+        top: No(1051); Yes(898); Unknown(347)
+    Collision of (A)                       fill=99.6%  uniq=     13  avglen=   17  [LABEL]
+        top: Vehicle-Pedestrain,(941); Vehicle-Vehicle,(776); Unknown,(307); Vehicle-Bicycle/Others,(241); Vehicle-Pedestrain,Vehicle(14); Vehicle-Pedestrain Parked (1)
+    Collision with (B)                     fill=100.0%  uniq=     11  avglen=    8  [LABEL]
+        top: Unknown(1020); Others(659); Hit from back(227); Hit from side(105); Hit stationary object(93); Head on Collision(70)
+    No.of persons Killed                   fill=100.0%  uniq=      5  avglen=    0  [LABEL]
+        top: 1(2180); 2(82); 0(21); 3(12); 4(1)
+    No.of persons greviously injured       fill=100.0%  uniq=     12  avglen=    0  [LABEL]
+        top: 0(1821); 1(326); 2(95); 3(24); 4(12); 5(8)
+    No. of persons with minor injury       fill=100.0%  uniq=      7  avglen=    0  [LABEL]
+        top: 0(2160); 1(108); 2(20); 3(4); 4(2); 6(1)
+    No. of persons with no injury          fill=100.0%  uniq=      9  avglen=    0  [LABEL]
+        top: 1(1634); 0(506); 2(120); 3(21); 4(8); 5(3)
+    No. of Motorised vehicles              fill=100.0%  uniq=      7  avglen=    0  [LABEL]
+        top: 1(1131); 2(588); 0(536); 3(34); 4(5); 6(1)
+    No.of non-motorised vehicles           fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 0(2166); 1(128); 2(2)
+    Description                            fill=100.0%  uniq=   1626  avglen=   78  [TEXT]
+        e.g.: Bicyclist hit by Car, from rear side, resulting death.
+    Entered by                             fill=100.0%  uniq=     12  avglen=    6  [LABEL]
+        top: SUMAN(2260); suman(24); SUMNA(2); 376(1); 305(1); KARAWAL NAGAR(1)
+
+  -- sheet 'roaddetails'  rows=2296  cols=25
+    Crash_id                               fill=100.0%  uniq=    353  avglen=    6  [id/num]
+    Internal coding                        fill=100.0%  uniq=    800  avglen=    0  [id/num]
+    Year                                   fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2018(800); 2017(763); 2016(733)
+    Road name                              fill=100.0%  uniq=    712  avglen=   14  [id/num]
+    Road Number                            fill=25.1%  uniq=     12  avglen=    1  [LABEL]
+        top: 44(215); 9(175); 48(124); 19(22); 148A(14); 57(12)
+    Landmark                               fill=99.8%  uniq=   2281  avglen=   54  [TEXT]
+        e.g.: IN FORNT OF KOTHI NO.-3, AKBAR ROAD
+    Chainage                               fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Lattitute                              fill=99.3%  uniq=   2268  avglen=   11  [id/num]
+    Longitude                              fill=99.3%  uniq=   2264  avglen=    8  [id/num]
+    Number of Lanes                        fill=100.0%  uniq=      3  avglen=    7  [LABEL]
+        top: Unknown(2293); More than two lanes(1); Nil(1)
+    Road Surface                           fill=100.0%  uniq=      4  avglen=    5  [LABEL]
+        top: Paved(2254); Unknown(23); Unpaved(10); Nil(9)
+    Road Type                              fill=100.0%  uniq=      5  avglen=   12  [LABEL]
+        top: Other Roads(1497); National Highway(683); Unknown(59); Nil(38); State Highway(19)
+    Physical Divider                       fill=100.0%  uniq=      3  avglen=    3  [LABEL]
+        top: Yes(1824); Unknown(442); No(30)
+    Construction                           fill=100.0%  uniq=      3  avglen=    2  [LABEL]
+        top: No(2191); Unknown(101); Yes(4)
+    Speed Limit                            fill=99.8%  uniq=      4  avglen=    7  [LABEL]
+        top: Unknown(2071); Not Available(180); Nil(36); >80 Kmph(5)
+    Accident Spot                          fill=100.0%  uniq=      7  avglen=   15  [LABEL]
+        top: Market/Comercial area(938); Residential area(519); others(511); Institutional area(160); Unknown(94); open area(44)
+    Features (A)                           fill=100.0%  uniq=      3  avglen=   12  [LABEL]
+        top: Straight road(1791); Curved Road(349); Unknown(156)
+    Features (B)                           fill=25.9%  uniq=      3  avglen=    6  [LABEL]
+        top: Bridge(366); Uknown(224); Culvert(4)
+    Features (C ) Potholes                 fill=100.0%  uniq=      2  avglen=    6  [LABEL]
+        top: Unknown(2294); No(2)
+    Features (D) Steep Gradient            fill=100.0%  uniq=      3  avglen=    6  [LABEL]
+        top: Unknown(2294); Yes(1); No(1)
+    Road Junction                          fill=100.0%  uniq=      9  avglen=   13  [LABEL]
+        top: Not applicable(1704); T - Junction(320); Four arm Juntion(132); Unknown(50); Round about junction(42); Y- Junction(21)
+    Type of Traffic Control                fill=99.2%  uniq=      5  avglen=   12  [LABEL]
+        top: Not Applicable(1631); Unknown(639); Uncontrolled (5); Not applicable(2); Nil(1)
+    Zeebra crossing                        fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Foot bridge                            fill=100.0%  uniq=      2  avglen=    6  [LABEL]
+        top: Unknown(2292); Yes(4)
+    Foot path                              fill=100.0%  uniq=      1  avglen=    7  [id/num]
+
+  -- sheet 'vehicledetails'  rows=3209  cols=11
+    Crash_id                               fill=100.0%  uniq=    353  avglen=    6  [id/num]
+    Internal coding                        fill=100.0%  uniq=    734  avglen=    5  [id/num]
+    Year                                   fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2018(1108); 2017(1055); 2016(1046)
+    Vehicle number                         fill=100.0%  uniq=      8  avglen=    0  [LABEL]
+        top: 1(2296); 2(859); 3(40); 4(8); 5(2); 6(2)
+    Vehicle Type                           fill=100.0%  uniq=     14  avglen=   14  [LABEL]
+        top: Motorised Two-wheeler(1023); Unknown(589); Car/Jeep/Van/Taxi(516); Truck/Lorry(405); Bus(193); Tempo/Tractor(163)
+    Registration Number                    fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Disposition                            fill=100.0%  uniq=      3  avglen=   13  [LABEL]
+        top: Can be driven away(1644); Unknown(1456); Need to be towed away(109)
+    Load condition                         fill=99.9%  uniq=      5  avglen=    8  [LABEL]
+        top: Unknown(1789); Empty(801); normally loaded(467); Overloaded/Hanging(141); -select-(9)
+    Passenger or goods                     fill=100.0%  uniq=      4  avglen=    7  [LABEL]
+        top: Passenger(1907); unknown(670); goods(630); Unknown(2)
+    Mechanical failure                     fill=100.0%  uniq=      4  avglen=    3  [LABEL]
+        top: No(2464); Unknown(731); yes(13); Yes(1)
+    Model year of Vehicle                  fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+
+  -- sheet 'driverdetails'  rows=3209  cols=12
+    Crash_id                               fill=100.0%  uniq=    353  avglen=    6  [id/num]
+    Internal coding                        fill=100.0%  uniq=    734  avglen=    5  [id/num]
+    Year                                   fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2018(1108); 2017(1055); 2016(1046)
+    Vehicle Type                           fill=100.0%  uniq=     15  avglen=   14  [LABEL]
+        top: Motorised Two-wheeler(1023); Unknown(589); Car/Jeep/Van/Taxi(515); Truck/Lorry(406); Bus(193); Tempo/Tractor(162)
+    sex                                    fill=97.3%  uniq=      3  avglen=    0  [LABEL]
+        top: 1.0(2385); 99.0(712); 2.0(24)
+    age                                    fill=31.7%  uniq=     62  avglen=    0  [id/num]
+    Impacting vehicle type                 fill=99.5%  uniq=     14  avglen=   10  [LABEL]
+        top: Others(1107); Motorised Two-wheeler(573); Unknown(466); Car/Jeep/Van/Taxi(306); Truck/Lorry(297); Bus(123)
+    licence type                           fill=100.0%  uniq=      5  avglen=    7  [LABEL]
+        top: Unknown(3141); Not Applicable(58); Without Licence(8); Valid Permit Licence(1); -select-(1)
+    Drunken driving                        fill=100.0%  uniq=      3  avglen=    5  [LABEL]
+        top: Unknown(2243); No(935); Yes(31)
+    Traffic Violation                      fill=100.0%  uniq=      7  avglen=    8  [LABEL]
+        top: Unknown(2138); Overspeeding(715); No violation(297); Drunken driving/Drugs(31); Driving on the wrong side(21); Jumping red light(4)
+    Injury type                            fill=100.0%  uniq=      6  avglen=    9  [LABEL]
+        top: No Injury(1890); Fatal(973); Grevious Injury (hospitali(220); Minor Injury (no hospitali(65); Unknown(51); -select-(10)
+    Using safety device                    fill=100.0%  uniq=      4  avglen=    7  [LABEL]
+        top: unknown(3080); Not Applicable(108); Helmet(18); Not wearing seatbelt/helme(3)
+
+  -- sheet 'otherpersoninvolved'  rows=2386  cols=12
+    Crash_id                               fill=100.0%  uniq=    335  avglen=    6  [id/num]
+    Internal coding                        fill=100.0%  uniq=    495  avglen=    5  [id/num]
+    Year                                   fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2016(869); 2017(759); 2018(758)
+    Person number                          fill=100.0%  uniq=     13  avglen=    0  [LABEL]
+        top: 1(1812); 2(302); 3(117); 4(58); 5(34); 6(22)
+    Person type                            fill=100.0%  uniq=      2  avglen=    9  [LABEL]
+        top: Pedestrian(1204); Passenger(1182)
+    Occupant of vehicle number             fill=100.0%  uniq=      7  avglen=    0  [LABEL]
+        top: 1(1621); 2(724); 3(30); 4(4); 5(4); 6(2)
+    Occupant of vehicle type               fill=100.0%  uniq=     12  avglen=   15  [LABEL]
+        top: Not Applicable(1203); Motorised Two-wheeler(603); Car/Jeep/Van/Taxi(289); Auto rickshaw(124); Tempo/Tractor(50); Bus(41)
+    sex                                    fill=100.0%  uniq=      3  avglen=    4  [LABEL]
+        top: Male(1903); Female(456); unknown(27)
+    age                                    fill=72.3%  uniq=     91  avglen=    1  [id/num]
+    Impacting vehicle type                 fill=99.5%  uniq=     12  avglen=   10  [LABEL]
+        top: Unknown(721); Car/Jeep/Van/Taxi(469); Truck/Lorry(382); Others(276); Bus(196); Tempo/Tractor(122)
+    Injury type                            fill=100.0%  uniq=      5  avglen=   13  [LABEL]
+        top: Fatal(1544); Grevious Injury (hospitali(580); No Injury(130); Minor Injury (no hospitali(128); Unknown(4)
+    Using safety Device                    fill=100.0%  uniq=      4  avglen=   11  [LABEL]
+        top: Not Applicable(1301); Not known(1077); Not wearing seatbelt/helme(5); Helmet(3)
+
+====================================================================================================
+### text-analyzer/Data/sample1000.xlsx   (0.1 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=1000  cols=7
+    Unnamed: 0                             fill=100.0%  uniq=   1000  avglen=    0  [id/num]
+    ID                                     fill=100.0%  uniq=   1000  avglen=   14  [id/num]
+    Nature of call                         fill=100.0%  uniq=     33  avglen=   12  [LABEL]
+        top: QUARREL(384); MISCELLANEOUS(198); LOUD SPEAKER FROM 10PM TO (123); ACCIDENT(53); THEFT(43); DOMESTIC VIOLENCE(42)
+    location                               fill=100.0%  uniq=     15  avglen=    3  [LABEL]
+        top: EGL(101); CORL(100); CYT(95); CMD(94); KITE(90); PWR(85)
+    vehicles_in_incident                   fill=100.0%  uniq=     41  avglen=    3  [LABEL]
+        top: EGL(96); CYT(92); CORL(90); CMD(90); PWR(83); KITE(81)
+    vehicle_count                          fill=100.0%  uniq=      5  avglen=    0  [LABEL]
+        top: 1(870); 2(113); 3(13); 4(3); 5(1)
+    incident_description                   fill=100.0%  uniq=    995  avglen=  256  [TEXT]
+        e.g.: There is an accident at EGL involving a quarrel between two individuals.  One person sustained minor injuries, a bleeding nose. The other person is refusing medical attention.  Pol
+
+====================================================================================================
+### text-analyzer/Data/sample500.xlsx   (0.1 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=1000  cols=7
+    Unnamed: 0                             fill=100.0%  uniq=   1000  avglen=    0  [id/num]
+    ID                                     fill=100.0%  uniq=   1000  avglen=   14  [id/num]
+    Nature of call                         fill=100.0%  uniq=     33  avglen=   12  [LABEL]
+        top: QUARREL(384); MISCELLANEOUS(198); LOUD SPEAKER FROM 10PM TO (123); ACCIDENT(53); THEFT(43); DOMESTIC VIOLENCE(42)
+    location                               fill=100.0%  uniq=     15  avglen=    3  [LABEL]
+        top: EGL(101); CORL(100); CYT(95); CMD(94); KITE(90); PWR(85)
+    vehicles_in_incident                   fill=100.0%  uniq=     41  avglen=    3  [LABEL]
+        top: EGL(96); CYT(92); CORL(90); CMD(90); PWR(83); KITE(81)
+    vehicle_count                          fill=100.0%  uniq=      5  avglen=    0  [LABEL]
+        top: 1(870); 2(113); 3(13); 4(3); 5(1)
+    incident_description                   fill=100.0%  uniq=    995  avglen=  256  [TEXT]
+        e.g.: There is an accident at EGL involving a quarrel between two individuals.  One person sustained minor injuries, a bleeding nose. The other person is refusing medical attention.  Pol
+
+====================================================================================================
+### text-analyzer/Data/FIR_Dataset.xlsx   (0.1 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=154  cols=7
+    FIR_ID                                 fill=100.0%  uniq=    153  avglen=   14  [id/num]
+    Location                               fill=100.0%  uniq=    154  avglen=   65  [TEXT]
+        e.g.: IN FRONT OF ANAND VIHAR BUS STAND, ISBT, K.GATE, DELHI
+    Vehicles_Assigned                      fill=95.5%  uniq=    137  avglen=   31  [id/num]
+    Vehicle_Count                          fill=95.5%  uniq=      7  avglen=    1  [LABEL]
+        top: 1(85); 2(54); 3(4); 1 (unknown vehicle involve(1); 4(1); 5(1)
+    Incident_Description                   fill=100.0%  uniq=    154  avglen=  885  [TEXT]
+        e.g.: I, Constable [NAME REDACTED], was on duty at ISBT, Kashmiri Gate. On May 5, 2013, around 8:00 AM, near Anand Vihar Bus Stand, ISBT, I witnessed a red Haryana Roadways Volvo bus (HR-55Q-3911
+    Source_File                            fill=100.0%  uniq=    154  avglen=   10  [id/num]
+    Processed_Date                         fill=100.0%  uniq=    154  avglen=   19  [id/num]
+
+====================================================================================================
+### text-analyzer/Data/PSLL.xlsx   (0.0 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=175  cols=4
+    Police Station Name                    fill=100.0%  uniq=    175  avglen=   11  [id/num]
+    Incidents Number                       fill=100.0%  uniq=    155  avglen=    0  [id/num]
+    Latitude                               fill=100.0%  uniq=    140  avglen=    0  [id/num]
+    Longitude                              fill=100.0%  uniq=    143  avglen=    0  [id/num]
+
+====================================================================================================
+### text-analyzer/Data/jan2019.xlsx   (3.3 MB)
+====================================================================================================
+
+  -- sheet 'Sheet3'  rows=120000 (capped)  cols=3
+    CR.D.D.No.                             fill=100.0%  uniq=  97962  avglen=   14  [id/num]
+    Nature of Call                         fill=100.0%  uniq=     90  avglen=   10  [id/num]
+    Call Passed to MPV No.
+(Call-Sign)     fill=100.0%  uniq=    815  avglen=    7  [id/num]
+
+====================================================================================================
+### datasets/accident_details_1.xlsx   (7.9 MB)
+====================================================================================================
+
+  -- sheet 'accident_details_jun_30.csv'  rows=46536  cols=2
+    accident id                            fill=100.0%  uniq=  46536  avglen=   15  [id/num]
+    accident description                   fill=99.1%  uniq=  32454  avglen=  259  [TEXT]
+        e.g.: मी [NAME REDACTED] वय [AGE] वर्ष धंदा व्यवसाय रा [ADDRESS REDACTED] मो न [PHONE REDACTED]. /  / समक्ष पोलीस ठाणे वेदांतनगर येथे येवुन जबाब देतो की, मी वरिल ठिकाणी 
+
+====================================================================================================
+### datasets/FIR_delhi_north/Sample.xlsx   (0.6 MB)
+====================================================================================================
+
+  -- sheet 'accidentdetails'  rows=3  cols=26
+    Crash_id                               fill=100.0%  uniq=      3  avglen=    5  [LABEL]
+        top: CID01(1); CID02(1); CID03(1)
+    Internal coding                        fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 1(1); 2(1); 3(1)
+    Year                                   fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Form Number                            fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 1(1); 2(1); 3(1)
+    Date of FIR                            fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2016-06-21(1); 2016-09-18(1); 2016-12-11(1)
+    FIR Number                             fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 61(1); 94(1); 801(1)
+    Accident time                          fill=100.0%  uniq=      3  avglen=    6  [LABEL]
+        top: 09:00:00(1); 00:05:00(1); 99(1)
+    Date of Crash                          fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 2016-06-21(1); 2016-09-18(1); 2016-12-11(1)
+    Name of place                          fill=100.0%  uniq=      3  avglen=   18  [LABEL]
+        top: TUGHLAK ROAD AREA(1); Jor Bagh, New Delhi(1); Uttam Nagar, Delhi(1)
+    Police Station                         fill=100.0%  uniq=      2  avglen=   11  [LABEL]
+        top: TUGHLAK ROAD(2); UTTAM NAGAR(1)
+    State                                  fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    District                               fill=100.0%  uniq=      2  avglen=    9  [LABEL]
+        top: New Delhi(2); West Delhi(1)
+    Type of Area                           fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    Accident type                          fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    Weather                                fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Hit and Run                            fill=100.0%  uniq=      2  avglen=    2  [LABEL]
+        top: Yes(2); No(1)
+    Collision of (A)                       fill=100.0%  uniq=      3  avglen=   19  [LABEL]
+        top: Vehicle-Bicycle/Others,(1); Vehicle-Vehicle,(1); Vehicle-Pedestrain,(1)
+    Collision with (B)                     fill=100.0%  uniq=      3  avglen=    8  [LABEL]
+        top: Hit from back(1); Unknown(1); Others(1)
+    No.of persons Killed                   fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 1(2); 2(1)
+    No.of persons greviously injured       fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    No. of persons with minor injury       fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    No. of persons with no injury          fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    No. of Motorised vehicles              fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 2(2); 0(1)
+    No.of non-motorised vehicles           fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 0(2); 1(1)
+    Description                            fill=100.0%  uniq=      3  avglen=   65  [TEXT]
+        e.g.: Bicyclist hit by Car, from rear side, resulting death.
+    Entered by                             fill=100.0%  uniq=      1  avglen=    5  [id/num]
+
+  -- sheet 'roaddetails'  rows=3  cols=25
+    Crash_id                               fill=100.0%  uniq=      3  avglen=    5  [LABEL]
+        top: CID01(1); CID02(1); CID03(1)
+    Internal coding                        fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 1(1); 2(1); 3(1)
+    Year                                   fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Road name                              fill=100.0%  uniq=      3  avglen=   12  [LABEL]
+        top: AKBAR ROAD(1); AURBINDO ROAD(1); NAJAFGARH ROAD(1)
+    Road Number                            fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Landmark                               fill=100.0%  uniq=      3  avglen=   34  [LABEL]
+        top: IN FORNT OF KOTHI NO.-3, A(1); T POINT ARVINDO ROAD- LODH(1); IN FORNT OF UTTAM NAGAR BU(1)
+    Chainage                               fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Lattitute                              fill=100.0%  uniq=      3  avglen=   11  [LABEL]
+        top: 28.602928, (1); 28.589441, (1); 28.625163, (1)
+    Longitude                              fill=100.0%  uniq=      3  avglen=    0  [LABEL]
+        top: 77.208857(1); 77.212952(1); 77.065883(1)
+    Number of Lanes                        fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Road Surface                           fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    Road Type                              fill=100.0%  uniq=      1  avglen=   11  [id/num]
+    Physical Divider                       fill=100.0%  uniq=      1  avglen=    3  [id/num]
+    Construction                           fill=100.0%  uniq=      1  avglen=    2  [id/num]
+    Speed Limit                            fill=100.0%  uniq=      2  avglen=    9  [LABEL]
+        top: Unknown(2); Not Available(1)
+    Accident Spot                          fill=100.0%  uniq=      2  avglen=   17  [LABEL]
+        top: Residential area(2); Market/Comercial area(1)
+    Features (A)                           fill=100.0%  uniq=      1  avglen=   13  [id/num]
+    Features (B)                           fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Features (C ) Potholes                 fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Features (D) Steep Gradient            fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Road Junction                          fill=100.0%  uniq=      2  avglen=   13  [LABEL]
+        top: Not applicable(2); T - Junction(1)
+    Type of Traffic Control                fill=100.0%  uniq=      2  avglen=   11  [LABEL]
+        top: Not Applicable(2); Unknown(1)
+    Zeebra crossing                        fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Foot bridge                            fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Foot path                              fill=100.0%  uniq=      1  avglen=    7  [id/num]
+
+  -- sheet 'vehicledetails'  rows=3  cols=11
+    Crash_id                               fill=100.0%  uniq=      2  avglen=    5  [LABEL]
+        top: CID01(2); CID02(1)
+    Internal coding                        fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 1(2); 2(1)
+    Year                                   fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Vehicle number                         fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 1(2); 2(1)
+    Vehicle Type                           fill=100.0%  uniq=      2  avglen=   13  [LABEL]
+        top: Car/Jeep/Van/Taxi(2); Bicycle(1)
+    Registration Number                    fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+    Disposition                            fill=100.0%  uniq=      2  avglen=   10  [LABEL]
+        top: Unknown(2); Can be driven away(1)
+    Load condition                         fill=100.0%  uniq=      3  avglen=    9  [LABEL]
+        top: normally loaded(1); Empty(1); Unknown(1)
+    Passenger or goods                     fill=100.0%  uniq=      1  avglen=    9  [id/num]
+    Mechanical failure                     fill=100.0%  uniq=      1  avglen=    2  [id/num]
+    Model year of Vehicle                  fill= 0.0%  uniq=      0  avglen=    0  [id/num]
+
+  -- sheet 'driverdetails'  rows=3  cols=12
+    Crash_id                               fill=100.0%  uniq=      2  avglen=    5  [LABEL]
+        top: CID01(2); CID02(1)
+    Internal coding                        fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 1(2); 2(1)
+    Year                                   fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Vehicle Type                           fill=100.0%  uniq=      2  avglen=   13  [LABEL]
+        top: Car/Jeep/Van/Taxi(2); Bicycle(1)
+    sex                                    fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    age                                    fill=66.7%  uniq=      2  avglen=    0  [LABEL]
+        top: 26.0(1); 32.0(1)
+    Impacting vehicle type                 fill=100.0%  uniq=      3  avglen=   15  [LABEL]
+        top: Bicycle(1); Car/Jeep/Van/Taxi(1); Motorised Two-wheeler(1)
+    licence type                           fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Drunken driving                        fill=100.0%  uniq=      2  avglen=    5  [LABEL]
+        top: Unknown(2); No(1)
+    Traffic Violation                      fill=100.0%  uniq=      2  avglen=   12  [LABEL]
+        top: Overspeeding(2); No violation(1)
+    Injury type                            fill=100.0%  uniq=      2  avglen=    7  [LABEL]
+        top: No Injury(2); Fatal(1)
+    Using safety device                    fill=100.0%  uniq=      1  avglen=    7  [id/num]
+
+  -- sheet 'otherpersoninvolved'  rows=3  cols=12
+    Crash_id                               fill=100.0%  uniq=      3  avglen=    5  [LABEL]
+        top: CID02(1); CID03(1); CID04(1)
+    Internal coding                        fill=66.7%  uniq=      2  avglen=    0  [LABEL]
+        top: 2.0(1); 3.0(1)
+    Year                                   fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Person number                          fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Person type                            fill=100.0%  uniq=      2  avglen=    9  [LABEL]
+        top: Pedestrian(2); Passenger(1)
+    Occupant of vehicle number             fill=100.0%  uniq=      2  avglen=    0  [LABEL]
+        top: 1(2); 2(1)
+    Occupant of vehicle type               fill=100.0%  uniq=      2  avglen=   16  [LABEL]
+        top: Not Applicable(2); Motorised Two-wheeler(1)
+    sex                                    fill=100.0%  uniq=      2  avglen=    4  [LABEL]
+        top: Male(2); Female(1)
+    age                                    fill=66.7%  uniq=      2  avglen=    0  [LABEL]
+        top: 35.0(1); 8.0(1)
+    Impacting vehicle type                 fill=100.0%  uniq=      3  avglen=   12  [LABEL]
+        top: Car/Jeep/Van/Taxi(1); Unknown(1); Cycle rickshaw(1)
+    Injury type                            fill=100.0%  uniq=      1  avglen=    5  [id/num]
+    Using safety Device                    fill=100.0%  uniq=      2  avglen=   12  [LABEL]
+        top: Not Applicable(2); Not known(1)
+
+====================================================================================================
+### resource-allocation/DATA/FIR_Dataset_Cleaned.csv   (0.1 MB)
+====================================================================================================
+
+  -- sheet '-'  rows=141  cols=3
+    Vehicles_Assigned                      fill=100.0%  uniq=    135  avglen=   32  [id/num]
+    Vehicle_Count                          fill=100.0%  uniq=      7  avglen=    1  [LABEL]
+        top: 1(80); 2(53); 3(4); 1 (unknown vehicle involve(1); 4(1); 5(1)
+    Incident_Description                   fill=100.0%  uniq=    141  avglen=  885  [TEXT]
+        e.g.: I, Constable [NAME REDACTED], was on duty at ISBT, Kashmiri Gate. On May 5, 2013, around 8:00 AM, near Anand Vihar Bus Stand, ISBT, I witnessed a red Haryana Roadways Volvo bus (HR-55Q-3911
+
+====================================================================================================
+### resource-allocation/DATA/FIR_Dataset.xlsx   (0.1 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=154  cols=7
+    FIR_ID                                 fill=100.0%  uniq=    153  avglen=   14  [id/num]
+    Location                               fill=100.0%  uniq=    154  avglen=   65  [TEXT]
+        e.g.: IN FRONT OF ANAND VIHAR BUS STAND, ISBT, K.GATE, DELHI
+    Vehicles_Assigned                      fill=95.5%  uniq=    137  avglen=   31  [id/num]
+    Vehicle_Count                          fill=95.5%  uniq=      7  avglen=    1  [LABEL]
+        top: 1(85); 2(54); 3(4); 1 (unknown vehicle involve(1); 4(1); 5(1)
+    Incident_Description                   fill=100.0%  uniq=    154  avglen=  885  [TEXT]
+        e.g.: I, Constable [NAME REDACTED], was on duty at ISBT, Kashmiri Gate. On May 5, 2013, around 8:00 AM, near Anand Vihar Bus Stand, ISBT, I witnessed a red Haryana Roadways Volvo bus (HR-55Q-3911
+    Source_File                            fill=100.0%  uniq=    154  avglen=   10  [id/num]
+    Processed_Date                         fill=100.0%  uniq=    154  avglen=   19  [id/num]
+
+====================================================================================================
+### resource-allocation/accident_conversations_200.xlsx   (0.0 MB)
+====================================================================================================
+
+  -- sheet 'Conversations'  rows=200  cols=2
+    Sample_ID                              fill=100.0%  uniq=    200  avglen=    0  [id/num]
+    Conversation                           fill=100.0%  uniq=    200  avglen=  758  [TEXT]
+        e.g.: 1. Operator: Emergency services, Hyderabad control room, uh, can you tell me what happened? /    Reporter: uh sir… there’s a road accident at the highway junction. The vehicle is on 
+
+====================================================================================================
+### resource-allocation/emergency_logs.xlsx   (0.0 MB)
+====================================================================================================
+
+  -- sheet 'Sheet1'  rows=1  cols=7
+    Timestamp                              fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Incident_Summary                       fill=100.0%  uniq=      1  avglen=  138  [TEXT]
+        e.g.: An accident at Hyderabad, terminal number involves 2 vehicles and 2 injured people, with a fire involved; the number of deaths is unknown.
+    Location                               fill=100.0%  uniq=      1  avglen=   26  [id/num]
+    Injured                                fill=100.0%  uniq=      1  avglen=    0  [id/num]
+    Deaths                                 fill=100.0%  uniq=      1  avglen=    7  [id/num]
+    Fire_Involved                          fill=100.0%  uniq=      1  avglen=    3  [id/num]
+    Vehicles_Involved                      fill=100.0%  uniq=      1  avglen=    0  [id/num]
+
+====================================================================================================
+### call-agent/Media/audio_transcriptions.csv   (0.1 MB)
+====================================================================================================
+
+  -- sheet '-'  rows=707  cols=2
+    filename                               fill=100.0%  uniq=    707  avglen=   11  [id/num]
+    transcription                          fill=100.0%  uniq=    400  avglen=  191  [TEXT]
+        e.g.: Phoenix 911 where is the emergency hello 9 1 1. 0
+
+====================================================================================================
+### call-agent/mtp1_eval/retune/train.jsonl   (0.3 MB)
+====================================================================================================
+
+  -- sheet '-'  rows=794  cols=4
+    desc                                   fill=100.0%  uniq=    790  avglen=  256  [TEXT]
+        e.g.: There is an accident at CYT involving a quarrel between two individuals.  One person sustained minor injuries, a laceration to the forearm.  The other person is refusing medical at
+    nature                                 fill=100.0%  uniq=     33  avglen=   12  [LABEL]
+        top: QUARREL(307); MISCELLANEOUS(158); LOUD SPEAKER FROM 10PM TO (98); ACCIDENT(42); DOMESTIC VIOLENCE(34); THEFT(34)
+    count                                  fill=100.0%  uniq=      4  avglen=    0  [LABEL]
+        top: 1(690); 2(89); 3(12); 4(3)
+    vehicles                               fill=100.0%  uniq=     -1  avglen=    7  [id/num]

@@ -287,9 +287,40 @@ The committed copies hold the address *length* instead, which still reproduces t
 and never leave this machine. The test writes there directly, so a re-run cannot put
 addresses back into a committed file.
 
-**Still wrong: 12 of 154.** Eleven are called `crime` instead of `accident`, and seven of
-those eleven are fatal crashes. Far less dangerous than the fire bug, but not harmless —
-"crime" sends police where an ambulance is needed. Worth attention, not urgent.
+**Was wrong: 12 of 154. Now 8 — diagnosed 30 July, and it was another spelling.**
+
+The cue list does all the work here: of the 142 read correctly, **142** contained an
+accident cue; of the 12 that failed, **11 contained none**; and **zero** were read
+correctly without one. The model never gets it right unaided.
+
+The gap was a transliteration. Devanagari has no settled spelling of "accident":
+
+| Spelling | Occurrences in the 154 | Was on the cue list? |
+|---|---|---|
+| एक्सीडेंट | 21 | yes |
+| एक्सीडे**न्**ट | **11** | **no** |
+| एक्सिडेन्ट | 1 | no |
+| एक्सीडेट | 1 | no |
+
+The second was the *only* accident cue in 4 FIRs, so all 4 were typed `crime` — police
+sent, no ambulance, to fatal crashes. Same family as *aag*/*aage*. All four spellings plus
+टकरा are now listed; both gates pass (cue-collision scan over 5,000 degraded transcripts
+clean, dispatch stress 28/28).
+
+**Attributable gain: 142 -> 146/154 (95%).** A fifth FIR (`225-13`) also flipped to
+`accident` on the re-run, but it contains **no accident cue even now** — that was the
+model answering differently, not the fix, and it may flip back. It is deliberately not
+counted.
+
+> **Measurements here carry run-to-run noise.** `225-13` changed answer at
+> `temperature 0.0`. Treat any single-run difference of one or two FIRs as noise, and
+> re-run before believing it.
+
+**The remaining 8 are not fixable by cues.** Their narratives genuinely contain no
+collision language — they are second-hand police radio reports: *"a man is lying fallen
+on the road"*, *"a man is dead"*. A human reading only that text could not classify them
+either; they are accidents by the legal section charged later, which Agent 1 never sees.
+So the realistic ceiling on this test is ~146/154, not 154/154.
 
 To re-run:
 

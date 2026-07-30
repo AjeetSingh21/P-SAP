@@ -277,7 +277,19 @@ _TYPE_CUES = {
                  "car hit", "bike hit", "truck hit", "scooter hit", "bus hit",
                  "vehicle hit", "hit by a car", "hit by a bike", "hit by a truck",
                  "gaadi ne mara", "gaadi ne takkar",
-                 "टक्कर", "दुर्घटना", "एक्सीडेंट"),
+                 # SPELLING VARIANTS. Devanagari has no single settled transliteration
+                 # of "accident", and an FIR is typed by whoever is on duty. Across the
+                 # 154 real Delhi FIRs: एक्सीडेंट appears 21 times, एक्सीडेन्ट 11 times
+                 # (न् + ट instead of the anusvara), एक्सिडेन्ट and एक्सीडेट once each.
+                 # Only the first was listed, and the 11 occurrences of the second were
+                 # the sole accident cue in 4 FIRs that were consequently typed `crime` —
+                 # sending police to a fatal crash and no ambulance.
+                 #
+                 # Safe by this list's own test: these are transliterations of "accident"
+                 # with no innocent homograph in any language. Likewise टकरा, the stem of
+                 # टकराना (to collide) — the romanised "takra" is already above.
+                 "टक्कर", "टकरा", "दुर्घटना",
+                 "एक्सीडेंट", "एक्सीडेन्ट", "एक्सिडेन्ट", "एक्सीडेट"),
 
     # CRIME — there were NO crime cues at all, which is why "someone is threatening us"
     # came back as `fire` and "we feel unsafe" as `medical`. Every phrase below means

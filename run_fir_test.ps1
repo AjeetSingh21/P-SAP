@@ -70,7 +70,8 @@ Write-Host ''
 Write-Host '===============================================' -ForegroundColor Cyan
 Write-Host '  Finished. The line that matters is:'           -ForegroundColor Cyan
 Write-Host "     2. type == 'accident'  :  ???/154"          -ForegroundColor Cyan
-Write-Host '  146 confirms the spelling fix worked.'         -ForegroundColor Cyan
+Write-Host '  148 is the confirmed baseline (measured 1 Aug).' -ForegroundColor Cyan
+Write-Host '  146-148 is normal run-to-run variation.'       -ForegroundColor Cyan
 Write-Host '  Copy the summary above and keep it with the run notes.' -ForegroundColor Cyan
 Write-Host '===============================================' -ForegroundColor Cyan
 Write-Host ''

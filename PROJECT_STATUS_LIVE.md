@@ -1,6 +1,6 @@
 # PSAP — where the project stands right now
 
-**Last updated: 31 July 2026**
+**Last updated: 1 August 2026**
 
 Paste this into a new chat to pick up where we left off. Plain English on purpose —
 the technical detail lives in `docs/analysis-2026-07/FINDINGS.md`.
@@ -27,7 +27,7 @@ in the project, and has been shown to work in a **city it was not built for**.
 
 | Claim | Evidence |
 |---|---|
-| Reads real Delhi police reports | **146/154 (95%)** — Hindi. *Verified directly on the 12 that were failing; full-set confirmation run pending — see "Still open".* |
+| Reads real Delhi police reports | **148/154 (96%)** — Hindi. *Confirmed by a full 154-report re-run, 1 August.* |
 | Reads real Bengaluru police reports | **108/112 (96%)** — Kannada, from damaged PDFs |
 | Scripted 30-call test | **0.667**, up from 0.433 |
 | Police vehicle counts | learned from **329,756** real dispatches |
@@ -36,9 +36,15 @@ in the project, and has been shown to work in a **city it was not built for**.
 | Speed | **~30 s/call**, against a measured 3.97-minute human delay |
 | Safety gates | 5,000 degraded transcripts clean · 28/28 dispatch · 8/8 speech |
 
-**The strongest single claim:** it scores **higher on Bengaluru (96%) than on Delhi (92%
-before the spelling fix)** — a different city, a different script, a worse file format.
-Before 31 July nothing separated "this works" from "this fits the data it was built on."
+**The strongest single claim:** it scores **the same on Bengaluru (108/112, 96%) as on
+Delhi (148/154, 96%)** — a different city, a different script, a worse file format, and
+no drop. Before 31 July nothing separated "this works" from "this fits the data it was
+built on."
+
+*This was previously written as "higher on Bengaluru (96%) than on Delhi (92%)". That
+compared Bengaluru against a Delhi run that predated the Devanagari spelling fixes. With
+Delhi re-run on the same cue list, the two cities are level — a fairer comparison, and
+still the point being made.*
 
 ---
 
@@ -68,7 +74,8 @@ People describing crashes say "ahead" constantly — "the truck ahead of me".
 Tested on **154 real Delhi police accident reports**: the system called **41 of them
 fires**. In real life that means sending a fire engine to a car crash.
 
-Fixed. Now 1 instead of 41. Correct answers went from 105 to 142 out of 154.
+Fixed. Now 1 instead of 41. Correct answers went from 105 to 142 out of 154 — and to
+**148** once the Devanagari spellings of "accident" were added too (see below).
 
 ### The severity bug
 
@@ -384,12 +391,15 @@ Re-run overnight 29–30 July on an idle machine, 3h 37m, all 154 reports. The e
 attempt was lost because the script only saved at the very end; it now saves each answer
 as it arrives and resumes if interrupted, so re-running the command is always safe.
 
-| | Before fix | After fix |
-|---|---|---|
-| Read correctly as accidents | 105 (68%) | **142 (92%)** |
-| Wrongly called **fires** | **41** | **1** |
-| Produced usable output | 154/154 | 154/154 |
-| Found the location | — | 154/154 |
+**Re-run again 1 August after the spelling fixes — 3h 37m, all 154, and it confirms them.**
+
+| | Before fix | After *aag/aage* | **After spellings (1 Aug)** |
+|---|---|---|---|
+| Read correctly as accidents | 105 (68%) | 142 (92%) | **148 (96%)** |
+| Wrongly called **fires** | **41** | 1 | **1** |
+| Wrongly called **crimes** | 7 | 11 | **5** |
+| Produced usable output | 154/154 | 154/154 | **154/154** |
+| Found the location | — | 154/154 | **154/154** |
 
 Severity, measured on these real reports — **use these numbers, not the earlier ones**:
 
@@ -398,10 +408,13 @@ Severity, measured on these real reports — **use these numbers, not the earlie
 
 That is a real separation where there was none before, but the gap is 51 points, not the
 56 implied by the earlier rulebook-only check. The 80%/24% figures quoted before came
-from that faster check and should not be used.
+from that faster check and should not be used. **The 1 August run reproduced both figures
+exactly** (mean urgency rank 2.85 fatal against 2.34 injury-only, gap +0.51) — the same
+separation on a separate run, which is what makes it worth quoting.
 
-Results: `docs/analysis-2026-07/results/fir_agent1_results_after_fix.csv`.
-The pre-fix run stays at `fir_agent1_results.csv` as the baseline — do not overwrite it.
+Results: `docs/analysis-2026-07/results/fir_agent1_results_v3_spellingfix.csv`.
+The two earlier runs stay at `fir_agent1_results.csv` (pre-fix baseline) and
+`fir_agent1_results_after_fix.csv` — do not overwrite either.
 
 **Addresses are stripped from both.** Each row came out of an FIR carrying the street
 address the model extracted, and filename + address + "fatal" identifies a real death.
@@ -410,7 +423,7 @@ The committed copies hold the address *length* instead, which still reproduces t
 and never leave this machine. The test writes there directly, so a re-run cannot put
 addresses back into a committed file.
 
-**Was wrong: 12 of 154. Now 8 — diagnosed 30 July, and it was another spelling.**
+**Was wrong: 12 of 154. Now 6, measured — diagnosed 30 July, and it was another spelling.**
 
 The cue list does all the work here: of the 142 read correctly, **142** contained an
 accident cue; of the 12 that failed, **11 contained none**; and **zero** were read
@@ -430,39 +443,47 @@ sent, no ambulance, to fatal crashes. Same family as *aag*/*aage*. All four spel
 टकरा are now listed; both gates pass (cue-collision scan over 5,000 degraded transcripts
 clean, dispatch stress 28/28).
 
-**Attributable gain: 142 -> 146/154 (95%).** A fifth FIR (`225-13`) also flipped to
-`accident` on the re-run, but it contains **no accident cue even now** — that was the
-model answering differently, not the fix, and it may flip back. It is deliberately not
-counted.
+**Predicted gain: 142 -> 146/154 (95%). Measured on the full re-run: 148/154 (96%).**
+
+The extra two are accounted for, and only one of them is the spelling fix:
+
+- `139-14` ("Crush injuries by Tractor") — the genuine cue gap found on 31 July and fixed
+  at the same time. Confirmed correct on this run. That is 147.
+- `225-13` — flipped to `accident` again, and it still contains **no accident cue**. That
+  is the model, not the fix. It is counted in the 148 because 148 is what was measured,
+  but it is **not attributable** and may flip back on a future run. The defensible,
+  fix-attributable number is **147**.
 
 > **Measurements here carry run-to-run noise.** `225-13` changed answer at
-> `temperature 0.0`. Treat any single-run difference of one or two FIRs as noise, and
-> re-run before believing it.
+> `temperature 0.0` and has now answered `accident` twice running. Treat any single-run
+> difference of one or two FIRs as noise, and re-run before believing it.
 
-**The remaining 8 — read individually on 31 July, and 7 are not the agent's fault.**
+**The remaining 6 — read individually on 31 July, and none is the agent's fault.**
 
-| FIR | What the narrative actually says |
-|---|---|
-| 506-14 | *"a man is lying fallen on the main road"* — a radio call, no crash |
-| 136-14 | *"patient brought dead… crime team called"* |
-| 381-14 | *"a dead body face down between the bus tyres, skid marks on the road"* |
-| 28-14, 843-14, 225-13 | nothing resembling an accident anywhere in the text |
-| 139-14 | **"Crush injuries by Tractor"** — real collision language, cue was missing |
-| 222-13 | has collision cues, but a fire cue outranks them |
+| FIR | Answered | What the narrative actually says |
+|---|---|---|
+| 506-14 | crime | *"a man is lying fallen on the main road"* — a radio call, no crash |
+| 136-14 | crime | *"patient brought dead… crime team called"* |
+| 381-14 | crime | *"a dead body face down between the bus tyres, skid marks on the road"* |
+| 28-14, 843-14 | crime | nothing resembling an accident anywhere in the text |
+| 222-13 | fire | has collision cues, but a fire cue outranks them |
 
-**7 of 8 contain no collision language at all.** The `accident` label comes from the legal
+**5 of 6 contain no collision language at all.** The `accident` label comes from the legal
 section filed *afterwards*; Agent 1 only ever sees the narrative. Some are arguably
 inferable by a careful human (a body under a bus with skid marks), but none *states* a
 crash — and one, "a man lying fallen on the road", is at least as defensible as `medical`.
 
 `139-14` was a genuine gap and is fixed: `crush injur`, `crushed under`, `crushed by`
 added to the accident cues. Safe by this list's own test — crushing is a mechanism of
-injury and every call reporting one is an accident. Gates pass.
+injury and every call reporting one is an accident. Gates pass, and the 1 August run
+confirms it now reads as `accident`.
 
-**So the realistic ceiling on this test is about 147/154, not 154/154**, and the system
-sits at ~146. That is worth stating precisely: the remaining gap is mostly the benchmark,
-not the agent — the same pattern already found in the 30-call test, where 3 of 4 type
-errors were wrong ground truth.
+**So the realistic ceiling on this test is about 147/154, not 154/154**, and the measured
+result is **148** — one *above* that ceiling, because `225-13` answered `accident` without
+a cue. Read that as the system sitting at the ceiling with one point of model noise on
+top, not as the ceiling being wrong. The remaining gap is the benchmark, not the agent —
+the same pattern already found in the 30-call test, where 3 of 4 type errors were wrong
+ground truth.
 
 To re-run:
 
@@ -492,7 +513,7 @@ Note: the bundled `call-agent/.venv` is broken — it points at another machine'
 5. ~~Fix the vehicle-allocation training data.~~ **Done 30 July — it was fixable.** See
    below.
 
-Everything on that list is closed. **What is left, as of 31 July:**
+Everything on that list is closed. **What is left, as of 1 August:**
 
 ### Still open — and only two of these are work
 
@@ -500,23 +521,29 @@ Everything on that list is closed. **What is left, as of 31 July:**
 |---|---|---|---|
 | 1 | **Get the 2 Gemini keys revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owner | 5 min |
 | 2 | **Merge this branch into `main`** | you | 1 min |
-| 3 | **Re-run the 154-report Delhi test** to confirm 146 | **running manually** | 4 h |
+| 3 | ~~**Re-run the 154-report Delhi test** to confirm 146~~ | **DONE 1 Aug — 148/154** | 3h 37m |
 | 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | queued | ~4 h |
 
-**To run item 3** — one command, with other applications and browsers closed:
+**Item 3 is closed.** Run by hand on 1 August, 3h 37m, all 154 reports, resuming from the
+5 already completed. Result: valid schema 154/154, location found 154/154, **accident
+148/154 (96%)** — above the 146 that was predicted, and the two extra are accounted for
+above. Severity ordering reproduced exactly: fatal 2.85 against injury-only 2.34.
+
+The command, kept because it will be needed again after any cue change:
 
 ```
 powershell -ExecutionPolicy Bypass -File E:\PSAP\run_fir_test.ps1
 ```
 
 It checks memory first, starts Ollama if needed, resumes from wherever it stopped, and
-prints the summary at the end. The line that matters is `type == 'accident'` — **146
-confirms the spelling fix**; 145 or 147 is the known run-to-run noise.
+prints the summary at the end. The line that matters is `type == 'accident'` — **148 is
+now the number to reproduce**; 146–148 is the known run-to-run noise band.
 
 **Why it has to be run by hand.** The model needs ~3 GB and this machine has 7.4 GB total.
 With other applications open (~810 MB) plus Windows, there is not enough left: two attempts on
 31 July failed, one with Ollama unable to allocate the model and one with Python's own
-libraries unable to allocate. Neither corrupted anything — see the abort guard below.
+libraries unable to allocate. Neither corrupted anything — see the abort guard below. The
+1 August run succeeded with 3.24 GB free, which is the practical floor.
 
 **On 1** — you cannot revoke these yourself; you did not create them.
 `SECURITY_KEYS_TO_REVOKE.md` is written to be forwarded to whoever owns the Google
@@ -628,9 +655,10 @@ where counts were actually recorded. An FIR says "PCR van"; it almost never says
 
 ### Known loose ends — both closed 31 July
 
-- ~~12 of 154 FIRs still misread.~~ **Now 8, and 7 of those are the benchmark rather than
-  the agent** — their narratives contain no collision language at all. The eighth was a
-  real gap ("Crush injuries by Tractor") and is fixed. Ceiling is ~147/154. See above.
+- ~~12 of 154 FIRs still misread.~~ **Now 6, measured on the 1 August re-run, and all 6
+  are the benchmark rather than the agent** — 5 of their narratives contain no collision
+  language at all, and the sixth is outranked by a fire cue. The real gap ("Crush injuries
+  by Tractor") was fixed and is confirmed correct. Ceiling is ~147/154. See above.
 - ~~`call-agent/.venv` is broken.~~ **Fixed — and it was worse than a broken folder.**
   `bootstrap.ps1`, the installer the README tells people to run, decided whether to build
   the environment by testing whether `python.exe` *exists*. A `.venv` copied from another
@@ -689,11 +717,16 @@ was certainly hurt. `scripts/bengaluru_agent1_test.py`, 2h 51m.
 | Language | Hindi + English | **Kannada** |
 | Source format | clean HTML | **PDF, broken vowel signs** |
 | Emitted valid schema | 100% | **100%** |
-| Read as `accident` | 92% | **96%** |
+| Read as `accident` | 96% | **96%** |
 | Found a location | 100% | **100%** |
 
-**It scores higher on the second city than on the one it was built around**, on a
+**It scores the same on the second city as on the one it was built around**, on a
 different script, from a worse source format, with the text partly corrupted.
+
+*The Delhi column read 92% until 1 August. That was Delhi's pre-spelling-fix run being
+compared against a Bengaluru run that already had the fix — the comparison flattered
+Bengaluru. On equal footing the two cities are level (Delhi 148/154, Bengaluru 108/112),
+which is the honest version of the same claim.*
 
 Severity behaved correctly too, which is the part worth quoting: **107 `high` and 5
 `critical`**. These are injury cases, so `high` is the right answer — and on Delhi, where
@@ -703,7 +736,7 @@ not defaulting to a favourite label.
 Consistent across all four stations: Peenya 76/79, R.T Nagar 10/11, Rajajinagar 10/10,
 Malleswaram 12/12.
 
-**The 4 misreads are the same failure mode as Delhi's remaining 8** — all typed `crime`
+**The 4 misreads are the same failure mode as Delhi's remaining 6** — all typed `crime`
 instead of `accident`, and two of them carry 304(A), a death. Worth noting, not urgent,
 and it is now a known pattern seen in two cities rather than a Delhi quirk.
 

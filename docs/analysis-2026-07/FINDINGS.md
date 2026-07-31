@@ -266,18 +266,22 @@ carrying IPC 337/304A — records where somebody was certainly hurt.*
 | Language | Hindi + English | **Kannada** |
 | Source | clean HTML | **PDF, broken vowel signs** |
 | Valid schema | 100% | **100%** |
-| `type == accident` | 92% | **96%** |
+| `type == accident` | 96% | **96%** |
 | Location found | 100% | **100%** |
 
-It scores *higher* on the city it was not built around, in a script it was not tuned for,
-from a worse source format.
+It scores *the same* on the city it was not built around, in a script it was not tuned
+for, from a worse source format.
+
+*Delhi read 92% in this table until 1 August, when the full 154-report re-run on the
+fixed cue list returned 148/154. The 92% was a pre-fix run being compared against a
+post-fix Bengaluru run; level is the correct comparison, not higher.*
 
 Severity tracked the incident rather than defaulting: **107 `high`, 5 `critical`** on an
 injury-only set, against mostly `critical` on Delhi's 68%-fatal set.
 
 Stable across all four stations — Peenya 76/79, R.T Nagar 10/11, Rajajinagar 10/10,
 Malleswaram 12/12. The 4 misreads are all `crime`-instead-of-`accident`, the same failure
-mode as Delhi's remaining 8, which makes it a known cross-city pattern rather than a
+mode as Delhi's remaining 6, which makes it a known cross-city pattern rather than a
 Delhi artefact.
 
 **This is the claim the project could not previously make**: that the result is not an
@@ -364,6 +368,10 @@ had escaped it.
 | Type = `accident` on 154 real FIRs | 105 (68%) | **142 (92%)** |
 | Typed `fire` | **41 (27%)** | **1 (1%)** |
 
+*A later fix — the four Devanagari spellings of "accident", plus `crush injur` — took the
+same test to **148/154 (96%)**, confirmed by a full re-run on 1 August. The 142 above is
+the gain attributable to the* aag/aage *fix alone, which is why it is left as it stands.*
+
 Verified deterministically on all 154 (no model needed — the cue ladder is deterministic),
 plus 4/4 "ahead" sentences no longer trigger fire and 6/6 genuine fire sentences still do.
 Gates after the change: **stress_test 28/28**, **cue_safety PASS** (5,000 degraded
@@ -371,9 +379,15 @@ transcripts, zero type corruptions).
 
 ### What this does NOT show
 
-Severity discrimination on real Hindi is poor: FATAL 2.39 vs injury 2.32 on a 0–3 scale.
-The model rates almost everything `high` (97) or `critical` (56). It reads *that something
-serious happened*, not *how* serious. Unresolved.
+Severity discrimination on real Hindi was poor *at the time of this finding*: FATAL 2.39
+vs injury 2.32 on a 0–3 scale. The model rated almost everything `high` (97) or
+`critical` (56) — it read *that something serious happened*, not *how* serious.
+
+**Resolved by the severity fix.** On the 1 August re-run the same measure is FATAL 2.85
+vs injury-only 2.34, a gap of +0.51: 85% of the 105 fatal reports rated most urgent
+against 34% of the 47 injury-only ones. That figure has now been produced by two separate
+full runs. The distribution is still only `critical` (105) and `high` (49) — it never
+reaches for `low` or `medium` on an FIR — but the ordering is real.
 
 And an FIR is written by an officer afterwards, not spoken by a caller in distress. This
 measures reading Indian emergency Hindi; it does not measure handling a panicked call.

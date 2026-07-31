@@ -1,6 +1,6 @@
 # PSAP — Project Status Report
 
-*Updated 2026-07-30. Every number below is measured and its source file is named.*
+*Updated 2026-08-01. Every number below is measured and its source file is named.*
 
 > **Performance numbers were corrected on 30 July.** Everything published before 27 July
 > came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,
@@ -66,9 +66,12 @@ answer is the correct real-world reading and is deliberately not "fixed".
 
 On **154 real Delhi FIRs** in code-mixed Hindi — a harder and more honest test than the
 30 scripted calls — the agent emits a valid schema on 154/154, finds a location on
-154/154, and reads 142/154 (92%) correctly as road accidents. Before the Hindi fixes that
+154/154, and reads 148/154 (96%) correctly as road accidents. Before the Hindi fixes that
 was 105/154, with 41 crashes misread as **fires** because the Hindi for "fire" (*aag*) and
-"ahead" (*aage*) were treated as the same word. That is now 1.
+"ahead" (*aage*) were treated as the same word. That is now 1. The 148 is a full 3h 37m
+re-run of all 154 on 1 August, not an extrapolation — it confirms the Devanagari spelling
+fixes that the 30 July run (142/154) predated
+(`docs/analysis-2026-07/results/fir_agent1_results_v3_spellingfix.csv`).
 
 ## Optimizer headline results (real 2018 Delhi data)
 

@@ -515,14 +515,25 @@ Note: the bundled `call-agent/.venv` is broken — it points at another machine'
 
 Everything on that list is closed. **What is left, as of 1 August:**
 
-### Still open — and only two of these are work
+### Still open — and only one of these is work
 
 | # | Item | Who | Effort |
 |---|---|---|---|
 | 1 | **Get the 2 Gemini keys revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owner | 5 min |
-| 2 | **Merge this branch into `main`** | you | 1 min |
+| 2 | ~~**Merge this branch into `main`**~~ | **DONE 1 Aug — merged and pushed** | — |
 | 3 | ~~**Re-run the 154-report Delhi test** to confirm 146~~ | **DONE 1 Aug — 148/154** | 3h 37m |
-| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | queued | ~4 h |
+| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | **the only work left** | ~4 h |
+
+**Why 4 is the one that matters.** Every measurement in this project so far asks the same
+question — *does it recognise a real emergency?* — and answers it well (Delhi 148/154,
+Bengaluru 108/112). None asks the opposite one: **does it know when to stand down?** A
+system that calls everything an emergency scores full marks on every test here and is
+useless in a control room. The 167 no-injury Bengaluru records are the only data on hand
+that can answer it.
+
+**Item 2 is closed.** `verify/hindi-fix-on-real-firs` fast-forwarded into `main` (no merge
+commit — this history is linear) and both branches pushed. GitHub had been 28 commits
+behind and now matches. The address-bearing results stay out of it, as designed.
 
 **Item 3 is closed.** Run by hand on 1 August, 3h 37m, all 154 reports, resuming from the
 5 already completed. Result: valid schema 154/154, location found 154/154, **accident

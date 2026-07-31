@@ -407,11 +407,30 @@ measures reading Indian emergency Hindi; it does not measure handling a panicked
 
 ## 7. What is still not done
 
+*Reviewed 1 August. Three items on this list had been finished days earlier and were
+still being reported as open — they are struck through rather than deleted, so the record
+shows what was actually closed and when.*
+
 1. **Ambulance counts are not learned and cannot be.** All 918 vehicles across
    434,278 incidents are police vans. Zero ambulance dispatches recorded anywhere.
-   The ambulance rule stays hand-written, and that must stay disclosed.
-2. **Fire engine count is always 1** — a rule, not learned.
-3. **Agent 3 → Agent 2 handoff is not built.** Agent 2 still decides without knowing
-   what is reachable.
-4. **The 91 categories are still collapsed** to 4 types × 4 severities.
-5. **The p75/p90 decision is open.**
+   The ambulance rule stays hand-written, and that must stay disclosed. *Still true —
+   but since 31 July the rule is validated against the casualty counts of 2,296 real
+   Delhi crashes (2.5% under-provision), so it is hand-written and grounded rather than
+   hand-written and asserted.*
+2. **Fire engine count is always 1** — a rule, not learned. *Still true, and checked on
+   31 July: it genuinely cannot be grounded from the data available.*
+3. ~~**Agent 3 → Agent 2 handoff is not built.**~~ **Built 28 July.** The two answers now
+   meet before anything is decided: if an incident needs 3 ambulances and 1 can reach it,
+   the system sends 1 and calls a human, and records "needed 3, sent 1, short 2" rather
+   than quietly lowering the requirement.
+4. ~~**The 91 categories are still collapsed** to 4 types × 4 severities.~~ **Resolved as
+   designed, 30 July.** The dispatch policy is keyed on type *and* severity, so a shooting
+   (`crime|critical`) draws 3 vans and a robbery (`crime|high`) draws 2. The collapse was
+   the complaint; keying on both is the answer to it.
+5. ~~**The p75/p90 decision is open.**~~ **Decided 30 July — p90.** Under-dispatch falls
+   from 11.4% to 2.9%, paid for by over-sending on 73% of calls. Built, installed, 28/28
+   dispatch tests pass.
+
+**What genuinely remains**, beyond 1 and 2 above: the 167 no-injury Bengaluru records have
+never been run. Every measurement here tests whether the system recognises an emergency;
+none tests whether it declines to call a non-emergency one.

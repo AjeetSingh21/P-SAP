@@ -27,7 +27,7 @@ in the project, and has been shown to work in a **city it was not built for**.
 
 | Claim | Evidence |
 |---|---|
-| Reads real Delhi police reports | **146/154 (95%)** — Hindi, *pending final confirmation run* |
+| Reads real Delhi police reports | **146/154 (95%)** — Hindi. *Verified directly on the 12 that were failing; full-set confirmation run pending — see "Still open".* |
 | Reads real Bengaluru police reports | **108/112 (96%)** — Kannada, from damaged PDFs |
 | Scripted 30-call test | **0.667**, up from 0.433 |
 | Police vehicle counts | learned from **329,756** real dispatches |
@@ -484,8 +484,23 @@ Everything on that list is closed. **What is left, as of 31 July:**
 |---|---|---|---|
 | 1 | **Get the 2 Gemini keys revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owner | 5 min |
 | 2 | **Merge this branch into `main`** | you | 1 min |
-| 3 | **Re-run the 154-report Delhi test** to confirm 146 | me | 4 h, needs ~3 GB free |
-| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | me | ~4 h |
+| 3 | **Re-run the 154-report Delhi test** to confirm 146 | **running manually** | 4 h |
+| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | queued | ~4 h |
+
+**To run item 3** — one command, with other applications and browsers closed:
+
+```
+powershell -ExecutionPolicy Bypass -File E:\PSAP\run_fir_test.ps1
+```
+
+It checks memory first, starts Ollama if needed, resumes from wherever it stopped, and
+prints the summary at the end. The line that matters is `type == 'accident'` — **146
+confirms the spelling fix**; 145 or 147 is the known run-to-run noise.
+
+**Why it has to be run by hand.** The model needs ~3 GB and this machine has 7.4 GB total.
+With other applications open (~810 MB) plus Windows, there is not enough left: two attempts on
+31 July failed, one with Ollama unable to allocate the model and one with Python's own
+libraries unable to allocate. Neither corrupted anything — see the abort guard below.
 
 **On 1** — you cannot revoke these yourself; you did not create them.
 `SECURITY_KEYS_TO_REVOKE.md` is written to be forwarded to whoever owns the Google

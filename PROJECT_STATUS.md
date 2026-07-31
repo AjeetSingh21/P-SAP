@@ -133,9 +133,17 @@ was 105/154, with 41 crashes misread as **fires** because the Hindi for "fire" (
    alias). The architecture accepts a larger model without change. **Sarvam AI was tested
    and is not needed** — the 4B handles Hinglish adequately (17/20), and Sarvam's models
    are either far too large for this hardware or require training it cannot do.
-5. **Security**: API keys and a GCP service-account key were committed to the public
-   GitHub history. The working tree is now clean; **the keys must be revoked in Google
-   AI Studio / Cloud Console** — a rotation only the account owner can perform.
+5. **Security**: **two Google (Gemini) API keys** are in the git history — see
+   `SECURITY_KEYS_TO_REVOKE.md` for exactly which, where, and why revocation rather than
+   history-rewriting is the fix. The working tree is clean (placeholders), the repository
+   is private, and **they must be revoked before any decision to publish it**. The current
+   maintainer did not create these keys and cannot revoke them; the note is written to be
+   handed to whoever owns the issuing account.
+
+   *Corrected 31 July: this previously also claimed a GCP service-account key was
+   committed. Searched across every commit — zero files contain a private key, a
+   `service_account` type, or a `client_email`. There is no service-account key, and the
+   claim was overstating the exposure.*
 
 ## The one-paragraph summary
 

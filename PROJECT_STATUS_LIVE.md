@@ -482,13 +482,23 @@ Everything on that list is closed. **What is left, as of 31 July:**
 
 | # | Item | Who | Effort |
 |---|---|---|---|
-| 1 | **Revoke the leaked API keys** in Google AI Studio / Cloud Console | **you only** | 5 min |
+| 1 | **Get the 2 Gemini keys revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owner | 5 min |
 | 2 | **Merge this branch into `main`** | you | 1 min |
 | 3 | **Re-run the 154-report Delhi test** to confirm 146 | me | 4 h, needs ~3 GB free |
 | 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | me | ~4 h |
 
-**1 is the only urgent thing in the whole project.** The keys are live until revoked.
-Nothing else here is a risk.
+**On 1** — you cannot revoke these yourself; you did not create them.
+`SECURITY_KEYS_TO_REVOKE.md` is written to be forwarded to whoever owns the Google
+account: which two keys, which files, and why revocation is the only fix that works
+(rewriting history does not help — every existing clone keeps them).
+
+The exposure is **bounded, not urgent**: the working tree is clean, the keys sit only in
+history, and the repository is private. It becomes urgent the moment anyone makes the
+repo public — so this must be settled **before** that decision, not after.
+
+*Also corrected 31 July: the docs claimed a GCP service-account key was leaked too.
+Searched every commit — there is no service-account key. Two Gemini API keys is the whole
+of it, and the old wording was overstating it.*
 
 **3 confirms rather than discovers.** The spelling fix was already verified directly on
 the 12 reports that were failing — 4 flipped to correct. The full run makes it official.

@@ -99,9 +99,34 @@ Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
 
   This is a property of Indian data collection, not an oversight: police logs record
   police vehicles, and ambulances are run by a separate service (CATS) whose dispatch
-  records are not in this project. **The ambulance count stays a stated assumption and
-  must be disclosed as one.** Note the same pattern in the FIRs — ambulances named in 17%
-  of 154 accident reports against 66% for police vans.
+  records are not in this project. Note the same pattern in the FIRs — ambulances named
+  in 17% of 154 accident reports against 66% for police vans.
+
+  **But the gap is now closed a different way (31 July).** "How many ambulances were
+  SENT" is unrecoverable. "How many people NEEDED one" is not:
+  `Police Data_Delhi.xlsx` holds **2,296 real Delhi crashes (2016–2018)** with killed,
+  grievously-injured and minor-injury counts filled on every row.
+
+  `scripts/ground_ambulance_rule.py` tests the hand-written rule against them — would it
+  have carried everyone who needed carrying?
+
+  | Patients per ambulance | Crashes where it sent too few |
+  |---|---|
+  | 1 | **2.5%** |
+  | 2 | **0.09%** |
+  | 3 | **0%** |
+
+  **The rule holds at every assumption**, and the assumption that remains — patients per
+  ambulance — is a capacity fact rather than a guess about behaviour, so it is swept
+  rather than picked.
+
+  Worth noting alongside: ambulances under-provision at **2.5%**, police vans at **2.8%**.
+  An invented rule and a rule learned from 329,756 real dispatches land in the same place.
+
+  **Say it exactly like this:** the ambulance count is a *stated rule, validated against
+  the casualty counts of 2,296 real crashes* — not learned from dispatcher behaviour.
+  That is a materially stronger claim than "assumption", and it is the strongest one the
+  data supports.
 - **Fire engines** — always 1.
 
 ---

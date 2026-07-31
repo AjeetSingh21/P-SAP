@@ -1,0 +1,4 @@
+patients_per_ambulance,crashes,mean_needed,mean_sent,under_provisioned,under_rate
+1,2286,1.37,2.13,57,0.0249
+2,2286,1.1,2.13,2,0.0009
+3,2286,1.03,2.13,0,0.0

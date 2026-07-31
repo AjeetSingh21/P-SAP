@@ -1,6 +1,6 @@
 # PSAP — where the project stands right now
 
-**Last updated: 30 July 2026**
+**Last updated: 31 July 2026**
 
 Paste this into a new chat to pick up where we left off. Plain English on purpose —
 the technical detail lives in `docs/analysis-2026-07/FINDINGS.md`.
@@ -10,19 +10,35 @@ the technical detail lives in `docs/analysis-2026-07/FINDINGS.md`.
 ## The one-line summary
 
 The system reads an emergency call, decides what to send, and picks which vehicle.
-Over 27–28 July we made the reading part much better, made the deciding part aware of
-how serious an incident is, and found three real bugs — one of which would have sent
-fire engines to car crashes.
+It now reads Hindi and Kannada, hears spoken Hindi, decides using every dispatch record
+in the project, and has been shown to work in a **city it was not built for**.
 
 ---
 
-## The three parts, and how they're doing
+## The state of it, in one table
 
 | Part | What it does | State |
 |---|---|---|
-| **Agent 1** | Listens to the call, works out what happened | **Much improved** |
-| **Agent 2** | Decides what to send and how many | **Improved** |
-| **Agent 3** | Picks which ambulance, from where | **Untouched** |
+| **Agent 1** | Listens to the call, works out what happened | **Measured in 2 cities, 2 scripts** |
+| **Agent 2** | Decides what to send and how many | **Learned from all 434,278 records** |
+| **Agent 3** | Picks which ambulance, from where | **Connected and honest, not improved** |
+
+### The numbers worth quoting
+
+| Claim | Evidence |
+|---|---|
+| Reads real Delhi police reports | **146/154 (95%)** — Hindi, *pending final confirmation run* |
+| Reads real Bengaluru police reports | **108/112 (96%)** — Kannada, from damaged PDFs |
+| Scripted 30-call test | **0.667**, up from 0.433 |
+| Police vehicle counts | learned from **329,756** real dispatches |
+| Fatal-crash vehicle count | backed by **1,286** fatal incidents (was 151) |
+| Ambulance count | validated against **2,296** real crashes — under-provisions 2.5% |
+| Speed | **~30 s/call**, against a measured 3.97-minute human delay |
+| Safety gates | 5,000 degraded transcripts clean · 28/28 dispatch · 8/8 speech |
+
+**The strongest single claim:** it scores **higher on Bengaluru (96%) than on Delhi (92%
+before the spelling fix)** — a different city, a different script, a worse file format.
+Before 31 July nothing separated "this works" from "this fits the data it was built on."
 
 ---
 
@@ -460,7 +476,50 @@ Note: the bundled `call-agent/.venv` is broken — it points at another machine'
 5. ~~Fix the vehicle-allocation training data.~~ **Done 30 July — it was fixable.** See
    below.
 
-Everything on the list is now closed.
+Everything on that list is closed. **What is left, as of 31 July:**
+
+### Still open — and only two of these are work
+
+| # | Item | Who | Effort |
+|---|---|---|---|
+| 1 | **Revoke the leaked API keys** in Google AI Studio / Cloud Console | **you only** | 5 min |
+| 2 | **Merge this branch into `main`** | you | 1 min |
+| 3 | **Re-run the 154-report Delhi test** to confirm 146 | me | 4 h, needs ~3 GB free |
+| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | me | ~4 h |
+
+**1 is the only urgent thing in the whole project.** The keys are live until revoked.
+Nothing else here is a risk.
+
+**3 confirms rather than discovers.** The spelling fix was already verified directly on
+the 12 reports that were failing — 4 flipped to correct. The full run makes it official.
+
+*A run attempted on 31 July failed: the machine had 0.6 GB free and Ollama could not load
+the model, so all 149 requests errored. The script has been fixed to abort on repeated
+failures rather than record them as results — see below. Nothing entered the numbers.*
+
+### Closed as impossible, with the evidence attached
+
+These are **not** unfinished work. Each was chased and shown to be unfillable, which is a
+result in itself and stops the next person re-deriving it:
+
+- **Ambulance dispatch counts** — no such record exists in 3,132,817 rows. Separate agency
+  (CATS). *Worked around*: the rule is now validated against 2,296 real crashes.
+- **Fire-engine counts** — 0 fire-engine call-signs in 515,849 dispatches, and no
+  fire-severity measure anywhere to validate against, so the ambulance workaround does
+  not transfer.
+- **Bengaluru cannot grow the allocator eval set** — 0% of those FIRs name a responding
+  unit; they name the *officer*.
+- **Retraining the allocator** — blocked on hardware (5 GB gated model, ~1.3 GB free), and
+  not worth it anyway: always answering "police van" scores 77% on the 112 rows.
+- **8 remaining Delhi misreads** — 7 have no collision language in the narrative at all.
+  The ceiling is ~147/154, not 154.
+
+### One robustness fix worth knowing about (31 July)
+
+The FIR test used to record an environment failure as a measurement. Started with too
+little memory, it got HTTP 500 on every request, wrote 149 rows of `valid=0`, and reported
+"0% accident" — and because resume skips filenames already present, those rows then
+**blocked the real re-run**. It now aborts after 5 consecutive failures and writes nothing.
 
 ### The allocator label — rebuilt, not retired (30 July)
 
@@ -633,17 +692,42 @@ be answered with evidence.
 
 - `docs/analysis-2026-07/FINDINGS.md` — every measured number with its source
 - `docs/analysis-2026-07/results/` — all raw results (model comparisons, Hindi tests, FIRs)
+- `docs/analysis-2026-07/results/private/` — **gitignored**; the versions still carrying
+  street addresses. The committed copies hold address *lengths*, which reproduce every
+  score without naming where anyone died.
 - `docs/analysis-2026-07/scripts/` — every analysis, so any number can be re-run
 
-**Nothing is only in chat.** All of it is on disk.
+**Nothing is only in chat.** All of it is on disk, and pushed to the branch
+`verify/hindi-fix-on-real-firs` on GitHub.
+
+### How to run the app
+
+```
+powershell -ExecutionPolicy Bypass -File call-agent\bootstrap.ps1
+```
+
+Installs everything and opens `http://localhost:8501`. Close other applications first —
+the model needs about 3 GB and this machine has 7.4 GB total.
 
 ---
 
 ## Things to be careful about
 
 - **Don't quote old numbers.** Anything measured before 27 July came from the small model.
-- **Your laptop has 7.4 GB RAM and no graphics card.** Close other apps before running tests.
+  Anything about speed before 30 July said "~100× faster"; it is **~8×** (30 s/call).
+- **Your laptop has 7.4 GB RAM and no graphics card.** Close other apps before running
+  tests — with under ~3 GB free, Ollama cannot load the model at all.
 - **Some data files contain real people's names, phone numbers and addresses.** The folders
   marked "deidentified" have those removed — use those.
 - **The 30-call test is synthetic**, and three of its answers are known to be wrong. The
-  154 real police reports are the more honest test.
+  real police reports are the more honest test.
+- **Measurements carry run-to-run noise.** A FIR changed answer at `temperature 0.0`.
+  Treat a single-run difference of one or two as noise and re-run before believing it.
+- **Never quote a legal section by substring match.** `"304A" in text` found nothing
+  because Bengaluru writes `304(A))`, and produced a confident "0% fatal" that was wrong
+  by 11 records. Citation format varies by state, clerk and form, and a miss looks exactly
+  like an absence. The same trap gave a "148%" responder rate by matching a printed form
+  label, and once matched `erv` inside "Services".
+- **Speaking Hinglish needs the language selector set to Hindi.** Left on auto-detect,
+  Whisper reads a code-switched sentence as English and returns confident nonsense — it
+  does not report an error.

@@ -107,14 +107,36 @@ def main() -> None:
         pd.DataFrame([row], columns=COLUMNS).to_csv(
             RESULTS, mode="a", header=header, index=False, encoding="utf-8")
 
+    # ABORT ON A RUN OF FAILURES INSTEAD OF RECORDING THEM AS RESULTS.
+    #
+    # A run started with too little free memory got HTTP 500 on every request — Ollama
+    # could not allocate the model — and this loop dutifully wrote 149 rows of valid=0
+    # and reported "0% accident". Two harms: the score is garbage, and because resume
+    # skips filenames already present, those rows then BLOCKED the real re-run. An
+    # environment failure had disguised itself as a measurement.
+    #
+    # Nothing here can recover from Ollama being down, so the only correct response is
+    # to stop and say so. One-off failures are still tolerated and recorded.
+    CONSECUTIVE_LIMIT = 5
+    consecutive = 0
+
     t0 = time.time()
     for i, f in enumerate(todo, 1):
         text = f["narrative"][:6000]
         try:
             raw = extract_v2.parse_json(ask(extract_v2.EXTRACTION_PROMPT_V2.format(
                 conversation=text)))
+            consecutive = 0
         except Exception as exc:                      # noqa: BLE001
-            print(f"\r  {i}/{len(todo)}  FAILED {type(exc).__name__}", flush=True)
+            consecutive += 1
+            print(f"\r  {i}/{len(todo)}  FAILED {type(exc).__name__}: {exc}", flush=True)
+            if consecutive >= CONSECUTIVE_LIMIT:
+                sys.exit(
+                    f"\nABORTED after {consecutive} consecutive failures — this is the "
+                    f"environment, not the data.\n"
+                    f"  Check Ollama is serving and has memory:  ollama ps\n"
+                    f"  The model needs ~3 GB free; close other applications.\n"
+                    f"  Nothing was written for these, so re-running resumes cleanly.")
             save({"file": f["file"], "label": f["severity_label"], "valid": 0,
                   "type": "", "sev": "", "locout": "",
                   "deva": f["devanagari_chars"]})

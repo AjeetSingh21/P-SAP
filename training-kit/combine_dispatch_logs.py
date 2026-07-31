@@ -27,11 +27,26 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "build" / "dispatch_jan_feb_2019.csv"
+OUT = HERE / "build" / "dispatch_all_logs.csv"
 
 SOURCES = [
     HERE / "C.Files.deidentified" / "jan2019__Sheet1.csv",
     HERE / "C.Files.deidentified" / "call_flow_feb2019__extracted.csv",
+    # 2018 IS THE ONE THAT MATTERS FOR FATAL CRASHES, and it was unused.
+    #
+    # It holds accident calls only - three categories, no crime or fire - so at first
+    # glance it looks like a narrower version of the 2019 logs. It is the opposite where
+    # it counts. ACCIDENT FATAL incidents:
+    #
+    #     jan2019      45
+    #     feb2019      74
+    #     2018      1,135
+    #
+    # So `accident|critical` - the cell deciding how many vehicles go to a fatal crash,
+    # the most consequential number in the table - was learned from 119 incidents while
+    # 1,135 more sat in the same folder. Adding this is a 11x increase in evidence for
+    # precisely the cell where being wrong is worst.
+    HERE / "C.Files.deidentified" / "2018__all2018.csv",
 ]
 
 # The four columns the policy learner needs. Everything else is dropped, which also

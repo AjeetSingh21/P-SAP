@@ -271,23 +271,37 @@ Regenerate with `--percentile 90` on `learn_dispatch_policy.py`, then copy
 `training-kit/build/dispatch_policy.json` over `call-agent/frontend/dispatch_policy.json`.
 All 28 dispatch stress tests pass on the new policy.
 
-**Now learned from both months, not one (31 July).** The policy was trained on jan2019
-alone while `call_flow_feb2019` sat unused in the same project — and February is the
-*bigger* file: 204,549 incidents against January's 114,033, 97 categories against 91,
-196 police stations. Combine with `training-kit/combine_dispatch_logs.py`.
+**Now learned from ALL THREE logs, not one (31 July).** The policy was trained on jan2019
+alone — 77,342 incidents — while two larger logs sat unused in the same folders. Combine
+with `training-kit/combine_dispatch_logs.py`.
 
-| | jan only | **jan + feb** |
-|---|---|---|
-| Incidents used | 77,342 | **214,060** |
-| Under-dispatch at p90 | 2.9% | **2.9%** |
-| Most vehicles ever sent to one incident | 7 | **10** |
+| | jan only | jan + feb | **all three** |
+|---|---|---|---|
+| Incidents used | 77,342 | 214,060 | **329,756** |
+| Under-dispatch at p90 | 2.9% | 2.9% | **2.8%** |
 
-Three cells rose where the extra data showed dispatchers sending more — fire/critical
-3 -> 4, fire/high 2 -> 3, medical/critical 2 -> 3, and the fire fallback 3 -> 4.
+**The single most important thing found in the whole data audit:** `accident|critical` —
+the cell deciding how many vehicles go to a **fatal crash**, the most consequential number
+in the table — was learned from **151 incidents**. The 2018 log holds 1,135 more fatal
+accidents and was never used.
 
-**The under-dispatch rate is unchanged at 2.9%, which is the useful part**: the p90
-choice was made on one month and holds on 2.8x the data, so it was not fitted to
-January. Gates pass — dispatch stress 28/28, cue-collision scan clean.
+| Cell | before | after | growth |
+|---|---|---|---|
+| accident / critical | 151 | **1,286** | **8.5x** |
+| accident / high | 6,131 | 36,753 | 6.0x |
+| accident / medium | 17,365 | 101,304 | 5.8x |
+
+ACCIDENT FATAL incidents by source: jan2019 **45**, feb2019 **74**, 2018 **1,135**.
+
+**And the vehicle counts did not move at all.** The policy table is byte-identical after
+adding 115,696 incidents and 8.5x the fatal evidence. That is the strongest available
+result: the numbers were not merely plausible, they were already converged, and can now
+be defended on 1,286 fatal crashes instead of 151.
+
+Adding February earlier had raised three cells where more data showed dispatchers sending
+more — fire/critical 3 -> 4, fire/high 2 -> 3, medical/critical 2 -> 3. 2018 changed
+nothing further (it carries accident calls only, so crime/fire/medical cells are untouched
+by it). Gates pass — dispatch stress 28/28, cue-collision scan clean.
 
 Note the column headers differ between the two exports by a line break — January wraps
 `Call Passed to MPV No.\n(Call-Sign)`, February does not. A naive concat produces two
@@ -434,6 +448,49 @@ allocator worth trusting — it makes it worth re-training and re-measuring.
 - **12 of 154 FIRs still misread** (11 as `crime`, 7 of those fatal). See above.
 - **`call-agent/.venv` is broken** — points at another machine's Python. Either rebuild it
   or delete it so nobody trusts it.
+
+---
+
+## The full dataset audit — 31 July
+
+Datasets had been looked at one at a time, when something prompted a look. That is how
+the largest dispatch log went unused and how the fatal-accident cell rested on 151 records.
+Every file is now profiled once, in `scripts/dataset_audit.py`.
+
+### Found and now used
+
+1. **2018 log — 115,696 accident incidents, including 1,135 fatal.** Unused. Now the
+   main evidence behind `accident|critical`. See above.
+2. **feb2019 — 204,549 incidents, the largest single log.** Unused. Now combined.
+3. **500 Bengaluru FIRs — NOT unusable, and this file said they were.**
+   `FINDINGS.md` recorded them as "Kannada, non-Unicode font — text extracts as
+   mojibake". Probed directly: **zero mojibake characters, zero scanned pages, 21,227
+   genuine Kannada Unicode characters.** The real fault is narrower — vowel signs and
+   conjuncts are broken ("ಪಪಥಮ ವರರಮಮನ" for "ಪ್ರಥಮ ವರ್ತಮಾನ"), so the *narrative* is
+   degraded, but every FIR also carries clean Latin: legal sections, both timestamps,
+   station, address, vehicles.
+
+   Extracted with `scripts/bengaluru_fir_extract.py` -> `results/bengaluru_firs.csv`:
+   **sections 99.6% filled, both dates 99.6%, vehicles named 45%, 279 labelled
+   road-accident records** against 154 for Delhi.
+
+   **Why it is worth having: it is a SECOND CITY.** Everything measured in this project
+   is Delhi, so nothing yet separates "the system works" from "the system fits Delhi".
+   It is also complementary rather than duplicative — Delhi is 68% fatal, Bengaluru is
+   0% fatal / 22% hurt / 56% rash-only, so together they span the severity range.
+
+### Found and NOT usable, with the reason
+
+- **66 Delhi FIR PDFs with no HTML twin** (`All_FIR_Pdfs`) — scanned images, zero
+  extractable text. Would need OCR of handwritten Hindi.
+- **bhangarh / Dispur PDFs** — genuine mojibake ("ÿđĂđ", "ĺćđáĂá"), legacy font,
+  unrecoverable as-is. *This* is what the Bengaluru claim was probably confused with.
+- **`accident_details_1.xlsx`, 46,536 narratives** — two columns only, id and prose.
+  Multi-state (Telangana, Andhra, West Bengal, Maharashtra) and largely Marathi/Telugu.
+  No dispatch fields. Usable as extraction *input*, never as dispatch *labels*.
+- **414 HTML files in `FIR_delhi_north` are 154 distinct FIRs**, triplicated across
+  `students/`, `All_FIR_Pdfs/` and the folder root. The test's dedupe by filename is
+  correct — there is no missed data there.
 
 ---
 

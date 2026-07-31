@@ -204,11 +204,54 @@ Three call logs, **434,278 real incidents** total.
 |---|---|
 | `FIR_Dataset.xlsx` | wrong target (§4.1) |
 | `call_log_2019_challan` (15,601) | no vehicle column at all |
-| 566 Bengaluru FIR PDFs | Kannada, non-Unicode font — text extracts as mojibake |
+| ~~566 Bengaluru FIR PDFs~~ | ~~Kannada, non-Unicode font — mojibake~~ **WRONG — see §5.1** |
 | `datasets/Firs` PDFs | Assam (Dispur) and Rajasthan (Bhangarh) — other states, unprocessed |
 | `accident_details_1` (46,536) | only 12% Devanagari, 13,672 duplicates, no labels |
 | `audio_transcriptions` (707) | US 911, no labels, many are error strings |
 | `sample1000` / `sample500` | identical files; documented label leak |
+
+### 5.1 The Bengaluru FIRs are usable — this document was wrong
+
+*Corrected 31 July, `scripts/bengaluru_fir_extract.py`.*
+
+The 500 Bengaluru FIRs (Peenya 257, R.T Nagar 101, malleswaram 80, Rajajinagar 62) were
+written off above as unreadable mojibake. Probed directly, 20 files across all four
+stations:
+
+| | |
+|---|---|
+| files that failed to open | **0** |
+| scanned images (no text layer) | **0** |
+| mojibake characters | **0** |
+| genuine Kannada Unicode characters | **21,227** |
+
+The real fault is narrower and was mis-described. The Kannada extracts with **broken
+vowel signs and conjuncts** — "ಪಪಥಮ ವರರಮಮನ" where the page reads "ಪ್ರಥಮ ವರ್ತಮಾನ".
+Consonants survive; diacritics do not. So the *narrative* is degraded and cannot test
+reading comprehension. But each FIR also carries ~500 characters of clean Latin.
+
+Across all 500, field reliability:
+
+| Field | Filled |
+|---|---|
+| legal sections (IPC 279 / 337 / 338) | **99.6%** |
+| report date | 99.6% |
+| **occurrence date** | 99.6% |
+| vehicles named (e.g. `KA04JD0081`) | 45.2% |
+| distance/bearing from station | 16.2% |
+
+**279 labelled road-accident records**, against 154 for Delhi.
+
+Two reasons this matters more than the count suggests:
+
+1. **A second city.** Every measurement in this project is Delhi. Nothing currently
+   distinguishes "the system works" from "the system fits Delhi."
+2. **The severity ranges are complementary, not overlapping.** Delhi is 68% fatal
+   (105/154). Bengaluru is **0% fatal**, 22% hurt, 56% rash-only — these are traffic-court
+   FIRs. Together they span the range; separately each is skewed.
+
+The mojibake description does apply, correctly, to the **bhangarh / Dispur** PDFs
+("ÿđĂđ", "ĺćđáĂá"). That is most likely where the confusion came from.
 | `accident_conversations_200` | 80% repeated-opening rate — templated |
 | `Delhi_Accident_2018_data` + 3 variants | same 115,696 incidents as the 2018 split |
 

@@ -1,6 +1,6 @@
 {
-  "source": "dispatch_jan_feb_2019.csv",
-  "n_rows_used": 214060,
+  "source": "dispatch_all_logs.csv",
+  "n_rows_used": 329756,
   "percentile": 90,
   "unit_kind": "police_vehicle",
   "has_severity": true,
@@ -26,36 +26,36 @@
     "fire": 4,
     "medical": 2
   },
-  "under_dispatch_rate": 0.0286,
+  "under_dispatch_rate": 0.0278,
   "naive_rule_under_dispatch_rate": null,
-  "max_units_ever_sent": 10,
+  "max_units_ever_sent": 11,
   "cells": [
     {
       "type": "accident",
       "severity": "critical",
       "victims": "0",
-      "n": 151,
+      "n": 1286,
       "median": 2.0,
       "chosen": 3,
-      "max": 6
+      "max": 7
     },
     {
       "type": "accident",
       "severity": "high",
       "victims": "0",
-      "n": 6131,
+      "n": 36753,
       "median": 1.0,
       "chosen": 2,
-      "max": 7
+      "max": 11
     },
     {
       "type": "accident",
       "severity": "medium",
       "victims": "0",
-      "n": 17365,
+      "n": 101304,
       "median": 1.0,
       "chosen": 2,
-      "max": 6
+      "max": 8
     },
     {
       "type": "crime",

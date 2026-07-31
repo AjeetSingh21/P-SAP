@@ -82,8 +82,26 @@ Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
 
 **What is still hand-written, not learned:**
 
-- **Ambulance numbers.** There is no ambulance data anywhere in your files — all 434,278
-  incidents record police vans only. This cannot be learned and must stay disclosed.
+- **Ambulance numbers.** There is no ambulance data anywhere in your files. **Audited
+  properly on 31 July** (`scripts/ambulance_data_audit.py`) rather than assumed, because
+  this claim is the reason a life-safety number is asserted instead of measured.
+
+  Searched **3,132,817 rows across 22 files** for a column or cell naming an ambulance:
+
+  - **No column** anywhere records an ambulance as a dispatched unit. Every unit column
+    in the Delhi logs is a police call-sign (MPV).
+  - **959 mentions total (0.031%)**, and none is a dispatch record. In the Delhi logs
+    they are *addresses* — "near CATS office", "CATS building Punjab Bhawan ke samne" —
+    landmarks people navigate by. In `accident_details` (46,536 narratives) ambulances
+    appear in ~2% of the prose, describing transport *after the fact* ("shifted by
+    ambulance to Govt hospital") or, in one case, an ambulance that was itself the
+    vehicle in the crash.
+
+  This is a property of Indian data collection, not an oversight: police logs record
+  police vehicles, and ambulances are run by a separate service (CATS) whose dispatch
+  records are not in this project. **The ambulance count stays a stated assumption and
+  must be disclosed as one.** Note the same pattern in the FIRs — ambulances named in 17%
+  of 154 accident reports against 66% for police vans.
 - **Fire engines** — always 1.
 
 ---

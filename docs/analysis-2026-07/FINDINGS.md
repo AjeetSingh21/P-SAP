@@ -246,9 +246,42 @@ Two reasons this matters more than the count suggests:
 
 1. **A second city.** Every measurement in this project is Delhi. Nothing currently
    distinguishes "the system works" from "the system fits Delhi."
-2. **The severity ranges are complementary, not overlapping.** Delhi is 68% fatal
-   (105/154). Bengaluru is **0% fatal**, 22% hurt, 56% rash-only — these are traffic-court
-   FIRs. Together they span the range; separately each is skewed.
+2. **The severity ranges are complementary.** Delhi is 68% fatal (105/154). Bengaluru is
+   **2% fatal** (11), 22% hurt (112), 56% rash-only (279) — these are traffic-court FIRs.
+   Together they span the range; separately each is skewed.
+
+   > **Correction.** This originally read "0% fatal". The check tested for the literal
+   > string `304A`; Bengaluru writes the section `304(A))`, so all 11 fatal records were
+   > missed and a confident zero was published. Now matched as a pattern. A substring test
+   > on a legal citation is a silent zero waiting to happen — citation format varies by
+   > state, by clerk and by form, and a miss looks exactly like an absence.
+
+### 5.2 Agent 1 works outside Delhi
+
+*Measured 31 July, `scripts/bengaluru_agent1_test.py`, 2h 51m over the 112 Bengaluru FIRs
+carrying IPC 337/304A — records where somebody was certainly hurt.*
+
+| | Delhi (154) | **Bengaluru (112)** |
+|---|---|---|
+| Language | Hindi + English | **Kannada** |
+| Source | clean HTML | **PDF, broken vowel signs** |
+| Valid schema | 100% | **100%** |
+| `type == accident` | 92% | **96%** |
+| Location found | 100% | **100%** |
+
+It scores *higher* on the city it was not built around, in a script it was not tuned for,
+from a worse source format.
+
+Severity tracked the incident rather than defaulting: **107 `high`, 5 `critical`** on an
+injury-only set, against mostly `critical` on Delhi's 68%-fatal set.
+
+Stable across all four stations — Peenya 76/79, R.T Nagar 10/11, Rajajinagar 10/10,
+Malleswaram 12/12. The 4 misreads are all `crime`-instead-of-`accident`, the same failure
+mode as Delhi's remaining 8, which makes it a known cross-city pattern rather than a
+Delhi artefact.
+
+**This is the claim the project could not previously make**: that the result is not an
+artefact of the data it was developed on.
 
 The mojibake description does apply, correctly, to the **bhangarh / Dispur** PDFs
 ("ÿđĂđ", "ĺćđáĂá"). That is most likely where the confusion came from.

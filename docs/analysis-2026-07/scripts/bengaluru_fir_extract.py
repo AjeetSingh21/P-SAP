@@ -42,7 +42,19 @@ DIST = re.compile(r"(\d+(?:\.\d+)?)\s*KMS?\s+TOWARDS\s+([A-Z]+)")
 KANNADA = re.compile(r"[\u0C80-\u0CFF]")
 
 # The severity ladder the Delhi set is labelled on, so the two cities score the same way.
-FATAL, GRIEVOUS, HURT, RASH = "304A", "338", "337", "279"
+#
+# MATCHED AS PATTERNS, NOT SUBSTRINGS. The first version tested `"304A" in sections`,
+# which found nothing at all and produced a confident "Bengaluru is 0% fatal" — quoted
+# into FINDINGS.md and used to argue the two cities were complementary. Bengaluru writes
+# the section as `304(A))`, so every one of the 11 fatal records was missed. A bare
+# substring test on a legal citation is a silent zero waiting to happen: the format
+# varies by state, by clerk and by form.
+SEVERITY_PATTERNS = {
+    "fatal":    re.compile(r"\b304\s*\(?\s*A", re.IGNORECASE),   # death by negligence
+    "grievous": re.compile(r"\b338\b"),                          # grievous hurt
+    "hurt":     re.compile(r"\b337\b"),                          # causing hurt
+    "rash":     re.compile(r"\b279\b"),                          # rash/negligent driving
+}
 
 
 def parse(p: Path) -> dict:
@@ -59,10 +71,7 @@ def parse(p: Path) -> dict:
         "station": p.parent.name,
         "fir_no": (FIRNO.search(txt) or [None])[0] if FIRNO.search(txt) else None,
         "sections": secs,
-        "fatal": int(FATAL in secs),
-        "grievous": int(GRIEVOUS in secs),
-        "hurt": int(HURT in secs),
-        "rash": int(RASH in secs),
+        **{k: int(bool(pat.search(secs))) for k, pat in SEVERITY_PATTERNS.items()},
         "report_date": dts[0][0] if dts else None,
         "occur_date": dts[1][0] if len(dts) > 1 else None,
         "vehicles": "|".join(dict.fromkeys(VEH.findall(txt))),

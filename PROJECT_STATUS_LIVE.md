@@ -476,8 +476,46 @@ Every file is now profiled once, in `scripts/dataset_audit.py`.
 
    **Why it is worth having: it is a SECOND CITY.** Everything measured in this project
    is Delhi, so nothing yet separates "the system works" from "the system fits Delhi".
-   It is also complementary rather than duplicative — Delhi is 68% fatal, Bengaluru is
-   0% fatal / 22% hurt / 56% rash-only, so together they span the severity range.
+   It is also complementary — Delhi is 68% fatal; Bengaluru is 2% fatal, 22% hurt,
+   56% rash-only, so together they span the severity range.
+
+   *(An earlier version of this file said Bengaluru was 0% fatal. That was an extraction
+   bug, not a property of the data: the check tested for the literal string `304A` while
+   Bengaluru writes the section as `304(A))`, so all 11 fatal records were missed. Now
+   matched as a pattern. A bare substring test on a legal citation is a silent zero
+   waiting to happen — the format varies by state, by clerk and by form.)*
+
+### AGENT 1 TESTED OUTSIDE DELHI — and it holds up (31 July)
+
+Run against the 112 Bengaluru FIRs carrying IPC 337/304A, i.e. records where somebody
+was certainly hurt. `scripts/bengaluru_agent1_test.py`, 2h 51m.
+
+| | Delhi (154) | **Bengaluru (112)** |
+|---|---|---|
+| Language | Hindi + English | **Kannada** |
+| Source format | clean HTML | **PDF, broken vowel signs** |
+| Emitted valid schema | 100% | **100%** |
+| Read as `accident` | 92% | **96%** |
+| Found a location | 100% | **100%** |
+
+**It scores higher on the second city than on the one it was built around**, on a
+different script, from a worse source format, with the text partly corrupted.
+
+Severity behaved correctly too, which is the part worth quoting: **107 `high` and 5
+`critical`**. These are injury cases, so `high` is the right answer — and on Delhi, where
+68% are fatal, the same system returned mostly `critical`. It is tracking the incident,
+not defaulting to a favourite label.
+
+Consistent across all four stations: Peenya 76/79, R.T Nagar 10/11, Rajajinagar 10/10,
+Malleswaram 12/12.
+
+**The 4 misreads are the same failure mode as Delhi's remaining 8** — all typed `crime`
+instead of `accident`, and two of them carry 304(A), a death. Worth noting, not urgent,
+and it is now a known pattern seen in two cities rather than a Delhi quirk.
+
+**What this earns you:** before today, every number in this project came from Delhi, so
+nothing separated "the system works" from "the system fits Delhi". That sentence can now
+be answered with evidence.
 
 ### Found and NOT usable, with the reason
 

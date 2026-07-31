@@ -127,7 +127,17 @@ Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
   the casualty counts of 2,296 real crashes* — not learned from dispatcher behaviour.
   That is a materially stronger claim than "assumption", and it is the strongest one the
   data supports.
-- **Fire engines** — always 1.
+- **Fire engines — always 1, and this one genuinely cannot be grounded (checked 31 July).**
+  `scripts/` checks found **0 fire-engine call-signs across 515,849 dispatches** in all
+  three logs. 1,901 fire incidents exist (FIRE MAJOR / FIRE MINOR), but only the *police*
+  response to them is recorded — Delhi Fire Service is a separate agency, exactly as CATS
+  is for ambulances. And unlike ambulances there is no severity measure to scale against:
+  the only per-incident casualty data in the project (`Police Data_Delhi`) is road crashes
+  only, no fires. So the ambulance trick does not transfer. This stays a stated assumption,
+  now with the reason recorded so nobody re-derives it.
+
+  Note the *police* count for fires **is** learned — `fire|critical` sends 4, from 1,629
+  real incidents.
 
 ---
 
@@ -397,11 +407,30 @@ counted.
 > `temperature 0.0`. Treat any single-run difference of one or two FIRs as noise, and
 > re-run before believing it.
 
-**The remaining 8 are not fixable by cues.** Their narratives genuinely contain no
-collision language — they are second-hand police radio reports: *"a man is lying fallen
-on the road"*, *"a man is dead"*. A human reading only that text could not classify them
-either; they are accidents by the legal section charged later, which Agent 1 never sees.
-So the realistic ceiling on this test is ~146/154, not 154/154.
+**The remaining 8 — read individually on 31 July, and 7 are not the agent's fault.**
+
+| FIR | What the narrative actually says |
+|---|---|
+| 506-14 | *"a man is lying fallen on the main road"* — a radio call, no crash |
+| 136-14 | *"patient brought dead… crime team called"* |
+| 381-14 | *"a dead body face down between the bus tyres, skid marks on the road"* |
+| 28-14, 843-14, 225-13 | nothing resembling an accident anywhere in the text |
+| 139-14 | **"Crush injuries by Tractor"** — real collision language, cue was missing |
+| 222-13 | has collision cues, but a fire cue outranks them |
+
+**7 of 8 contain no collision language at all.** The `accident` label comes from the legal
+section filed *afterwards*; Agent 1 only ever sees the narrative. Some are arguably
+inferable by a careful human (a body under a bus with skid marks), but none *states* a
+crash — and one, "a man lying fallen on the road", is at least as defensible as `medical`.
+
+`139-14` was a genuine gap and is fixed: `crush injur`, `crushed under`, `crushed by`
+added to the accident cues. Safe by this list's own test — crushing is a mechanism of
+injury and every call reporting one is an accident. Gates pass.
+
+**So the realistic ceiling on this test is about 147/154, not 154/154**, and the system
+sits at ~146. That is worth stating precisely: the remaining gap is mostly the benchmark,
+not the agent — the same pattern already found in the 30-call test, where 3 of 4 type
+errors were wrong ground truth.
 
 To re-run:
 
@@ -570,6 +599,20 @@ and it is now a known pattern seen in two cities rather than a Delhi quirk.
 **What this earns you:** before today, every number in this project came from Delhi, so
 nothing separated "the system works" from "the system fits Delhi". That sentence can now
 be answered with evidence.
+
+### Tried and failed, recorded so nobody repeats it
+
+- **Bengaluru FIRs cannot grow the allocator evaluation set.** Delhi's FIRs name the
+  attending unit in 73% of cases, so the same extraction was tried on the 500 Bengaluru
+  files. **0% name a responding unit.** They are traffic-court documents that name the
+  *officer* who filed the case (ASI, PSI, PC), not a dispatched vehicle; Delhi's are
+  PCR-call reports, which do. Different document type, not a worse one.
+
+  *A first pass reported 148%, which should have been impossible and was the giveaway.
+  Two bugs: results keyed by filename when every station folder has its own `0001.pdf`,
+  and a "patrol" cue that also matched the printed form label "beat name" on every page.
+  The same trap as matching `erv` inside "Services" — a cue that fires on boilerplate
+  scores 100% and means nothing.*
 
 ### Found and NOT usable, with the reason
 

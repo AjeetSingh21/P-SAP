@@ -277,6 +277,12 @@ _TYPE_CUES = {
                  "car hit", "bike hit", "truck hit", "scooter hit", "bus hit",
                  "vehicle hit", "hit by a car", "hit by a bike", "hit by a truck",
                  "gaadi ne mara", "gaadi ne takkar",
+                 # CRUSH INJURY. Hospital and MLC wording — "Crush injuries by Tractor"
+                 # was the only collision language in one real FIR, and without it that
+                 # crash read as `crime`. Safe by this list's test: crushing is a
+                 # mechanism of injury, and every call that reports one is an accident
+                 # (vehicle, machinery or structural). It cannot describe anything else.
+                 "crush injur", "crushed under", "crushed by",
                  # SPELLING VARIANTS. Devanagari has no single settled transliteration
                  # of "accident", and an FIR is typed by whoever is on duty. Across the
                  # 154 real Delhi FIRs: एक्सीडेंट appears 21 times, एक्सीडेन्ट 11 times

@@ -271,6 +271,30 @@ Regenerate with `--percentile 90` on `learn_dispatch_policy.py`, then copy
 `training-kit/build/dispatch_policy.json` over `call-agent/frontend/dispatch_policy.json`.
 All 28 dispatch stress tests pass on the new policy.
 
+**Now learned from both months, not one (31 July).** The policy was trained on jan2019
+alone while `call_flow_feb2019` sat unused in the same project — and February is the
+*bigger* file: 204,549 incidents against January's 114,033, 97 categories against 91,
+196 police stations. Combine with `training-kit/combine_dispatch_logs.py`.
+
+| | jan only | **jan + feb** |
+|---|---|---|
+| Incidents used | 77,342 | **214,060** |
+| Under-dispatch at p90 | 2.9% | **2.9%** |
+| Most vehicles ever sent to one incident | 7 | **10** |
+
+Three cells rose where the extra data showed dispatchers sending more — fire/critical
+3 -> 4, fire/high 2 -> 3, medical/critical 2 -> 3, and the fire fallback 3 -> 4.
+
+**The under-dispatch rate is unchanged at 2.9%, which is the useful part**: the p90
+choice was made on one month and holds on 2.8x the data, so it was not fitted to
+January. Gates pass — dispatch stress 28/28, cue-collision scan clean.
+
+Note the column headers differ between the two exports by a line break — January wraps
+`Call Passed to MPV No.\n(Call-Sign)`, February does not. A naive concat produces two
+half-filled columns and silently halves the data; the combiner normalises headers first
+and asserts the zero-overlap claim rather than trusting it (6,986 duplicate
+incident/unit pairs were found and dropped).
+
 ---
 
 ## The Hindi test — DONE, and the fixes hold up

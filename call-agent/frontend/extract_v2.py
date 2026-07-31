@@ -738,6 +738,39 @@ def _injured(transcript: str) -> bool:
                for c in _INJURY_CUES)
 
 
+# Rough Devanagari -> Latin, for COMPARISON ONLY — never for anything shown to an
+# operator. It exists so `_grounded_location` can tell whether a Latin place name and a
+# Devanagari transcript refer to the same place, which a character comparison cannot.
+#
+# Deliberately crude. It does not model the inherent schwa, gemination or nasal assimilation,
+# because the output is fed to a 0.70 fuzzy threshold and not read by anyone — precision
+# past "close enough to match" buys nothing. No new dependency for the same reason: a
+# transliteration library would be a package to install on every demo machine for a
+# lookup table.
+_DEVA_LATIN = {
+    "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ऋ": "ri",
+    "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o",
+    "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "ृ": "ri",
+    "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o",
+    "ं": "n", "ँ": "n", "ः": "h", "्": "", "़": "",
+    "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n",
+    "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+    "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n",
+    "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+    "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m",
+    "य": "y", "र": "r", "ल": "l", "व": "v", "ळ": "l",
+    "श": "sh", "ष": "sh", "स": "s", "ह": "h",
+    "ड़": "r", "ढ़": "rh", "क़": "q", "ख़": "kh", "ग़": "g", "ज़": "z", "फ़": "f",
+}
+
+
+def _deva_to_latin(s: str) -> str:
+    """Devanagari to a rough Latin form. Text with no Devanagari comes back unchanged."""
+    if not any("ऀ" <= c <= "ॿ" for c in s):
+        return s
+    return "".join(_DEVA_LATIN.get(c, c if c.isascii() else "") for c in s)
+
+
 def _grounded_location(loc: str, transcript: str) -> str:
     """The location must be QUOTED FROM THE CALLER, not invented. Else it is discarded.
 
@@ -776,10 +809,29 @@ def _grounded_location(loc: str, transcript: str) -> str:
     if not specific:
         return loc
 
+    # SCRIPT-BLIND COMPARISON, OR HINDI CALLERS LOSE THEIR ADDRESS EVERY TIME.
+    #
+    # With a Hindi-speaking caller, Whisper returns Devanagari — "राजीच चोक" — while the
+    # model answers `location` in Latin, "Rajiv Chowk". Both are correct and they refer to
+    # the same place, but character-wise they share nothing, so SequenceMatcher scores 0.0
+    # and this guard discards a location the caller plainly gave. Measured on a live call:
+    # the transcript read "ब्या राजीच चोक पर एक गाडी और एक स्कूटी बिड़ गये है" and the
+    # location came out EMPTY.
+    #
+    # That is the guard firing on exactly the case it exists to protect — an Indian
+    # emergency caller naming an Indian place — so the transcript is also compared in
+    # rough transliteration. `राजीच` -> `rajich` scores 0.73 against `rajiv`, and
+    # `चोक` -> `chok` scores 0.89 against `chowk`; an invented "Connaught Place" still
+    # matches nothing, because transliteration changes the alphabet, not the word.
+    haystack = t_tokens + [_deva_to_latin(t) for t in t_tokens]
     for w in specific:
-        for tok in t_tokens:
-            if w == tok or SequenceMatcher(None, w, tok).ratio() >= 0.70:
-                return loc                    # the caller did say this
+        w_lat = _deva_to_latin(w)
+        for tok in haystack:
+            if not tok:
+                continue
+            for cand in (w, w_lat):
+                if cand == tok or SequenceMatcher(None, cand, tok).ratio() >= 0.70:
+                    return loc                # the caller did say this
     return ""                                 # invented — treat as unknown, and ask
 
 

@@ -419,7 +419,15 @@ def gemini_live_dispatch(transcript: str) -> dict:
 # The old check caught only ImportError and reported "not installed", which sent
 # people off to re-run a pip install that had already succeeded. Distinguish
 # "missing" from "installed but blocked" — they need completely different fixes.
-_ASR_BACKENDS = ("openai-whisper", "faster-whisper")
+# faster-whisper FIRST, and the reason is Hindi. Whisper `base` transcribes Indian
+# speech badly enough to be unusable — "scooty aur gaadi bhid gaye, teen log ghayal"
+# came back as "choper a kardi and x kuti bheda Gaye hai, teen law ghal". `small` is
+# roughly 3x the parameters and much better on Indian languages, but at fp32 under
+# openai-whisper it needs ~1 GB, and this laptop has 7.4 GB total with Gemma already
+# holding 2.7 GB of it. CTranslate2 runs the SAME weights in int8 at well under half
+# that, which is what makes the larger model affordable here at all — and it is faster
+# on CPU, which the demo also needs.
+_ASR_BACKENDS = ("faster-whisper", "openai-whisper")
 
 
 def _probe_asr_backend(name: str):
@@ -484,11 +492,13 @@ def get_whisper_model():
     # without measuring against real audio, which this repo does not have.
     if backend == "openai-whisper":
         import whisper
+        # fp32 fallback: `small` needs ~1 GB here, so drop to `base` rather than
+        # exhaust a 7.4 GB machine. Quality suffers; running at all matters more.
         return backend, whisper.load_model("base")
     from faster_whisper import WhisperModel
-    # int8 on CPU: the demo runs on laptops with no GPU, and base is small
-    # enough that quantisation costs nothing noticeable on 112-call audio.
-    return backend, WhisperModel("base", device="cpu", compute_type="int8")
+    # int8 on CPU: no GPU on the demo machines, and quantisation costs little on
+    # 112-call audio while roughly halving what `small` would otherwise need.
+    return backend, WhisperModel("small", device="cpu", compute_type="int8")
 
 
 def _wav_to_16k_mono(wav_bytes: bytes):
@@ -511,14 +521,41 @@ def _wav_to_16k_mono(wav_bytes: bytes):
     return a
 
 
-def transcribe_audio(wav_bytes: bytes) -> str:
+# WHY THE LANGUAGE HAS TO BE SELECTABLE, AND NOT LEFT TO AUTO-DETECT.
+#
+# A real Delhi 112 call is code-switched — "bhaiya Rajeev Chowk pe ek scooty aur gaadi
+# bhid gaye hain, teen log ghayal hain" carries English proper nouns and loanwords
+# ("scooty", "Chowk") inside Hindi grammar. Whisper detects the language from the first
+# seconds, so those English fragments can win the vote, and once it has decided on
+# English it decodes the WHOLE utterance through an English vocabulary.
+#
+# It does not then fail visibly. It returns fluent nonsense:
+#
+#     said:  bhaiya Rajeev Chowk pe ek scooty aur gaadi bhid gaye, teen log ghayal hain
+#     got:   bell rajefe chattshuplr hike snootor garbi biddhaeablack indian bloog la flo
+#
+# "rajefe" is Rajeev, "snootor" is "scooty aur", "garbi" is gaadi, "bloog" is log — the
+# acoustics were heard correctly and then written in the wrong alphabet. Downstream, that
+# transcript typed a road accident with three injured as `crime`, dispatching 2 police
+# vehicles and ZERO ambulances.
+#
+# Naming the language up front skips the vote. Hindi is the default because this is a 112
+# agent for India and Hindi is what callers speak; English stays one click away.
+LANGUAGES = {
+    "🇮🇳 Hindi / Hinglish": "hi",
+    "🇬🇧 English": "en",
+    "🌐 Auto-detect": None,
+}
+
+
+def transcribe_audio(wav_bytes: bytes, language: str | None = "hi") -> str:
     """Transcribe a WAV recorded by st.audio_input."""
     backend, model = get_whisper_model()
     audio = _wav_to_16k_mono(wav_bytes)
     if backend == "openai-whisper":
-        return model.transcribe(audio, fp16=False)["text"].strip()
+        return model.transcribe(audio, fp16=False, language=language)["text"].strip()
     # faster-whisper streams segments instead of returning one dict
-    segments, _info = model.transcribe(audio)
+    segments, _info = model.transcribe(audio, language=language)
     return "".join(seg.text for seg in segments).strip()
 
 
@@ -530,19 +567,20 @@ def transcribe_audio(wav_bytes: bytes) -> str:
 AUDIO_UPLOAD_TYPES = ["wav", "mp3", "m4a", "ogg", "flac", "webm", "mp4"]
 
 
-def transcribe_any(file_bytes: bytes, filename: str = "recording.wav") -> str:
+def transcribe_any(file_bytes: bytes, filename: str = "recording.wav",
+                   language: str | None = "hi") -> str:
     """Transcribe recorded OR uploaded audio, in whatever format it arrived."""
     import io
     backend, model = get_whisper_model()
     if backend == "faster-whisper":
         # PyAV ships with faster-whisper and decodes every format above
         # in-process, so no ffmpeg has to be on PATH.
-        segments, _info = model.transcribe(io.BytesIO(file_bytes))
+        segments, _info = model.transcribe(io.BytesIO(file_bytes), language=language)
         return "".join(seg.text for seg in segments).strip()
     # openai-whisper shells out to ffmpeg for anything it has not already been
     # handed as an array, so here only WAV (which we decode ourselves) is safe.
     if filename.lower().endswith(".wav"):
-        return transcribe_audio(file_bytes)
+        return transcribe_audio(file_bytes, language=language)
     raise RuntimeError(
         f"The active backend (openai-whisper) needs ffmpeg to read {filename!r}. "
         "Upload a .wav instead, or install the other backend:\n"
@@ -1608,7 +1646,11 @@ def _clarifying_questions(rec: dict, eng: str, eng_label: str,
                                                  key=f"ansaud_{slot}_{n}"):
             try:
                 with st.spinner("Transcribing your answer…"):
-                    spoken = transcribe_audio(reply_audio.getvalue())
+                    # Same language the caller chose for the call itself — a follow-up
+                    # answer is the same person still speaking.
+                    spoken = transcribe_audio(
+                        reply_audio.getvalue(),
+                        language=LANGUAGES.get(st.session_state.get("asr_lang"), "hi"))
                 if is_junk_transcript(spoken):
                     st.error("Couldn't make that out — try again, or type it below.")
                 else:
@@ -1669,6 +1711,16 @@ def section_record():
              else "☁️ The transcript leaves this computer — Whisper still runs locally.")
     st.caption(f"🎙️ Your voice → **Whisper** transcribes (local) → **{eng_label}** extracts "
                f"the incident → dispatch. {where}")
+    lang_label = st.radio(
+        "Language you will speak",
+        list(LANGUAGES), horizontal=True, key="asr_lang",
+        help="Whisper decodes the whole call in whichever language it is told. Left to "
+             "guess, a Hinglish sentence full of English place names ('Rajeev Chowk', "
+             "'scooty') is often read as English, and every Hindi word then comes back "
+             "as an English word that sounds vaguely like it. Naming the language "
+             "prevents that.")
+    asr_lang = LANGUAGES[lang_label]
+
     mic_tab, file_tab = st.tabs(["🎤 Record with microphone", "📁 Upload an audio file"])
     with mic_tab:
         audio = st.audio_input("Tap to record, describe the emergency, tap again to stop")
@@ -1696,7 +1748,7 @@ def section_record():
     if st.button("▶️  Transcribe & process", type="primary", width="stretch"):
         try:
             with st.spinner("Transcribing your audio (local, on this machine)…"):
-                transcript = transcribe_any(src_bytes, src_name)
+                transcript = transcribe_any(src_bytes, src_name, language=asr_lang)
             if is_junk_transcript(transcript):
                 st.error("Couldn't make out a clear emergency — record again, speaking a "
                          "full sentence a bit louder / closer to the mic.")

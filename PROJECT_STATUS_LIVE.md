@@ -443,6 +443,35 @@ Rebuild with `scripts/rebuild_allocator_label.py` -> `results/allocator_label_re
 So the target is now correct where it was wrong before. That does not by itself make the
 allocator worth trusting — it makes it worth re-training and re-measuring.
 
+**Followed through 31 July, and the answer is: don't retrain it.**
+`scripts/build_allocator_dataset.py` joins the corrected label back onto the model's own
+dataset by `Source_File`, giving 112 rows in the exact format the training script expects.
+Then it measures the baseline any fine-tuned model would have to beat:
+
+| Corrected target | rows |
+|---|---|
+| police only | 86 (77%) |
+| police + ambulance | 16 (14%) |
+| ambulance only | 10 (9%) |
+
+**Always answering "police van", ignoring the narrative completely, scores 77%.**
+
+A fine-tuned Gemma-2b would have to beat that to justify a 5 GB gated download and ~5 GB
+of RAM this laptop does not have spare. On 112 rows it almost certainly would not.
+
+**So use it as an EVALUATION set, not a training set.** It is a real, FIR-derived answer
+to "which service attended", and any future allocator can be scored against it honestly —
+which is worth more than a model fitted to 112 examples.
+
+There is a genuine signal in there, just a small one: an ambulance attends **27%** of
+fatal cases against **15%** of non-fatal, a 12-point gap on small numbers.
+
+Vehicle **counts** keep coming from `dispatch_policy.json`, learned from 329,756 incidents
+where counts were actually recorded. An FIR says "PCR van"; it almost never says "two".
+
+*Retraining is blocked on hardware regardless: `google/gemma-2b-it` is not downloaded
+(~5 GB, gated behind a HuggingFace login) and the machine has ~1.3 GB free.*
+
 ### Known loose ends, not yet on the list
 
 - **12 of 154 FIRs still misread** (11 as `crime`, 7 of those fatal). See above.

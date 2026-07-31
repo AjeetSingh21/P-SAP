@@ -201,16 +201,32 @@ That is a decision for the project owner, not something to change quietly.
 
 ### Still not done on Agent 3
 
-The optimizer itself has not been improved — only connected and made honest.
+The optimizer itself has not been improved — only connected and made honest. That remains
+true as of 31 July: nothing in this week's work touched the routing algorithm.
+
+**But its inputs are now checked, which was the part that could have been wrong.** The
+ambulance count it receives is validated against 2,296 real crashes (2.5% under-provision),
+and the police count behind it is learned from 329,756 dispatches instead of 77,342. An
+optimizer fed a made-up demand figure optimises the wrong problem accurately; that is no
+longer the situation.
+
+The open question is still the hospital one — routing to the nearest hospital while
+warning that most cannot admit the patient. Decided deliberately on 30 July, recorded
+under "Decisions already taken", and unchanged.
 
 ---
 
 ## The three problems we found in existing work
 
-1. **The vehicle-allocation model was trained on the wrong answer.** Its training file
-   asks "which vehicles were assigned?" but 42% of the answers are the vehicles that
-   *crashed* — e.g. "Haryana Roadways Volvo Bus" for a bus that hit a pedestrian. That
-   model's numbers cannot be trusted until this is fixed.
+1. ~~**The vehicle-allocation model was trained on the wrong answer.**~~ **Resolved
+   30–31 July.** Its training file asked "which vehicles were assigned?" but 42% of the
+   answers were the vehicles that *crashed* — "Haryana Roadways Volvo Bus" for a bus that
+   hit a pedestrian.
+
+   The label was rebuilt from the FIR text (36 usable rows → 112), and then the honest
+   follow-through said **don't retrain on it**: always answering "police van" scores 77%
+   on those 112 rows, so a fine-tuned model would have to beat that on 112 examples. It
+   is now an **evaluation set**, not a training set. Full reasoning below.
 2. ~~**The operator override log is fake.**~~ **Dealt with 30 July — and it was worse
    than "fake", it was actively damaging.** 199 entries, all with the identical reason,
    all `operator: unknown`, all `escalated`, not one de-escalation, zero notes.
@@ -610,11 +626,22 @@ where counts were actually recorded. An FIR says "PCR van"; it almost never says
 *Retraining is blocked on hardware regardless: `google/gemma-2b-it` is not downloaded
 (~5 GB, gated behind a HuggingFace login) and the machine has ~1.3 GB free.*
 
-### Known loose ends, not yet on the list
+### Known loose ends — both closed 31 July
 
-- **12 of 154 FIRs still misread** (11 as `crime`, 7 of those fatal). See above.
-- **`call-agent/.venv` is broken** — points at another machine's Python. Either rebuild it
-  or delete it so nobody trusts it.
+- ~~12 of 154 FIRs still misread.~~ **Now 8, and 7 of those are the benchmark rather than
+  the agent** — their narratives contain no collision language at all. The eighth was a
+  real gap ("Crush injuries by Tractor") and is fixed. Ceiling is ~147/154. See above.
+- ~~`call-agent/.venv` is broken.~~ **Fixed — and it was worse than a broken folder.**
+  `bootstrap.ps1`, the installer the README tells people to run, decided whether to build
+  the environment by testing whether `python.exe` *exists*. A `.venv` copied from another
+  machine still has that file; what it lacks is the interpreter its `pyvenv.cfg` points
+  at. So the install aborted at step 3 of 5 with an error naming a stranger's home
+  directory (`C:\Users\Satvik\...`). It now tests that the interpreter actually **runs**,
+  and rebuilds when it does not. Verified end to end on the broken environment: detects,
+  rebuilds, installs, pulls the model, starts the app.
+
+  *`setup.ps1` already had this check. The two installers had diverged, and the one the
+  README points at was the one missing it.*
 
 ---
 

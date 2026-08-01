@@ -1,0 +1,113 @@
+file,station,sections,label,valid,type,sev,kannada_chars,locout_len
+10443177820170057.pdf,malleswaram traffic PS 55-134,"185),279,337)",hurt,1,accident,high,1388,60
+10443177820170058.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1475,23
+10443177820170066.pdf,malleswaram traffic PS 55-134,"134(A,337,279)",hurt,1,accident,high,1377,93
+10443177820170067.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1429,83
+10443177820170069.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1564,67
+10443177820170076.pdf,malleswaram traffic PS 55-134,"279,283,337)",hurt,1,accident,critical,1707,100
+10443177820170106.pdf,malleswaram traffic PS 55-134,"279,283,337)",hurt,1,accident,high,1626,43
+10443177820170117.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1431,68
+10443177820170121.pdf,malleswaram traffic PS 55-134,"134(B)),279,337)",hurt,1,accident,high,1617,64
+10443177820170123.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1471,65
+10443177820170125.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1434,57
+10443177820170133.pdf,malleswaram traffic PS 55-134,"279,337)",hurt,1,accident,high,1617,65
+0001.pdf,Peenya,"134(A,337,279)",hurt,1,accident,critical,1520,51
+0013.pdf,Peenya,"187,134(B)),337,279)",hurt,1,accident,high,1550,52
+0014.pdf,Peenya,"279,337)",hurt,1,accident,high,1644,55
+0018.pdf,Peenya,"134(A,337,279)",hurt,1,accident,high,1475,29
+0023.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1420,86
+0024.pdf,Peenya,"279,337,304(A))",hurt,1,accident,high,1424,55
+0029.pdf,Peenya,"279,337)",hurt,1,accident,high,1494,55
+0030.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1438,27
+0031.pdf,Peenya,"279,337)",hurt,1,accident,high,1477,65
+0032.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1447,30
+0033.pdf,Peenya,"279,337,134(A",hurt,1,accident,high,1469,85
+0034.pdf,Peenya,"279,337)",hurt,1,accident,high,1461,38
+0036.pdf,Peenya,"279,337)",hurt,1,accident,high,1391,43
+0041.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1409,38
+0042.pdf,Peenya,"279,337)",hurt,1,accident,high,1491,33
+0045.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1588,79
+0047.pdf,Peenya,"279,337,304(A))",hurt,1,accident,high,1410,42
+0048.pdf,Peenya,"134(A,279,337)",hurt,1,crime,high,1390,57
+0049.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1498,50
+0051.pdf,Peenya,"279,337),134(B),187)",hurt,1,crime,high,1560,16
+0053.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1493,76
+0068.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1501,39
+0069.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1455,38
+0070.pdf,Peenya,"279,337)",hurt,1,accident,high,1372,37
+0078.pdf,Peenya,"279,337),134(A),187)",hurt,1,accident,high,1550,35
+0086.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1619,44
+0088.pdf,Peenya,"187,134(B)),279,337)",hurt,1,accident,high,1392,67
+0090.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1510,21
+0093.pdf,Peenya,"187,134(B)),337,279)",hurt,1,accident,high,1388,82
+0100.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1458,73
+0103.pdf,Peenya,"279,337),134(A),187)",hurt,1,accident,high,1569,69
+0110.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1373,57
+0111.pdf,Peenya,"279,337)",hurt,1,accident,high,1436,41
+0112.pdf,Peenya,"279,337)",hurt,1,accident,high,1430,66
+0113.pdf,Peenya,"279,337)",hurt,1,accident,high,1436,80
+0119.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1516,71
+0124.pdf,Peenya,"279,337)",hurt,1,accident,high,1429,67
+0136.pdf,Peenya,"279,337)",hurt,1,accident,high,1466,60
+0138.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1606,57
+0139.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1402,57
+0143.pdf,Peenya,"279,337)",hurt,1,accident,high,1399,84
+0148.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1413,48
+0154.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1560,67
+0155.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1744,78
+0158.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,critical,1543,14
+0159.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1386,56
+0160.pdf,Peenya,"279,337)",hurt,1,accident,high,1363,30
+0162.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1466,53
+0164.pdf,Peenya,"279,337)",hurt,1,accident,high,1413,25
+0165.pdf,Peenya,"279,337)",hurt,1,accident,high,1420,16
+0167.pdf,Peenya,"279,337)",hurt,1,accident,high,1476,25
+0170.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1656,61
+0172.pdf,Peenya,"279,337)",hurt,1,accident,high,1362,48
+0175.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1379,57
+0176.pdf,Peenya,"279,337)",hurt,1,accident,high,1402,70
+0188.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1338,17
+0193.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1457,69
+0194.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1474,51
+0195.pdf,Peenya,"279,337)",hurt,1,accident,high,1562,59
+0196.pdf,Peenya,"279,337)",hurt,1,accident,high,1531,25
+0202.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1389,38
+0203.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1405,76
+0207.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1525,38
+0209.pdf,Peenya,"279,337)",hurt,1,accident,high,1446,14
+0210.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1407,68
+0217.pdf,Peenya,"134(A,279,337)",hurt,1,accident,high,1567,27
+0221.pdf,Peenya,"279,337)",hurt,1,accident,high,1360,59
+0223.pdf,Peenya,"279,337)",hurt,1,accident,high,1451,89
+0225.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1450,53
+0227.pdf,Peenya,"279,337),134(A",hurt,1,accident,high,1441,75
+0236.pdf,Peenya,"279,337)",hurt,1,accident,high,1390,25
+0242.pdf,Peenya,"279,337)",hurt,1,accident,high,1532,23
+0243.pdf,Peenya,"279,337)",hurt,1,accident,high,1623,98
+0246.pdf,Peenya,"279,337,304(A))",hurt,1,crime,high,1661,69
+0249.pdf,Peenya,"279,337,304(A))",hurt,1,accident,critical,1516,63
+0250.pdf,Peenya,"279,337)",hurt,1,accident,high,1331,49
+0251.pdf,Peenya,"279,337),134(B),187)",hurt,1,accident,high,1540,49
+0255.pdf,Peenya,"279,337,304(A)),134(A",hurt,1,accident,high,1639,17
+0256.pdf,Peenya,"279,337)",hurt,1,accident,high,1427,25
+0003.pdf,R.T NAGAR,"279,337)",hurt,1,accident,high,1491,56
+0008.pdf,R.T NAGAR,"279,337)",hurt,1,accident,high,1457,83
+0017.pdf,R.T NAGAR,"279,337),134(A",hurt,1,accident,high,1365,20
+0018.pdf,R.T NAGAR,"279,337)",hurt,1,accident,high,1355,47
+0041.pdf,R.T NAGAR,"279,337),134(A",hurt,1,accident,high,1681,58
+0044.pdf,R.T NAGAR,"279,337),134(A",hurt,1,accident,high,1418,59
+0045.pdf,R.T NAGAR,"279,337),134(A",hurt,1,accident,high,1374,34
+0055.pdf,R.T NAGAR,"279,337),134(A",hurt,1,accident,high,1320,22
+0057.pdf,R.T NAGAR,"279,337)",hurt,1,accident,high,1305,61
+0078.pdf,R.T NAGAR,"187,134(B)),279,337)",hurt,1,accident,critical,1440,71
+0079.pdf,R.T NAGAR,"279,337,304(A))",hurt,1,crime,high,1523,16
+0005.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1425,55
+0011.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1444,61
+0015.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1355,88
+0016.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1490,22
+0024.pdf,Rajajinagar,"187,134(B)),279,337)",hurt,1,accident,high,967,47
+0038.pdf,Rajajinagar,"134(A,279,337)",hurt,1,accident,high,1519,66
+0046.pdf,Rajajinagar,"134(A,279,337)",hurt,1,accident,high,1301,71
+0053.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1384,72
+0054.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1336,54
+0055.pdf,Rajajinagar,"279,337)",hurt,1,accident,high,1427,29

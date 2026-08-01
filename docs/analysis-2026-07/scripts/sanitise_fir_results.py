@@ -28,11 +28,24 @@ PRIVATE = RESULTS / "private"
 
 # Files that contain FIR-extracted addresses. One per run — see fir_agent1_test.py
 # for why earlier runs are never overwritten.
+#
+# The Bengaluru files were missing from this list until 1 August. They were written
+# straight into private/ and so were never exposed — but they never got a publishable
+# copy either, which meant the 108/112 Bengaluru result was being quoted in
+# PROJECT_STATUS.md with no source file anyone outside this machine could check. The
+# privacy half of the rule was working; the verifiability half was not.
 FIR_FILES = [
     "fir_agent1_results.csv",
     "fir_agent1_results_after_fix.csv",
     "fir_agent1_results_v3_spellingfix.csv",
+    "bengaluru_agent1_results_hurt.csv",
 ]
+
+# Deliberately NOT published: bengaluru_agent1_results.csv. It is an abandoned
+# 9-row partial of the 279-record all-set, kept on disk but not a measurement of
+# anything. This repository has already had one incident of a non-measurement
+# sitting in results/ and being read as a result (the 149 environment-failure rows
+# in the Delhi run), so a 9-row fragment does not go into the public folder.
 
 
 def sanitise(name: str) -> None:

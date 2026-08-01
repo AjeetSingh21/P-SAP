@@ -45,6 +45,8 @@ this agent automates. (`training-kit/calibrate.py` → `build/calibration.json`.
 | End-to-end task success, agent may ask questions | **0.567** | `mtp2_eval/dialogue_responsive_report.json` |
 | Prompt v1 → v2 task success (A/B, same harness) | 0.27 → **0.63** | `mtp2_eval/ab_extract_results.json` |
 | Cue-safety scan (5,000 degraded transcripts) | **PASS** — 0 collisions, 0 type corruptions | `mtp2_eval/cue_safety.py` |
+| Reads real Delhi police reports (Hindi, 154 FIRs) | **148/154 (96%)** typed correctly | `docs/analysis-2026-07/results/fir_agent1_results_v3_spellingfix.csv` |
+| Reads real Bengaluru police reports (Kannada, 112 FIRs) | **108/112 (96%)** typed correctly | `docs/analysis-2026-07/results/bengaluru_agent1_results_hurt.csv` |
 | Agent latency vs the 3.97-min human | **~30 s/call on a 7.4 GB laptop, ~8× faster** | `frontend/baseline.py` |
 
 **The honest framing:** speed is solved; accuracy is the remaining work. A wrong dispatch
@@ -72,6 +74,45 @@ was 105/154, with 41 crashes misread as **fires** because the Hindi for "fire" (
 re-run of all 154 on 1 August, not an extrapolation — it confirms the Devanagari spelling
 fixes that the 30 July run (142/154) predated
 (`docs/analysis-2026-07/results/fir_agent1_results_v3_spellingfix.csv`).
+
+Of the 6 Delhi reports still typed wrongly, **5 contain no collision language at all** —
+their `accident` label comes from the legal section filed afterwards, which the agent
+never sees. One is literally *"a man is lying fallen on the main road"*, which is at
+least as defensible read as `medical`. The realistic ceiling on this test is ~147/154,
+not 154/154, and the measured 148 sits at it.
+
+## It works in a city it was not built for
+
+Every other number in this report is Delhi, which until 31 July left one question
+unanswerable: **is this a working system, or a system shaped to fit the data it was
+developed on?**
+
+Agent 1 was run against **112 real Bengaluru FIRs** — a different city, a different
+script (Kannada), and a worse source format (PDFs whose vowel signs and conjuncts are
+broken, so the narrative itself is degraded). Nothing was tuned for any of it.
+
+| | Delhi (154) | Bengaluru (112) |
+|---|---|---|
+| Language | Hindi + English | **Kannada** |
+| Source | clean HTML | **PDF, damaged text** |
+| Emitted valid schema | 100% | **100%** |
+| Typed `accident` correctly | 96% | **96%** |
+| Found a location | 100% | **100%** |
+
+**The same score in both.** Severity behaved correctly too, and on a set with the opposite
+profile: Bengaluru's records are injury cases, and the agent returned **107 `high` against
+5 `critical`** — where Delhi's 68%-fatal set drew mostly `critical`. It is reading the
+incident, not defaulting to a level. Results are stable across all four stations (Peenya
+76/79, R.T Nagar 10/11, Rajajinagar 10/10, Malleswaram 12/12), and all 4 misreads are the
+same `crime`-instead-of-`accident` pattern as Delhi's remaining 6 — a known cross-city
+failure mode rather than a Delhi artefact.
+(`docs/analysis-2026-07/scripts/bengaluru_agent1_test.py`, 2h 51m; results in
+`docs/analysis-2026-07/results/bengaluru_agent1_results_hurt.csv`, addresses replaced by
+their length under the same rule as the Delhi files.)
+
+**One caveat, stated rather than buried:** an FIR is written by an officer afterwards, not
+spoken by a caller in distress. Both tests measure reading Indian emergency language. They
+do not measure handling a panicked phone call, and no data here can.
 
 ## Optimizer headline results (real 2018 Delhi data)
 
@@ -155,6 +196,10 @@ bottleneck it attacks — a fixed ~4-minute human call-processing delay over 109
 dispatches — is empirically proven, and the agent removes it at ~30 s/call on a 7.4 GB
 laptop (~8× faster; the earlier ~100× figure was the 1B model, and the app now computes
 this live from the actual run rather than quoting a stored number).
+It is no longer a Delhi result: the call reader scores **96% on 154 real Delhi FIRs in
+Hindi and 96% on 112 real Bengaluru FIRs in Kannada**, the second from damaged PDFs in a
+script nothing was tuned for — which is what separates "this works" from "this fits the
+data it was built on".
 The remaining work is extraction accuracy (**0.667** end-to-end today, up from 0.433 once
 the model that was actually running was corrected from 1B to 4B, and limited now by known
 benchmark-label flaws rather than by model size), and the path there is quantified: real

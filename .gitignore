@@ -92,3 +92,6 @@ Thumbs.db
 
 # Eval run logs (regenerated on every run)
 *.log
+
+# subagent-driven-development scratch (progress ledger, briefs, reports)
+.superpowers/

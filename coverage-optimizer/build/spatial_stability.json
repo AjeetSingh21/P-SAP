@@ -1,7 +1,0 @@
-{
-  "mean_hour_to_hour_correlation": 0.6818577016112073,
-  "min_hour_to_hour_correlation": 0.4377896773081899,
-  "volume_swing": 5.2509047044632196,
-  "top20_consecutive_overlap": 0.5145833333333334,
-  "zones_always_in_top20": 2
-}

@@ -7,7 +7,9 @@ from OpenStreetMap via the public Overpass API - free, no key, and citable.
 
 This is a stated design decision, not a hidden assumption: the demand and the
 response times are real Delhi data; the hospital layer is real OSM data; only the
-ambulance fleet (step 4) is synthesised.
+ambulance fleet is synthesised - the candidate bases are written by step 3
+(step3_traveltime.py:284-286) and the fleet sizes swept are step 5's
+(step5_optimize.py:301-302).
 
 The result is cached to build/hospitals.csv, so the network is hit only once.
 
@@ -23,6 +25,7 @@ import pandas as pd
 import requests
 
 import config as C
+import provenance as P
 
 OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
@@ -109,6 +112,14 @@ def main():
         cached = pd.read_csv(out_path)
         print(f"Step 2 - hospitals already cached: {len(cached)} -> {out_path}")
         print("       (pass --refresh to re-query OpenStreetMap)")
+        # Still write the summary and stamp it. A cached run is a real run: it
+        # produces the same hospitals.csv the rest of the pipeline reads, and if
+        # it stayed unstamped the guard could never report the build as CURRENT.
+        (C.BUILD / "step2_summary.json").write_text(
+            json.dumps({"n_hospitals": int(len(cached)), "n_emergency_tagged": int((cached["has_emergency_tag"].astype(str).str.lower() == "true").sum()), "source": "cache"}, indent=2),
+            encoding="utf-8")
+        P.attach(C.BUILD / "step2_summary.json", "step2",
+                 inputs=[], outputs=[out_path], root=C.ROOT)
         return
 
     print("Step 2 - fetching Delhi hospitals from OpenStreetMap\n")
@@ -161,15 +172,12 @@ def main():
         print(f"    {row['name'][:44]:46s} ({row['lat']:.4f}, {row['lon']:.4f})")
 
     (C.BUILD / "step2_summary.json").write_text(
-        json.dumps(
-            {
-                "n_hospitals": int(len(hospitals)),
-                "n_emergency_tagged": int(hospitals["has_emergency_tag"].sum()),
-                "source": "OpenStreetMap Overpass API, amenity=hospital",
-            },
-            indent=2,
-        )
-    )
+        json.dumps({"n_hospitals": int(len(hospitals)),
+                    "n_emergency_tagged": int(hospitals["has_emergency_tag"].sum()),
+                    "source": "openstreetmap"}, indent=2),
+        encoding="utf-8")
+    P.attach(C.BUILD / "step2_summary.json", "step2",
+             inputs=[], outputs=[out_path], root=C.ROOT)
     print("\nDone.")
 
 

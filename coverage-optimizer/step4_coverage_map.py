@@ -26,7 +26,10 @@ Outputs
 -------
   figures/feasibility.png     - the two scenarios side by side
   figures/coverage_map.html   - an interactive Delhi map (open in a browser)
-  build/feasibility.json      - the numbers
+  build/feasibility.json      - the numbers, as {"scenarios": [...]}. Wrapped in a
+                                 top-level object (rather than a bare JSON list, as
+                                 before) so a provenance block can be attached to it.
+                                 Nothing in this repository reads this file.
 
 Run:  python coverage-optimizer/step4_coverage_map.py
 """
@@ -39,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import config as C
+import provenance as P
 
 
 def scenario(zones, tt_zone_hosp, hospitals, mask, label):
@@ -233,7 +237,12 @@ def main():
     payload = [
         {k: v for k, v in res.items() if not k.startswith("_")} for res in results
     ]
-    (C.BUILD / "feasibility.json").write_text(json.dumps(payload, indent=2))
+    (C.BUILD / "feasibility.json").write_text(
+        json.dumps({"scenarios": payload}, indent=2), encoding="utf-8")
+    P.attach(C.BUILD / "feasibility.json", "step4",
+             inputs=[C.BUILD / "zones.csv", C.BUILD / "hospitals.csv",
+                     C.BUILD / "tt_zone_to_hospital.npy"],
+             outputs=[], root=C.ROOT)
     print("\nDone.")
 
 

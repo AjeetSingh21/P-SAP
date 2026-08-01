@@ -1,5 +1,5 @@
 {
-  "solver": "HiGHS",
+  "solver": "CBC",
   "scenarios": [
     {
       "label": "all OSM hospitals (990)",
@@ -72,9 +72,9 @@
         {
           "fleet": 100,
           "q": 0.05734075342465747,
-          "bases_used": 58,
-          "coverage_of_city": 0.9990772774790179,
-          "coverage_of_feasible": 0.999077277479026
+          "bases_used": 57,
+          "coverage_of_city": 0.9990720110595401,
+          "coverage_of_feasible": 0.9990720110595482
         }
       ]
     },
@@ -149,35 +149,93 @@
         {
           "fleet": 100,
           "q": 0.05734075342465747,
-          "bases_used": 45,
-          "coverage_of_city": 0.5715543370592256,
-          "coverage_of_feasible": 0.9988070494508783
+          "bases_used": 44,
+          "coverage_of_city": 0.5715543430009511,
+          "coverage_of_feasible": 0.9988070598342083
         }
       ]
     }
   ],
   "relocation": {
     "fleet": 50,
-    "busy_fraction": 0.11468150684931494,
-    "coverage_static": 0.945541967419472,
-    "coverage_hourly_ideal": 0.9509401154858579,
-    "headroom_points": 0.5398148066385833,
+    "periods": 6,
+    "busy_fraction_by_period": [
+      0.06780821917808208,
+      0.05615068493150673,
+      0.11209931506849305,
+      0.14417123287671224,
+      0.1453321917808218,
+      0.16976712328767113
+    ],
+    "call_rate_by_period": [
+      4.520547945205472,
+      3.7433789954337824,
+      7.473287671232869,
+      9.611415525114149,
+      9.68881278538812,
+      11.317808219178076
+    ],
+    "coverage_static": 0.9365384153574045,
+    "coverage_periodic_ideal": 0.9380633258315334,
+    "headroom_points": 0.15249104741289488,
     "frontier": [
       {
-        "beta": 0.005,
-        "coverage": 0.9461822562680949,
+        "beta": 0.0,
+        "coverage": 0.938062680225652,
+        "moves": 142
+      },
+      {
+        "beta": 0.001,
+        "coverage": 0.9371953280545012,
         "moves": 2
       },
       {
+        "beta": 0.005,
+        "coverage": 0.9358978868988203,
+        "moves": 0
+      },
+      {
         "beta": 0.02,
-        "coverage": 0.9457378683832315,
+        "coverage": 0.9358978868988203,
         "moves": 0
       },
       {
         "beta": 0.1,
-        "coverage": 0.9457378683832315,
+        "coverage": 0.9358978868988203,
         "moves": 0
       }
     ]
+  },
+  "provenance": {
+    "step": "step5",
+    "generated": "2026-08-01T23:24:50+00:00",
+    "inputs": {
+      "coverage-optimizer/build/zones.csv": {
+        "sha256_12": "257834e5ea69",
+        "bytes": 16646
+      },
+      "coverage-optimizer/build/hospitals.csv": {
+        "sha256_12": "a795b479b66f",
+        "bytes": 80869
+      },
+      "coverage-optimizer/build/demand_hourly.csv": {
+        "sha256_12": "c8072c4f4385",
+        "bytes": 115184
+      },
+      "coverage-optimizer/build/tt_base_to_zone.npy": {
+        "sha256_12": "bcaa43ed074d",
+        "bytes": 242336
+      },
+      "coverage-optimizer/build/tt_zone_to_hospital.npy": {
+        "sha256_12": "268a35184ca2",
+        "bytes": 1378208
+      }
+    },
+    "outputs": {
+      "coverage-optimizer/build/alloc_static.npy": {
+        "sha256_12": "f96ce75563c2",
+        "bytes": 1520
+      }
+    }
   }
 }

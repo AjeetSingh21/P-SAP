@@ -11,5 +11,49 @@
   "response_median_min": 6.0,
   "model_predicted_median_min": 6.038935972691811,
   "unexplained_delay_at_p90_min": 22.911597727780702,
-  "note": "Fitted only on travel-dominated quantiles (<=0.60). The upper tail of the observed response times is queueing, not travel, and is modelled separately by the busy fraction q in MEXCLP and by the simulator."
+  "note": "Fitted only on travel-dominated quantiles (<=0.60). The upper tail of the observed response times is queueing, not travel, and is modelled separately by the busy fraction q in MEXCLP and by the simulator.",
+  "provenance": {
+    "step": "step3",
+    "generated": "2026-08-01T20:12:50+00:00",
+    "inputs": {
+      "coverage-optimizer/build/zones.csv": {
+        "sha256_12": "257834e5ea69",
+        "bytes": 16646
+      },
+      "coverage-optimizer/build/hospitals.csv": {
+        "sha256_12": "a795b479b66f",
+        "bytes": 80869
+      },
+      "coverage-optimizer/build/response_times.csv": {
+        "sha256_12": "f6ca2c82b649",
+        "bytes": 26978
+      },
+      "text-analyzer/Data/Police Data_Delhi.xlsx": {
+        "sha256_12": "c8966b8e47f4",
+        "bytes": 997330
+      }
+    },
+    "outputs": {
+      "coverage-optimizer/build/bases.csv": {
+        "sha256_12": "ad14acbcaa4c",
+        "bytes": 5771
+      },
+      "coverage-optimizer/build/tt_base_to_zone.npy": {
+        "sha256_12": "bcaa43ed074d",
+        "bytes": 242336
+      },
+      "coverage-optimizer/build/tt_zone_to_hospital.npy": {
+        "sha256_12": "268a35184ca2",
+        "bytes": 1378208
+      },
+      "coverage-optimizer/build/zone_hospital_time.csv": {
+        "sha256_12": "d0a442acd7ea",
+        "bytes": 20586
+      },
+      "coverage-optimizer/build/time_budget_Ti.npy": {
+        "sha256_12": "4a0a2c3d2db3",
+        "bytes": 1520
+      }
+    }
+  }
 }

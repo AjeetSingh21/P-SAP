@@ -6,5 +6,33 @@
   "quiet_hour": 4,
   "response_time_n": 5074,
   "response_time_median_min": 6.0,
-  "response_time_p90_min": 38.0
+  "response_time_p90_min": 38.0,
+  "provenance": {
+    "step": "step1",
+    "generated": "2026-08-01T20:12:38+00:00",
+    "inputs": {
+      "text-analyzer/Data/PSLL.xlsx": {
+        "sha256_12": "3d27c30899e9",
+        "bytes": 16993
+      },
+      "text-analyzer/Data/Delhi_Accident_2018_data.xlsx": {
+        "sha256_12": "e65ea608725f",
+        "bytes": 28103755
+      }
+    },
+    "outputs": {
+      "coverage-optimizer/build/zones.csv": {
+        "sha256_12": "257834e5ea69",
+        "bytes": 16646
+      },
+      "coverage-optimizer/build/demand_hourly.csv": {
+        "sha256_12": "c8072c4f4385",
+        "bytes": 115184
+      },
+      "coverage-optimizer/build/response_times.csv": {
+        "sha256_12": "f6ca2c82b649",
+        "bytes": 26978
+      }
+    }
+  }
 }

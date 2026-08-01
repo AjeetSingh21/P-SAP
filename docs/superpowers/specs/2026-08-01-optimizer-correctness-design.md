@@ -208,7 +208,7 @@ This project has no test framework. Its checks are standalone scripts printing a
 verdict (`stress_test` reports 28/28, `cue_safety` reports PASS). What is added follows
 that pattern.
 
-**The guard's own check** — a standalone script printing `6/6 PASS`, run on temporary
+**The guard's own check** — a standalone script printing `8/8 PASS`, run on temporary
 files so it never touches real results:
 
 1. Fresh stamp, checked immediately → CURRENT.
@@ -221,7 +221,7 @@ files so it never touches real results:
 
 **The work as a whole is done when:**
 
-- The guard's check passes 6/6.
+- The guard's check passes 8/8.
 - The checker reports CURRENT for every results file — nothing STALE, nothing UNSTAMPED.
 - Every claim in the audit table carries a verdict, and every failing claim has either a
   fix or a written reason it cannot be fixed.

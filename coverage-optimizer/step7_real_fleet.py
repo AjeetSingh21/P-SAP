@@ -10,7 +10,10 @@ time we can ask the question the whole project exists to answer:
     Is that where they should be?
 
 This step compares the ACTUAL deployment against the MEXCLP-optimal one, on the SAME
-fleet size and the SAME real demand. Nothing here is synthesised.
+fleet size and the SAME real demand. The fleet and the demand are real. The travel-time
+matrix is not: it comes from step 3's straight-line model with an assumed detour factor
+of 1.4, run over a candidate base set that reuses the 174 police stations rather than
+real ambulance-base locations. SERVICE_MIN = 30 below is an assumption too.
 
     python step7_real_fleet.py
 
@@ -30,6 +33,7 @@ import pandas as pd
 import pulp
 
 import config as C
+import provenance as P
 
 CAL = C.ROOT / "training-kit" / "build" / "calibration.json"
 
@@ -46,7 +50,7 @@ RADII = [6.0, 8.0, 10.0, 12.0, 15.0]
 
 def load_calibration() -> dict:
     if not CAL.exists():
-        sys.exit(f"Run training-kit/calibrate.py first — {CAL} not found.")
+        sys.exit(f"Run training-kit/calibrate.py first - {CAL} not found.")
     return json.loads(CAL.read_text(encoding="utf-8"))
 
 
@@ -118,7 +122,7 @@ def main() -> None:
     fleet = int(x_actual.sum())
 
     print("=" * 72)
-    print("STEP 7 — THE OPTIMIZER VS DELHI'S ACTUAL DEPLOYMENT")
+    print("STEP 7 - THE OPTIMIZER VS DELHI'S ACTUAL DEPLOYMENT")
     print("=" * 72)
     print(f"  real demand : {matched:,} of {total_calls:,} calls matched to zones "
           f"({matched/total_calls:.0%})")
@@ -129,7 +133,8 @@ def main() -> None:
     q = (total_calls * SERVICE_MIN) / (fleet * JAN_MINUTES)
     print(f"\n  busy fraction q = {total_calls:,} calls x {SERVICE_MIN:.0f} min "
           f"/ ({fleet} units x {JAN_MINUTES:,} min)")
-    print(f"                  = {q:.4f}     (the optimizer previously ASSUMED 0.115)")
+    print(f"                  = {q:.4f}     (step 5 COMPUTED 0.115, not assumed it - "
+          f"from different inputs: 50 synthetic units, 2018 demand, 45-min service)")
 
     # ---------------------------------------------------------------- imbalance
     print("\n" + "-" * 72)
@@ -149,7 +154,7 @@ def main() -> None:
     print(f"  idlest unit  : {lo.station:<22} {lo.calls_per_unit:6.0f} calls/unit "
           f"({int(lo.units)} units, {int(lo.calls):,} calls)")
     print(f"  ratio        : {hi.calls_per_unit / max(lo.calls_per_unit, 1):.1f}x  "
-          f"— one unit does this many times the work of another")
+          f"- one unit does this many times the work of another")
 
     # ---------------------------------------------------------------- the comparison
     print("\n" + "-" * 72)
@@ -182,16 +187,16 @@ def main() -> None:
     print("\n" + "=" * 72)
     print("WHAT THIS SAYS")
     print("=" * 72)
-    print(f"  Re-deploying the SAME {fleet} units — no new vehicles, no new money —")
+    print(f"  Re-deploying the SAME {fleet} units - no new vehicles, no new money -")
     print(f"  raises expected coverage by up to {best['gain']:+.1%} "
           f"(at a {best['radius_min']:.0f}-minute standard),")
     print(f"  by moving {best['units_moved']} of them.")
     print()
-    print("  This is the static-placement result, and it is the one that matters:")
-    print("  earlier steps found that re-optimising HOURLY buys almost nothing")
-    print("  (+0.3 points), because coverage saturates. Getting the STATIC plan")
-    print("  right is where the value is - and this measures exactly that, against")
-    print("  a real deployment rather than a synthetic baseline.")
+    print("  Read against step 6's finding that re-optimising HOURLY buys only +0.3")
+    print("  points because coverage saturates: the STATIC gain measured here, against")
+    print("  Delhi's real deployment rather than a random baseline, is smaller still,")
+    print("  and the table above shows it falling to zero by the widest radius tested.")
+    print("  The ~26-point static-vs-random gap step 6 found does not show up here.")
 
     out = {
         "fleet_units": fleet, "n_bases": int((x_actual > 0).sum()),
@@ -207,6 +212,10 @@ def main() -> None:
     }
     (C.BUILD / "real_fleet_results.json").write_text(json.dumps(out, indent=2),
                                                      encoding="utf-8")
+    P.attach(C.BUILD / "real_fleet_results.json", "step7",
+             inputs=[CAL, C.BUILD / "zones.csv", C.BUILD / "bases.csv",
+                     C.BUILD / "tt_base_to_zone.npy"],
+             outputs=[], root=C.ROOT)
     print(f"\n  wrote {C.BUILD / 'real_fleet_results.json'}")
 
 

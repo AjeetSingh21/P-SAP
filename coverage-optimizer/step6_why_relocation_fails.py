@@ -16,11 +16,13 @@ HYPOTHESIS B - "coverage SATURATES, so the optimum barely moves."
     generous, the median zone can be reached from about 7 different bases at once.
 
     Note carefully what this does and does not say. Placement is NOT unimportant: the
-    optimizer beats a random sensible allocation by ~26 percentage points. What
-    saturates is the region AROUND the optimum - the placement that is best at 04:00 is
-    very nearly best at 21:00 too, even though the demand map itself has moved. So the
-    static plan is already near-optimal every hour, and re-optimising it wins almost
-    nothing.
+    optimizer beats a UNIFORM-RANDOM allocation - drawn from all 174 bases, with no
+    demand information at all - by ~26 percentage points. That is an upper bound on the
+    optimizer's advantage, not a measurement of it against a competent naive baseline,
+    since a demand-proportional placement was never tested. What saturates is the region
+    AROUND the optimum - the placement that is best at 04:00 is very nearly best at
+    21:00 too, even though the demand map itself has moved. So the static plan is
+    already near-optimal every hour, and re-optimising it wins almost nothing.
 
 The distinction matters for the thesis. "Relocation is useless" is the wrong claim.
 The defensible claim is:
@@ -43,6 +45,7 @@ import numpy as np
 import pandas as pd
 
 import config as C
+import provenance as P
 from step5_optimize import (
     build_scenario,
     estimate_busy_fraction,
@@ -86,6 +89,10 @@ def main():
           f"(r = {corr[worst]:.3f})")
     top20 = [set(np.argsort(-matrix[h])[:20]) for h in range(24)]
     overlap = np.mean([len(top20[h] & top20[(h + 1) % 24]) / 20.0 for h in range(24)])
+    # README quotes "just 2 of the top-20 busiest zones stay in the top 20 all
+    # day". That number used to live in a build/spatial_stability.json which no
+    # script writes any more, so the claim had become unreproducible.
+    zones_always_in_top20 = len(set.intersection(*top20))
     print(f"    top-20 zones shared between consecutive hours : {100 * overlap:.0f}%")
     print(f"    -> REFUTED. The demand map DOES move. Something else explains it.\n")
 
@@ -108,9 +115,10 @@ def main():
     print(f"    zones reachable from N bases         : median {int(np.median(reach[attainable]))}"
           f", so placement has many equally good options")
 
-    # How flat is the objective? Compare the optimum with allocations that are merely
-    # sensible. If a random sensible allocation scores nearly as well as the optimum,
-    # the landscape is flat and relocation cannot win anything.
+    # How flat is the objective? Compare the optimum with allocations drawn
+    # uniformly at random from the candidate bases, using no demand information.
+    # If random placement scores nearly as well as the optimum, the landscape is
+    # flat and relocation cannot win anything.
     rng = np.random.default_rng(0)
     used_bases = np.nonzero(a.sum(axis=1) > 0)[0]
     random_scores = []
@@ -127,7 +135,7 @@ def main():
     optimal = expected_coverage(a, x, demand_eff, q)
 
     print(f"\n    OPTIMAL allocation           : {100 * optimal:.2f}%")
-    print(f"    RANDOM sensible allocations  : {100 * random_scores.mean():.2f}% "
+    print(f"    UNIFORM-RANDOM allocations   : {100 * random_scores.mean():.2f}% "
           f"(best of 200: {100 * random_scores.max():.2f}%)")
     print(f"    the optimizer beats random by : "
           f"{100 * (optimal - random_scores.mean()):.1f} points")
@@ -216,6 +224,7 @@ def main():
             "mean_hour_correlation": float(off_diagonal.mean()),
             "min_hour_correlation": float(off_diagonal.min()),
             "top20_consecutive_overlap": float(overlap),
+            "zones_always_in_top20": int(zones_always_in_top20),
         },
         "hypothesis_B_saturation": {
             "verdict": "supported",
@@ -226,6 +235,12 @@ def main():
         },
         "headroom_by_fleet": headrooms,
     }, indent=2, default=float))
+    P.attach(C.BUILD / "relocation_diagnosis.json", "step6",
+             inputs=[C.BUILD / "zones.csv", C.BUILD / "hospitals.csv",
+                     C.BUILD / "demand_hourly.csv",
+                     C.BUILD / "tt_base_to_zone.npy",
+                     C.BUILD / "tt_zone_to_hospital.npy"],
+             outputs=[], root=C.ROOT)
     print("\nDone.")
 
 

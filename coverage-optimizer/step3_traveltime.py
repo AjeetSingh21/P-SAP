@@ -49,6 +49,7 @@ import pandas as pd
 from scipy import optimize
 
 import config as C
+import provenance as P
 
 EARTH_RADIUS_KM = 6371.0
 
@@ -263,8 +264,10 @@ def main():
     print(f"  implied road speed   : {params['effective_speed_kmh']:.1f} km/h "
           f"(at detour factor {params['detour_factor']})")
     print(f"  median crash-station : {params['crash_dist_median_km']:.2f} km")
-    print(f"  VALIDATION: model median {params['model_predicted_median_min']:.1f} min "
-          f"vs observed {params['response_median_min']:.1f} min")
+    print(f"  IN-SAMPLE FIT: model median {params['model_predicted_median_min']:.1f} min "
+          f"vs observed {params['response_median_min']:.1f} min (median sits inside the "
+          f"fitted <= {params['fitted_up_to_quantile']} window, so this is fit quality, "
+          f"not a held-out validation)")
     print(f"  queueing delay at p90: {params['unexplained_delay_at_p90_min']:.1f} min "
           f"(handled by busy-fraction q, NOT by the travel matrix)")
 
@@ -339,6 +342,14 @@ def main():
             np.save(C.BUILD / "time_budget_Ti.npy", budget)
             print("  per-zone budgets      -> build/zone_hospital_time.csv")
 
+    P.attach(C.BUILD / "traveltime_params.json", "step3",
+             inputs=[C.BUILD / "zones.csv", C.BUILD / "hospitals.csv",
+                     C.BUILD / "response_times.csv", C.CRASHES_XLSX],
+             outputs=[C.BUILD / "bases.csv", C.BUILD / "tt_base_to_zone.npy",
+                      C.BUILD / "tt_zone_to_hospital.npy",
+                      C.BUILD / "zone_hospital_time.csv",
+                      C.BUILD / "time_budget_Ti.npy"],
+             root=C.ROOT)
     print("\nDone.")
 
 

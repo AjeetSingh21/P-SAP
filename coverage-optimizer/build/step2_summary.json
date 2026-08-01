@@ -1,5 +1,16 @@
 {
   "n_hospitals": 990,
   "n_emergency_tagged": 38,
-  "source": "OpenStreetMap Overpass API, amenity=hospital"
+  "source": "cache",
+  "provenance": {
+    "step": "step2",
+    "generated": "2026-08-01T20:12:40+00:00",
+    "inputs": {},
+    "outputs": {
+      "coverage-optimizer/build/hospitals.csv": {
+        "sha256_12": "a795b479b66f",
+        "bytes": 80869
+      }
+    }
+  }
 }

@@ -1,22 +1,43 @@
-[
-  {
-    "label": "All OSM hospitals",
-    "n_hospitals": 990,
-    "hospital_time_median_min": 2.7555740738034795,
-    "hospital_time_max_min": 16.971921635243323,
-    "Ti_median_min": 17.24442592619652,
-    "Ti_min_min": 3.028078364756677,
-    "n_uncoverable_zones": 0,
-    "pct_demand_uncoverable": 0.0
-  },
-  {
-    "label": "Emergency-capable only",
-    "n_hospitals": 38,
-    "hospital_time_median_min": 17.18878579966409,
-    "hospital_time_max_min": 79.77857775407308,
-    "Ti_median_min": 2.8112142003359093,
-    "Ti_min_min": -59.77857775407308,
-    "n_uncoverable_zones": 74,
-    "pct_demand_uncoverable": 42.776301251231494
+{
+  "scenarios": [
+    {
+      "label": "All OSM hospitals",
+      "n_hospitals": 990,
+      "hospital_time_median_min": 2.7555740738034795,
+      "hospital_time_max_min": 16.971921635243323,
+      "Ti_median_min": 17.24442592619652,
+      "Ti_min_min": 3.028078364756677,
+      "n_uncoverable_zones": 0,
+      "pct_demand_uncoverable": 0.0
+    },
+    {
+      "label": "Emergency-capable only",
+      "n_hospitals": 38,
+      "hospital_time_median_min": 17.18878579966409,
+      "hospital_time_max_min": 79.77857775407308,
+      "Ti_median_min": 2.8112142003359093,
+      "Ti_min_min": -59.77857775407308,
+      "n_uncoverable_zones": 74,
+      "pct_demand_uncoverable": 42.776301251231494
+    }
+  ],
+  "provenance": {
+    "step": "step4",
+    "generated": "2026-08-01T20:12:55+00:00",
+    "inputs": {
+      "coverage-optimizer/build/zones.csv": {
+        "sha256_12": "257834e5ea69",
+        "bytes": 16646
+      },
+      "coverage-optimizer/build/hospitals.csv": {
+        "sha256_12": "a795b479b66f",
+        "bytes": 80869
+      },
+      "coverage-optimizer/build/tt_zone_to_hospital.npy": {
+        "sha256_12": "268a35184ca2",
+        "bytes": 1378208
+      }
+    },
+    "outputs": {}
   }
-]
+}

@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 import config as C
+import provenance as P
 
 
 def normalise_name(value):
@@ -193,7 +194,8 @@ def main():
     print(
         f"  peak/quiet ratio          : "
         f"{city_by_hour.max() / city_by_hour.min():.2f}x  "
-        f"(this is why hourly relocation is worth doing)"
+        f"(demand swings this much, but steps 5-6 measure hourly relocation at "
+        f"only +0.15 to +0.34 points - see step6 for why)"
     )
 
     # ---------------------------------------------------------------- response times
@@ -218,6 +220,12 @@ def main():
         "response_time_p90_min": float(resp.quantile(0.9)),
     }
     (C.BUILD / "step1_summary.json").write_text(json.dumps(summary, indent=2))
+
+    P.attach(C.BUILD / "step1_summary.json", "step1",
+             inputs=[C.STATIONS_XLSX, C.DISPATCH_XLSX],
+             outputs=[C.BUILD / "zones.csv", C.BUILD / "demand_hourly.csv",
+                      C.BUILD / "response_times.csv"],
+             root=C.ROOT)
     print("\nDone.")
 
 

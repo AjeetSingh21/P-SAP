@@ -3,7 +3,8 @@
     "verdict": "refuted",
     "mean_hour_correlation": 0.6818577016112073,
     "min_hour_correlation": 0.4377896773081899,
-    "top20_consecutive_overlap": 0.5145833333333334
+    "top20_consecutive_overlap": 0.5145833333333334,
+    "zones_always_in_top20": 2
   },
   "hypothesis_B_saturation": {
     "verdict": "supported",
@@ -69,5 +70,32 @@
       "ideal": 0.9888473378794118,
       "headroom_points": 0.11229314206802066
     }
-  ]
+  ],
+  "provenance": {
+    "step": "step6",
+    "generated": "2026-08-01T20:13:47+00:00",
+    "inputs": {
+      "coverage-optimizer/build/zones.csv": {
+        "sha256_12": "257834e5ea69",
+        "bytes": 16646
+      },
+      "coverage-optimizer/build/hospitals.csv": {
+        "sha256_12": "a795b479b66f",
+        "bytes": 80869
+      },
+      "coverage-optimizer/build/demand_hourly.csv": {
+        "sha256_12": "c8072c4f4385",
+        "bytes": 115184
+      },
+      "coverage-optimizer/build/tt_base_to_zone.npy": {
+        "sha256_12": "bcaa43ed074d",
+        "bytes": 242336
+      },
+      "coverage-optimizer/build/tt_zone_to_hospital.npy": {
+        "sha256_12": "268a35184ca2",
+        "bytes": 1378208
+      }
+    },
+    "outputs": {}
+  }
 }

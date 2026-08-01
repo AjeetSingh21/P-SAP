@@ -49,6 +49,7 @@ import pandas as pd
 import pulp
 
 import config as C
+import provenance as P
 
 # Coverage beyond this many ambulances adds almost nothing: with q=0.3 the 6th
 # ambulance contributes (1-q)q^5 = 0.0017 of a zone's weight. Capping K keeps the
@@ -378,6 +379,33 @@ def main():
         })
 
     # ------------------------------------------------------------------------
+    # THE DEMO'S DEPLOYMENT.
+    #
+    # This answers a different question from the RELOCATION section below. Relocation
+    # deliberately solves at a constrained fleet (see the comment above `tight = [...]`)
+    # so there is scarcity left for relocation to relieve - that fleet has no meaning as
+    # a deployment. The live demo (call-agent/frontend/fleet_dispatcher.py) needs an
+    # actual deployment to dispatch ambulances from, so it is solved separately here, at
+    # the fleet size this project publishes as reaching the 95% target in the
+    # all-hospitals scenario. q depends on fleet size, so it is recomputed for this
+    # fleet rather than reused from the sweep above.
+    # ------------------------------------------------------------------------
+    demo_scenario = scenarios[0]   # all-hospitals: the scenario the published target refers to
+    demo_fleet = demo_scenario["fleet_for_target"]
+    if demo_fleet is not None:
+        demo_reason = f"{demo_fleet} ambulances reach the 95% target (published deployment)"
+    else:
+        demo_fleet = demo_scenario["curve"][-1]["fleet"]
+        demo_reason = (f"95% target unreached in this scenario; falling back to the "
+                        f"largest swept fleet ({demo_fleet})")
+    demo_q = estimate_busy_fraction(zones, demo_fleet)
+    demo_x = solve_mexclp(demo_scenario["a"], demo_scenario["demand_eff"], demo_fleet,
+                          demo_q, solver)
+    np.save(C.BUILD / "alloc_static.npy", demo_x)
+    print(f"\n  demo allocation -> build/alloc_static.npy "
+          f"({int(demo_x.sum())} units, fleet={demo_fleet}): {demo_reason}")
+
+    # ------------------------------------------------------------------------
     # RELOCATION, at a fleet size where the problem is actually tight.
     #
     # Relocation can only help where coverage is scarce. Pick the smallest fleet in the
@@ -504,6 +532,12 @@ def main():
     (C.BUILD / "optimizer_results.json").write_text(
         json.dumps(results, indent=2, default=float)
     )
+    P.attach(C.BUILD / "optimizer_results.json", "step5",
+             inputs=[C.BUILD / "zones.csv", C.BUILD / "hospitals.csv",
+                     C.BUILD / "demand_hourly.csv",
+                     C.BUILD / "tt_base_to_zone.npy",
+                     C.BUILD / "tt_zone_to_hospital.npy"],
+             outputs=[C.BUILD / "alloc_static.npy"], root=C.ROOT)
 
     # ---------------------------------------------------------------- charts
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8))

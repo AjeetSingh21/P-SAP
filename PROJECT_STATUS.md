@@ -1,6 +1,6 @@
 # PSAP — Project Status Report
 
-*Updated 2026-08-01. Every number below is measured and its source file is named.*
+*Updated 2026-08-02. Every number below is measured and its source file is named.*
 
 > **Performance numbers were corrected on 30 July.** Everything published before 27 July
 > came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,
@@ -116,14 +116,39 @@ do not measure handling a panicked phone call, and no data here can.
 
 ## Optimizer headline results (real 2018 Delhi data)
 
-- **70 ambulances reach the 95% / 30-minute target** — if every OSM hospital can receive
-  patients. Counting only the 38 `emergency=yes` hospitals, **42.8% of demand is
+- **70 ambulances is the smallest fleet size *tested* that clears the 95% / 30-minute
+  target** — and only if every OSM hospital can receive patients. The sweep runs a
+  ten-point grid, `[5, 10, 15, 20, 25, 30, 40, 50, 70, 100]`: coverage is already 94.6%
+  at 50 and 98.8% at 70, so the true minimum lies between 51 and 70 and **was never
+  searched**. Counting only the 38 `emergency=yes` hospitals, **42.8% of demand is
   uncoverable at any fleet size** — a hospital-siting problem no fleet placement fixes.
+
+  *Corrected 2 August: this previously read "**70 ambulances reach the 95% / 30-minute
+  target**", which reads as the smallest fleet that meets the standard. It is the smallest
+  on a coarse grid. The 70, the 98.8% and the 42.8% are unchanged — a full re-run of all
+  eight steps on 2 August reproduced every one of them — and only the claim made about
+  them has changed. The figure is also MEXCLP **expected** coverage, not the 95th-percentile
+  guarantee the target names; the optimizer's own README says that must be verified in
+  simulation, and the caveat was dropped on the way into this report.*
 - **Static placement is worth ~26 points over random; hourly relocation is worth ~0.3.**
   Relocation only pays under scarcity (peak +1.10 points at fleet 30, fading to +0.11 at
-  70). Both candidate explanations were tested, not assumed (`step6`).
-- Travel time is calibrated to the real log's median 6.0 min; the implied speed is a
-  proven *lower bound*, so all coverage numbers are conservative.
+  70). Both candidate explanations were tested, not assumed (`step6`). The 26 points is
+  measured against a uniform-random baseline that uses no demand information, so it is an
+  upper bound on the optimizer's advantage rather than a comparison against a competent
+  naive alternative.
+- Travel time is calibrated to the real log's median 6.0 min. The implied speed of
+  **14.6 km/h** is *argued* to understate the true speed — the distance sample measures
+  each crash to its **nearest** station, which is never longer than the trip actually
+  driven — so the coverage numbers are conservative in *direction*. By how much is not
+  measured.
+
+  *Corrected 2 August: this previously said the implied speed is a **proven** lower bound.
+  No lower-bound quantity is stored anywhere in the build, and the 20.5 km/h figure that
+  carried half the supporting argument in the optimizer's README appears nowhere else in
+  the repository — no script computes it and no artifact holds it — so it has been
+  withdrawn as unreproducible. The direction of the bias follows from how the distance
+  sample is constructed; its size was never measured. The 6.0 min and the 14.6 km/h are
+  unchanged.*
 
 ## Data honesty — flaws we found and disclose rather than exploit
 
@@ -160,7 +185,22 @@ do not measure handling a panicked phone call, and no data here can.
   assignment from the optimizer's real artifacts, hospital pre-arrival, operator
   override logging. Runs fully offline with no API keys — Sarvam AI is available as an
   opt-in tickbox for Hinglish, never as a default, and the screen says when it is on.
-- The complete optimizer pipeline with all build artifacts.
+- The complete optimizer pipeline — all eight steps, each one re-run on 2 August. Every
+  artifact in `build/` is now written by a script in this repository, and every results
+  file records the fingerprints of the inputs it was produced from. `check_build.py`
+  reports all 8 results `CURRENT`.
+
+  *Corrected 2 August: this previously read "The complete optimizer pipeline with **all
+  build artifacts**", and that was not true when it was written. Two files sat in `build/`
+  with no script anywhere that produced them: `spatial_stability.json`, and
+  `alloc_static.npy` — which the live demo loads at startup, so a clean checkout that ran
+  every step still could not start the demo. A third, `optimizer_results.json`, could not
+  have been written by the `step5_optimize.py` in the repository: it stored keys that
+  version does not emit. All three are fixed on the `fix/optimizer-correctness` branch —
+  step 5 now writes `alloc_static.npy`, step 6 computes the one figure
+  `spatial_stability.json` held (the duplicate file is deleted), and the re-run regenerated
+  `optimizer_results.json` from the current code. Documented in
+  `docs/analysis-2026-07/results/optimizer_rerun_2026-08-02.md`.*
 - The training kit (audit → prep → train → calibrate) with the leakage audit.
 - Evaluation harnesses for every claim above.
 

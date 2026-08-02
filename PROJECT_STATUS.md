@@ -196,11 +196,11 @@ do not measure handling a panicked phone call, and no data here can.
   `alloc_static.npy` — which the live demo loads at startup, so a clean checkout that ran
   every step still could not start the demo. A third, `optimizer_results.json`, could not
   have been written by the `step5_optimize.py` in the repository: it stored keys that
-  version does not emit. All three are fixed on the `fix/optimizer-correctness` branch —
-  step 5 now writes `alloc_static.npy`, step 6 computes the one figure
-  `spatial_stability.json` held (the duplicate file is deleted), and the re-run regenerated
-  `optimizer_results.json` from the current code. Documented in
-  `docs/analysis-2026-07/results/optimizer_rerun_2026-08-02.md`.*
+  version does not emit. All three are fixed and merged to `main` on 2 August — step 5 now
+  writes `alloc_static.npy`, step 6 computes the one figure `spatial_stability.json`
+  uniquely held (its other values duplicated `relocation_diagnosis.json`, so the file is
+  deleted), and the re-run regenerated `optimizer_results.json` from the current code.
+  Documented in `docs/analysis-2026-07/results/optimizer_rerun_2026-08-02.md`.*
 - The training kit (audit → prep → train → calibrate) with the leakage audit.
 - Evaluation harnesses for every claim above.
 

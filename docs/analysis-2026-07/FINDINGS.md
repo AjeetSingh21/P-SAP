@@ -747,7 +747,7 @@ its artifact can still describe a computation that is the wrong one to be doing.
 *Written 2 August 2026, after the repairs. §8.4 recorded what had to change; this records
 what happened to each of it, so that no row is left carrying a verdict and no outcome.*
 
-All 26 failing claims are closed on branch `fix/optimizer-correctness`. **Two of them —
+All 26 failing claims are closed, and merged to `main` on 2 August. **Two of them —
 rows 8.3 and 8.5 — were found still open while writing this section**, because Task 5's
 brief had scoped only part of the docstring that carries them; they are fixed in the
 documentation commit below. One further claim, from §8.2, sits outside the optimizer and is

@@ -188,6 +188,20 @@ previous (`/previous`), dispatches (`/dispatches`), and a detail page at
 The dispatch page is deliberately empty: `DispatcherService` exists in the backend but was
 never wired to a route, so the frontend says so rather than showing a broken list.
 
+**Checking the backend still works** (starts its own server on a free port and stops it
+again — nothing to set up first):
+
+```
+call-agent\.venv\Scripts\python.exe resource-allocation\emergency-dashboard\tests\backend\calls_test.py
+```
+
+Expect `15/15 checks pass`. This replaces `tests/backend/test_calls.py`, which had never
+executed: it imported `backend.app.main` — a package that does not exist at runtime, as
+`app/db/session.py` already noted — so it failed on its second line and could not even be
+collected. Every assumption in it was also wrong about this API: it sent field names the
+schema has never had, addressed calls by integer id when the routes are keyed by
+`event_id`, and expected 201/204 where both routes return 200.
+
 ---
 
 ## 5. Training kit (`training-kit/`)

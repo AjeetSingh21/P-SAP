@@ -57,6 +57,20 @@ function Refresh-Path {
 
 function Have ($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 
+function Quote-NativeArg ($a) {
+    # Start-Process and ProcessStartInfo.Arguments take ONE string, so each
+    # argument has to be quoted by hand using the rules the C runtime parses
+    # back out: double any run of backslashes that precedes a quote (or the
+    # closing quote), and escape embedded quotes. Call sites pass things like
+    # 'from faster_whisper import WhisperModel', so this is not optional.
+    $s = [string]$a
+    if ($s -eq '') { return '""' }
+    if ($s -notmatch '[\s"]') { return $s }
+    $s = $s -replace '(\\+)(?="|$)', '$1$1'
+    $s = $s -replace '"', '\"'
+    return '"' + $s + '"'
+}
+
 function Invoke-Native {
     <#
       Run a native exe and hand back its exit code and output, WITHOUT letting
@@ -68,31 +82,93 @@ function Invoke-Native {
       checks in this installer are "does this import work?", which writes a
       traceback to stderr on purpose, so this has to be neutralised or the
       installer dies mid-run with a traceback and no explanation.
+
+      It must also never wait for the child's pipes to reach end-of-file.
+      `ollama list` starts the Ollama background server whenever one is not
+      already up, and that server inherits the stdout pipe and holds it open for
+      as long as it lives - which is forever. The old body ended in `| Out-String`,
+      which waits for the PIPE to close rather than for the child to exit, so
+      step 3 froze indefinitely: no output, no CPU, and no child process left to
+      point at, because `ollama list` itself had exited seconds in. Worse, it was
+      self-perpetuating - the next call started a fresh server and hung again.
+
+      So: wait on the PROCESS with a timeout and keep whatever the async readers
+      collected by then. Do NOT call the parameterless WaitForExit() afterwards;
+      that one drains the readers to EOF and reintroduces exactly this hang.
     #>
-    param([Parameter(Mandatory)][string]$Exe, [string[]]$Arguments = @())
+    param(
+        [Parameter(Mandatory)][string]$Exe,
+        [string[]]$Arguments = @(),
+        [int]$TimeoutSec = 900
+    )
 
-    $errFile = Join-Path $env:TEMP ('psap_' + [guid]::NewGuid().ToString('N') + '.err')
-    $prev = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    $out  = ''
-    $code = 1
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName               = $Exe
+    $psi.Arguments              = (($Arguments | ForEach-Object { Quote-NativeArg $_ }) -join ' ')
+    $psi.UseShellExecute        = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError  = $true
+    $psi.CreateNoWindow         = $true
+
+    $p      = New-Object System.Diagnostics.Process
+    $p.StartInfo = $psi
+    $sbOut  = New-Object System.Text.StringBuilder
+    $sbErr  = New-Object System.Text.StringBuilder
+    $subs   = @()
+    $code   = 1
+
     try {
-        $out  = (& $Exe @Arguments 2>$errFile | Out-String)
-        $code = $LASTEXITCODE
+        $subs += Register-ObjectEvent -InputObject $p -EventName OutputDataReceived `
+                     -MessageData $sbOut -Action {
+                         if ($null -ne $EventArgs.Data) { [void]$Event.MessageData.AppendLine($EventArgs.Data) }
+                     }
+        $subs += Register-ObjectEvent -InputObject $p -EventName ErrorDataReceived `
+                     -MessageData $sbErr -Action {
+                         if ($null -ne $EventArgs.Data) { [void]$Event.MessageData.AppendLine($EventArgs.Data) }
+                     }
+
+        [void]$p.Start()
+        $p.BeginOutputReadLine()
+        $p.BeginErrorReadLine()
+
+        # Wait in short slices rather than one long WaitForExit, so the window can
+        # show that it is still alive. These calls capture their output instead of
+        # printing it, so without a heartbeat the installer sits on a single line
+        # for minutes and is indistinguishable from a hang - which is exactly why
+        # the Ollama freeze went unnoticed for as long as it did.
+        $sw       = [System.Diagnostics.Stopwatch]::StartNew()
+        $dots     = 0
+        $timedOut = $false
+        while (-not $p.WaitForExit(500)) {
+            if ($sw.Elapsed.TotalSeconds -ge $TimeoutSec) {
+                try { $p.Kill() } catch {}
+                [void]$sbErr.AppendLine("PSAP: '$Exe' did not finish within $TimeoutSec seconds and was stopped.")
+                $timedOut = $true
+                break
+            }
+            if ($sw.Elapsed.TotalSeconds -ge 3) {
+                if ($dots -eq 0) { Write-Host "  still working " -NoNewline -ForegroundColor DarkGray }
+                if ($dots % 4  -eq 0) { Write-Host '.' -NoNewline -ForegroundColor DarkGray }
+                $dots++
+            }
+        }
+        if ($dots -gt 0) { Write-Host '' }     # close the dotted line
+        if (-not $timedOut) {
+            Start-Sleep -Milliseconds 200      # let the readers flush the last lines
+            $code = $p.ExitCode
+        }
     } catch {
-        $out = "$_"
+        [void]$sbErr.AppendLine("$_")
     } finally {
-        $ErrorActionPreference = $prev
+        foreach ($s in $subs) {
+            Unregister-Event -SubscriptionId $s.Id -ErrorAction SilentlyContinue
+            Remove-Job -Id $s.Id -Force -ErrorAction SilentlyContinue
+        }
+        $p.Dispose()
     }
 
-    $err = ''
-    if (Test-Path $errFile) {
-        $err = Get-Content $errFile -Raw -ErrorAction SilentlyContinue
-        Remove-Item $errFile -Force -ErrorAction SilentlyContinue
-    }
-    if ($null -eq $err) { $err = '' }
-    if ($null -eq $out) { $out = '' }
-
+    $out = $sbOut.ToString()
+    $err = $sbErr.ToString()
     return [pscustomobject]@{ ExitCode = $code; Out = $out; Err = $err; All = ($out + $err) }
 }
 
@@ -196,7 +272,10 @@ function New-Venv ($venvDir, $basePython) {
 function Pip-Install ($py, $reqFile, $label) {
     if (-not (Test-Path $reqFile)) { Warn "$label - no requirements file, skipped"; return }
     Say "  installing $label ..."
-    & $py -m pip install --disable-pip-version-check -q -r $reqFile
+    # No -q here. This step downloads and builds wheels for minutes at a time, and
+    # quiet mode makes that stretch look like a frozen window. pip's own progress
+    # output is the cheapest possible proof that something is still happening.
+    & $py -m pip install --disable-pip-version-check -r $reqFile
     if ($LASTEXITCODE -ne 0) { Die "installing $label failed (see the pip output above)" }
     Good $label
 }
@@ -296,13 +375,16 @@ if (-not (Have ollama)) {
 }
 if (-not (Have ollama)) { Die "Ollama installed but is not on PATH yet. Close this window and run the command once more." }
 
-if ((Invoke-Native 'ollama' @('list')).ExitCode -ne 0) {
+# 90s, not the 15-minute default: `ollama list` answers in under a second on a
+# healthy machine, so anything longer is a fault worth surfacing quickly rather
+# than something worth waiting out.
+if ((Invoke-Native 'ollama' @('list') -TimeoutSec 90).ExitCode -ne 0) {
     Warn "starting the Ollama background server"
     Start-Process -FilePath 'ollama' -ArgumentList 'serve' -WindowStyle Hidden
     Start-Sleep -Seconds 6
 }
 
-$models = (Invoke-Native 'ollama' @('list')).All
+$models = (Invoke-Native 'ollama' @('list') -TimeoutSec 90).All
 if ($models -match 'gemma3:4b') {
     Good "gemma3:4b already downloaded"
 } else {
@@ -317,10 +399,10 @@ if ($models -match 'gemma3:4b') {
 # "Gemma 3": an older install had pointed gemma3:7b at the 1B weights, so this line saw
 # the tag, skipped, and the 4B sat on disk unused. Compare the digests instead — if the
 # alias resolves to anything other than gemma3:4b, repoint it.
-$aliasDigest = ((Invoke-Native 'ollama' @('list')).All -split "`n" |
+$aliasDigest = ((Invoke-Native 'ollama' @('list') -TimeoutSec 90).All -split "`n" |
                 Where-Object { $_ -match '^gemma3:7b\s+(\S+)' } |
                 ForEach-Object { $Matches[1] } | Select-Object -First 1)
-$targetDigest = ((Invoke-Native 'ollama' @('list')).All -split "`n" |
+$targetDigest = ((Invoke-Native 'ollama' @('list') -TimeoutSec 90).All -split "`n" |
                  Where-Object { $_ -match '^gemma3:4b\s+(\S+)' } |
                  ForEach-Object { $Matches[1] } | Select-Object -First 1)
 if (-not $aliasDigest -or ($targetDigest -and $aliasDigest -ne $targetDigest)) {

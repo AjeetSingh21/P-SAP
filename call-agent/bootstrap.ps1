@@ -14,6 +14,55 @@ function Refresh-Path {
 }
 function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
 
+function Invoke-NativeQuiet ($exe, [string[]]$argList, [int]$timeoutSec = 300) {
+    <#
+      Run a native exe, wait for the PROCESS, and hand back only its exit code.
+
+      Not `& ollama list *> $null` and not `... | Out-Null`. `ollama list` and
+      `ollama cp` both start the Ollama background server when one is not already
+      up, and that server inherits the output pipe and holds it open for as long
+      as it lives - which is forever. PowerShell redirection waits for the PIPE to
+      close rather than for the command to exit, so either line could freeze this
+      installer indefinitely: no output, no CPU, and no child process left to
+      point at, because the ollama command itself had already exited. Waiting on
+      the process with a timeout cannot deadlock that way.
+
+      Arguments are joined with spaces, so pass simple tokens only (no embedded
+      spaces) - which is all this script needs.
+    #>
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName               = $exe
+    $psi.Arguments              = ($argList -join ' ')
+    $psi.UseShellExecute        = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError  = $true
+    $psi.CreateNoWindow         = $true
+
+    $p    = New-Object System.Diagnostics.Process
+    $p.StartInfo = $psi
+    $subs = @()
+    $code = 1
+    try {
+        # Drain both streams, so a chatty command cannot fill a pipe buffer and stall.
+        $subs += Register-ObjectEvent -InputObject $p -EventName OutputDataReceived -Action {}
+        $subs += Register-ObjectEvent -InputObject $p -EventName ErrorDataReceived  -Action {}
+        [void]$p.Start()
+        $p.BeginOutputReadLine()
+        $p.BeginErrorReadLine()
+        if ($p.WaitForExit($timeoutSec * 1000)) { $code = $p.ExitCode }
+        else { try { $p.Kill() } catch {} }
+    } catch {
+        $code = 1
+    } finally {
+        foreach ($s in $subs) {
+            Unregister-Event -SubscriptionId $s.Id -ErrorAction SilentlyContinue
+            Remove-Job -Id $s.Id -Force -ErrorAction SilentlyContinue
+        }
+        $p.Dispose()
+    }
+    return $code
+}
+
 Write-Host ""
 Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host "   PSAP Call Agent - automatic setup" -ForegroundColor Cyan
@@ -59,8 +108,7 @@ if (-not (Have ollama)) {
 } else { Write-Host "[2/5] Ollama already installed." -ForegroundColor Green }
 
 # make sure the Ollama background server is up
-$ollamaUp = $false
-try { & ollama list *> $null; if ($LASTEXITCODE -eq 0) { $ollamaUp = $true } } catch {}
+$ollamaUp = ((Invoke-NativeQuiet 'ollama' @('list') 90) -eq 0)
 if (-not $ollamaUp) {
     Start-Process -FilePath "ollama" -ArgumentList "serve" -WindowStyle Hidden
     Start-Sleep -Seconds 6
@@ -115,7 +163,7 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "[X] Downloading the model failed. Check your internet and try again." -ForegroundColor Red
     Read-Host "Press Enter to close"; exit 1
 }
-& ollama cp gemma3:4b gemma3:7b | Out-Null
+Invoke-NativeQuiet 'ollama' @('cp', 'gemma3:4b', 'gemma3:7b') 90 | Out-Null
 
 # 5. Open the browser, then start the server (config sets headless, so we open it)
 Write-Host "[5/5] Starting the app - a browser tab will open in a few seconds ..." -ForegroundColor Green

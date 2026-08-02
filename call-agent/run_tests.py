@@ -38,6 +38,7 @@ EVAL_DIR = Path(__file__).resolve().parent / "mtp2_eval"
 OLLAMA_TAG = "gemma3:7b"
 
 GATES = [
+    ("junk_guard_test.py", "a collapsed Whisper decode is refused, and real speech is not"),
     ("handoff_test.py", "Stage-2 hand-back to a human fires when it must, and not otherwise"),
     ("clarify_fold_test.py", "a caller's answer survives being folded into the incident"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),

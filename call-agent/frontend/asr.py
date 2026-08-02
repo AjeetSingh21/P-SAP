@@ -483,10 +483,50 @@ def _is_repetition_loop(words: list[str]) -> bool:
     past: a degenerate decode emits one short token forever. It is long, so it looks like
     speech; it is uniform, so it is not. Sending it downstream is worse than sending
     nothing, because the extractor reads it as an answer and the agent moves on.
+
+    THREE TESTS, BECAUSE THE FIRST ONE ALONE LET A REAL COLLAPSE THROUGH
+    -------------------------------------------------------------------
+    The distinct-token ratio below was the whole rule, and it is fooled by any real speech
+    in front of the collapse. This console produced, from a real recording:
+
+        तो बज़़ा निर विटोर्या विटोर्या विटोर्या …            (twenty times)
+
+    Twenty-four words, five of them distinct, against a threshold of max(2, 24 // 8) = 3.
+    So it was declared speech, the extractor read it as the caller's answer, the slot was
+    marked filled and the agent asked its NEXT question — having understood nothing. Four
+    ordinary words at the front were enough to hide it.
+
+    A ratio cannot see that, because it measures the whole transcript at once. What gives
+    a stuck decoder away is local: the same token twenty times in a row, and one token
+    owning most of the line. Hence the run-length and dominance tests.
+
+    Deliberately NOT tuned any tighter than this. A caller repeating themselves under
+    stress ("help me, help me, help me") is real speech, and refusing it tells someone in
+    an emergency they were not heard. Six identical tokens BACK TO BACK, or one token
+    owning three fifths of a long transcript, is a machine — people do not talk that way.
     """
     if len(words) < 6:
         return False
-    return len(set(words)) <= max(2, len(words) // 8)
+
+    # 1. Near-uniform vocabulary. The original test; catches a clean collapse with no
+    #    preamble, e.g. the 74 identical tokens one of these recordings produced.
+    if len(set(words)) <= max(2, len(words) // 8):
+        return True
+
+    # 2. A long unbroken run of one token — what a collapse looks like from close up,
+    #    whatever was said before it started.
+    longest = run = 1
+    for prev, nxt in zip(words, words[1:]):
+        run = run + 1 if prev == nxt else 1
+        if run > longest:
+            longest = run
+    if longest >= 6:
+        return True
+
+    # 3. One token owning most of a long transcript, for a decode that stutters between
+    #    the same word and a little noise rather than repeating cleanly.
+    top = max(words.count(w) for w in set(words))
+    return len(words) >= 8 and top / len(words) >= 0.6
 
 
 def is_junk_transcript(t: str) -> bool:

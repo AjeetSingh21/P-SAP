@@ -76,6 +76,7 @@ import dispatch_policy            # noqa: E402
 import extract_v2                 # noqa: E402
 import question_planner           # noqa: E402
 import handoff                    # noqa: E402
+import asr                        # noqa: E402  — local Whisper, lifted out of this file
 
 # --------------------------------------------------------------------------
 # Display labels
@@ -228,14 +229,10 @@ def normalize_type(t, hazards=(), transcript: str = "") -> str:
     return "accident"      # safe default
 
 
-_JUNK_TRANSCRIPTS = {"you", "thank you", "thanks", "thanks for watching", "bye",
-                     "the", "uh", "um", ".", "so"}
-
-
-def is_junk_transcript(t: str) -> bool:
-    """True for Whisper's typical silence hallucinations / too-short clips."""
-    s = t.strip().lower().strip(".!?, ")
-    return len(s.split()) < 3 or s in _JUNK_TRANSCRIPTS
+# Whisper's silence hallucinations — now in `asr` beside the model that produces them,
+# because the live console has to filter exactly the same noise. Re-exported so this
+# module's own callers (and mtp2_eval/pipeline_test.py) keep working unchanged.
+is_junk_transcript = asr.is_junk_transcript
 
 
 # Rule-based dispatch derived from the incident the Call Agent already extracted.
@@ -405,186 +402,28 @@ def gemini_live_dispatch(transcript: str) -> dict:
 
 
 # --- Voice input: record -> local Whisper transcription (offline, no ffmpeg) --
-# Two interchangeable backends, tried in order:
 #
-#   1. openai-whisper  — the original. It imports numba, and numba ships an
-#      UNSIGNED _dispatcher .pyd. Windows Smart App Control (on by default on
-#      fresh Windows 11) refuses to load unsigned binaries, so this dies with
-#      "ImportError: DLL load failed ... An Application Control policy has
-#      blocked this file" on machines where pip reported a clean install.
-#   2. faster-whisper  — CTranslate2 based, no numba anywhere in the chain, and
-#      it loads fine under Smart App Control. Same base.en weights, and it takes
-#      the identical 16 kHz mono float32 array, so nothing downstream changes.
+# THE IMPLEMENTATION MOVED; THE BEHAVIOUR DID NOT. The two-backend probe, the model
+# loader, the WAV decoder and both transcribe functions used to be written out here,
+# together with the incident notes explaining why each is the way it is. They now live in
+# `asr.py`, unchanged, because the live call console (`console/server.py`) needs exactly
+# them and cannot import this module: importing it runs `st.set_page_config` and drags in
+# pandas, altair and the whole backend. One implementation, two callers, no drift.
 #
-# The old check caught only ImportError and reported "not installed", which sent
-# people off to re-run a pip install that had already succeeded. Distinguish
-# "missing" from "installed but blocked" — they need completely different fixes.
-# faster-whisper FIRST, and the reason is Hindi. Whisper `base` transcribes Indian
-# speech badly enough to be unusable — "scooty aur gaadi bhid gaye, teen log ghayal"
-# came back as "choper a kardi and x kuti bheda Gaye hai, teen law ghal". `small` is
-# roughly 3x the parameters and much better on Indian languages, but at fp32 under
-# openai-whisper it needs ~1 GB, and this laptop has 7.4 GB total with Gemma already
-# holding 2.7 GB of it. CTranslate2 runs the SAME weights in int8 at well under half
-# that, which is what makes the larger model affordable here at all — and it is faster
-# on CPU, which the demo also needs.
-_ASR_BACKENDS = ("faster-whisper", "openai-whisper")
-
-
-def _probe_asr_backend(name: str):
-    """(importable, reason_if_not) — never raises."""
-    try:
-        if name == "openai-whisper":
-            import whisper  # noqa: F401
-        else:
-            from faster_whisper import WhisperModel  # noqa: F401
-        return True, ""
-    except Exception as exc:                      # ImportError, OSError, DLL blocks
-        return False, f"{type(exc).__name__}: {exc}"
-
-
-def whisper_status():
-    """(usable_backend_or_None, {backend_name: why_it_failed})."""
-    problems = {}
-    for name in _ASR_BACKENDS:
-        ok, why = _probe_asr_backend(name)
-        if ok:
-            return name, problems
-        problems[name] = why
-    return None, problems
-
-
-def whisper_available() -> bool:
-    return whisper_status()[0] is not None
-
-
-@st.cache_resource(show_spinner=False)
-def get_whisper_model():
-    # SAY WHAT IS WRONG AND HOW TO FIX IT. Whisper lives in the project venv and not in a
-    # system Python, so running this with the wrong interpreter raised a bare ModuleNotFoundError
-    # five frames deep inside Streamlit's cache internals — a stack trace that names
-    # `cache_utils.py` and never once mentions the venv. Anyone cloning this repo and running
-    # `python pipeline_test.py` hit that wall with no idea what to do about it.
-    backend, problems = whisper_status()
-    if backend is None:
-        raise RuntimeError(
-            "No speech-recognition backend could be loaded.\n"
-            "  You may be using a system Python instead of the project's virtual "
-            "environment.\n"
-            "  Use:  call-agent\\.venv\\Scripts\\python.exe  (Windows)\n"
-            "        call-agent/.venv/bin/python             (macOS/Linux)\n"
-            + "".join(f"  {k}: {v}\n" for k, v in problems.items())
-        )
-    # `base`, NOT `base.en`. The .en weights are English-ONLY, and this is a 112 agent
-    # for India: real callers speak Hindi and code-switch constantly. Fed Hindi, the .en
-    # model does not fail loudly — it forces the sounds into English words and returns
-    # confident nonsense, which is the worst failure mode available, because the
-    # transcript looks fine and the incident is wrong.
-    #
-    # pipeline_test.py already assumed this. Its note says Hinglish enters as text
-    # because "Whisper is multilingual; an en-US TTS is not" — true of `base`, false of
-    # the `base.en` that was actually loaded here. The code contradicted its own test's
-    # stated reasoning.
-    #
-    # Same parameter count as base.en, so no extra memory on a 7.4 GB laptop. Language is
-    # deliberately NOT pinned to Hindi: a 112 line takes both languages, often in one
-    # sentence, and Whisper's own detection is what handles that. Accuracy on Hindi at
-    # this size is moderate — good enough to demo, not good enough to claim a number on
-    # without measuring against real audio, which this repo does not have.
-    if backend == "openai-whisper":
-        import whisper
-        # fp32 fallback: `small` needs ~1 GB here, so drop to `base` rather than
-        # exhaust a 7.4 GB machine. Quality suffers; running at all matters more.
-        return backend, whisper.load_model("base")
-    from faster_whisper import WhisperModel
-    # int8 on CPU: no GPU on the demo machines, and quantisation costs little on
-    # 112-call audio while roughly halving what `small` would otherwise need.
-    return backend, WhisperModel("small", device="cpu", compute_type="int8")
-
-
-def _wav_to_16k_mono(wav_bytes: bytes):
-    """Decode a WAV (from st.audio_input) to a 16 kHz mono float32 array —
-    directly, so Whisper needs no ffmpeg."""
-    import io
-    import wave
-    import numpy as np
-    with wave.open(io.BytesIO(wav_bytes), "rb") as w:
-        sr, n, ch, sw = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
-        raw = w.readframes(n)
-    dtype = {1: np.uint8, 2: np.int16, 4: np.int32}[sw]
-    a = np.frombuffer(raw, dtype=dtype).astype(np.float32)
-    if ch > 1:
-        a = a.reshape(-1, ch).mean(axis=1)
-    a /= float(np.iinfo(dtype).max if sw != 1 else 128)
-    if sr != 16000:
-        idx = np.linspace(0, len(a) - 1, int(len(a) * 16000 / sr))
-        a = np.interp(idx, np.arange(len(a)), a).astype(np.float32)
-    return a
-
-
-# WHY THE LANGUAGE HAS TO BE SELECTABLE, AND NOT LEFT TO AUTO-DETECT.
-#
-# A real Delhi 112 call is code-switched — "bhaiya Rajeev Chowk pe ek scooty aur gaadi
-# bhid gaye hain, teen log ghayal hain" carries English proper nouns and loanwords
-# ("scooty", "Chowk") inside Hindi grammar. Whisper detects the language from the first
-# seconds, so those English fragments can win the vote, and once it has decided on
-# English it decodes the WHOLE utterance through an English vocabulary.
-#
-# It does not then fail visibly. It returns fluent nonsense:
-#
-#     said:  bhaiya Rajeev Chowk pe ek scooty aur gaadi bhid gaye, teen log ghayal hain
-#     got:   bell rajefe chattshuplr hike snootor garbi biddhaeablack indian bloog la flo
-#
-# "rajefe" is Rajeev, "snootor" is "scooty aur", "garbi" is gaadi, "bloog" is log — the
-# acoustics were heard correctly and then written in the wrong alphabet. Downstream, that
-# transcript typed a road accident with three injured as `crime`, dispatching 2 police
-# vehicles and ZERO ambulances.
-#
-# Naming the language up front skips the vote. Hindi is the default because this is a 112
-# agent for India and Hindi is what callers speak; English stays one click away.
-LANGUAGES = {
-    "🇮🇳 Hindi / Hinglish": "hi",
-    "🇬🇧 English": "en",
-    "🌐 Auto-detect": None,
-}
-
-
-def transcribe_audio(wav_bytes: bytes, language: str | None = "hi") -> str:
-    """Transcribe a WAV recorded by st.audio_input."""
-    backend, model = get_whisper_model()
-    audio = _wav_to_16k_mono(wav_bytes)
-    if backend == "openai-whisper":
-        return model.transcribe(audio, fp16=False, language=language)["text"].strip()
-    # faster-whisper streams segments instead of returning one dict
-    segments, _info = model.transcribe(audio, language=language)
-    return "".join(seg.text for seg in segments).strip()
-
-
-# Uploading a file is the portable path. st.audio_input needs getUserMedia, which
-# the browser can refuse for reasons the app cannot see or fix — a denied
-# permission, a locked-down profile, no input device — and all the user gets is
-# the widget's own "An error has occurred, please try again." A file upload needs
-# no permission and no microphone, so the live-voice demo still works anywhere.
-AUDIO_UPLOAD_TYPES = ["wav", "mp3", "m4a", "ogg", "flac", "webm", "mp4"]
-
-
-def transcribe_any(file_bytes: bytes, filename: str = "recording.wav",
-                   language: str | None = "hi") -> str:
-    """Transcribe recorded OR uploaded audio, in whatever format it arrived."""
-    import io
-    backend, model = get_whisper_model()
-    if backend == "faster-whisper":
-        # PyAV ships with faster-whisper and decodes every format above
-        # in-process, so no ffmpeg has to be on PATH.
-        segments, _info = model.transcribe(io.BytesIO(file_bytes), language=language)
-        return "".join(seg.text for seg in segments).strip()
-    # openai-whisper shells out to ffmpeg for anything it has not already been
-    # handed as an array, so here only WAV (which we decode ourselves) is safe.
-    if filename.lower().endswith(".wav"):
-        return transcribe_audio(file_bytes, language=language)
-    raise RuntimeError(
-        f"The active backend (openai-whisper) needs ffmpeg to read {filename!r}. "
-        "Upload a .wav instead, or install the other backend:\n"
-        "  .venv\\Scripts\\python.exe -m pip install faster-whisper")
+# The names are re-exported so every existing caller keeps working unchanged — this
+# file's own `section_record`, and `mtp2_eval/pipeline_test.py`, which calls
+# `app.transcribe_audio` and `app.whisper_available`. The reasoning is all in `asr.py`:
+# Smart App Control blocking numba's unsigned binary, why faster-whisper is tried FIRST,
+# why the model is `base` and never `base.en`, and why the language is chosen rather than
+# auto-detected.
+whisper_status = asr.status            # -> (backend_or_None, {backend: why_it_failed})
+whisper_available = asr.whisper_available
+get_whisper_model = asr.load_model     # cached in asr, as @st.cache_resource used to
+_wav_to_16k_mono = asr.decode_wav
+transcribe_audio = asr.transcribe_wav
+transcribe_any = asr.transcribe_any
+LANGUAGES = asr.LANGUAGES
+AUDIO_UPLOAD_TYPES = asr.AUDIO_UPLOAD_TYPES
 
 
 def extract_from_text(transcript: str, llm_key: str) -> dict:

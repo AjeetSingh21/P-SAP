@@ -442,6 +442,30 @@ def _incident(ex: dict) -> dict:
     }
 
 
+def _eta_phrase(eta_min: float) -> str:
+    """How long until it reaches you, said the way a person would.
+
+    A base inside the caller's own zone computes an ETA of 0.0, and "about 0 minutes to
+    you" is the sentence that loses an operator's trust in the whole system — it reads as
+    a broken field, not as good news. The number itself is correct and stays on the card;
+    this is only how it is SAID. Rounding is deliberate too: an emergency ETA quoted to a
+    tenth of a minute is false precision.
+    """
+    if eta_min < 1:
+        return "it should reach you within a minute"
+    if eta_min < 2:
+        return "about a minute to you"
+    return f"about {eta_min:.0f} minutes to you"
+
+
+def _eta_phrase_hi(eta_min: float) -> str:
+    if eta_min < 1:
+        return "एक मिनट के अंदर आप तक पहुँच जाएगी"
+    if eta_min < 2:
+        return "लगभग एक मिनट में आप तक पहुँचेगी"
+    return f"आप तक लगभग {eta_min:.0f} मिनट में पहुँचेगी"
+
+
 def _closing_line_hi(dispatch: dict, never_answered: list) -> str:
     """The closing line for a Hindi caller. Same facts, same honesty, their language.
 
@@ -453,7 +477,7 @@ def _closing_line_hi(dispatch: dict, never_answered: list) -> str:
     a = dispatch.get("assignment")
     if a:
         line = (f"मदद भेज दी गई है। यूनिट {a['unit_id']} {a['base']} से अभी निकल रही है — "
-                f"आप तक लगभग {a['eta_min']:.0f} मिनट में पहुँचेगी। मरीज़ को "
+                f"{_eta_phrase_hi(a['eta_min'])}। मरीज़ को "
                 f"{a['hospital']} ले जाया जाएगा।")
         if not a["chain_closes"]:
             line += " ध्यान दीजिए, पूरा सफ़र तीस मिनट के मानक से ज़्यादा है।"
@@ -481,7 +505,7 @@ def _closing_line(dispatch: dict, never_answered: list) -> str:
     a = dispatch.get("assignment")
     if a:
         line = (f"Help is on the way. Unit {a['unit_id']} is leaving {a['base']} now — "
-                f"about {a['eta_min']:.0f} minutes to you. The patient will be taken to "
+                f"{_eta_phrase(a['eta_min'])}. The patient will be taken to "
                 f"{a['hospital']}.")
         if not a["chain_closes"]:
             line += (" Be aware the full journey is over the thirty-minute standard.")

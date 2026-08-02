@@ -112,10 +112,7 @@ def _known_victims(ex: dict, transcript: str) -> bool:
     if re.search(r"\b(no one|nobody|not hurt|no injuries|koi ghayal nahi)\b", t) or \
        re.search(r"कोई\s+(भी\s+)?(घायल|ज़ख्मी|जख्मी)?\s*नहीं", t):
         return True
-    return bool(re.search(
-        r"\b(\d+|one|two|three|four|five|six|ek|do|teen|char|paanch)\b[^.?!]{0,24}"
-        r"(person|people|man|woman|child|kid|injured|hurt|victim|aadmi|log|ghayal)", t)
-        or _DEVANAGARI_VICTIMS.search(t))
+    return bool(_VICTIMS.search(t))
 
 
 # Whisper transcribes spoken Hindi into DEVANAGARI, not into the romanised spelling the
@@ -128,10 +125,33 @@ def _known_victims(ex: dict, transcript: str) -> bool:
 # Same shape as the pattern above: a count, then a word for the people it counts, within a
 # short window — Hindi puts them in that order too ("दो लोग घायल हैं" = two people injured
 # are), so the window does not need widening.
-_DEV_COUNT = r"(?:\d+|एक|दो|तीन|चार|पाँच|पांच|छह|छः|सात|आठ|नौ|दस|कई)"
-_DEV_PEOPLE = (r"(?:लोग|लोगों|आदमी|व्यक्ति|बच्चा|बच्चे|बच्ची|औरत|महिला|पुरुष|"
-               r"घायल|ज़ख्मी|जख्मी|मरीज|मरीज़|यात्री|सवारी)")
-_DEVANAGARI_VICTIMS = re.compile(_DEV_COUNT + r"[^।.?!]{0,24}" + _DEV_PEOPLE)
+# ONE pattern across both scripts rather than one per script, because real callers here do
+# not pick a script and stay in it. "दो people injured हैं" is not a corner case, it is how
+# Delhi talks — and a Devanagari count beside an English noun matched NEITHER a
+# Hindi-only nor an English-only pattern, so the most common phrasing of all was the one
+# phrasing that failed. The count and the noun are independent: either may be in either
+# script.
+#
+# `\b` CANNOT be used here, and the reason is worth stating because it is invisible and it
+# silently broke the commonest Hindi phrasing of all. "दो" ends in a combining vowel sign
+# (U+094B), which is Unicode category Mn — not alphanumeric — so between "दो" and the space
+# after it there are two NON-word characters and therefore NO word boundary. `\bदो\b` never
+# matched, while `\btwo\b` did, and the bug read as "Hindi numbers do not work" when it was
+# really "the anchor does not survive a matra". `extract_v2._starts_word` avoids `\w` for
+# exactly this reason.
+#
+# Explicit boundaries that count Devanagari — letters AND matras — as part of a word give
+# the anchor back, and still keep "do" from firing inside "door".
+_B = r"(?<![0-9A-Za-zऀ-ॿ])"
+_E = r"(?![0-9A-Za-zऀ-ॿ])"
+
+_COUNT = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|"
+          r"ek|do|teen|char|paanch|"
+          r"एक|दो|तीन|चार|पाँच|पांच|छह|छः|सात|आठ|नौ|दस|कई)")
+_PEOPLE = (r"(?:person|people|man|woman|child|kid|injured|hurt|victim|aadmi|log|ghayal|"
+           r"लोग|लोगों|आदमी|व्यक्ति|बच्चा|बच्चे|बच्ची|औरत|महिला|पुरुष|"
+           r"घायल|ज़ख्मी|जख्मी|मरीज|मरीज़|यात्री|सवारी)")
+_VICTIMS = re.compile(_B + _COUNT + _E + r"[^।.?!]{0,24}" + _PEOPLE)
 
 
 def _known_hazards(ex: dict, asked: set) -> bool:

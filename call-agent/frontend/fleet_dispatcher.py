@@ -102,8 +102,35 @@ def _haversine_km(lat1, lon1, lat2, lon2):
     return 2 * r * np.arcsin(np.sqrt(a))
 
 
+_DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+
+
+def _latinise(s: str) -> str:
+    """Devanagari in, rough Latin out. Anything else passes through untouched.
+
+    WITHOUT THIS, A HINDI CALLER'S ADDRESS CANNOT BE ROUTED AT ALL. `_norm` below strips
+    every character outside [A-Za-z0-9 ], so a caller who said "लक्ष्मी नगर" had their
+    location normalised to the EMPTY STRING — no zone matched, `question_planner` was told
+    the location was still unknown, and the agent asked for it again, and again, and the
+    call could never complete. The location was extracted correctly and grounded
+    correctly; it simply could not survive being turned into something the zone table
+    could be searched with.
+
+    `extract_v2` already had to solve this exact problem for its grounding check and its
+    transliterator is reused here rather than a second one being written — two spellings
+    of the same word drifting apart is how the earlier alias bug happened.
+    """
+    if not _DEVANAGARI.search(s or ""):
+        return s
+    try:
+        from extract_v2 import _deva_to_latin   # local import: keeps module load order free
+        return _deva_to_latin(s)
+    except Exception:                            # noqa: BLE001 - never break routing over this
+        return s
+
+
 def _norm(s: str) -> str:
-    s = re.sub(r"[^A-Za-z0-9 ]+", " ", str(s or "")).upper()
+    s = re.sub(r"[^A-Za-z0-9 ]+", " ", _latinise(str(s or ""))).upper()
     return re.sub(r"\s+", " ", s).strip()
 
 

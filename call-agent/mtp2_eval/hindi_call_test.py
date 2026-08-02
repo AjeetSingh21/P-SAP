@@ -63,6 +63,26 @@ def main() -> int:
         check(f"known={got!s:5} {text}", got == expected,
               "" if got == expected else f"expected {expected}")
 
+    print("\nMIXED SCRIPT — HOW DELHI ACTUALLY TALKS")
+    # A Devanagari count beside an English noun matched neither a Hindi-only nor an
+    # English-only pattern, so the commonest phrasing of all was the one that failed. The
+    # count and the noun are independent; either may be in either script.
+    for text, expected in [
+        ("दो people injured हैं", True),
+        ("two लोग घायल हैं", True),
+        ("Bhai Karol Bagh mein accident हो गया है", False),   # no count, still must ask
+    ]:
+        got = qp._known_victims({}, text)
+        check(f"known={got!s:5} {text}", got == expected,
+              "" if got == expected else f"expected {expected}")
+
+    print("\nSHORT CUES MUST NOT FIRE INSIDE LONGER WORDS")
+    # `do` is a Hindi count AND an English verb. Without a boundary that survives a matra,
+    # this is either a false positive here or a missed count above — it must be neither.
+    for text in ("do you know where the hospital is", "मेरा फोन छीन लिया"):
+        got = qp._known_victims({}, text)
+        check(f"known=False {text}", got is False, "" if got is False else "false positive")
+
     print("\nENGLISH IS UNCHANGED")
     for text, expected in [
         ("two people are injured", True),

@@ -86,11 +86,29 @@ def _known_victims(ex: dict, transcript: str) -> bool:
     denial of injury.
     """
     t = (transcript or "").lower()
-    if re.search(r"\b(no one|nobody|not hurt|no injuries|koi ghayal nahi)\b", t):
+    if re.search(r"\b(no one|nobody|not hurt|no injuries|koi ghayal nahi)\b", t) or \
+       re.search(r"कोई\s+(भी\s+)?(घायल|ज़ख्मी|जख्मी)?\s*नहीं", t):
         return True
     return bool(re.search(
         r"\b(\d+|one|two|three|four|five|six|ek|do|teen|char|paanch)\b[^.?!]{0,24}"
-        r"(person|people|man|woman|child|kid|injured|hurt|victim|aadmi|log|ghayal)", t))
+        r"(person|people|man|woman|child|kid|injured|hurt|victim|aadmi|log|ghayal)", t)
+        or _DEVANAGARI_VICTIMS.search(t))
+
+
+# Whisper transcribes spoken Hindi into DEVANAGARI, not into the romanised spelling the
+# pattern above expects. So a caller who said "दो लोग घायल हैं" — two people are injured,
+# the single most important fact in the call — left `victims` UNKNOWN, and the agent asked
+# for it again, and again, because the answer it was given could never satisfy it. The
+# romanised alternatives (ek, do, log, ghayal) only ever matched callers TYPING Hinglish;
+# for anyone actually speaking Hindi they were dead letters.
+#
+# Same shape as the pattern above: a count, then a word for the people it counts, within a
+# short window — Hindi puts them in that order too ("दो लोग घायल हैं" = two people injured
+# are), so the window does not need widening.
+_DEV_COUNT = r"(?:\d+|एक|दो|तीन|चार|पाँच|पांच|छह|छः|सात|आठ|नौ|दस|कई)"
+_DEV_PEOPLE = (r"(?:लोग|लोगों|आदमी|व्यक्ति|बच्चा|बच्चे|बच्ची|औरत|महिला|पुरुष|"
+               r"घायल|ज़ख्मी|जख्मी|मरीज|मरीज़|यात्री|सवारी)")
+_DEVANAGARI_VICTIMS = re.compile(_DEV_COUNT + r"[^।.?!]{0,24}" + _DEV_PEOPLE)
 
 
 def _known_hazards(ex: dict, asked: set) -> bool:

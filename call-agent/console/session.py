@@ -341,6 +341,7 @@ MAX_ASKS_PER_SLOT = 2
 # Naming the reason tells them the repeat is deliberate, and that a different answer is
 # what is wanted.
 REASK_PREFIX = "Sorry, I could not use that."
+REASK_PREFIX_HI = "माफ़ कीजिए, वह मुझे समझ नहीं आया।"
 
 # The askable facts in words a caller would use, for the sentence that has to admit the
 # agent finished the call without one of them.
@@ -348,6 +349,12 @@ _PLAIN_NAME = {
     "victims": "how many people are hurt",
     "location": "where this is",
     "hazards": "what dangers are there",
+}
+
+_PLAIN_NAME_HI = {
+    "victims": "कितने लोग घायल हैं",
+    "location": "यह जगह कहाँ है",
+    "hazards": "वहाँ क्या ख़तरा है",
 }
 
 
@@ -385,7 +392,7 @@ def _closed_slots(sess: Session) -> set[str]:
             if not (slot in sess.unusable and n < MAX_ASKS_PER_SLOT and within_budget)}
 
 
-def _slot_states(ex: dict, evidence: str, asked: set) -> dict:
+def _slot_states(ex: dict, evidence: str, asked: set, unusable: set = frozenset()) -> dict:
     """known / asked / value for each of the three askable slots.
 
     `known` is asked of `question_planner` itself rather than recomputed here. Marking
@@ -402,8 +409,21 @@ def _slot_states(ex: dict, evidence: str, asked: set) -> dict:
             value = None
         if isinstance(value, (list, tuple)) and not value:
             value = None
+        known = qp.next_slot(ex, evidence, others) is None
+
+        # `_known_hazards` is a lookup on incident TYPE — for a crash or a fire it answers
+        # False before the caller speaks and False afterwards, however good the answer. That
+        # is right for deciding whether to ASK (ask once, for the types where an unseen
+        # hazard changes the response) and wrong for reporting what the agent HAS: the panel
+        # showed HAZARDS · MISSING beside a dispatch card that had just rolled a fire engine
+        # for the fuel leak the caller reported. Two different questions were being answered
+        # by one flag. Asking is still the planner's call; this is only the display, and here
+        # the honest test is whether the caller was asked and gave something usable.
+        if s == "hazards" and not known and s in asked and s not in unusable:
+            known = True
+
         out[s] = {
-            "known": qp.next_slot(ex, evidence, others) is None,
+            "known": known,
             "asked": s in asked,
             "value": list(value) if isinstance(value, (list, tuple)) else value,
         }
@@ -420,6 +440,33 @@ def _incident(ex: dict) -> dict:
         "hazards": list(ex.get("hazards") or []),
         "services": list(ex.get("services") or []),
     }
+
+
+def _closing_line_hi(dispatch: dict, never_answered: list) -> str:
+    """The closing line for a Hindi caller. Same facts, same honesty, their language.
+
+    Kept as its own function rather than a table of fragments: the English version bends
+    its sentence depending on what is missing, and a caller being told a vehicle is on the
+    way deserves better than a phrasebook stitched together mid-emergency. Every number
+    here still comes from the optimizer's Dispatch object, never from a model.
+    """
+    a = dispatch.get("assignment")
+    if a:
+        line = (f"मदद भेज दी गई है। यूनिट {a['unit_id']} {a['base']} से अभी निकल रही है — "
+                f"आप तक लगभग {a['eta_min']:.0f} मिनट में पहुँचेगी। मरीज़ को "
+                f"{a['hospital']} ले जाया जाएगा।")
+        if not a["chain_closes"]:
+            line += " ध्यान दीजिए, पूरा सफ़र तीस मिनट के मानक से ज़्यादा है।"
+        return line + " उनके साथ रहिए और कुछ भी बदले तो दोबारा कॉल कीजिए।"
+    reason = dispatch.get("reason") or ""
+    missing = " और ".join(_PLAIN_NAME_HI.get(s, s) for s in never_answered)
+    if missing:
+        return (f"इस कॉल में मुझे {missing} पता नहीं चल पाया, इसलिए मैं इसे ख़ुद पूरा नहीं कर "
+                f"सकता। {reason}").strip()
+    if not dispatch.get("available"):
+        return ("मेरे पास पूरी जानकारी है, लेकिन यह मशीन अभी गाड़ी तय नहीं कर सकती, "
+                "इसलिए एक ऑपरेटर यह करेगा। " + reason)
+    return "मेरे पास पूरी जानकारी है। " + reason
 
 
 def _closing_line(dispatch: dict, never_answered: list) -> str:
@@ -462,7 +509,7 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         "transcript": heard,
         "full_transcript": sess.evidence(),
         "incident": _incident(sess.extracted or {}),
-        "slots": _slot_states(sess.extracted or {}, sess.evidence(), set(sess.asks)),
+        "slots": _slot_states(sess.extracted or {}, sess.evidence(), set(sess.asks), sess.unusable),
         "agent_says": "",
         "asked_slot": None,
         "done": sess.done,
@@ -487,7 +534,13 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         # as the caller speaking would poison the transcript and, worse, consume the
         # question the agent is waiting on an answer to. Drop it and ask again.
         if audio is not None and asr.is_junk_transcript(heard):
-            result["agent_says"] = _repeat_line(sess, "Sorry, I could not make that out.")
+            # The junk turn itself is unreadable, so the language comes from what the
+            # caller has already said — a Hindi caller must not be dropped into English
+            # by the one turn the agent failed to hear.
+            result["agent_says"] = _repeat_line(
+                sess, "माफ़ कीजिए, मैं वह सुन नहीं पाया।"
+                if qp.caller_speaks_hindi(sess.evidence())
+                else "Sorry, I could not make that out.")
             return result
 
         # -- 2. record it ---------------------------------------------------
@@ -496,7 +549,7 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         # evidence, because "did anything change because they answered" is the whole test
         # of whether the question they were asked has actually been answered.
         was = ({} if answered is None else
-               _slot_states(sess.extracted or {}, sess.evidence(), set(sess.asks)))
+               _slot_states(sess.extracted or {}, sess.evidence(), set(sess.asks), sess.unusable))
         if sess.base is None:
             sess.base = heard
         else:
@@ -538,7 +591,7 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         # that left the incident untouched is not, and re-opening it here is what keeps the
         # call from reaching dispatch with a location no vehicle can be sent to.
         if answered is not None:
-            now = _slot_states(ex, evidence, set(sess.asks))
+            now = _slot_states(ex, evidence, set(sess.asks), sess.unusable)
             if _answer_landed(was.get(answered) or {}, now.get(answered) or {}):
                 sess.unusable.discard(answered)
             else:
@@ -573,7 +626,7 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         if decision.transfer and slot is not None:
             result["agent_says"] = ("Let me put you through to a human operator now — "
                                     "stay on the line.")
-            result["slots"] = _slot_states(ex, evidence, set(sess.asks))
+            result["slots"] = _slot_states(ex, evidence, set(sess.asks), sess.unusable)
             return result
 
         # -- 6. ask, or dispatch --------------------------------------------
@@ -581,9 +634,10 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
             sess.asks[slot] = sess.asks.get(slot, 0) + 1
             sess.pending_slot = slot
             result["asked_slot"] = slot
-            result["agent_says"] = qp.question_for(slot)
+            hi = qp.caller_speaks_hindi(sess.evidence())
+            result["agent_says"] = qp.question_for(slot, hindi=hi)
             if sess.asks[slot] > 1:
-                result["agent_says"] = f"{REASK_PREFIX} {result['agent_says']}"
+                result["agent_says"] = f"{REASK_PREFIX_HI if hi else REASK_PREFIX} {result['agent_says']}"
         else:
             sess.done = True
             result["done"] = True
@@ -596,14 +650,16 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
             # planner one last time, since a later turn can settle a fact nobody answered
             # directly, and the closing line must not claim to be missing something the
             # agent has.
-            final = _slot_states(ex, evidence, set(sess.asks))
-            result["agent_says"] = _closing_line(
-                dispatch, [s for s in qp.SLOTS
-                           if s in sess.unusable and not final[s]["known"]])
+            final = _slot_states(ex, evidence, set(sess.asks), sess.unusable)
+            hi = qp.caller_speaks_hindi(sess.evidence())
+            never = [s for s in qp.SLOTS
+                     if s in sess.unusable and not final[s]["known"]]
+            result["agent_says"] = (_closing_line_hi if hi else _closing_line)(dispatch, never)
             if decision.transfer:
-                result["agent_says"] += " I am also connecting you to an operator."
+                result["agent_says"] += (" मैं आपको एक ऑपरेटर से भी जोड़ रहा हूँ।" if hi
+                                         else " I am also connecting you to an operator.")
 
-        result["slots"] = _slot_states(ex, evidence, set(sess.asks))
+        result["slots"] = _slot_states(ex, evidence, set(sess.asks), sess.unusable)
         return result
 
     except Exception as exc:                                   # noqa: BLE001
@@ -612,7 +668,13 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         result["error"] = f"{type(exc).__name__}: {exc}"
         result["full_transcript"] = sess.evidence()
         if not result["agent_says"]:
-            result["agent_says"] = ("Sorry — something went wrong on my side. "
+            try:
+                hi = qp.caller_speaks_hindi(sess.evidence())
+            except Exception:                                  # noqa: BLE001
+                hi = False          # the handler must not be the thing that raises
+            result["agent_says"] = ("माफ़ कीजिए — मेरी तरफ़ से कुछ गड़बड़ हो गई। "
+                                    "कृपया दोबारा कहिए।" if hi else
+                                    "Sorry — something went wrong on my side. "
                                     "Please say that again.")
         return result
 

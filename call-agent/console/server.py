@@ -70,12 +70,22 @@ is missing. The server itself is running: try
 """
 
 
+# Nothing here was sending cache headers, so the browser applied its own heuristic and
+# happily reused app.js across restarts. The failure that costs you an afternoon: the
+# server is patched, the page is reloaded, and the OLD script runs — so a fix that is
+# genuinely on disk appears not to work, and the next hour is spent debugging code the
+# browser never executed. This is a single-user local console; there is nothing to gain
+# from caching it and a great deal to lose.
+_NO_CACHE = {"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+             "Pragma": "no-cache", "Expires": "0"}
+
+
 @app.get("/", response_class=HTMLResponse)
 def index() -> HTMLResponse:
     page = STATIC / "index.html"
     if page.is_file():
-        return HTMLResponse(page.read_text(encoding="utf-8"))
-    return HTMLResponse(_PLACEHOLDER, status_code=200)
+        return HTMLResponse(page.read_text(encoding="utf-8"), headers=_NO_CACHE)
+    return HTMLResponse(_PLACEHOLDER, status_code=200, headers=_NO_CACHE)
 
 
 @app.get("/static/{filename:path}")
@@ -85,7 +95,7 @@ def static_file(filename: str):
     target = (STATIC / filename).resolve()
     if not str(target).startswith(str(STATIC.resolve())) or not target.is_file():
         return JSONResponse({"error": f"no such file: {filename}"}, status_code=404)
-    return FileResponse(target)
+    return FileResponse(target, headers=_NO_CACHE)
 
 
 # ---------------------------------------------------------------------------

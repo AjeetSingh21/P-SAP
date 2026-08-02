@@ -35,6 +35,29 @@ _QUESTIONS = {
                "a weapon, leaking fuel?",
 }
 
+# Answering a Hindi caller in English is not a cosmetic flaw on a 112 line: the whole
+# reason this console exists is that real callers here speak Hindi under stress, and a
+# question they have to translate before they can answer is a question that costs seconds
+# nobody has. The agent follows the CALLER's language rather than picking one.
+#
+# The hazard question keeps naming the specific dangers, exactly as the English one does -
+# `extract_v2._reported_hazards` reads only the caller's turns, so naming them here cannot
+# contaminate the extraction.
+_QUESTIONS_HI = {
+    "victims": "क्या कोई घायल है? कितने लोग घायल हैं?",
+    "location": "यह जगह कहाँ है? कोई लैंडमार्क या इलाके का नाम बताइए।",
+    "hazards": "वहाँ इस वक़्त कोई ख़तरा है — आग, धुआँ, कोई हथियार, या पेट्रोल लीक?",
+}
+
+# Devanagari anywhere in what the caller said. Whisper transcribes spoken Hindi into this
+# block, so its presence is the most reliable signal available that the caller is not
+# speaking English - more reliable than asking the model, and free.
+_DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+
+
+def caller_speaks_hindi(transcript: str) -> bool:
+    return bool(_DEVANAGARI.search(transcript or ""))
+
 # Location values that are not locations. The dataset's ground truth is six generic nouns
 # ("house", "street", "shop"...), and a caller who says only "a shop" has told the
 # dispatcher nothing — you cannot route a vehicle to "a shop". Treat these as UNKNOWN so
@@ -131,8 +154,13 @@ def next_slot(ex: dict, transcript: str, asked: set[str]) -> str | None:
     return None
 
 
-def question_for(slot: str) -> str:
-    return _QUESTIONS[slot]
+def question_for(slot: str, hindi: bool = False) -> str:
+    """The question to put to the caller, in the caller's own language.
+
+    Defaults to English so every existing caller — and every test written against them —
+    behaves exactly as before; Hindi is opt-in per call.
+    """
+    return (_QUESTIONS_HI if hindi else _QUESTIONS)[slot]
 
 
 # What the caller's answer was ABOUT — neutral tags that carry the context of the question

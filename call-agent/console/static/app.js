@@ -112,6 +112,23 @@ function titleCase(s) {
   return String(s).replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
+// Naive `+ 's'` rendered the dispatch card as "2 Polices" — beside a real ambulance ID and
+// a real ETA, which is where a demo loses its audience. Police is already plural; the rest
+// take a normal 's'. Only the service names dispatch_policy actually emits are handled,
+// and anything unrecognised falls back to the old behaviour rather than guessing.
+const UNIT_LABELS = {
+  police: ['Police unit', 'Police units'],
+  ambulance: ['Ambulance', 'Ambulances'],
+  fire: ['Fire engine', 'Fire engines'],
+  fire_truck: ['Fire engine', 'Fire engines'],
+};
+
+function unitLabel(kind, n) {
+  const pair = UNIT_LABELS[String(kind).toLowerCase()];
+  if (pair) return n === 1 ? pair[0] : pair[1];
+  return titleCase(kind) + (n === 1 ? '' : 's');
+}
+
 function icon(id, cls) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', cls || 'ic');
@@ -444,7 +461,7 @@ function renderDispatch(d) {
       if (!isNum(n) || n <= 0) return;
       const chip = elem('span', 'unit-chip');
       chip.appendChild(elem('b', null, String(n)));
-      chip.appendChild(elem('span', null, titleCase(k) + (n === 1 ? '' : 's')));
+      chip.appendChild(elem('span', null, unitLabel(k, n)));
       wrap.appendChild(chip);
     });
     if (wrap.children.length) el.dispatchBody.appendChild(wrap);
@@ -864,6 +881,8 @@ const Speaker = {
   cancelled: false,
   active: false,
 
+  voiceHi: null,
+
   pickVoice() {
     if (!this.supported) return;
     const vs = window.speechSynthesis.getVoices() || [];
@@ -878,6 +897,28 @@ const Speaker = {
       return s;
     };
     this.voice = vs.slice().sort((a, b) => score(b) - score(a))[0] || null;
+
+    // A separate Hindi voice, because the agent now answers a Hindi caller in Hindi and
+    // ONE voice cannot do both. Handing Devanagari to an en-US voice does not "sound
+    // accented" — the engine has no glyphs for it and emits silence or noise, which on a
+    // voice console reads as the app being broken.
+    this.voiceHi = vs.filter(v => /^hi\b|^hi-/i.test(v.lang || ''))
+                     .sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0))[0] || null;
+  },
+
+  /** The voice for this particular line, chosen by the script the line is written in. */
+  voiceFor(text) {
+    const isHindi = /[ऀ-ॿ]/.test(text);
+    if (!isHindi) return { voice: this.voice, lang: this.voice ? this.voice.lang : 'en-IN' };
+    if (this.voiceHi) return { voice: this.voiceHi, lang: this.voiceHi.lang };
+    // No Hindi voice on this machine. Still TAG the utterance hi-IN — some engines fetch
+    // a remote voice for a language they lack — and say so once, since the fix is two
+    // minutes of the operator's time and the questions remain readable meanwhile.
+    banner('nohindivoice', 'info', 'No Hindi voice installed',
+      elem('span', null, 'The agent’s Hindi questions appear in the transcript but cannot ' +
+                         'be read aloud. Add one in Windows Settings → Time & Language → ' +
+                         'Speech → Manage voices → Add voices → Hindi, then reload.'));
+    return { voice: null, lang: 'hi-IN' };
   },
 
   cancel() {
@@ -902,7 +943,10 @@ const Speaker = {
     this.active = true;
     try { window.speechSynthesis.cancel(); } catch (e) {}
 
-    const chunks = t.match(/[^.!?\n]+[.!?]*/g) || [t];
+    // `।` (danda) as well as `.!?` — it is how a Hindi sentence ends, and without it the
+    // agent's Hindi lines arrive as one long chunk, which is exactly the case Chrome
+    // truncates and this splitting exists to avoid.
+    const chunks = t.match(/[^.!?।\n]+[.!?।]*/g) || [t];
     const parts = [];
     let buf = '';
     chunks.forEach(c => {
@@ -924,7 +968,9 @@ const Speaker = {
       const done = () => { if (!settled) { settled = true; clearTimeout(wd); resolve(); } };
 
       const u = new SpeechSynthesisUtterance(part);
-      if (this.voice) { u.voice = this.voice; u.lang = this.voice.lang; }
+      const pick = this.voiceFor(part);
+      if (pick.voice) u.voice = pick.voice;
+      if (pick.lang) u.lang = pick.lang;
       u.rate = 1.02;
       u.pitch = 1.0;
       u.onend = done;

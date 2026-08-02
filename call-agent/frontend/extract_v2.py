@@ -93,16 +93,33 @@ _HAZARDS_FOR_TYPE = {
 # It matters operationally, not just tidily: a fuel leak at a crash gets a fire engine on
 # standby in any real control room. A hazard the caller reports and the system ignores is
 # the kind of omission that gets someone killed at a scene.
+# The romanised entries below (aag lag, dhuan, chaku, malba, bheed) only ever matched a
+# caller TYPING Hinglish. Whisper transcribes SPOKEN Hindi into DEVANAGARI, so for anyone
+# actually speaking — the whole point of a voice console — every one of them was a dead
+# letter. A caller who said "गाड़ी से पेट्रोल लीक हो रहा है" reported no hazard at all: the
+# agent asked its hazard question, got a clear answer, recorded nothing, and asked again.
+# Same omission as `question_planner._known_victims` had, in a table where the cost is
+# higher — a missed hazard is a fire engine that never rolls.
+#
+# `_starts_word` already anchors on `str.isalnum()` rather than `\w` FOR THIS REASON, so
+# Devanagari cues need no other machinery. Stems only, no inflected endings: Hindi inflects
+# at the end and the anchor is at the start, so "फंस" reaches "फंसे", "फंसा", "फंसी".
 _HAZARD_CUES = {
-    "fuel leak":    ("petrol", "diesel", "fuel", "leaking petrol", "tank is leaking"),
-    "gas leak":     ("gas leak", "gas is leaking", "cylinder", "lpg", "gas smell"),
-    "fire":         ("on fire", "caught fire", "flames", "aag lag", "fire is spreading"),
-    "smoke":        ("smoke", "dhuan", "dhuaan"),
-    "live wire":    ("live wire", "electric wire", "current", "bijli ka taar"),
-    "weapon":       ("knife", "gun", "chaku", "bandook", "weapon", "pistol"),
-    "collapse":     ("building collapse", "wall collapsed", "roof fell", "malba"),
-    "trapped":      ("trapped", "stuck inside", "phas ga", "phans"),
-    "crowd":        ("mob", "crowd is getting", "bheed"),
+    "fuel leak":    ("petrol", "diesel", "fuel", "leaking petrol", "tank is leaking",
+                     "पेट्रोल", "डीज़ल", "डीजल", "ईंधन", "तेल लीक"),
+    "gas leak":     ("gas leak", "gas is leaking", "cylinder", "lpg", "gas smell",
+                     "गैस", "सिलेंडर", "सिलिंडर"),
+    "fire":         ("on fire", "caught fire", "flames", "aag lag", "fire is spreading",
+                     "आग", "लपट", "जल रह", "जल रही"),
+    "smoke":        ("smoke", "dhuan", "dhuaan", "धुआं", "धुआँ", "धुंआ", "धुएं"),
+    "live wire":    ("live wire", "electric wire", "current", "bijli ka taar",
+                     "बिजली का तार", "करंट", "करेंट"),
+    "weapon":       ("knife", "gun", "chaku", "bandook", "weapon", "pistol",
+                     "चाकू", "बंदूक", "हथियार", "पिस्तौल", "छुरा"),
+    "collapse":     ("building collapse", "wall collapsed", "roof fell", "malba",
+                     "मलबा", "इमारत गिर", "दीवार गिर", "छत गिर"),
+    "trapped":      ("trapped", "stuck inside", "phas ga", "phans", "फंस", "फँस"),
+    "crowd":        ("mob", "crowd is getting", "bheed", "भीड़", "मजमा"),
 }
 
 

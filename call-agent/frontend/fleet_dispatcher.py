@@ -129,6 +129,60 @@ def _latinise(s: str) -> str:
         return s
 
 
+_IDENT_SIMILAR = 0.72
+
+# Suffixes that classify a Delhi place rather than name it, in both the table's spelling
+# and what transliteration makes of them (NGR from "नगर", PURI from "पुरी").
+_PLACE_SUFFIXES = ("PURI", "PURA", "PUR", "NAGAR", "NGR", "VIHAR", "BAGH", "BAG",
+                   "GARH", "ABAD", "GANJ", "MANDI", "KHAND", "COLONY", "ENCLAVE")
+
+
+def _strip_place_suffix(w: str) -> str:
+    """"SILMPUR" -> "SILM". Leaves the word alone if that would gut it."""
+    for suf in _PLACE_SUFFIXES:
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
+
+
+def _idents_agree(q_ident: set, k_ident: set) -> bool:
+    """Do these two sets of place-naming words refer to the same place?
+
+    Token-to-token alone is not enough, because THE TWO SIDES DO NOT AGREE ON WHERE THE
+    WORD ENDS. The station table writes "JANAK PURI" and "SEELAM PUR"; transliterated
+    speech arrives fused — "JANKPURI", "SILMPUR". Compared token-wise those scored 0.62
+    and 0.46, so the fix for a wrong-district match quietly became a fix that refused two
+    correct ones.
+
+    Comparing the whole strings instead does not work either, and the reason is the whole
+    point of this guard: joining the generic half back on makes "LAXMINAGAR" and
+    "JAMIANAGAR" look alike again. So the classifying SUFFIX is removed from both sides
+    and what NAMES the place is compared:
+
+        SILMPUR   -> SILM  vs SEELAM   0.80   accepted
+        JANKPURI  -> JANK  vs JANAK    0.89   accepted
+        LAXMI     -> LAXMI vs JAMIA    0.60   still refused
+        PITAMPURA -> PITAM vs JAIT     0.44   still refused
+    """
+    variants = lambda s: {w for w in (s | {_strip_place_suffix(x) for x in s}) if w}
+    q, k = variants(q_ident), variants(k_ident)
+    if any(SequenceMatcher(None, a, b).ratio() >= _IDENT_SIMILAR for a in q for b in k):
+        return True
+
+    # CONSONANTS SURVIVE TRANSLITERATION; VOWELS DO NOT. `_deva_to_latin` is deliberately
+    # crude and does not model the inherent schwa, so "सीलमपुर" arrives as SILMPUR where
+    # the table holds SEELAM PUR — SILM against SEELAM is 0.60 on letters and the correct
+    # zone was refused. On the skeleton they are identical: SLM and SLM.
+    #
+    # Held to a much higher bar than the letter test, because dropping the vowels drops
+    # most of what distinguishes two short words. LAXMI and JAMIA stay apart here too
+    # (LXM vs JM), which is what makes this safe to add rather than a way back to the bug.
+    skel = lambda w: re.sub(r"[AEIOU]", "", w)
+    return any(len(sa) >= 3 and len(sb) >= 3
+               and SequenceMatcher(None, sa, sb).ratio() >= 0.85
+               for sa in map(skel, q) for sb in map(skel, k))
+
+
 def _norm(s: str) -> str:
     s = re.sub(r"[^A-Za-z0-9 ]+", " ", _latinise(str(s or ""))).upper()
     return re.sub(r"\s+", " ", s).strip()
@@ -269,6 +323,9 @@ class FleetDispatcher:
             for w in toks:
                 df[w] = df.get(w, 0) + 1
         self._distinctive = {w for w, n in df.items() if n <= 2 and len(w) >= 4}
+        # The complement, and NOT merely "not distinctive": a word absent from the table
+        # entirely must count as rare, not as generic. See `_identifying`.
+        self._generic = {w for w, n in df.items() if n >= 3}
 
     # -- fleet facts -------------------------------------------------------
     @property
@@ -304,7 +361,52 @@ class FleetDispatcher:
         # Only rare words qualify (see self._distinctive), so "PLACE" or "NAGAR" cannot
         # carry a match on their own.
         shared = (qt & toks) & self._distinctive
-        return max(fuzzy, overlap, 0.80 if shared else 0.0)
+        score = max(fuzzy, overlap, 0.80 if shared else 0.0)
+
+        # THE GENERIC HALF OF A DELHI PLACE NAME IS MOST OF ITS CHARACTERS, and the
+        # character score cannot tell that half from the half that identifies the place.
+        #
+        #     SequenceMatcher("LAXMI NAGAR", "JAMIA NAGAR") = 0.818
+        #
+        # Six of eleven characters are the shared " NAGAR". Nothing about Laxmi is in
+        # Jamia, yet that cleared the 0.60 confidence bar and the console reported a
+        # confident match between two places at opposite ends of the city. Measured, not
+        # hypothetical — it also sent PITAMPURA to JAITPUR (0.625) and put an ambulance
+        # from BADARPUR on a call in north-west Delhi.
+        #
+        # The guard above already refuses to let a SHARED generic token carry a match.
+        # This is the same rule applied to the character score, which was walking straight
+        # past it: if neither side's identifying word appears on the other, then whatever
+        # the letters agree about is the suffix, and that is not evidence.
+        #
+        # Capped rather than zeroed, and capped just BELOW the bar rather than far below:
+        # the zone is still the best guess available and `_dispatch` still computes it, so
+        # the operator gets something concrete to correct. It simply stops being reported
+        # as certain, which is the difference between "confirm this address" and an
+        # ambulance leaving for the wrong district.
+        # `self._distinctive` cannot be used for the CALLER's side of this. It is built
+        # from the zone table, so a word is "distinctive" only if it appears in one or two
+        # station names — and LAXMI appears in NONE, which makes the caller's one
+        # identifying word invisible to it and the check silently vacuous. What matters
+        # here is the opposite property: is this word GENERIC, i.e. does it recur across
+        # the table like NAGAR and PURI do. A word the table has never seen is rare by
+        # definition, and rare is exactly what identifies a place.
+        if score >= MATCH_CONFIDENT and not shared:
+            q_ident = self._identifying(qt)
+            k_ident = self._identifying(toks)
+            if q_ident and k_ident and not _idents_agree(q_ident, k_ident):
+                return min(score, MATCH_CONFIDENT - 0.01)
+        return score
+
+    def _identifying(self, tokens: set) -> set:
+        """The words that NAME a place, as opposed to classifying it.
+
+        Generic by frequency rather than by a hand-written list: whatever recurs across
+        the station table is a suffix (NAGAR, PURI, VIHAR), and no list would have kept
+        pace with transliteration anyway — "लक्ष्मी नगर" normalises to "LKSHMI NGR", and
+        `NGR` is in no list of Delhi suffixes ever written.
+        """
+        return {w for w in tokens if len(w) >= 4 and w not in self._generic}
 
     def match_zone(self, location: str, top_k: int = 4) -> list[ZoneMatch]:
         """Rank zones against a caller's free-text location.

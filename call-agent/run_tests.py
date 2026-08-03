@@ -40,6 +40,7 @@ OLLAMA_TAG = "gemma3:7b"
 GATES = [
     ("junk_guard_test.py", "a collapsed Whisper decode is refused, and real speech is not"),
     ("hindi_call_test.py", "a Hindi caller is understood, and answered, in Hindi"),
+    ("zone_match_test.py", "a location the geo-engine is unsure of is not reported as certain"),
     ("handoff_test.py", "Stage-2 hand-back to a human fires when it must, and not otherwise"),
     ("clarify_fold_test.py", "a caller's answer survives being folded into the incident"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),

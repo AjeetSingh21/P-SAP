@@ -1,6 +1,6 @@
 # PSAP — Project Status Report
 
-*Updated 2026-08-02. Every number below is measured and its source file is named.*
+*Updated 2026-08-03. Every number below is measured and its source file is named.*
 
 > **Performance numbers were corrected on 30 July.** Everything published before 27 July
 > came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,
@@ -114,6 +114,67 @@ their length under the same rule as the Delhi files.)
 spoken by a caller in distress. Both tests measure reading Indian emergency language. They
 do not measure handling a panicked phone call, and no data here can.
 
+## The live call console, and what building it exposed (3 August)
+
+A browser console now takes a call by voice: the operator speaks, local Whisper
+transcribes, `question_planner` decides what is still unknown, the agent asks for it out
+loud in the caller's own language, and only then does it dispatch. It runs beside the
+Streamlit demo rather than replacing it (`call-agent/console/`, port 8600), and every
+stage behind it is the same module the eval harness drives — nothing is scripted.
+
+Its value was not the interface. **Driving real calls through it found eleven defects that
+every existing test passed over**, and all but two were one family: this project was
+written for someone TYPING Hinglish, and Whisper hands it DEVANAGARI.
+
+| Found by | Defect | Consequence |
+|---|---|---|
+| A Hindi call | `_INJURY_CUES` had 4 Devanagari entries against 17 English | **A stabbing dispatched no ambulance.** Under-triage |
+| The same call | `\bनहीं\b` never matches — "नहीं" ends in a combining mark, so there is no word boundary | **Hindi negation had never worked.** "nobody is injured" read as an injury; "no fire" would have rolled an engine |
+| A Hindi call | `_norm` strips all non-Latin, so a Devanagari address became the empty string | No zone matched, the agent re-asked forever, **the call never ended** |
+| A Hindi call | hazard cues romanised only | No fire engine for a reported petrol leak |
+| A Hindi call | the agent answered a Hindi caller in English | — |
+| A terse answer | `_known_victims` needs a count AND a noun | **"दो" was rejected** — the commonest answer there is |
+| A **spoken** terse answer | the 3-word junk floor discarded it before the planner saw it | **Every spoken one-word answer failed.** Fixing the planner had fixed typed answers only |
+| A Hinglish call | one pattern per script; "दो people" matched neither | The commonest Delhi phrasing was the one that failed |
+| Whisper output | unrestricted language detection | Collapsed decodes in Kannada/Telugu on unclear audio |
+| The UI | `[hidden]` beaten by `.panel{display:flex}`; "2 Polices"; "0.0 min" | — |
+| The installer | `install.ps1` handed off to a path that does not exist | The one-line web installer **would have failed for the first person to use it** |
+
+The pattern worth recording: **every one of these passed the type-checker, the linter and
+all four gates that existed.** They were found by speaking to the thing. Two — the
+stabbing and the spoken answer — are the class of failure this project exists to prevent,
+and neither was reachable from a typed test.
+
+The gate suite grew from four tests to **seven** in response: `junk_guard_test.py` (a
+collapsed decode is refused, real speech is not) and `hindi_call_test.py` (a Hindi caller
+is understood, and answered, in Hindi — 101 checks) now run with the rest, so none of the
+above can return silently.
+
+**Ten fresh scenarios across Delhi**, none previously used, each driven to a dispatch:
+
+| Scenario | Units | Ambulance from | ETA | 30-min chain |
+|---|---|---|---|---|
+| Factory fire, Okhla | 2 amb + 1 fire | GOVIND PURI | 9.7 min | closes (23.4) |
+| Cardiac arrest, Dwarka | 2 amb | DWARKA-SEC-23 | under 1 min | closes (23.8) |
+| Building collapse, Seelampur | 4 amb + 3 police | SHASTRI PARK METRO | 7.1 min | closes (24.0) |
+| Stabbing, Lajpat Nagar | 1 amb + 2 police | AMAR COLONY | 5.3 min | closes |
+| Bus crash, Pitampura | 3 amb + 2 police + 1 fire | BADARPUR | 13.3 min | closes (28.1) |
+| Gas cylinder blast, Shahdara | 2 amb + 1 fire | KRISHNA NAGAR | 13.1 min | closes (25.2) |
+| Minor crash, Janakpuri | 1 amb + 2 police | BINDA PUR | 7.6 min | closes (17.7) |
+| Robbery, Connaught Place | 2 police, **no ambulance** | — | — | correctly declined |
+| Child drowning, Saket | 2 amb | NEB SARAI | 9.6 min | closes (20.8) |
+| House fire, Narela | 2 amb + 1 fire | NARELA | under 1 min | closes (15.6) |
+
+Every ETA under 14 minutes, the chain closes on all ten, and the assigned base is local to
+the incident in every case. Counts scale with the incident — a six-casualty collapse pulls
+four ambulances, a single cardiac arrest two, a robbery with no injuries none.
+
+A complete call was also driven **entirely as audio** through the same endpoint the
+browser's microphone posts to: `"…crash on Ring Road near Karol Bagh"` → `"two"` →
+`"yes petrol is leaking"` → AMB-060-1 from SARAI ROHILLA, ETA 10.0 min, chain closing at
+22.7, no question repeated. Whisper heard "Karol Bagh" as *"Carol Baja"* and it still
+routed, because the geo-engine matches fuzzily.
+
 ## Optimizer headline results (real 2018 Delhi data)
 
 - **70 ambulances is the smallest fleet size *tested* that clears the 95% / 30-minute
@@ -203,11 +264,36 @@ do not measure handling a panicked phone call, and no data here can.
   Documented in `docs/analysis-2026-07/results/optimizer_rerun_2026-08-02.md`.*
 - The training kit (audit → prep → train → calibrate) with the leakage audit.
 - Evaluation harnesses for every claim above.
+- **The live call console** (`call-agent/console/`, 3 August) — voice in, dispatch out, in
+  the caller's own language, with its own HTTP test suite (`console_test.py`, 7 checks)
+  driving the same endpoints the browser does.
+- **A setup guide for a machine with nothing on it** (`SETUP_ON_A_NEW_COMPUTER.md`) —
+  written against the installer's actual source, not its documentation, which is how three
+  installer defects were found. One of them meant the advertised one-line web installer
+  had never been able to work: it cloned the repository and then handed off to a path that
+  does not exist. Invisible only because the raw URL 404s while the repository is private.
+- **The dashboard's backend test** (`resource-allocation/.../calls_test.py`, 15 checks).
+  What was there had never executed once: it imported a package that does not exist at
+  runtime, sent field names the schema never had, addressed calls by an integer id where
+  the routes are keyed by a uuid, and expected status codes the routes do not return. A
+  test that cannot run is worse than no test — it appears in the tree as coverage that
+  does not exist.
 
 ## What is honestly not done (and why code alone cannot finish it)
 
 1. **Real 112 caller audio has never touched the system** — no such data exists here.
    All "live" runs use real models on synthetic transcripts, or the developer's own voice.
+
+   *Two narrower gaps, both stated because they are easy to overlook inside the sentence
+   above. **Spoken Hindi has never been transcribed by this system.** Every Hindi result
+   in this report — extraction, dialogue, dispatch, the console — was driven from TEXT.
+   There is no Hindi voice installed on the development machine to synthesise test audio
+   with, and no Hindi speaker has used it, so how well Whisper hears Hindi remains an open
+   question rather than a measured one. And **the browser's own microphone layer is
+   unexercised**: `getUserMedia`, the silence detection that decides an utterance has
+   ended, and barge-in all live in the page and need a human to grant microphone
+   permission. Everything downstream of the microphone is proven on real audio; the
+   capture in front of it is not.*
 2. **No real ambulance data** — fleet size/positions are synthesized onto police
    stations, declared as an assumption.
 3. **Stage 2 (full automation) is not earned yet** — it requires months of logged
@@ -244,3 +330,10 @@ The remaining work is extraction accuracy (**0.667** end-to-end today, up from 0
 the model that was actually running was corrected from 1B to 4B, and limited now by known
 benchmark-label flaws rather than by model size), and the path there is quantified: real
 call audio and operator-logged decisions — not more rules.
+Since 3 August it also *takes* the call: a browser console in which the operator speaks,
+is questioned in their own language until nothing required is missing, and gets a named
+ambulance from a named base with an ETA. Building it found eleven defects — among them a
+stabbing that dispatched no ambulance and a spoken "two" discarded before anything could
+read it — none of which any existing test caught, because none of them could be reached by
+typing. The lesson is recorded here deliberately: on this system, the failures that matter
+were found by speaking to it.

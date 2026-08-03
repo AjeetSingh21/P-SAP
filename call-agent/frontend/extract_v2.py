@@ -749,8 +749,28 @@ _INJURY_CUES = (
     "burnt", "burned", "broken", "fracture",
     # Hinglish / romanised Hindi
     "ghayal", "zakhmi", "zakhm", "chot", "khoon", "khun", "lahu", "behosh",
-    # Devanagari
-    "घायल", "चोट", "खून", "बेहोश",
+    # Devanagari.
+    #
+    # This list had FOUR entries — घायल, चोट, खून, बेहोश — against seventeen in English,
+    # and the gap was not cosmetic. `_injured` is what gates the ambulance: a caller who
+    # said "एक आदमी को चाकू मार दिया गया है" (a man has been STABBED) reported no injury
+    # by this table, so `units_for` sent police only and NO AMBULANCE to a stabbing.
+    # Measured on a live call, not imagined. English "stabbed" was in the list; its Hindi
+    # equivalent was not, and neither was burnt, not-breathing, crushed, fractured or
+    # died. A Hindi caller could describe almost any injury there is and be recorded as
+    # reporting none.
+    #
+    # Stems, not inflected forms: `_starts_word` anchors at the START and Hindi inflects
+    # at the END, so "जल" reaches जला/जले/जल गए and "दब" reaches दबा/दबे/दब गया.
+    "घायल", "चोट", "खून", "बेहोश", "लहूलुहान", "ज़ख्मी", "जख्मी",
+    "चाकू मार", "गोली लग", "गोली मार", "छुरा",
+    "जल ग", "जल रह", "झुलस", "जले",
+    "साँस नहीं", "सांस नहीं", "दम घुट",
+    "दब गय", "दब गई", "मलबे में", "फंस",
+    "हड्डी टूट", "टूट गय", "फ्रैक्चर",
+    "मर गय", "मौत", "मृत", "बेसुध", "अचेत",
+    "दिल का दौरा", "हार्ट अटैक", "स्ट्रोक",
+    "तड़प", "कराह",
 )
 
 
@@ -1144,7 +1164,16 @@ def _parse_victims(raw, transcript: str = "") -> str:
 # injury. Hindi puts its negation AFTER the word it negates — "ghayal nahi" — which an
 # English-shaped "look backwards for 'not'" check would miss entirely.
 _NEGATIONS = ("nahi", "nahin", "nhi", "not", "no one", "koi nahi", "nobody",
-              "none", "नहीं", "koi bhi nahi")
+              "none", "नहीं", "नही", "koi bhi nahi")
+
+# Word edges that survive Devanagari. `\w` excludes combining marks, so a `\b` placed
+# after "नहीं" (which ends in one) never matches — see `_negated` for what that cost.
+_WORD_L = r"(?<![0-9A-Za-zऀ-ॿ])"
+_WORD_R = r"(?![0-9A-Za-zऀ-ॿ])"
+
+
+def _negation_present(word: str, text: str) -> bool:
+    return bool(re.search(_WORD_L + re.escape(word) + _WORD_R, text))
 
 
 def _negated(text: str, cue: str) -> bool:
@@ -1194,8 +1223,19 @@ def _negated(text: str, cue: str) -> bool:
         after = re.split(r"[,.;!?]", after, maxsplit=1)[0]
         before = re.split(r"[,.;!?]", before)[-1]
 
-        if not any(re.search(rf"\b{re.escape(n)}\b", after) for n in _NEGATIONS) and \
-           not any(re.search(rf"\b{re.escape(n)}\b", before) for n in _NEGATIONS):
+        # `\b` CANNOT DELIMIT A DEVANAGARI NEGATION, and this silently disabled Hindi
+        # negation entirely. "नहीं" ends in the anusvara ं (U+0902), Unicode category Mn,
+        # which is not alphanumeric — so between "नहीं" and the space after it there are
+        # two non-word characters and NO boundary, and `\bनहीं\b` never matched anything.
+        # "कोई घायल नहीं है" — nobody is injured — was read as an injury, and "कोई आग नहीं"
+        # would have put a fire engine on a call that reported no fire. Every romanised
+        # negation in the list worked, so the list looked complete and the failure was
+        # invisible. `question_planner` had the identical bug on "दो".
+        #
+        # Explicit boundaries that treat Devanagari letters AND matras as word characters
+        # restore the anchor on both scripts.
+        if not any(_negation_present(n, after) for n in _NEGATIONS) and \
+           not any(_negation_present(n, before) for n in _NEGATIONS):
             return False                               # an un-negated mention -> real
 
     # RULE 3, and it is load-bearing. If the cue is not LITERALLY in the text we cannot

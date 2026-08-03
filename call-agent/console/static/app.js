@@ -487,8 +487,13 @@ function renderDispatch(d) {
       const grid = elem('div', 'dsp-grid');
       grid.appendChild(cellOrMissing('Ambulance', a.unit_id));
       grid.appendChild(cellOrMissing('From base', a.base));
+      // A base standing inside the caller's own zone computes an ETA of 0.0, and a card
+      // that says "0.0 min" beside a real unit ID reads as an empty field rather than as
+      // good news — the operator's eye stops on it. The value is not being changed, only
+      // the way a sub-minute one is written; `session.py` phrases the spoken line the same
+      // way, and the two must not disagree in front of the same operator.
       grid.appendChild(cellOrMissing('ETA to scene', a.eta_min, v =>
-        isNum(v) ? { text: v.toFixed(1) + ' min', cls: 'num' } : null));
+        isNum(v) ? { text: v < 1 ? 'under 1 min' : v.toFixed(1) + ' min', cls: 'num' } : null));
       grid.appendChild(cellOrMissing('Hospital', a.hospital));
       el.dispatchBody.appendChild(grid);
 

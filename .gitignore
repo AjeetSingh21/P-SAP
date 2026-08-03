@@ -98,3 +98,6 @@ Thumbs.db
 
 # The console's per-turn log holds caller speech — never commit it.
 call-agent/console/turns.log
+
+# Caller audio kept only while chasing a mishearing fault (PSAP_KEEP_AUDIO=1).
+call-agent/console/turn_audio/

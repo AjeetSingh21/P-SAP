@@ -740,8 +740,33 @@ def transcribe_any(file_bytes: bytes, filename: str = "recording.wav",
         "  .venv\\Scripts\\python.exe -m pip install faster-whisper")
 
 
-_JUNK_TRANSCRIPTS = {"you", "thank you", "thanks", "thanks for watching", "bye",
-                     "the", "uh", "um", ".", "so"}
+# Whisper does not return nothing when it cannot parse audio — it returns something
+# fluent. These are the phrases it invents, and they come from its training data: it was
+# trained on subtitles, so silence and noise decode into the things people say at the
+# start and end of videos. On a live call the operator said one sentence in Hindi and got
+# back "Good evening, everyone." and "in the name of the Lord." — and because both are
+# more than three words long they cleared the length floor, were accepted as answers, and
+# ONE OF THEM WAS RECORDED AS THE CALLER'S LOCATION. The console then dispatched an
+# ambulance to it.
+#
+# Matched after lowercasing and stripping trailing punctuation, so "Good evening,
+# everyone." and "good evening everyone" are the same entry.
+_JUNK_TRANSCRIPTS = {
+    "you", "thank you", "thanks", "thanks for watching", "bye",
+    "the", "uh", "um", ".", "so",
+    # observed on this machine, from this console, on real caller audio
+    "good evening, everyone", "good evening everyone",
+    "in the name of the lord", "i'll be right back", "ill be right back",
+    "we'll cross over every six months", "in no current",
+    # the rest of Whisper's subtitle-tail repertoire
+    "thanks for watching!", "thank you for watching", "please subscribe",
+    "like and subscribe", "see you next time", "see you in the next video",
+    "subtitles by the amara.org community", "amara.org", "www.mooji.org",
+    "transcription by castingwords", "subs by www.zeoranger.co.uk",
+    "okay", "ok", "hmm", "mm", "yeah", "oh", "hello", "hi",
+    "music", "applause", "laughter", "silence",
+    "[music]", "[applause]", "(music)", "(applause)",
+}
 
 
 def _is_repetition_loop(words: list[str]) -> bool:

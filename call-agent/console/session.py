@@ -49,6 +49,7 @@ import fleet_dispatcher as fleet               # noqa: E402
 import handoff                                 # noqa: E402
 import prearrival                              # noqa: E402
 import question_planner as qp                  # noqa: E402
+import road_eta                                # noqa: E402  opt-in real road times
 
 # The line the console opens every call with. Fixed wording — the spec's `/api/session`
 # response quotes it exactly.
@@ -180,6 +181,48 @@ def _units_for(ex: dict) -> dict:
 # ---------------------------------------------------------------------------
 # Which ambulance, from where, to which hospital
 # ---------------------------------------------------------------------------
+def _add_road_times(assignment: dict, disp) -> None:
+    """Attach REAL road times to the assignment, when road routing is switched on.
+
+    The modelled figures stay exactly where they are and keep their names. These are added
+    ALONGSIDE them, under their own keys, because the two are not the same claim and the
+    screen must not blur them:
+
+        eta_min, total_min          the calibrated model — a straight line, a detour
+                                    factor and a fitted speed. Always present.
+        road_eta_min, road_km       actual roads, when a router answered.
+        road_hospital_min           scene -> hospital, likewise.
+
+    Two coordinates per leg leave the machine when this is on, which is why it is off
+    unless someone turns it on. A router that is slow or down returns None and nothing
+    happens: the modelled numbers were computed already and are what gets shown.
+
+    NOT live traffic. OSRM answers from a fixed speed profile, so this knows the roads and
+    not the jam on them right now. That distinction is carried through to the UI label
+    rather than being quietly rounded off into "ETA".
+    """
+    if not road_eta.enabled():
+        return
+    try:
+        pts = fleet.get_dispatcher().leg_coords(disp)
+    except Exception:                                  # noqa: BLE001
+        return
+
+    base, scene, hosp = pts.get("base"), pts.get("scene"), pts.get("hospital")
+    if base and scene:
+        leg = road_eta.minutes(base, scene)
+        if leg:
+            assignment["road_eta_min"] = round(leg.minutes, 1)
+            assignment["road_km"] = round(leg.km, 1)
+    if scene and hosp:
+        leg = road_eta.minutes(scene, hosp)
+        if leg:
+            assignment["road_hospital_min"] = round(leg.minutes, 1)
+            assignment["road_hospital_km"] = round(leg.km, 1)
+    if "road_eta_min" in assignment or "road_hospital_min" in assignment:
+        assignment["road_source"] = road_eta.base_url()
+
+
 def _dispatch(ex: dict, units: dict) -> tuple[dict, bool]:
     """The optimizer's answer, or an honest account of why there isn't one.
 
@@ -220,6 +263,7 @@ def _dispatch(ex: dict, units: dict) -> tuple[dict, bool]:
         "chain_closes": bool(disp.meets_standard),
         "total_min": round(disp.total_min, 1),
     }
+    _add_road_times(out["assignment"], disp)
     # Every fact in the summary is INJECTED from the Dispatch object above, never authored
     # by a model — a hallucinated ETA is structurally impossible.
     out["prearrival"] = prearrival.template(prearrival.facts(ex, disp))
@@ -378,6 +422,29 @@ def _answer_landed(before: dict, after: dict) -> bool:
     if after.get("known"):
         return True
     return after.get("value") != before.get("value")
+
+
+# LOCATION IS THE EXCEPTION, AND IT HAS TO BE.
+#
+# For every other slot, "the field changed" is decent evidence the answer was heard. For
+# location it is not evidence of anything, because the field accepts any string. On a live
+# call Whisper hallucinated "Good evening, everyone." out of unparseable audio; that
+# changed `location` from empty to "Good evening, everyone", so the answer counted as
+# landed, the slot was closed, and the console DISPATCHED AN AMBULANCE TO IT — four
+# minutes from Kashmere Gate, to an address that does not exist.
+#
+# `_known_location` already applies the only test that means anything here: can the
+# geo-engine actually ROUTE a vehicle there? So for this one slot, that is what "landed"
+# has to mean. A location that changed but cannot be routed is not an answer, and the
+# caller gets asked again — which is exactly what a human call-taker does with an address
+# they did not catch.
+_LANDED_REQUIRES_KNOWN = {"location"}
+
+
+def _answer_landed_for(slot: str, before: dict, after: dict) -> bool:
+    if slot in _LANDED_REQUIRES_KNOWN:
+        return bool(after.get("known"))
+    return _answer_landed(before, after)
 
 
 def _closed_slots(sess: Session) -> set[str]:
@@ -634,7 +701,8 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         # call from reaching dispatch with a location no vehicle can be sent to.
         if answered is not None:
             now = _slot_states(ex, evidence, set(sess.asks), sess.unusable)
-            if _answer_landed(was.get(answered) or {}, now.get(answered) or {}):
+            if _answer_landed_for(answered, was.get(answered) or {},
+                                  now.get(answered) or {}):
                 sess.unusable.discard(answered)
             else:
                 sess.unusable.add(answered)

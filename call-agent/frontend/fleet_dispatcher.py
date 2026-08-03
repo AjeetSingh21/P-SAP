@@ -327,6 +327,41 @@ class FleetDispatcher:
         # entirely must count as rare, not as generic. See `_identifying`.
         self._generic = {w for w, n in df.items() if n >= 3}
 
+    # -- coordinates, for anything that wants to route the legs for real ----
+    def leg_coords(self, disp: "Dispatch") -> dict:
+        """(lat, lon) for the three points of the chain: base, scene, hospital.
+
+        Everything else in this module works in ZONE space, because that is what the
+        optimizer solves in and what its travel-time matrices are indexed by. A router
+        needs actual points, so they are looked up here — beside the frames they come
+        from — rather than in the console, which should not know the shape of these CSVs.
+
+        Any point that cannot be resolved comes back None instead of a guess. A missing
+        hospital coordinate must cost that one leg its real time, not the whole dispatch.
+        """
+        out = {"base": None, "scene": None, "hospital": None}
+        try:
+            zid = int(disp.zone.zone_id)
+            z = self.zones.loc[self.zones["zone_id"] == zid]
+            if len(z):
+                out["scene"] = (float(z.iloc[0]["lat"]), float(z.iloc[0]["lon"]))
+        except Exception:                              # noqa: BLE001
+            pass
+        try:
+            b = self.bases.loc[self.bases["base_id"] == int(disp.lead.base_id)]
+            if len(b):
+                out["base"] = (float(b.iloc[0]["lat"]), float(b.iloc[0]["lon"]))
+        except Exception:                              # noqa: BLE001
+            pass
+        try:
+            hid = int(self.zh.loc[int(disp.zone.zone_id), "nearest_hospital_id"])
+            h = pd.read_csv(BUILD / "hospitals.csv").set_index("hospital_id")
+            if hid in h.index:
+                out["hospital"] = (float(h.loc[hid, "lat"]), float(h.loc[hid, "lon"]))
+        except Exception:                              # noqa: BLE001
+            pass
+        return out
+
     # -- fleet facts -------------------------------------------------------
     @property
     def fleet_size(self) -> int:

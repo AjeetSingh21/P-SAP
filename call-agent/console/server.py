@@ -16,6 +16,7 @@ scale and nothing to persist, and a database would only obscure that.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.request
 from datetime import datetime
@@ -193,6 +194,20 @@ def _failed_turn(sess, message: str) -> dict:
 
 
 TURN_LOG = HERE / "turns.log"
+
+# Keeping the caller's audio is OFF unless asked for, and it is asked for by setting
+# PSAP_KEEP_AUDIO=1. It exists for one question that cannot be answered any other way:
+# "why did it mishear me?" A transcript alone cannot separate a bad microphone from a
+# model that is too small for the speaker's language — the same garbled output comes from
+# both, and on this project it came from both on the same call. With the WAV kept beside
+# it, the same utterance can be re-run against a different model or a different setting
+# and the two compared directly.
+#
+# Never on by default: this is a recording of a person, on the same machine as the call,
+# and it is git-ignored. Off is the right default for something that only helps while a
+# specific fault is being chased.
+KEEP_AUDIO = os.environ.get("PSAP_KEEP_AUDIO", "") not in ("", "0", "false", "False")
+AUDIO_DIR = HERE / "turn_audio"
 
 
 def _log_turn(kind: str, size: int, result: dict) -> None:

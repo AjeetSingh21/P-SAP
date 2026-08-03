@@ -494,6 +494,24 @@ function renderDispatch(d) {
       // way, and the two must not disagree in front of the same operator.
       grid.appendChild(cellOrMissing('ETA to scene', a.eta_min, v =>
         isNum(v) ? { text: v < 1 ? 'under 1 min' : v.toFixed(1) + ' min', cls: 'num' } : null));
+
+      // Road times sit BESIDE the modelled ones and are labelled differently, never in
+      // place of them. They are two different claims: the modelled figure is a fitted
+      // straight line, the road figure is an actual route. Showing one number and letting
+      // the operator guess which they are looking at is how "about 10 minutes" gets quoted
+      // in a review as though a map produced it.
+      if (isNum(a.road_eta_min)) {
+        grid.appendChild(cellOrMissing('By road, to scene', a.road_eta_min, v => ({
+          text: v.toFixed(1) + ' min' + (isNum(a.road_km) ? ' · ' + a.road_km.toFixed(1) + ' km' : ''),
+          cls: 'num',
+        })));
+      }
+      if (isNum(a.road_hospital_min)) {
+        grid.appendChild(cellOrMissing('By road, to hospital', a.road_hospital_min, v => ({
+          text: v.toFixed(1) + ' min' + (isNum(a.road_hospital_km) ? ' · ' + a.road_hospital_km.toFixed(1) + ' km' : ''),
+          cls: 'num',
+        })));
+      }
       grid.appendChild(cellOrMissing('Hospital', a.hospital));
       el.dispatchBody.appendChild(grid);
 
@@ -517,6 +535,29 @@ function renderDispatch(d) {
         chain.appendChild(elem('span', null, 'The server did not say whether the chain closes.'));
       }
       el.dispatchBody.appendChild(chain);
+
+      // TWO TIMES ON ONE CARD IS A TRAP UNLESS THE CARD SAYS WHICH IS WHICH.
+      //
+      // Measured on a real dispatch: modelled 10.0 min, by road 4.6 min over 2.4 km. The
+      // road figure looks more authoritative — it came from a router, it has a distance
+      // beside it — and it is the WRONG one to quote as a response time. OSRM drives at
+      // free-flow speed limits; `traveltime_params.json` was fitted to 5,074 real Delhi
+      // dispatch durations and lands at an effective 14.6 km/h, because that is what an
+      // ambulance actually averages here. The modelled number is the realistic one and
+      // the road number is the honest DISTANCE.
+      //
+      // Without this line an operator reads the smaller number as better news, and an
+      // examiner reads it as a claim about live traffic. One sentence prevents both.
+      if (isNum(a.road_eta_min) || isNum(a.road_hospital_min)) {
+        const note = elem('div', 'dsp-note');
+        note.appendChild(elem('b', null, 'About the two times'));
+        note.appendChild(elem('span', null,
+          'Road times are real routes at free-flow speed — they do not know about traffic. ' +
+          'The modelled ETA is fitted to 5,074 real Delhi dispatch durations (about ' +
+          '14.6 km/h) and is the realistic response time. Use the road figure for the ' +
+          'distance, the modelled figure for the time.'));
+        el.dispatchBody.appendChild(note);
+      }
     }
   }
 

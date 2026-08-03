@@ -18,6 +18,7 @@ Public surface:
     load_model()           -> (backend_name, model)   cached for the process
     release_model()        -> None            hand the weights back to the OS
     set_low_memory_mode(b) -> None            release after every transcription
+    forget_language()      -> None            drop the remembered language between calls
     decode_wav(bytes)      -> np.ndarray      16 kHz mono float32
     transcribe_wav(bytes)  -> str             a WAV, transcribed
     transcribe_any(bytes, filename) -> str    any audio format the backend can read
@@ -41,6 +42,19 @@ Environment overrides, so none of this needs a code edit to retune on another ma
     PSAP_ASR_THREADS   CTranslate2 threads (default 2)
     PSAP_ASR_BEAM      beam width          (default 1)
     PSAP_ASR_LANGUAGE  force a language    (default unset -> detect; "hi" to pin Hindi)
+    PSAP_ASR_LANGUAGES languages detection may choose from (default "hi,en"; empty =
+                       Whisper's own unrestricted pick, which is what this used to do)
+    PSAP_ASR_PROMPT_HI Devanagari priming text for Hindi decodes ("" disables)
+    PSAP_ASR_PROMPT_EN priming text for English decodes (default empty, deliberately —
+                       see the note at `_PROMPTS` before switching it on)
+    PSAP_ASR_LANG_STICKY_S      seconds a confident language choice carries to the next,
+                       LESS confident, utterance of the same call (default 90; 0 = off)
+    PSAP_ASR_LANG_CONFIDENCE    share of the two-way probability mass the winner must
+                       hold to be believed on its own (default 0.70)
+    PSAP_ASR_VAD_THRESHOLD      Silero speech threshold (default 0.5 — measured correct
+                       on this recording set; read the note at `_VAD` first)
+    PSAP_ASR_VAD_SILENCE_MS     Silero min_silence_duration_ms (default 2000)
+    PSAP_ASR_VAD_PAD_MS         Silero speech_pad_ms          (default 400)
 """
 from __future__ import annotations
 
@@ -48,6 +62,7 @@ import io
 import os
 import re
 import threading
+import time
 import wave
 
 import numpy as np
@@ -381,6 +396,182 @@ DEFAULT_LANGUAGE = "hi"
 UNSPECIFIED_LANGUAGE = os.environ.get("PSAP_ASR_LANGUAGE") or None
 
 
+# ...AND WHY "DETECT" NOW MEANS "DETECT, OUT OF TWO", NOT "OUT OF NINETY-NINE".
+#
+# The note above frames the choice as Hindi-vs-English. Measured on this machine, that is
+# not the choice Whisper was actually making. Its language head ranks all 99 languages it
+# knows, and on Indian-accented speech — the only kind this console ever hears — the winner
+# is regularly a language nobody in the room is speaking. Seventeen real recordings from
+# `text-analyzer/recording/`, all Indian-accented ENGLISH, run through this module's own
+# detector (`.venv\Scripts\python.exe`, `small` int8):
+#
+#     file                      Whisper picks     p       p(en)    p(hi)
+#     user_20250919_111442      nn (Nynorsk)      0.252   0.2264   0.0009
+#     user_20250919_114005      ro (Romanian)     0.206   0.1233   0.0355
+#     user_20250919_113535      te (Telugu)       0.792   0.0631   0.0149
+#     user_20250918_164316      bn (Bengali)      0.339   0.1558   0.0250
+#
+# Four of seventeen — and the detector is not merely wrong, it is CONFIDENT (Telugu at
+# 0.79). Once it commits, the decoder writes the whole utterance in a script that cannot
+# represent the sounds, and what comes back is not a bad transcript but a collapse:
+#
+#     user_20250919_111442  ->  'Укосную реабилитацию.'          (Russian)
+#     user_20250919_113535  ->  'మారారారారినిందిందింది…'          (Telugu, 29 s)
+#     user_20250918_164316  ->  'ಈ ಈ ಈ ಈ ಈ …'  74 tokens        (Kannada, 31 s)
+#
+# Those are the very transcripts `junk_guard_test.py` is built out of. The guard was
+# written to catch this AFTER it happens; the cheaper fix is not to enter the wrong
+# language in the first place. This console dispatches ambulances in Delhi. Kannada,
+# Telugu, Nynorsk and Romanian are not outcomes it should be able to reach at all.
+#
+# So detection still happens — nothing is pinned, and the failure the note above describes
+# is not being reintroduced — but the vote is taken over the languages a 112 caller here
+# actually speaks. On all seventeen files the restricted winner is `en`, and it wins by
+# between 3.5x and 340x (p(en)/p(hi), lowest on user_20250919_114005 at 0.1233 vs 0.0355).
+# That margin is the measured reason this is safe for the English test: constraining the
+# field CANNOT tip an English clip into the Hindi repetition loop documented above,
+# because on real English audio `hi` never comes close to winning.
+#
+# Set PSAP_ASR_LANGUAGES="" to get the old unrestricted behaviour back, or widen it
+# ("hi,en,bn,ta") on a console serving a different part of the country.
+_ALLOWED_LANGUAGES = tuple(
+    x.strip() for x in os.environ.get("PSAP_ASR_LANGUAGES", "hi,en").split(",") if x.strip())
+
+# WHAT COUNTS AS A CONFIDENT CHOICE, AND WHAT HAPPENS WHEN IT IS NOT ONE.
+#
+# Between two candidates the honest number is the share of the probability mass the winner
+# holds, p(win) / (p(win) + p(lose)). On the seventeen English recordings that share is
+# 0.776 at worst, 0.81 or better on every other file, and above 0.9 on twelve of the
+# seventeen — so English clears a 0.70 bar every time and the fallback below never fires
+# on them. That is the point of the number: it is set just under where measurement says
+# real speech sits, so the fallback only engages on the case it is actually for.
+#
+# That case is the short answer. The agent asks "how many people are hurt?" and the caller
+# says "दो" — 0.8 seconds, one syllable. There is not enough signal in that for a 99-way
+# (or even 2-way) language vote, and a coin-flip that lands on English turns "दो" into
+# "do" and loses the casualty count. When the vote is that close, the better evidence is
+# what this same caller was speaking ten seconds ago, so a CONFIDENT choice is remembered
+# and reused for the unconfident ones that follow it.
+#
+# Bounded deliberately: the memory expires (a console process outlives many calls, and the
+# next caller may not share a language), and it is only ever consulted when this
+# utterance's own detection failed to clear the bar. It never overrides a confident vote.
+#
+# NOT MEASURED, AND SAID PLAINLY: there is no Hindi audio and no Hindi TTS voice on this
+# machine, so the benefit above is reasoned, not observed. What IS measured is the cost —
+# on the English regression set this path never triggers, so it cannot regress it.
+_LANG_CONFIDENT = float(os.environ.get("PSAP_ASR_LANG_CONFIDENCE", "0.70"))
+_LANG_STICKY_S = float(os.environ.get("PSAP_ASR_LANG_STICKY_S", "90"))
+_LAST_LANGUAGE: tuple[str, float] | None = None      # (language, monotonic timestamp)
+
+
+def forget_language() -> None:
+    """Drop the remembered language. Call between calls if a process serves many."""
+    global _LAST_LANGUAGE
+    _LAST_LANGUAGE = None
+
+
+def _choose_language(model, audio: np.ndarray) -> str | None:
+    """Detect, but only among the languages this console can act on.
+
+    Returns None if the restriction is switched off, which hands the decision back to
+    faster-whisper exactly as before.
+    """
+    global _LAST_LANGUAGE
+    if not _ALLOWED_LANGUAGES:
+        return None
+    try:
+        # vad_filter here for the same reason `transcribe` uses it: the vote should be
+        # taken on the speech, not on the room tone in front of it.
+        #
+        # A VadOptions, NOT the plain dict `transcribe` accepts. `detect_language` hands
+        # `vad_parameters` straight to `get_speech_timestamps`, which reads it with
+        # attribute access, while `transcribe` converts a dict for you first. Passing the
+        # same dict to both raises AttributeError in here only — and because this function
+        # is deliberately non-fatal, that turned into a SILENT fall back to unrestricted
+        # detection. It cost a benchmark run to notice: the Russian collapse below was
+        # still there after the fix that was supposed to remove it.
+        from faster_whisper.vad import VadOptions
+        _lang, _prob, all_probs = model.detect_language(
+            audio=audio, vad_filter=True, vad_parameters=VadOptions(**_VAD))
+    except Exception:                                          # noqa: BLE001
+        # Never fail a call over the language vote — an unrestricted decode is a worse
+        # transcript, but a raised exception here is no transcript at all.
+        return None
+    probs = dict(all_probs)
+    ranked = sorted(_ALLOWED_LANGUAGES, key=lambda c: probs.get(c, 0.0), reverse=True)
+    best = ranked[0]
+    top = probs.get(best, 0.0)
+    runner = probs.get(ranked[1], 0.0) if len(ranked) > 1 else 0.0
+    share = top / (top + runner) if (top + runner) > 0 else 0.0
+
+    now = time.monotonic()
+    if share >= _LANG_CONFIDENT or len(ranked) == 1:
+        _LAST_LANGUAGE = (best, now)
+        return best
+    if _LAST_LANGUAGE and _LANG_STICKY_S > 0 and now - _LAST_LANGUAGE[1] <= _LANG_STICKY_S:
+        # Too close to call on this clip — keep the language the call is already in, and
+        # let it age from here so a long call does not run on a very old decision.
+        _LAST_LANGUAGE = (_LAST_LANGUAGE[0], now)
+        return _LAST_LANGUAGE[0]
+    _LAST_LANGUAGE = (best, now)
+    return best
+
+
+# PRIMING THE DECODER WITH THE WORDS IT IS ABOUT TO HEAR.
+#
+# `initial_prompt` is prepended as context the decoder conditions on but does not emit. It
+# adds no weights and no scratch buffers — only a short token prefix — which is why it is
+# the one accuracy lever this module can afford at all. For Hindi it does two jobs: it fixes
+# the SCRIPT (Devanagari, not a romanisation and not Urdu's Nastaliq), and it puts the
+# handful of words a 112 call is actually made of — एक्सीडेंट, टक्कर, घायल, खून, आग,
+# एम्बुलेंस, पुलिस, पता — into the decoder's recent context, where they are far likelier
+# to be chosen over acoustically similar everyday words.
+#
+# HONESTY ABOUT WHAT THIS IS: for Hindi it is UNMEASURED on this machine. There is no
+# Hindi audio in this repo and no Hindi voice installed to synthesise any — the only SAPI
+# voices here are Microsoft David and Zira, both en-US — so the paragraph above is the
+# documented behaviour of the parameter plus the vocabulary this console needs, NOT a
+# result. It is included because it is the standard remedy for exactly this complaint, it
+# is free, and it is one environment variable away from being switched off.
+#
+# WHAT A PROMPT DOES WAS MEASURED IN ENGLISH, AND IT CUTS BOTH WAYS. The same twelve
+# recordings, decoded with and without an English emergency-vocabulary prompt. It fixes
+# real mishearings — exactly the effect Hindi is being given it for:
+#
+#     'A call collided with another call'  ->  'A car collided with another car.'
+#     'I think there is a firehatch out'   ->  'I think there is a fire hazard.'
+#     'All collated with it for 5%, 2%     ->  'All collided with a scooter. Two persons
+#      endure and 1% die on spot.'              injured and one person died on spot.'
+#
+# And on audio it cannot make out, it says the prompt back — as fluent, ordinary speech:
+#
+#     'if they fire involved in the car.'  ->  'The ambulance is defied and involved in
+#                                               the car.'
+#     'Hope you all enjoyed.'              ->  'Two people injured.'
+#
+# THAT last one is why PSAP_ASR_PROMPT_EN defaults to empty. "Two people injured" is not
+# junk by any test in this module — it is a clean, plausible casualty report, and the
+# extractor will read it as one, fill the victims slot and roll an ambulance on it. A
+# garbled transcript makes the agent ask again; a hallucinated one does not. English is
+# already good enough here (10 of 12) that trading that away buys little, so it keeps the
+# unprompted behaviour it had. Hindi is not good enough, which is the whole asymmetry.
+#
+# THE PROMPT BELOW IS SHAPED BY THAT MEASUREMENT. It is a vocabulary list, not a sentence,
+# and it deliberately contains NO number, NO casualty claim and NO place name — because
+# whatever a prompt contains is what it can put in the caller's mouth. An earlier draft
+# ended "दो लोग घायल हैं … पता लाजपत नगर" and had to be cut: bleeding a count into the
+# victims slot is bad, and bleeding "Lajpat Nagar" into the LOCATION slot would dispatch
+# an ambulance to an address nobody named. Bled, this one produces a list of nouns — wrong,
+# obviously wrong, and not mistakable for an answer.
+_PROMPT_HI = os.environ.get(
+    "PSAP_ASR_PROMPT_HI",
+    "आपातकालीन सेवा। एक्सीडेंट, टक्कर, घायल, खून, आग, धुआँ, एम्बुलेंस, पुलिस, "
+    "फायर ब्रिगेड, अस्पताल, सड़क, गाड़ी, स्कूटी, ट्रक, पता, जल्दी, बचाओ।")
+_PROMPT_EN = os.environ.get("PSAP_ASR_PROMPT_EN", "")
+_PROMPTS = {"hi": _PROMPT_HI, "en": _PROMPT_EN}
+
+
 # Decoding settings, chosen against the ~1 GB budget rather than left at library defaults.
 # faster-whisper defaults to beam_size=5 with a six-step temperature fallback
 # ([0.0 ... 1.0]), which is up to six beam-5 decodes of the same clip. On this machine
@@ -398,10 +589,46 @@ UNSPECIFIED_LANGUAGE = os.environ.get("PSAP_ASR_LANGUAGE") or None
 #                               also what stops Whisper inventing "Thank you." out of
 #                               room tone (see `is_junk_transcript`).
 #   condition_on_previous_text  off: a repetition loop otherwise feeds itself.
+#
+# The VAD parameters are now written out rather than left implicit, because the language
+# vote above has to be taken on the SAME audio the decode sees or the two can disagree
+# about where the speech is. The VALUES are Silero's own defaults, restated and not
+# retuned, and that is a measured decision rather than an untouched one.
+#
+# "OVER-AGGRESSIVE VAD CLIPS SHORT ANSWERS" WAS THE OBVIOUS SUSPECT, AND IT IS INNOCENT.
+# It matters enormously if true — the answer to "how many are hurt?" is one word, "दो" —
+# so it was checked directly against the recordings that come back EMPTY. Silero at each
+# threshold, against the clip's actual level:
+#
+#     clip                  dur    rms      th 0.5      th 0.35     th 0.2
+#     user_20250919_113928  1.28s  0.0359   1seg 1.28s  1seg 1.28s  1seg 1.28s
+#     user_20250919_111735  1.86s  0.1184   1seg 1.86s  1seg 1.86s  1seg 1.86s
+#     user_20250919_114005  1.98s  0.0572   1seg 1.98s  1seg 1.98s  1seg 1.98s
+#     user_20250919_111225  1.02s  0.0039   0seg        0seg        1seg 0.43s
+#     user_20250919_124528  1.02s  0.0000   0seg        0seg        0seg
+#
+# Real short utterances are kept WHOLE — one segment covering the entire clip, nothing
+# trimmed off either end, at the default threshold. The clips that return empty return
+# empty because they are silence: rms 0.0039 down to a literal 0.0000. Whisper fed those
+# same clips with vad_filter=False answers "Thank you." — it does not fail on silence, it
+# invents. So loosening the threshold would not recover a syllable of real speech; it
+# would only start admitting room tone, and every clip it admitted would come back as a
+# hallucination that reads like a caller. Left alone, deliberately.
+#
+# Still exposed, because the demo room's noise floor is not this laptop's: if genuinely
+# quiet speech starts coming back empty, PSAP_ASR_VAD_THRESHOLD is the dial — but check
+# the clip's rms before reaching for it.
+_VAD = dict(
+    threshold=float(os.environ.get("PSAP_ASR_VAD_THRESHOLD", "0.5")),
+    min_silence_duration_ms=int(os.environ.get("PSAP_ASR_VAD_SILENCE_MS", "2000")),
+    speech_pad_ms=int(os.environ.get("PSAP_ASR_VAD_PAD_MS", "400")),
+)
+
 _DECODE = dict(
     beam_size=int(os.environ.get("PSAP_ASR_BEAM", "1")),
     temperature=[0.0, 0.2],
     vad_filter=True,
+    vad_parameters=_VAD,
     condition_on_previous_text=False,
 )
 
@@ -424,8 +651,49 @@ def _transcribe(source, language) -> str:
                         "without ffmpeg. Upload a .wav instead.")
                 return model.transcribe(source, fp16=False,
                                         language=language)["text"].strip()
+            # An array, whatever arrived. `transcribe_any` hands us a file object, and the
+            # language vote below needs samples, not a container — so decode it here
+            # exactly as faster-whisper would have decoded it a moment later anyway. Same
+            # PyAV call, same 16 kHz mono; nothing is read twice.
+            if not isinstance(source, np.ndarray):
+                from faster_whisper.audio import decode_audio
+                source = decode_audio(source, sampling_rate=16000)
+
+            # Nobody named a language, so choose one — out of the two this console can act
+            # on, not out of ninety-nine. See `_ALLOWED_LANGUAGES`.
+            #
+            # WHAT THIS COSTS: nothing, and that was not the expected answer. Detecting
+            # here means an encoder pass this module runs itself — but `transcribe` below
+            # is then handed an explicit language and skips the detection pass it used to
+            # run, so the two very nearly cancel. Twelve real recordings, both configs
+            # back to back in ONE process so machine load cannot flatter either:
+            #
+            #     unrestricted detect (before)   93.9 s
+            #     restricted to {hi, en}         84.2 s
+            #
+            # Restricting came out ~10% FASTER, because a decode in the wrong language is
+            # a LONG decode — user_20250919_111442 spent 13.4 s producing Russian and
+            # 8.3 s producing English. Peak RSS was 1074 MB against 1076 MB: unchanged.
+            #
+            # Measured across separate processes earlier the same evening it looked like a
+            # 15 s REGRESSION, which is what free RAM drifting between two runs does to a
+            # benchmark on this box. The single-process number above is the honest one;
+            # treat any per-turn figure from this machine as +/- a couple of seconds.
+            #
+            # PSAP_ASR_LANGUAGES="" returns the old unrestricted behaviour exactly.
+            if language is None:
+                language = _choose_language(model, source)
+            if language is None:
+                language = _choose_language(model, source)
+
+            # Prime the decoder with the script and the vocabulary of a 112 call. Hindi
+            # only, by default — see `_PROMPTS` for why English is deliberately left
+            # unprompted, and for what about that choice is measured and what is not.
+            prompt = _PROMPTS.get(language or "") or None
+
             # faster-whisper streams segments instead of returning one dict
-            segments, _info = model.transcribe(source, language=language, **_DECODE)
+            segments, _info = model.transcribe(source, language=language,
+                                               initial_prompt=prompt, **_DECODE)
             return "".join(seg.text for seg in segments).strip()
         except Exception as exc:                               # noqa: BLE001
             if _is_oom(exc):

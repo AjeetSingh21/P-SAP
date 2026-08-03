@@ -40,5 +40,19 @@ openpyxl>=3.1
 # It is not optional for anyone who wants to reproduce the numbers.
 matplotlib>=3.8
 
+# --- the live call console (console/) ---
+# These were reaching this machine only as a side effect of installing the emergency
+# DASHBOARD's requirements, which is a different component in a different folder — and
+# which `setup.ps1 -DemoOnly` skips entirely. So the documented `-DemoOnly` install
+# produced a tree where `python -m uvicorn console.server:app` failed with "No module
+# named uvicorn", and nothing said why. The console is part of call-agent; its
+# dependencies belong in call-agent's own requirements file.
+fastapi>=0.110
+uvicorn>=0.29
+# The browser posts the caller's audio as multipart/form-data. Without this, FastAPI
+# rejects /api/utterance at import time with an informative-to-nobody error. It happens
+# to arrive with Streamlit today; depending on that is how the two above went missing.
+python-multipart>=0.0.9
+
 # --- optional cloud LLM path (Gemini). Not needed for the offline demo. ---
 google-generativeai>=0.8

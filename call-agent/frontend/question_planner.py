@@ -107,12 +107,19 @@ def _known_victims(ex: dict, transcript: str) -> bool:
     person at all. Accepting that as "known" is how the agent talks itself out of asking
     the one question that matters. So the transcript must actually contain a number or a
     denial of injury.
+
+    Two readings, and which one applies depends on whether the caller was ANSWERING — see
+    "WHAT WAS JUST ASKED" below. Unprompted narrative still has to carry a count AND the
+    people it counts; an answer to the question "how many people are injured?" does not,
+    because the question already supplied the people.
     """
     t = (transcript or "").lower()
     if re.search(r"\b(no one|nobody|not hurt|no injuries|koi ghayal nahi)\b", t) or \
        re.search(r"कोई\s+(भी\s+)?(घायल|ज़ख्मी|जख्मी)?\s*नहीं", t):
         return True
-    return bool(_VICTIMS.search(t))
+    if _VICTIMS.search(t):
+        return True
+    return any(_answers_victims(said) for said in answers_to("victims", transcript))
 
 
 # Whisper transcribes spoken Hindi into DEVANAGARI, not into the romanised spelling the
@@ -154,10 +161,205 @@ _PEOPLE = (r"(?:person|people|man|woman|child|kid|injured|hurt|victim|aadmi|log|
 _VICTIMS = re.compile(_B + _COUNT + _E + r"[^।.?!]{0,24}" + _PEOPLE)
 
 
-def _known_hazards(ex: dict, asked: set) -> bool:
-    # Hazards are derived from type, so they're never "missing" in the schema sense.
-    # Ask once for the types where an unseen hazard changes the response.
-    return str(ex.get("type") or "").lower() not in {"fire", "accident"}
+# ===========================================================================
+# WHAT WAS JUST ASKED — context is what turns a word into an answer
+# ===========================================================================
+# The agent asked, in Hindi, "कितने लोग घायल हैं?" — how many people are injured? The caller
+# answered the way every real person answers a direct question: "दो". Two. `_known_victims`
+# rejected it, so the agent asked the SAME question again, and the call burned a turn on a
+# fact it had already been given. Every terse answer failed identically — "2", "एक", "two",
+# "नहीं", "बस दो", "तीन जने". The ONLY thing that passed was "दो लोग" — a caller
+# volunteering a whole sentence, which is exactly what a caller stops doing the moment you
+# ask them something specific. The clarifying-question feature could not read the answers to
+# its own questions.
+#
+# THE NOUN REQUIREMENT IS NOT THE BUG AND MUST NOT BE DELETED. It is there because the
+# extractor returns victims="1" for calls in which nobody mentions a person at all, and
+# accepting that is how the agent talks itself out of asking the one question that matters.
+# A bare number floating somewhere in a long transcript is genuinely weak evidence: it is a
+# number about SOMETHING — a car, a floor, a phone, a house number.
+#
+# What changes is not the evidence, it is the CONTEXT. "दो" adrift in an unprompted
+# narrative is weak. "दो" spoken immediately after we asked how many people are injured is a
+# casualty count and cannot be anything else, because we supplied the noun ourselves when we
+# asked. Same word, different standing. So the strict narrative rule stays exactly as it
+# was, and a SECOND, looser reading applies to answers — and only to answers.
+#
+# HOW THE PLANNER KNOWS WHAT IT ASKED
+# -----------------------------------
+# It already wrote it down. `transcript_for_extraction` tags each answer with the slot it
+# answers — "Caller, asked about injuries: दो" — so the extractor keeps the question's
+# INTENT without its vocabulary. Those tags are read back here.
+#
+# Read back rather than passed in, and that is a deliberate choice against the obvious one
+# (hand `session.pending_slot` to `next_slot`):
+#
+#   * `next_slot` has five callers — `console/session.py`, `frontend/streamlit_app.py`,
+#     `handoff.py`, and two eval harnesses. A new argument would have to be threaded through
+#     every one of them, and any caller that did not pass it would silently get the old
+#     "answers do not count" behaviour back. A bug that reappears as an OMISSION is a bug
+#     that reappears.
+#   * `pending_slot` is cleared the instant the answer arrives, and slot state is recomputed
+#     several times per turn and again when the call closes. The transcript is durable; a
+#     mutable field on a session object is not.
+#   * One representation of "what was asked". Two is how these things drift apart.
+#
+# The tag names ONE slot, so an answer can only ever satisfy the slot it answered. A bare
+# "दो" given as an answer to "where is this?" settles nothing about casualties, which is the
+# whole reason the relaxation is safe.
+
+# What the caller's answer was ABOUT — neutral tags that carry the context of the question
+# without carrying its words. Written by `transcript_for_extraction`, read by `answers_to`.
+_ANSWER_TAG = {
+    "victims": "Caller, asked about injuries",
+    "location": "Caller, asked where it is",
+    "hazards": "Caller, asked about dangers present",
+}
+
+_SLOT_FOR_TAG = {tag: slot for slot, tag in _ANSWER_TAG.items()}
+_ANSWER_LINE = re.compile(
+    r"^(" + "|".join(re.escape(t) for t in _ANSWER_TAG.values()) + r"):\s*(.*)$")
+
+
+def answers_to(slot: str, transcript: str) -> list[str]:
+    """Everything the caller said in answer to THIS slot's question, in order.
+
+    An untagged line — the caller's opening words, or a turn they volunteered while no
+    question was outstanding — is deliberately not an answer to anything. That is the
+    anti-hallucination guard: unprompted narrative gets the strict reading, always.
+    """
+    out = []
+    for line in (transcript or "").splitlines():
+        m = _ANSWER_LINE.match(line.strip())
+        if m and _SLOT_FOR_TAG.get(m.group(1)) == slot:
+            said = m.group(2).strip()
+            if said:
+                out.append(said)
+    return out
+
+
+# The caller does not know what we cannot read, so every phrasing a person actually uses
+# has to be here. Split three ways because they mean three different things:
+#
+#   a NUMBER    -> that many are hurt
+#   a DENIAL    -> nobody is hurt; still an answer, and a complete one
+#   "I DON'T KNOW" -> NOT an answer. It is the caller telling us they cannot give this
+#                     fact. Left out of both sets on purpose, so the answer lands nowhere,
+#                     `session._answer_landed` sees the incident unmoved, and the existing
+#                     one-re-ask policy gets its turn — which is what a human call-taker
+#                     does when someone says "I can't tell". Reading it as a denial would
+#                     record ZERO casualties for a caller who said no such thing.
+_DONT_KNOW = re.compile(
+    r"(?:pata\s*nah|nahi\s*pata|patha\s*nah|malum\s*nah|maloom\s*nah|"
+    r"पता\s*नहीं|नहीं\s*पता|मालूम\s*नहीं|मुझे\s*नहीं|"
+    r"don'?t\s+know|do\s+not\s+know|dunno|no\s+idea|not\s+sure|can'?t\s+tell)")
+
+# "No" on its own. Bounded with the same Devanagari-aware anchors as the count, for the
+# same reason: `\b` does not survive a matra, and "नहीं" is nothing but matras and letters.
+_DENIAL = re.compile(
+    _B + r"(?:no|nope|nah|nahi|nahin|nhi|none|nobody|no\s+one|zero|"
+    r"koi\s+nahi|kuch\s+nahi|"
+    r"नहीं|नही|कोई\s+(?:भी\s+)?नहीं|कुछ\s+नहीं)" + _E)
+
+# Yes. Only ever consulted for the hazard question, which is the only yes/no one we ask.
+_AFFIRM = re.compile(
+    _B + r"(?:yes|yeah|yep|yup|haan|han|haa|ji\s+haan|bilkul|sahi|"
+    r"हाँ|हां|जी|जी\s+हाँ|बिल्कुल|सही)" + _E)
+
+# Same tokens as `_COUNT` above, with the values attached — kept in lockstep with it by
+# hand rather than derived, because widening `_COUNT` also widens the strict narrative
+# pattern `_VICTIMS`, and that is a change with a different risk profile that should never
+# happen as a side effect of teaching the planner to read answers.
+#
+# "कई" (several) is in `_COUNT` and deliberately absent here: it ANSWERS the question — the
+# caller has told us it is more than one — without giving a number. So it settles whether to
+# ask again, and contributes nothing to the count, which is exactly right.
+_COUNT_VALUE = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "ek": 1, "do": 2, "teen": 3, "char": 4, "paanch": 5,
+    "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5,
+    "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10,
+}
+_BARE_COUNT = re.compile(_B + _COUNT + _E)
+
+
+def _answer_count(said: str) -> int | None:
+    """The number in an answer to "how many people are injured?", or None.
+
+    The FIRST count wins, because the hedges real callers put in front of a number come
+    before it and are not numbers themselves: "बस दो" (just two), "करीब तीन" (about three),
+    "shayad do", "maybe two", "तीन जने" (three people, in a classifier the extractor's
+    person-word list has never heard of). Each of those is a caller answering precisely, and
+    each of them parsed to nothing.
+
+    A hedge is NOT filtered out here, and "I don't know" is not filtered out either — those
+    two decisions come apart on purpose. "मुझे नहीं पता, शायद दो" does not SETTLE the
+    question (`_answers_victims` refuses it, so the agent may put it again), but the number
+    the caller did offer is still recorded. Keeping the estimate and keeping the question
+    open is the combination that costs nothing: the count can only ever go up from here.
+    """
+    m = _BARE_COUNT.search((said or "").lower())
+    if not m:
+        return None
+    tok = m.group(0)
+    return int(tok) if tok.isdigit() else _COUNT_VALUE.get(tok)
+
+
+def _answers_victims(said: str) -> bool:
+    """Is this a real answer to "how many people are injured?"
+
+    A count settles it. So does a denial — "नहीं", "कोई नहीं", "no", "nobody" — which is an
+    answer of ZERO and is the second commonest thing a caller says. "I don't know" is not an
+    answer and is excluded above, so the re-ask policy still gets a chance at it.
+    """
+    if _DONT_KNOW.search(said or ""):
+        return False
+    low = (said or "").lower()
+    return bool(_BARE_COUNT.search(low) or _DENIAL.search(low))
+
+
+def _answers_hazards(said: str) -> bool:
+    """Is this a real answer to "is there anything dangerous there right now?"
+
+    That question is a yes/no one, so "हाँ" and "नहीं" answer it completely — and a caller
+    who names the danger and nothing else ("पेट्रोल", "आग") has answered it better than one
+    who says yes. The named-danger test is `extract_v2._reported_hazards`, the SAME table
+    that decides whether a fire engine rolls: a second list of dangerous things maintained
+    here would drift from that one, and the drift would be silent.
+    """
+    if _DONT_KNOW.search(said or ""):
+        return False
+    low = (said or "").lower()
+    if _AFFIRM.search(low) or _DENIAL.search(low):
+        return True
+    try:
+        import extract_v2
+        # Framed as the caller's line: `_reported_hazards` reads the caller's turns only,
+        # and an untagged line is kept, but tagging it is what that function expects.
+        return bool(extract_v2._reported_hazards(f"CALLER: {said}"))
+    except Exception:                          # noqa: BLE001 - never break the call
+        return False
+
+
+def _known_hazards(ex: dict, asked: set, transcript: str = "") -> bool:
+    """Hazards are derived from type, so they're never "missing" in the schema sense.
+
+    Ask once for the types where an unseen hazard changes the response — and once the
+    caller has ANSWERED, this is settled, which is what the transcript argument is for.
+
+    Without that, a crash or a fire reported `hazards` outstanding forever, however good the
+    answer. `next_slot` did not re-ask (the slot is spent), but `handoff.assess` rule 5 asks
+    the planner the same question with an EMPTY asked-set, saw a fact still missing and no
+    question left that would get it, and ruled the call `stalled`. So every accident the
+    agent handled perfectly — asked about danger, told "हाँ पेट्रोल", rolled the fire engine
+    for it — still closed with "I am also connecting you to an operator". A transfer on a
+    completed call is not free: it is the AI handing back work it had finished, which is the
+    whole claim of Stage 2 being quietly given away.
+    """
+    if str(ex.get("type") or "").lower() not in {"fire", "accident"}:
+        return True
+    return any(_answers_hazards(said) for said in answers_to("hazards", transcript))
 
 
 def next_slot(ex: dict, transcript: str, asked: set[str]) -> str | None:
@@ -167,9 +369,17 @@ def next_slot(ex: dict, transcript: str, asked: set[str]) -> str | None:
             continue
         if slot == "victims" and not _known_victims(ex, transcript):
             return slot
+        # LOCATION IS DELIBERATELY NOT GIVEN THE ANSWER RELAXATION. A bare place name
+        # already reaches this check on its own: `apply_answers` writes the answer straight
+        # into `ex["location"]`, so "रोहिणी सेक्टर 7" or "Karol Bagh" with no sentence around
+        # it is tested exactly as if the caller had volunteered it. And what it is tested
+        # FOR must not soften — the question is not "did they say something", it is "can we
+        # ROUTE a vehicle there". An answer the geo-engine cannot place is still an answer
+        # the agent has to ask again, because the alternative is an ambulance sent to a
+        # guess. See `_known_location`, and the "Carol Bogg" incident it documents.
         if slot == "location" and not _known_location(ex):
             return slot
-        if slot == "hazards" and not _known_hazards(ex, asked):
+        if slot == "hazards" and not _known_hazards(ex, asked, transcript):
             return slot
     return None
 
@@ -181,15 +391,6 @@ def question_for(slot: str, hindi: bool = False) -> str:
     behaves exactly as before; Hindi is opt-in per call.
     """
     return (_QUESTIONS_HI if hindi else _QUESTIONS)[slot]
-
-
-# What the caller's answer was ABOUT — neutral tags that carry the context of the question
-# without carrying its words.
-_ANSWER_TAG = {
-    "victims": "Caller, asked about injuries",
-    "location": "Caller, asked where it is",
-    "hazards": "Caller, asked about dangers present",
-}
 
 
 def apply_answers(ex: dict, qa: list) -> dict:
@@ -244,9 +445,44 @@ def apply_answers(ex: dict, qa: list) -> dict:
                 # Denials are unaffected: they are caught by `_explicitly_no_injury` above,
                 # and "nobody is hurt" still parses to 0 with or without the framing.
                 said = int(extract_v2._parse_victims(None, f"{answer} are hurt") or 0)
+
+                # ...and even framed as harm, that parser still needs the number to be
+                # sitting next to a word it recognises as a PERSON, because in a transcript
+                # a lone number is not a casualty count. In an ANSWER TO THIS QUESTION it is
+                # the only thing it can be — we asked how many people are injured, and the
+                # caller said "दो". So the count is also read here, from the answer alone.
+                #
+                # Measured against real answers the parser scored ZERO on: "दो", "2", "एक",
+                # "बस दो" (just two), "करीब तीन" (about three), "तीन जने" (three people, in
+                # a classifier no person-word list carries), "shayad do", "maybe two".
+                #
+                # It may only RAISE, exactly like everything else in this branch. If reading
+                # the answer this way is ever wrong it over-counts casualties, and this file
+                # has already picked its side of that: under-counting under-dispatches, and
+                # that is the direction that kills people.
+                terse = _answer_count(answer) or 0
+
                 prior = int(re.sub(r"[^0-9]", "", str(ex.get("victims") or "0")) or 0)
-                if max(said, prior) > 0:
-                    ex["victims"] = str(max(said, prior))
+                if max(said, terse, prior) > 0:
+                    ex["victims"] = str(max(said, terse, prior))
+
+                # A COUNT IN THIS ANSWER IS ALSO A STATEMENT THAT PEOPLE ARE INJURED, and
+                # the two are not the same field. `injured` is derived by the extractor from
+                # harm cues in the CALLER'S OWN WORDS, and a caller answering "दो" has not
+                # used one — so a terse answer set victims=2 and left injured=False. The
+                # ambulance gate in `session._units_for` reads `injured` when it is present:
+                # on a crime call ("मेरा फोन छीन लिया" -> services=[police]) that is two
+                # people the caller has just told us are hurt and NO ambulance. The safety
+                # net that saved it on an accident — `services` already containing
+                # "ambulance" — does not exist there.
+                #
+                # The harm was in the QUESTION, exactly as it was for the count, and the
+                # same reasoning has to reach the same field. Only the ANSWER's own count
+                # does this: a number the model guessed earlier (`prior`) is not the caller
+                # saying anyone is hurt, and must not be laundered into a claim that they
+                # did. Denials never get here — they returned at `_explicitly_no_injury`.
+                if max(said, terse) > 0:
+                    ex["injured"] = True
             except Exception:              # noqa: BLE001
                 pass
     return ex

@@ -1,5 +1,12 @@
 # How to run this project
 
+> 🆕 **On a brand new computer with nothing installed?** Read
+> **[`SETUP_ON_A_NEW_COMPUTER.md`](SETUP_ON_A_NEW_COMPUTER.md)** first. It covers getting a
+> copy while the repository is private (a plain `git clone` fails), installing Git and
+> `winget` on a bare machine, the **live call console on port 8600**, how much RAM this
+> really needs, and the microphone permission and Hindi voice you have to set up by hand.
+> This page assumes you already have the folder on the machine.
+
 ## One command installs everything
 
 From the repository root. This installs Python 3.11, the virtualenv, every Python

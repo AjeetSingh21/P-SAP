@@ -411,14 +411,22 @@ def _slot_states(ex: dict, evidence: str, asked: set, unusable: set = frozenset(
             value = None
         known = qp.next_slot(ex, evidence, others) is None
 
-        # `_known_hazards` is a lookup on incident TYPE — for a crash or a fire it answers
-        # False before the caller speaks and False afterwards, however good the answer. That
-        # is right for deciding whether to ASK (ask once, for the types where an unseen
-        # hazard changes the response) and wrong for reporting what the agent HAS: the panel
-        # showed HAZARDS · MISSING beside a dispatch card that had just rolled a fire engine
-        # for the fuel leak the caller reported. Two different questions were being answered
-        # by one flag. Asking is still the planner's call; this is only the display, and here
-        # the honest test is whether the caller was asked and gave something usable.
+        # `_known_hazards` USED TO BE a lookup on incident TYPE and nothing else — for a
+        # crash or a fire it answered False before the caller spoke and False afterwards,
+        # however good the answer. That was right for deciding whether to ASK (ask once, for
+        # the types where an unseen hazard changes the response) and wrong for reporting what
+        # the agent HAS: the panel showed HAZARDS · MISSING beside a dispatch card that had
+        # just rolled a fire engine for the fuel leak the caller reported. Two different
+        # questions were being answered by one flag.
+        #
+        # The planner now reads the caller's ANSWER to that question, so "हाँ पेट्रोल" or a
+        # plain "नहीं" settles it at the source and this line no longer fires for them. What
+        # is left is the case the planner still cannot classify — a caller who answers the
+        # danger question in words no hazard table carries ("गाड़ी का शीशा टूट गया है"). They
+        # have answered; the panel must not call the fact missing, and the agent must not put
+        # the question to them twice. Asking is still the planner's call; this is only the
+        # display, and here the honest test is whether the caller was asked and gave
+        # something usable.
         if s == "hazards" and not known and s in asked and s not in unusable:
             known = True
 

@@ -27,6 +27,13 @@ leaves the machine. Tick it and the screen tells you the call text is being sent
 
 ## 🚀 Run it on your computer
 
+> 🆕 **Brand new computer, nothing installed?** Start with
+> **[`SETUP_ON_A_NEW_COMPUTER.md`](SETUP_ON_A_NEW_COMPUTER.md)**. It is written for someone
+> with no Python, no Node, no Ollama and no Git: how to get a copy while the repo is
+> private, the one command that installs everything, the live call console on port 8600,
+> what the machine actually needs, and the two things (microphone permission and a Hindi
+> voice) you have to do by hand.
+
 > **Getting a copy.** This repository is **private**, so the download links below only
 > work for accounts that have been given access — to anyone else GitHub returns a 404.
 > If you are sharing this with someone, either add them as a collaborator, or send them

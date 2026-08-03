@@ -43,7 +43,20 @@ if (-not (Have git)) {
 $target = Join-Path (Get-Location) "PSAP"
 if (-not (Test-Path (Join-Path $target ".git"))) {
     Write-Host "Downloading the project into: $target" -ForegroundColor Yellow
+    # LFS BEFORE the clone, not after. adapter_model.safetensors (78 MB) is stored in
+    # LFS, and a clone on a machine where LFS was never enabled silently fetches a
+    # ~130-byte text pointer instead of the weights. setup.ps1 does detect that and
+    # repair it afterwards, but repairing something that need never have broken is the
+    # long way round, and the failure it produces in between is unreadable.
+    git lfs install 2>&1 | Out-Null
     git clone --depth 1 https://github.com/AjeetSingh21/PSAP.git $target
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[X] Could not download the project." -ForegroundColor Red
+        Write-Host "    This repository is PRIVATE. A clone only works from an account" -ForegroundColor Red
+        Write-Host "    that has been given access - to anyone else GitHub answers 404." -ForegroundColor Red
+        Write-Host "    Ask for access, or get a ZIP of the folder instead." -ForegroundColor Red
+        return
+    }
 } else {
     Write-Host "Project already downloaded at: $target" -ForegroundColor Green
 }
@@ -51,4 +64,12 @@ Set-Location $target
 
 # 3. Hand off to the full setup + launch script (installs Python, Ollama,
 #    packages, model, then opens the browser and starts the server).
-& .\bootstrap.ps1
+#
+# `.\setup.ps1`, NOT `.\bootstrap.ps1`. We have just changed directory to the repository
+# ROOT, and bootstrap.ps1 lives in call-agent\ - so this line died on "The term
+# '.\bootstrap.ps1' is not recognized" after doing everything else correctly: Git
+# installed, repository cloned, and then nothing. It has been invisible only because the
+# raw URL 404s while the repo is private; it would have broken for the first person to
+# use this the day it was published. setup.ps1 is also the better target - it installs
+# the whole repository rather than the call-agent demo alone.
+& .\setup.ps1

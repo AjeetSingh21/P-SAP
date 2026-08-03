@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import sys
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, UploadFile
@@ -191,6 +192,45 @@ def _failed_turn(sess, message: str) -> dict:
     }
 
 
+TURN_LOG = HERE / "turns.log"
+
+
+def _log_turn(kind: str, size: int, result: dict) -> None:
+    """One line per turn: what was heard, what was read from it, what was asked back.
+
+    Uvicorn's access log records that a turn HAPPENED and nothing about what was in it, so
+    when an operator says "it isn't understanding me" there is no way to tell a bad
+    transcription from a good transcription the planner then rejected — two completely
+    different faults with the same symptom. That question came up on this console and
+    could not be answered from anything on disk.
+
+    Deliberately a plain append-only file beside the code: no rotation, no config, nothing
+    to set up before it starts helping. It holds caller speech, so it belongs on the same
+    machine as the audio it came from and nowhere else. Never raises — a logging failure
+    must not cost a caller their turn.
+    """
+    try:
+        slots = result.get("slots") or {}
+        summary = " ".join(
+            f"{k}={'OK' if (v or {}).get('known') else 'MISSING'}" for k, v in slots.items()
+        ) if isinstance(slots, dict) else ""
+        inc = result.get("incident") or {}
+        line = (
+            f"{datetime.now().isoformat(timespec='seconds')} [{kind} {size}b] "
+            f"heard={result.get('transcript','')!r} "
+            f"| type={inc.get('type')} sev={inc.get('severity')} victims={inc.get('victims')} "
+            f"loc={inc.get('location')!r} haz={inc.get('hazards')} "
+            f"| {summary} | asked={result.get('asked_slot')} done={result.get('done')} "
+            f"| says={str(result.get('agent_says',''))[:120]!r}"
+        )
+        if result.get("error"):
+            line += f" | ERROR={str(result['error'])[:160]!r}"
+        with open(TURN_LOG, "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except Exception:                                          # noqa: BLE001
+        pass
+
+
 @app.post("/api/utterance")
 async def utterance(session_id: str = Form(...), audio: UploadFile = File(...)):
     sess = call_session.get_session(session_id)
@@ -210,7 +250,9 @@ async def utterance(session_id: str = Form(...), audio: UploadFile = File(...)):
     # /api/health, so the page's own status banner went dead exactly when something was
     # wrong and the operator most needed it. On a threadpool the loop stays responsive.
     try:
-        return await run_in_threadpool(call_session.run_turn, sess, audio=data)
+        result = await run_in_threadpool(call_session.run_turn, sess, audio=data)
+        _log_turn("voice", len(data), result)
+        return result
     except Exception as exc:                                   # noqa: BLE001
         # run_turn catches its own failures; this is the backstop for anything that
         # escapes it (a MemoryError killing the worker thread, say). Still not a 500.
@@ -230,7 +272,9 @@ def text_turn(body: TextTurn):
     sess = call_session.get_session(body.session_id)
     if sess is None:
         return _unknown_session(body.session_id)
-    return call_session.run_turn(sess, text=body.text)
+    result = call_session.run_turn(sess, text=body.text)
+    _log_turn("typed", len(body.text or ""), result)
+    return result
 
 
 if __name__ == "__main__":

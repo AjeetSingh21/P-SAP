@@ -50,8 +50,9 @@ PASS, FAIL = "PASS", "FAIL"
 _results: list[tuple[str, str, str]] = []
 
 
-def expect(is_junk_expected: bool, label: str, text: str) -> None:
-    got = asr.is_junk_transcript(text)
+def expect(is_junk_expected: bool, label: str, text: str,
+           expecting_answer: bool = False) -> None:
+    got = asr.is_junk_transcript(text, expecting_answer=expecting_answer)
     ok = got == is_junk_expected
     _results.append((PASS if ok else FAIL, label, "" if ok else
                      f"expected junk={is_junk_expected}, got {got}"))
@@ -104,6 +105,26 @@ def main() -> int:
     expect(True, "empty", "")
     expect(True, "one word", "hello")
     expect(True, "a known silence hallucination", "thank you")
+
+    print("\nA SHORT ANSWER IS NOT A SHORT CLIP (the agent asked, and is waiting)")
+    # The three-word floor above is right for unprompted audio and exactly wrong for an
+    # ANSWER. On a live voice call the agent asked "how many people are injured?", the
+    # caller said "two", Whisper transcribed it perfectly as "2" — and it was discarded
+    # here, before `question_planner` ever saw it, so the agent told a correct answer
+    # "Sorry, I could not make that out" and asked again. Fixing the planner had fixed
+    # only TYPED answers; every SPOKEN one-word answer still failed, which is the whole
+    # point of a voice console.
+    for answer in ("2", "two", "दो", "एक", "no", "नहीं", "yes petrol is leaking"):
+        expect(False, f"answering, kept: {answer!r}", answer, expecting_answer=True)
+
+    # ...but a hallucination is a hallucination whether or not a question was asked, and a
+    # collapsed decode is never an answer. Relaxing the LENGTH rule must not relax these.
+    for junk in ("you", "thank you", "Thanks for watching.", KANNADA_LOOP, DEVANAGARI_LOOP):
+        expect(True, f"answering, still refused: {junk[:26]!r}", junk, expecting_answer=True)
+
+    # And the floor still holds when nobody asked anything.
+    for short in ("2", "hello"):
+        expect(True, f"unprompted, still refused: {short!r}", short)
 
     print("\nREAL SPEECH (must be accepted)")
     for label, text in REAL:

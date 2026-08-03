@@ -565,7 +565,17 @@ def run_turn(sess: Session, *, text: str | None = None, audio: bytes | None = No
         # Whisper hallucinates "Thank you." out of silence and room noise. Treating that
         # as the caller speaking would poison the transcript and, worse, consume the
         # question the agent is waiting on an answer to. Drop it and ask again.
-        if audio is not None and asr.is_junk_transcript(heard):
+        #
+        # But tell it whether an answer is EXPECTED. The filter's three-word floor is
+        # right for unprompted audio and exactly wrong for an answer: the agent asked
+        # "how many people are injured?", the caller said "two", Whisper transcribed it
+        # perfectly as "2", and a one-word transcript was thrown away as a hallucination
+        # before the planner ever saw it — so the agent answered a correct answer with
+        # "Sorry, I could not make that out" and asked again. `sess.pending_slot` is the
+        # agent's own record that it is waiting, and it is the difference between a
+        # too-short clip and a short answer.
+        if audio is not None and asr.is_junk_transcript(
+                heard, expecting_answer=sess.pending_slot is not None):
             # The junk turn itself is unreadable, so the language comes from what the
             # caller has already said — a Hindi caller must not be dropped into English
             # by the one turn the agent failed to hear.

@@ -797,8 +797,34 @@ def _is_repetition_loop(words: list[str]) -> bool:
     return len(words) >= 8 and top / len(words) >= 0.6
 
 
-def is_junk_transcript(t: str) -> bool:
-    """True for Whisper's typical silence hallucinations / too-short clips."""
+def is_junk_transcript(t: str, expecting_answer: bool = False) -> bool:
+    """True for Whisper's typical silence hallucinations / too-short clips.
+
+    `expecting_answer` — THE AGENT HAS JUST ASKED A QUESTION AND IS WAITING.
+
+    The three-word floor is right for unprompted audio: a caller who has said nothing
+    produces "You." or "Thanks for watching.", and forwarding that poisons the transcript.
+    It is exactly wrong for an ANSWER. The agent asks "how many people are injured?", the
+    caller says "two", Whisper transcribes it perfectly as "2" — and a one-word transcript
+    was discarded as a hallucination before the planner ever saw it. The agent then said
+    "Sorry, I could not make that out" to a correct answer and asked again.
+
+    That is the same fault as `question_planner._known_victims` requiring a noun, one layer
+    earlier and worse: there the answer was rejected, here it never arrived. Fixing only
+    the planner fixed only TYPED answers, and the whole point of this console is that
+    people SPEAK. Measured on a live voice call, not imagined.
+
+    So when an answer is expected, brevity stops being evidence of junk — but nothing else
+    does. The known hallucination phrases and the repetition-loop test still apply, because
+    "Thank you." is a hallucination whether or not a question was asked, and a collapsed
+    decode is never an answer.
+    """
     s = t.strip().lower().strip(".!?, ")
     words = re.findall(r"\S+", s)
-    return len(words) < 3 or s in _JUNK_TRANSCRIPTS or _is_repetition_loop(words)
+    if not words:
+        return True
+    if s in _JUNK_TRANSCRIPTS or _is_repetition_loop(words):
+        return True
+    if expecting_answer:
+        return False
+    return len(words) < 3

@@ -123,7 +123,7 @@ A 112 call comes in. Four stages, and the split between them is the whole design
         |                         Which services, how many vehicles.
         |                         *** THE LLM NEVER PICKS THE AMBULANCE. ***
         |                         A deterministic table does, and the counts were learned from
-        |                         77,342 real Delhi dispatches — not invented.
+        |                         329,756 real Delhi dispatches — not invented.
         v
   [ OPTIMIZER ]                   frontend/fleet_dispatcher.py
         |                         WHICH ambulance, from WHICH base, to WHICH hospital, and does

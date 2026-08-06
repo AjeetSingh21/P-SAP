@@ -1,6 +1,14 @@
 # PSAP Call Agent — Live Demo & Measured Evaluation
 *(one-page summary for review)*
 
+> **Refreshed 6 August 2026.** This page had fallen a generation behind and was quoting
+> numbers that are no longer the ones this system produces: the 1B model (it is the 4B),
+> p75 (it is p90), 77,342 dispatches (it is 329,756), and an end-to-end score of
+> 0.37–0.43 (it is 0.667). It also contradicted itself on the voice test, calling it
+> four-scenario in one place and eight in another. Every figure below is now the current
+> measured one and names the artifact it came from. The superseded values are not
+> deleted — they are recorded, with the reason each moved, in `PROJECT_STATUS_LIVE.md`.
+
 ## What it is
 An AI emergency call-taker that takes a 112 call — **spoken aloud** — turns it into a
 structured incident, asks the caller for whatever it still needs, and hands a dispatch
@@ -38,11 +46,12 @@ once asked whether anyone was hurt.
   no quota, no internet.
 - **Clarifying questions**, which the caller can answer by voice, with the incident
   re-extracted after each answer.
-- **Unit counts learned from 77,342 real Delhi dispatches**, not invented.
+- **Unit counts learned from 329,756 real Delhi dispatches**, not invented.
 - **Nearest ambulance + hospital + the 30-minute chain**, from the coverage optimizer.
 
-A four-scenario voice test (`mtp2_eval/pipeline_test.py`, two different synthetic speakers)
-drives the entire chain and asserts the outcome. It passes 4/4.
+An **eight-scenario** voice test (`mtp2_eval/pipeline_test.py`, two different synthetic
+speakers) drives the entire chain and asserts a dispatch outcome for each. It passes
+**8/8**, and it is one of **eight gates** in `run_tests.py` — all eight pass.
 
 ## The dialogue does real work — a worked example
 Spoken: *"There has been a bad car crash on Ring Road near Karol Bagh. Two people are
@@ -68,18 +77,25 @@ The dispatcher used to send `max(1, victims)` ambulances — one per casualty. T
 invented, and it is wrong in the expensive direction: an ambulance carries more than one
 patient, so a nine-casualty crash would strip a district of its vehicles.
 
-Reading the **real January 2019 Delhi dispatch log** (138,597 vehicle-rows -> **114,033
-incidents**) settles it from evidence:
+Reading the **real Delhi dispatch logs** — all three of them, **329,756 incidents** across
+jan2019, feb2019 and the 2018 log — settles it from evidence.
 
-- **84.9% of real incidents got exactly ONE vehicle.** 12.8% got two.
-- **The largest response ever mounted in the entire month was 7 vehicles.**
-- Learned p75 by type: **fire 3, medical 2, crime 1, accident 1.**
+The policy sends the **90th percentile** of what real dispatchers actually sent, keyed on
+incident type × severity (13 cells). p90 rather than p75 is a deliberate safety choice:
+it cuts historical under-dispatch from 11.4% to **2.8%**, at the cost of over-sending on
+most calls. Under-dispatch can kill someone; over-dispatch costs fuel, and those are not
+symmetric. **The over-send cost should be quoted alongside the 2.8%, never instead of it.**
 
 The count now comes from that table, and the app cites its provenance on screen
-(*"p75 of what was actually sent to 8,886 real accident incidents"*). Note the log is a
-**police** log: it teaches police-vehicle counts and is silent on ambulances, so ambulance
-counts stay on a conservative fallback and the code says so, rather than passing one off as
-the other.
+(*"learned from real dispatches: policy[accident|critical|0]"* — backed by 139,343 real
+accident incidents). Note the log is a **police** log: it teaches police-vehicle counts and
+is silent on ambulances, so ambulance counts stay on a conservative fallback and the code
+says so, rather than passing one off as the other.
+
+The single most consequential cell — how many vehicles go to a **fatal crash** — was
+learned from 151 incidents when only jan2019 was used. It now rests on **1,286**. The table
+did not change when the other two logs were added, which is the strongest available result:
+the numbers were already converged, and can now be defended on 8.5× the evidence.
 
 ## Measured evaluation — the honest numbers
 
@@ -105,13 +121,26 @@ differs):
 | **Improved prompt** | **0.167** |
 
 That table is the prompt A/B, held at the harness of the time. **On the current harness the
-figure is 0.37–0.47**, and the range is what we report, not the best run. Five runs over
-the same 30 calls gave **0.433, 0.400, 0.367, 0.400 and 0.467**; a 1B model is not
-deterministic, and at n=30 one call is worth 3.3 points, so that spread is about three
-calls. Re-measure with `call-agent\run_tests.py --full`.
+figure is 0.667** (`docs/analysis-2026-07/results/e2e_4b_AFTER_locationfix2_report.json`,
+n=30, reproduced on two runs). Re-measure with `call-agent\run_tests.py --full`.
 
-**~0.4 is still low.** Error compounds across the Agent-1 -> Agent-2 handoff, and the runs
-show that compounding directly:
+It got there from 0.433 for two measured reasons, neither of them a better prompt:
+
+1. **The model being reported was never the one intended.** The backend asks Ollama for
+   `gemma3:7b`, a local alias that resolved to the **1B** weights. Every number published
+   before 27 July came from the smallest model. On Gemma 3 4B the same harness scores
+   0.633 across three runs — **identically, all three times**, because the 4B is
+   deterministic at temperature 0 where the 1B was not.
+2. **Location extraction was failing on speech-recogniser typos** ("shopc", "hocuse",
+   "cmy house"). Repairing generic place nouns took it to 0.667.
+
+**0.667 is still not deployable, and the ceiling is now the benchmark rather than the
+model.** Of the 4 type errors in the latest run, 3 are cases where the generated ground
+truth labels an injury narrative `accident` with no collision mentioned; the agent's
+`medical` answer is the better real-world reading and is deliberately not "fixed".
+
+Error compounds across the Agent-1 -> Agent-2 handoff, and the runs show that compounding
+directly:
 
 | run | extraction field acc | Agent-2 end-to-end F1 |
 |---|---|---|
@@ -143,12 +172,42 @@ Both distort results, and both are reported rather than exploited.
    including the 1.00 in the previous version of this summary, describes *place-type
    classification*, not dispatchable-address extraction.
 
+## The strongest result: it works on REAL police reports, in two cities
+
+Everything above is a synthetic benchmark. These are not — they are real filed police
+reports, in the languages they were actually written in.
+
+| | Delhi (154 FIRs) | Bengaluru (112 FIRs) |
+|---|---|---|
+| Language | Hindi + English | **Kannada** |
+| Source format | clean HTML | **PDF, vowel signs broken** |
+| Emitted a valid schema | 100% | **100%** |
+| Typed `accident` correctly | **148/154 (96%)** | **108/112 (96%)** |
+| Found a location | 100% | **100%** |
+
+**The same score in a city it was not built for**, on a different script, from a worse
+source format, with nothing tuned for any of it. Before this, every number in the project
+came from Delhi, so nothing separated *"this works"* from *"this fits the data it was
+developed on"*. That sentence can now be answered with evidence.
+
+Two things worth saying before they are asked:
+
+- **The remaining 6 Delhi misreads are the benchmark, not the agent.** Five contain no
+  collision language at all — their `accident` label comes from the legal section filed
+  afterwards, which the agent never sees. One is literally *"a man is lying fallen on the
+  main road"*, at least as defensibly read as `medical`. The realistic ceiling is ~147/154.
+- **An FIR is written by an officer afterwards, not spoken by a caller in distress.** Both
+  tests measure reading Indian emergency language. Neither measures handling a panicked
+  phone call, and no data here can.
+
 ## Honest caveats
-- **The local model is Gemma-3 1B, not 7B.** `gemma3:7b` is not a published Ollama tag —
-  Gemma 3 ships in 1B / 4B / 12B / 27B. On this machine the tag is a local alias for the
-  **1B** weights (999.89M parameters, Q4_K_M, 815 MB on disk); `gemma3_7b` survives only as
-  a backend identifier. Every number here was produced by the 1B model, which makes them
-  more notable — but it is also why they are what they are.
+- **The local model is Gemma-3 4B, and `gemma3:7b` is an alias.** Gemma 3 ships in
+  1B / 4B / 12B / 27B — there is no 7B. On this machine the tag resolves to the **4B**
+  weights (3.3 GB on disk; `ollama list` shows `gemma3:4b` and `gemma3:7b` sharing one
+  digest), and `gemma3_7b` survives only as a backend identifier, never a size claim. The
+  app reads the real size back from Ollama, so the screen cannot claim the wrong model.
+  *Anything measured before 27 July came from the 1B via this same alias and should not be
+  quoted.*
 - **Zone-level geometry.** Travel is measured between zone centroids, so an ambulance based
   inside the zone it is sent to reports an ETA of 0.0 min. Response time is understated for
   in-zone dispatches.
@@ -162,12 +221,17 @@ The full chain — **spoken call -> understanding -> clarifying questions -> dis
 -> a specific ambulance, a specific hospital, inside 30 minutes** — runs live and offline,
 and is verified end to end by an automated voice test.
 
-The measured end-to-end task success is **0.37–0.43**. The opportunity is real and large — the
-independent finding from 109,945 real dispatches is that Delhi's bottleneck is a **fixed
-~4-minute human call-processing cost**, not vehicle queueing, which is exactly what this
-agent automates — but **the agent is not yet accurate enough to take it.** Saying that
-plainly, and having found the two flaws in our own benchmark that would otherwise have
-hidden it, is the contribution.
+The measured end-to-end task success on the synthetic 30-call benchmark is **0.667**. The
+opportunity is real and large — the independent finding from 109,945 real dispatches is
+that Delhi's bottleneck is a **fixed ~4-minute human call-processing cost**, not vehicle
+queueing, which is exactly what this agent automates at ~30 s/call — but **the agent is
+not yet accurate enough to take it.** Saying that plainly, and having found the flaws in
+our own benchmark that would otherwise have hidden it, is the contribution.
+
+**The stronger evidence is not on that benchmark at all** (see above): 96% on real Delhi
+FIRs in Hindi and 96% on real Bengaluru FIRs in Kannada. The synthetic number is the one
+limited by its own labels; the real-document numbers are the ones that survived a second
+city.
 
 *Artifacts: `run_tests.py` (all gates in one command), `mtp2_eval/pipeline_test.py`
 (voice, end-to-end, 8/8), `ab_extract_results.json`,

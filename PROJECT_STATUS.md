@@ -15,7 +15,7 @@ An AI pipeline for India's 112 emergency line, in three deliberately separated p
    incident (type, severity, location, victims, hazards, services, emotion). Handles
    English, Hinglish, and Devanagari.
 2. **Resource Allocation (MTP-1)** — decides *what* to send. Unit counts come from a
-   policy table learned from 77,342 real Delhi dispatches; the vehicle mix comes from
+   policy table learned from 329,756 real Delhi dispatches; the vehicle mix comes from
    deterministic gates over the extracted incident (with a fine-tuned Gemma-2B LoRA and a
    live Gemini path as alternatives).
 3. **Coverage Optimizer** — decides *which specific ambulance, from which base*, and
@@ -145,10 +145,15 @@ all four gates that existed.** They were found by speaking to the thing. Two —
 stabbing and the spoken answer — are the class of failure this project exists to prevent,
 and neither was reachable from a typed test.
 
-The gate suite grew from four tests to **seven** in response: `junk_guard_test.py` (a
-collapsed decode is refused, real speech is not) and `hindi_call_test.py` (a Hindi caller
-is understood, and answered, in Hindi — 101 checks) now run with the rest, so none of the
-above can return silently.
+The gate suite grew from four tests to **eight** in response: `junk_guard_test.py` (a
+collapsed decode is refused, real speech is not), `hindi_call_test.py` (a Hindi caller
+is understood, and answered, in Hindi — 101 checks) and `zone_match_test.py` (a location
+the geo-engine is unsure of is not reported as certain) now run with the rest, so none of
+the above can return silently.
+
+*All eight were re-run on 6 August and pass — `cue_safety.py` 449s and `pipeline_test.py`
+569s dominate the ~17-minute total. This paragraph previously said "seven", written one
+commit before `zone_match_test.py` was added.*
 
 **Ten fresh scenarios across Delhi**, none previously used, each driven to a dispatch:
 

@@ -6,7 +6,7 @@ One unified project. Two AI agents and an optimizer:
    structured incident, checks it against ground truth.
 2. **Resource Allocation Agent (MTP-1)** — decides what to dispatch
    (ambulance / PCR / fire engine). In the demo this is a **deterministic table** whose
-   counts were learned from 77,342 real Delhi dispatches, not a model. A fine-tuned Gemma
+   counts were learned from 329,756 real Delhi dispatches, not a model. A fine-tuned Gemma
    is also wired in as an alternative, but it is not the default and not what the numbers
    below measure.
 3. **Coverage Optimizer** — decides *which* ambulance goes, from *which* base, and

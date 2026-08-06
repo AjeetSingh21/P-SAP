@@ -7,17 +7,17 @@
    ```
    If it errors, open the Ollama app (or run `ollama serve`).
 
-   > If the tag is missing: `ollama pull gemma3:4b` then `ollama cp gemma3:4b gemma3:7b`
-   > (or the 1B, `ollama pull gemma3:1b`, on a machine short on memory).
+   > If the tag is missing: `ollama pull gemma3:4b` then `ollama cp gemma3:4b gemma3:7b`.
    > The backend hardcodes the tag `gemma3:7b`, but Gemma 3 has **no 7B variant** — the
    > tag is a local alias for whichever weights you pulled. Check which one is loaded with
-   > `ollama list`: 815 MB is the 1B, 3.3 GB is the 4B. The app also names the real model
-   > on screen. If asked in the demo, say so plainly: it is a small model running offline
-   > on a laptop, which is the point. The report's local-model numbers came from the 1B.
+   > `ollama list`: **3.3 GB is the 4B**, which is what every current number was measured
+   > on; 815 MB would be the 1B, and anything measured on it predates 27 July and should
+   > not be quoted. The app also names the real model on screen. If asked in the demo, say
+   > so plainly: it is a small model running offline on a laptop, which is the point.
 
 2. **Start the app** (Windows):
    ```
-   cd D:\PSAP\call-agent\frontend
+   cd D:\PSAP\psap\call-agent\frontend
    ..\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
    ```
    Open **http://localhost:8501**.
@@ -26,21 +26,29 @@
    loads the model into memory and takes ~30 seconds; every one after is fast. Warm it up
    or the demo opens with a 30-second stall.
 
-4. *(Recommended, ~10 min)* Prove the whole chain still works before she walks in:
+4. *(Recommended, ~17 min)* Prove the whole chain still works before she walks in:
    ```
-   D:\PSAP\call-agent\.venv\Scripts\python.exe D:\PSAP\call-agent\run_tests.py
+   D:\PSAP\psap\call-agent\.venv\Scripts\python.exe D:\PSAP\psap\call-agent\run_tests.py
    ```
-   This runs all three gates in order and prints a summary. Expect:
+   This runs all **eight** gates in order and prints a summary. Expect (real timings from
+   a run on this machine, 6 August):
 
    ```
-     PASS     stress_test.py         4.6s
-     PASS     cue_safety.py        349.3s
-     PASS     pipeline_test.py     172.4s
+     PASS     junk_guard_test.py     1.4s
+     PASS     hindi_call_test.py     2.6s
+     PASS     zone_match_test.py     2.6s
+     PASS     handoff_test.py        2.2s
+     PASS     clarify_fold_test.py   0.8s
+     PASS     stress_test.py         5.9s
+     PASS     cue_safety.py        449.4s
+     PASS     pipeline_test.py     569.0s
      All gates pass.
    ```
 
    `pipeline_test.py` alone drives **eight** spoken scenarios through
    voice -> Agent 1 -> Agent 2 -> optimizer and prints **8/8 scenarios pass**.
+
+   Close other applications first — the model needs ~3 GB and this machine has 7.4 GB.
 
 ---
 
@@ -71,8 +79,13 @@ and the zone match jumps from a wrong district to **KAROL BAGH at 0.90**.
 Watch a **fire engine get added** — while the incident correctly stays an `accident`.
 
 **Step 5 — the dispatch.** Point at the unit count:
-> *"That police count isn't invented — it's the 75th percentile of what real dispatchers
-> actually sent to 8,886 real accident incidents in the January 2019 Delhi log."*
+> *"That police count isn't invented — it's the 90th percentile of what real dispatchers
+> actually sent, learned from 329,756 real Delhi dispatches across three logs, of which
+> 139,343 are accidents."*
+
+If she asks why the 90th and not the median: *"Because under-dispatch and over-dispatch
+don't cost the same thing. p90 cuts historical under-dispatch from 11.4% to 2.8%, and it
+over-sends on most calls. I quote both numbers, not just the flattering one."*
 
 **Step 6 — the optimizer.** A specific ambulance, from a specific base, to a specific
 hospital, with the **30-minute chain** broken down leg by leg.
@@ -84,9 +97,11 @@ hospital, with the **30-minute chain** broken down leg by leg.
 > local Gemma-3, and a deterministic engine that picks the vehicle and the hospital.
 > The **LLM never picks the ambulance**: understanding the call is the model's job,
 > selecting a vehicle is a geo-engine's job, and the number of vehicles comes from a table
-> learned from 77,342 real dispatches.
-> Measured end-to-end task success is **0.37–0.47** across five runs — it works, but it
-> is not yet accurate enough to deploy, and that is the honest headline."
+> learned from 329,756 real dispatches.
+> On real Delhi and Bengaluru police reports it reads the incident correctly **96%** of the
+> time in both cities; on our synthetic 30-call benchmark end-to-end task success is
+> **0.667** — it works, but it is not yet accurate enough to deploy, and that is the honest
+> headline."
 
 ---
 
@@ -102,11 +117,14 @@ hospital, with the **30-minute chain** broken down leg by leg.
   → *"Yes — that's real microphone audio through Whisper, running locally. You just spoke
   into it."*
 
-- **"Why is end-to-end accuracy only ~0.4?"**
+- **"Why is end-to-end accuracy only ~0.67?"**
   → *"Error compounds across the handoff: the dispatch is only as good as the extraction
-  feeding it, and this is a 1-billion-parameter model running on a laptop. Agent 2 on its
-  own is perfect — 1.000 service-F1 on a clean incident — so the loss is all in the
-  reading, not the deciding. The remaining work is accuracy, not plumbing."*
+  feeding it, and this is a 4-billion-parameter model running on a CPU laptop. Agent 2 on
+  its own is perfect — 1.000 service-F1 on a clean incident — so the loss is all in the
+  reading, not the deciding. And the ceiling now is the benchmark, not the model: of the 4
+  remaining type errors, 3 are cases where the label says `accident` for an injury
+  narrative that never mentions a collision, and our `medical` answer is the better
+  real-world reading. We don't 'fix' those."*
 
 - **"Show me it's really the extraction's fault."**
   → *"Compare two runs. The run where extraction scored 0.79 gave a 0.941 end-to-end
@@ -114,10 +132,19 @@ hospital, with the **30-minute chain** broken down leg by leg.
   30 calls — the only thing that changed was what it was handed."*
 
 - **"Is that number stable?"**  ← **expect this one, and lead with it**
-  → *"No, and I'd rather say so than quote you my best run. Five runs on the same 30 calls
-  gave 0.433, 0.400, 0.367, 0.400 and 0.467. It's a 1B model, so it isn't deterministic,
-  and at n=30 a single call is worth 3.3 points — so that spread is about three calls. I
-  quote the range, 0.37 to 0.47."*
+  → *"Now, yes — and it wasn't before, which is worth telling you. On the 4B at temperature
+  0 the harness scored 0.633 three times running, identically. On the 1B we were
+  accidentally running before 27 July, five runs on the same 30 calls gave 0.433, 0.400,
+  0.367, 0.400 and 0.467 — at n=30 a single call is worth 3.3 points, so that spread was
+  about three calls of pure noise. Switching to the model we thought we were running is
+  most of the gain, and it also bought determinism."*
+
+- **"You were running the wrong model?"** — say it plainly, it is a good story:
+  → *"Yes. The backend asks Ollama for a tag called `gemma3:7b`. Gemma 3 has no 7B, so
+  that tag is a local alias — and on this machine it pointed at the 1B while the 4B sat
+  unused on disk. Every number we published before 27 July came from the smallest model.
+  The installer checked that the tag existed, not what it pointed at. It compares digests
+  now."*
 
 - **"Then what IS stable?"** — the honest answer, and the better one:
   → *"Agent 2 given a clean incident scores exactly 1.000 service-F1, in every single run,
@@ -149,11 +176,16 @@ hospital, with the **30-minute chain** broken down leg by leg.
 ---
 
 ## 4. The one number to remember
-**End-to-end task success = 0.37–0.47** (five runs), on a fully offline 1B model — plus
-the flaws I found
-in **my own benchmark** (a scoring bug that punished correct fire dispatches, a location
-label that rewards mis-geocoding, and a severity label that re-encodes the caller's
-emotion). Finding those is the contribution; hiding them would have been the failure.
+**96% on real police reports, in two cities** — 148/154 real Delhi FIRs in Hindi and
+108/112 real Bengaluru FIRs in Kannada, the second from damaged PDFs in a script nothing
+was tuned for. That is what separates *"this works"* from *"this fits the data it was
+built on"*.
+
+On our own synthetic 30-call benchmark, **end-to-end task success = 0.667** on a fully
+offline 4B model — plus the flaws I found in **my own benchmark** (a scoring bug that
+punished correct fire dispatches, a location label that rewards mis-geocoding, and a
+severity label that re-encodes the caller's emotion). Finding those is the contribution;
+hiding them would have been the failure.
 
 Re-measure it live with `run_tests.py --full` if she wants to watch.
 

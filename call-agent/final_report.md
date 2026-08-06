@@ -23,22 +23,29 @@
 > below — including 1.00 — describes place-type agreement, never dispatchable-address
 > extraction. Report the zone-match rate instead.
 >
-> **The current end-to-end number is 0.37–0.47**, measured with a corrected scoring harness
+> **The current end-to-end number is 0.667**, measured with a corrected scoring harness
 > (the previous harness silently dropped `fire_truck` from every fire call's ground truth,
-> scoring a false positive on all 131 of them). It is reported as a range because it is
-> one: five runs over the same 30 calls gave **0.433, 0.400, 0.367, 0.400 and 0.467**. A 1B
-> model is not deterministic, and at n=30 one call is worth 3.3 points. Agent 2 on a
-> **clean** incident scores 1.000 service-F1 in every run — that half is a table. Its
-> end-to-end score does move (0.941 → 0.965), but only in step with the extraction feeding
-> it, which is the compounding-error result stated as a measurement rather than a claim. Re-measure with `run_tests.py --full`. See `mtp2_eval/e2e_v2_report.json`
-> and `MENTOR_SUMMARY.md`.
+> scoring a false positive on all 131 of them). Agent 2 on a **clean** incident scores
+> 1.000 service-F1 in every run — that half is a table. Its end-to-end score does move
+> (0.941 → 0.965), but only in step with the extraction feeding it, which is the
+> compounding-error result stated as a measurement rather than a claim. Re-measure with
+> `run_tests.py --full`. See
+> `docs/analysis-2026-07/results/e2e_4b_AFTER_locationfix2_report.json` and
+> `MENTOR_SUMMARY.md`.
+>
+> *This banner previously read "**0.37–0.47** … reported as a range because it is one: five
+> runs gave 0.433, 0.400, 0.367, 0.400 and 0.467. A 1B model is not deterministic." That
+> spread was the **1B** model, which was running by accident via a mis-pointed `gemma3:7b`
+> alias. On the 4B the same harness scores 0.633 three times **identically**, and 0.667
+> after the location-repair fix — so the figure is both higher and no longer a range. The
+> old numbers are kept here because they are what this report was published against.*
 >
 > **On `gemma3_7b`:** it names a simulation profile, not a model that ran. Where a real
-> local model *is* used elsewhere in this project it is Gemma 3, but **not always the same
-> size** — Gemma 3 has no 7B variant, and `gemma3:7b` is a local alias pointing at the 1B
-> weights under the Mac instructions and the 4B under the Windows bootstrap. The
-> `gemma3_7b` identifier is a legacy code key, not a size claim; the app reads the real
-> size back from Ollama and shows that.
+> local model *is* used elsewhere in this project it is Gemma 3 — **the 4B**, which both
+> the Windows bootstrap and the Mac instructions now pull, with the 1B offered only as a
+> low-memory fallback. Gemma 3 has no 7B variant; `gemma3:7b` is a local alias for
+> whichever weights you pulled, and `gemma3_7b` is a legacy code key, not a size claim.
+> The app reads the real size back from Ollama and shows that.
 >
 > This file is kept as the original as-submitted artifact. The measured evaluations in
 > `mtp2_eval/` supersede it.

@@ -182,6 +182,31 @@ Log a call with the `curl` above and it appears in the list. Pages: current call
 previous (`/previous`), dispatches (`/dispatches`), and a detail page at
 `/call/<event_id>`.
 
+> **`npm install` here used to fail outright, so the frontend had never been built.**
+> `package.json` asked for `typescript@^5.9.0` while `react-scripts@5.0.1` requires a
+> TypeScript 4 peer. npm 7+ enforces peer dependencies strictly, so the install aborted
+> with `ERESOLVE`, `react-scripts` was never written to `node_modules`, and `npm start`
+> and `npm run build` both died with *"'react-scripts' is not recognized"*. The app's own
+> source was never the problem — it compiles clean.
+>
+> Fixed by pinning `typescript` to `^4.9.5`, the version react-scripts actually asks for,
+> rather than passing `--legacy-peer-deps` to silence the check. One knock-on needed an
+> `overrides` entry: react-scripts pulls `@types/node` transitively and unpinned, so it
+> floated to 26.x, which is written in TypeScript 5 syntax that 4.9 cannot parse — 50
+> syntax errors in `node_modules` and `tsc --noEmit` exiting 2 while `src/` was clean.
+> Pinned to the 20.x LTS line. `npm install` now succeeds with no flags, `npm run build`
+> compiles, and `tsc --noEmit` reports zero errors.
+
+> **`npm test` finds no tests, and the one test file cannot run.**
+> `tests/frontend/App.test.tsx` sits outside `src/`, where react-scripts' `testMatch`
+> never looks. It also imports `../../src/App`, a path that does not exist (the app is
+> under `frontend/src/`), and it needs `@testing-library/react` and `jest-dom`, neither of
+> which is a dependency. Underneath all that its assertions target a navigation UI
+> `App.tsx` does not have, and `/Emergency Dashboard/i` does not match the heading it
+> actually renders, *"Emergency Call Dashboard"*. This is the same defect already found
+> and fixed on the backend — a test that appears in the tree as coverage that does not
+> exist. It is **not** fixed here yet.
+
 > **None of this had ever run.** `requirements.txt` asked pip for `json`, `wave`,
 > `tempfile` and `subprocess` — all part of Python itself, so pip stopped on the first one
 > and the Docker build died with it. Underneath that: imports naming classes that did not

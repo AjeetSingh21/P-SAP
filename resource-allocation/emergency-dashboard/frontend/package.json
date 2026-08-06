@@ -19,9 +19,14 @@
     "socket.io-client": "^4.7.0"
   },
   "devDependencies": {
+    "@types/node": "^20.19.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "typescript": "^5.9.0"
+    "typescript": "^4.9.5"
+  },
+  "//overrides": "react-scripts pulls @types/node transitively through its jest chain, unpinned. It floats to the latest major (26.x), which is written in TypeScript 5 syntax that the TypeScript 4.9 react-scripts requires cannot parse - 50 syntax errors in node_modules and a `tsc --noEmit` that exits 2 while the app's own source is clean. Pinned to the 20.x LTS line, which 4.9 parses.",
+  "overrides": {
+    "@types/node": "^20.19.0"
   },
   "eslintConfig": {
     "extends": [

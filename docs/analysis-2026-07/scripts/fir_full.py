@@ -23,7 +23,9 @@ import pandas as pd
 from bs4 import BeautifulSoup
 
 warnings.filterwarnings("ignore")
-ROOT = Path("E:/PSAP/datasets/FIR_delhi_north")
+# Derived from this file's own location, like every other path in this pair of scripts.
+# It was hardcoded to `E:/PSAP/...`, a drive that predates the repository merge.
+ROOT = Path(__file__).resolve().parents[3] / "datasets" / "FIR_delhi_north"
 OUT = Path(__file__).resolve().parent
 DEVA = re.compile(r"[\u0900-\u097F]")
 

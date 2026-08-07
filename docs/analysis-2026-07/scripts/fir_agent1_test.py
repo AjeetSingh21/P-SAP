@@ -34,8 +34,13 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, "E:/PSAP/call-agent/frontend")
-sys.path.insert(0, "E:/PSAP/docs/analysis-2026-07/scripts")
+# Derived from this file's own location. Every path here was hardcoded to `E:/PSAP/...`,
+# a drive and layout that predate the repository merge, so this script could not run on
+# the machine it was written for — and neither could `run_fir_test.ps1`, which calls it.
+ROOT = Path(__file__).resolve().parents[3]
+
+sys.path.insert(0, str(ROOT / "call-agent" / "frontend"))
+sys.path.insert(0, str(ROOT / "docs" / "analysis-2026-07" / "scripts"))
 
 import extract_v2                                    # noqa: E402
 import fir_full                                      # noqa: E402
@@ -43,7 +48,7 @@ import fir_full                                      # noqa: E402
 HOST = "http://localhost:11434"
 MODEL = "gemma3:7b"          # the alias — points at gemma3:4b
 RANK = {"low": 0, "medium": 1, "high": 2, "critical": 3}
-OUT = Path("E:/PSAP/docs/analysis-2026-07/results")
+OUT = ROOT / "docs" / "analysis-2026-07" / "results"
 COLUMNS = ["file", "label", "valid", "type", "sev", "locout", "deva"]
 
 # Results are written into results/private/, which is gitignored, because the rows
@@ -77,7 +82,7 @@ def main() -> None:
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 
     seen: dict[str, Path] = {}
-    for p in Path("E:/PSAP/datasets/FIR_delhi_north").rglob("*.html"):
+    for p in (ROOT / "datasets" / "FIR_delhi_north").rglob("*.html"):
         seen.setdefault(p.name, p)
     firs = [fir_full.parse(p) for p in seen.values()]
     for f in firs:

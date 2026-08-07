@@ -1,6 +1,6 @@
 # Run the 154-report Delhi FIR test, start to finish, in one command.
 #
-#   powershell -ExecutionPolicy Bypass -File E:\PSAP\run_fir_test.ps1
+#   powershell -ExecutionPolicy Bypass -File D:\PSAP\psap\run_fir_test.ps1
 #
 # Safe to run repeatedly: the test saves after every report and resumes from wherever
 # it stopped, so a reboot, a power cut or a closed window costs only the report in
@@ -8,9 +8,13 @@
 
 $ErrorActionPreference = 'Continue'
 
-$Py      = 'E:\PSAP\call-agent\.venv\Scripts\python.exe'
-$Script  = 'E:\PSAP\docs\analysis-2026-07\scripts\fir_agent1_test.py'
-$Results = 'E:\PSAP\docs\analysis-2026-07\results\private\fir_agent1_results_v3_spellingfix.csv'
+# Derived from this file's own location. These were hardcoded to `E:\PSAP\...`, a drive
+# and layout that predate the repository merge, so every path here was wrong and the
+# launcher could not run at all on the machine it was written for.
+$Root    = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Py      = Join-Path $Root 'call-agent\.venv\Scripts\python.exe'
+$Script  = Join-Path $Root 'docs\analysis-2026-07\scripts\fir_agent1_test.py'
+$Results = Join-Path $Root 'docs\analysis-2026-07\results\private\fir_agent1_results_v3_spellingfix.csv'
 $Ollama  = 'C:\Users\ajeet\AppData\Local\Programs\Ollama\ollama.exe'
 
 Write-Host ''

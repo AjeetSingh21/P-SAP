@@ -44,6 +44,36 @@ is the whole of it.
 
 ---
 
+## One credential that IS live, and needs the opposite treatment
+
+Everything above is about the git history. This is not, and the distinction is the whole
+point of the section.
+
+A **Google service-account key with a real private key** sits in the working tree, in
+`resource-allocation/`, matching the `social-media-aut-*.json` rule in `.gitignore`. It has
+**never been committed** — verified two ways:
+
+| Check | Result |
+|---|---|
+| The file, under any name, in any commit | **not present** |
+| Any commit containing a private-key payload line (`^MI…`) | **none** |
+| `service_account` / `BEGIN PRIVATE KEY` strings in history | only inside **this file's own table above** |
+
+So publishing the repository does not expose it, and there is nothing to scrub. That makes
+it the *opposite* case to the Gemini keys, and it needs the opposite response:
+
+- **The Gemini keys**: in history forever, so **revoke** — the file is beyond recall.
+- **This key**: not in history at all, so **rotate it and move it out of the working
+  tree**. What is protecting it today is a single `.gitignore` line. One `git add -f`, one
+  rule edit, one copy of the folder shared as a ZIP, and it is out — and a ZIP of the
+  project folder is exactly what the README tells people to send.
+
+It is not urgent in the way an already-leaked key is. It is also the only credential here
+that a careless action could still leak, which is a different kind of risk and should not
+be filed under "not exposed" just because the history is clean.
+
+---
+
 ## Current exposure, stated plainly
 
 - **The working tree is clean.** All three files now carry the placeholder

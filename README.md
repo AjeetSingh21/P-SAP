@@ -38,9 +38,33 @@ leaves the machine. Tick it and the screen tells you the call text is being sent
 > work for accounts that have been given access — to anyone else GitHub returns a 404.
 > If you are sharing this with someone, either add them as a collaborator, or send them
 > a ZIP of the folder directly (right-click the `PSAP` folder → **Send to → Compressed
-> folder**). Making the repo public would fix the links, but do not do that until the
-> Google service-account key in `resource-allocation/` has been rotated and scrubbed
-> from the git history — publishing exposes it permanently.
+> folder**). Making the repo public would fix the links — but see the two credential
+> notes below before doing it.
+
+> **Before publishing: two credentials, and they need opposite things.**
+>
+> **1. Two Google (Gemini) API keys ARE in the git history**, across 69 commits. The
+> working tree is clean — all three files carry `YOUR_GEMINI_API_KEY` placeholders — but
+> history is not, and anyone who can clone can recover them. **They must be revoked before
+> the repository is made public, not after.** Rewriting history does not help: every
+> existing clone keeps them, and GitHub retains unreferenced objects. Which keys, which
+> files, and who can revoke them: [`SECURITY_KEYS_TO_REVOKE.md`](SECURITY_KEYS_TO_REVOKE.md).
+>
+> **2. A Google service-account key sits in the working tree** — `resource-allocation/`,
+> matching the `social-media-aut-*.json` rule in `.gitignore`. It is a **live credential
+> with a real private key**, and it has **never been committed**. Publishing the repository
+> does not expose it; the thing protecting it is one `.gitignore` line, so what it needs is
+> to be **rotated and moved out of the working tree**, not scrubbed from anywhere. Verified
+> two ways: no commit contains the file under any name, and no commit anywhere in the
+> repository contains a private-key payload line.
+>
+> *This block previously read "do not [publish] until the Google service-account key in
+> `resource-allocation/` has been rotated and **scrubbed from the git history** — publishing
+> exposes it permanently." Both halves were wrong about which credential is which. The
+> service-account key is not in the history, so scrubbing it is a task that cannot be done
+> and publishing does not expose it. The keys that publishing genuinely does expose are the
+> two Gemini keys, which that sentence did not mention. The correction matters because the
+> old wording pointed the reader at the safe credential and away from the dangerous one.*
 
 ### Windows (easiest — no coding at all)
 

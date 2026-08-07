@@ -105,7 +105,21 @@ Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
 
 **What is still hand-written, not learned:**
 
-- **Ambulance numbers.** There is no ambulance data anywhere in your files. **Audited
+- **Ambulance numbers.** ~~There is no ambulance data anywhere in your files.~~
+  **⚠ This is no longer true, as of 7 August 2026.** `datasets/ambulance-2018.xlsx` was
+  added to the project and holds real Delhi CATS ambulance dispatches with per-incident
+  response times. The ambulance count is now **learned from real ambulance dispatches**,
+  not merely validated against casualty counts, and the learned answer disagrees with the
+  hand-written rule. See
+  [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+  **The audit below was correct when it ran** — it audited the files that existed on
+  31 July, and this dataset was not among them. It is kept because the *reason* the gap
+  existed (CATS is a separate agency from Delhi Police) is still the right explanation,
+  and because it records how the absence was established rather than assumed.
+
+  The original audit, unchanged:
+
+  There is no ambulance data anywhere in your files. **Audited
   properly on 31 July** (`scripts/ambulance_data_audit.py`) rather than assumed, because
   this claim is the reason a life-safety number is asserted instead of measured.
 
@@ -150,6 +164,15 @@ Under-dispatching (sending too few) dropped from **14.0% to 11.4%**.
   the casualty counts of 2,296 real crashes* — not learned from dispatcher behaviour.
   That is a materially stronger claim than "assumption", and it is the strongest one the
   data supports.
+
+  *Superseded 7 August 2026. It is no longer the strongest claim the data supports,
+  because there is now more data. Real CATS dispatcher behaviour **can** be learned, and
+  when it is, the answer is **1 ambulance in every learned cell** — against a hand-written
+  rule that sends up to 3. The rule was only ever tested for **under**-provisioning (2.5%);
+  nobody tested the other direction, and that is the direction it is wrong in. Say instead:
+  the ambulance count is a stated rule that **over-dispatches relative to real Delhi CATS
+  behaviour**, deliberately retained pending an explicit safety decision. Full numbers in
+  [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).*
 - **Fire engines — always 1, and this one genuinely cannot be grounded (checked 31 July).**
   `scripts/` checks found **0 fire-engine call-signs across 515,849 dispatches** in all
   three logs. 1,901 fire incidents exist (FIRE MAJOR / FIRE MINOR), but only the *police*
@@ -581,8 +604,16 @@ failures rather than record them as results — see below. Nothing entered the n
 These are **not** unfinished work. Each was chased and shown to be unfillable, which is a
 result in itself and stops the next person re-deriving it:
 
-- **Ambulance dispatch counts** — no such record exists in 3,132,817 rows. Separate agency
-  (CATS). *Worked around*: the rule is now validated against 2,296 real crashes.
+- ~~**Ambulance dispatch counts** — no such record exists in 3,132,817 rows.~~
+  **Reopened and closed properly, 7 August 2026.** The record did not exist in the 22 files
+  audited; it exists in a 23rd that was added later. `datasets/ambulance-2018.xlsx` holds
+  real CATS dispatches with the vehicle call-sign on every row, so the count is now
+  **learned, not worked around** — and it comes out at 1, where the hand-written rule sends
+  up to 3. The "separate agency" reasoning was right about *why* Delhi Police logs lack it;
+  it was wrong to conclude the data was unobtainable.
+  See [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+  **This entry is the cautionary one on this list**: "closed as impossible" held for seven
+  days and was overturned by someone dropping a file into `datasets/`.
 - **Fire-engine counts** — 0 fire-engine call-signs in 515,849 dispatches, and no
   fire-severity measure anywhere to validate against, so the ambulance workaround does
   not transfer.

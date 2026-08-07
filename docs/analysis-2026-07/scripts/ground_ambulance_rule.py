@@ -1,5 +1,27 @@
 """Ground the ambulance count in real casualty data instead of leaving it invented.
 
+SUPERSEDED 7 AUGUST 2026 — THE COUNT CAN NOW BE LEARNED DIRECTLY
+----------------------------------------------------------------
+This script exists because "how many ambulances were SENT" was believed unrecoverable, so
+it tests the weaker, checkable question instead: would the hand-written rule have carried
+everyone who needed carrying? It answers yes, at 2.5% under-provisioning.
+
+`datasets/ambulance-2018.xlsx` (added 7 August 2026) records what CATS actually sent, so the
+original question is now answerable. The answer is **1 ambulance in every learned cell** of
+59,241 real incidents, against a hand-written rule that sends up to 3.
+
+That does not make this script obsolete — it tests a DIFFERENT direction, and the two
+results together are the whole picture:
+
+    this script          under-provisioning       2.5%    -> the rule sends ENOUGH
+    learned policy       over-dispatch vs real    up to 3x -> the rule sends TOO MANY
+
+Only the first was ever checked before, which is why the rule looked validated.
+
+See `docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md` §1, and note the open question there:
+CATS may send 1 because 1 was FREE, not because 1 sufficed. The live policy has deliberately
+not been changed.
+
 THE GAP
 -------
 `dispatch_policy.json` learns POLICE vehicle counts from 329,756 real dispatches. The
@@ -110,14 +132,19 @@ def main() -> None:
    crashes it under-provisions at worst {worst:.1%} of the time, across every
    assumption about how many patients an ambulance carries.
 
-   That does not make it learned. It makes it CHECKED, which is the strongest
-   thing available given that no ambulance dispatch record exists anywhere in
-   3,132,817 rows of Indian police logs.
+   That does not make it learned. It makes it CHECKED against the only casualty
+   data available in 3,132,817 rows of Indian police logs.
 
    State it exactly that way: the ambulance count is a stated rule, validated
    against the casualty counts of 2,296 real crashes, not learned from dispatcher
    behaviour. The remaining assumption is patients per ambulance, and the result
    holds at 1, 2 and 3.
+
+   SUPERSEDED 7 Aug 2026: this test only ever asked whether the rule sends ENOUGH.
+   datasets/ambulance-2018.xlsx now shows what CATS really sent - 1 in every
+   learned cell of 59,241 incidents, against a rule that sends up to 3. The rule
+   passes this check and over-dispatches by roughly 3x. Both are true.
+   See docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md
 
    wrote {OUT}""")
 

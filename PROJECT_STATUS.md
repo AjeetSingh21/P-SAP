@@ -182,6 +182,14 @@ routed, because the geo-engine matches fuzzily.
 
 ## Optimizer headline results (real 2018 Delhi data)
 
+> **⚠ Read with §"No real ambulance data" below (updated 7 August 2026).** Every figure in
+> this section is a correct computation of a model whose central premise — that where an
+> ambulance parks determines how fast it arrives — is **not supported** by the real Delhi
+> CATS data that arrived on 7 August. On 170,842 real runs, response time is flat in
+> distance (Pearson **−0.0077**). The figures are retained, not retracted; what has changed
+> is what they are evidence *for*.
+> See [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+
 - **70 ambulances is the smallest fleet size *tested* that clears the 95% / 30-minute
   target** — and only if every OSM hospital can receive patients. The sweep runs a
   ten-point grid, `[5, 10, 15, 20, 25, 30, 40, 50, 70, 100]`: coverage is already 94.6%
@@ -207,6 +215,13 @@ routed, because the geo-engine matches fuzzily.
   each crash to its **nearest** station, which is never longer than the trip actually
   driven — so the coverage numbers are conservative in *direction*. By how much is not
   measured.
+
+  *Two corrections from real ambulance data, 7 August 2026. (i) It is calibrated to
+  **police** dispatch times; real ambulances in the same city have a median response of
+  **16.12 min**, not 6.0. (ii) The `R² = 0.958` supporting this fit comes from quantile
+  matching, which returns ~0.98 even on variables with zero per-row correlation — measured
+  directly on the ambulance data, where the same method gives 0.983 against a true Pearson
+  of −0.0024. The fit's supporting statistic proves less than it appears to.*
 
   *Corrected 2 August: this previously said the implied speed is a **proven** lower bound.
   No lower-bound quantity is stored anywhere in the build, and the 20.5 km/h figure that
@@ -299,8 +314,16 @@ routed, because the geo-engine matches fuzzily.
    ended, and barge-in all live in the page and need a human to grant microphone
    permission. Everything downstream of the microphone is proven on real audio; the
    capture in front of it is not.*
-2. **No real ambulance data** — fleet size/positions are synthesized onto police
-   stations, declared as an assumption.
+2. ~~**No real ambulance data**~~ — **real ambulance data arrived 7 August 2026 and made
+   this worse, not better.** `datasets/ambulance-2018.xlsx` holds real Delhi CATS runs with
+   coordinates and response times. Fleet size and positions are still synthesized onto
+   police stations, but that is no longer an undischarged assumption — it is a **refuted**
+   one: real ambulances are not based at police stations, are not based anywhere fixed
+   (median run starts 9.57 km from the vehicle's own centre of operations), and their
+   response time does not vary with distance (**Pearson −0.0077**, flat at ~16 min from
+   0.5 km to 100 km). The optimizer's premise that placement buys response time is
+   unsupported by the only real ambulance outcome data in the project.
+   See [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
 3. **Stage 2 (full automation) is not earned yet** — it requires months of logged
    operator agreement in a real control room; the mechanism is built, the data is not.
 4. **Extraction accuracy ceiling** — the local model is **Gemma 3 4B** on CPU (as of

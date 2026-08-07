@@ -101,3 +101,7 @@ call-agent/console/turns.log
 
 # Caller audio kept only while chasing a mishearing fault (PSAP_KEEP_AUDIO=1).
 call-agent/console/turn_audio/
+
+# Local safety backup of build/ taken before the 7 Aug 2026 ambulance recalibration.
+# build/ is tracked, so git already holds the baseline - this copy is working-tree only.
+coverage-optimizer/build.police-calibrated.bak/

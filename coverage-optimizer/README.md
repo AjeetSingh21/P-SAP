@@ -9,6 +9,30 @@ the artifacts that produce it (`docs/analysis-2026-07/FINDINGS.md` §8). No comp
 changed. Where a sentence changed, the wording it replaced is quoted in italics beside it
 rather than quietly dropped.*
 
+> ### ⚠ Read this before trusting any number below (7 August 2026)
+>
+> Every result in this README was produced **before** real ambulance data existed in the
+> project. It now does — `datasets/ambulance-2018.xlsx`, 170,913 usable Delhi CATS runs
+> carrying a coordinate and a response time on the same row — and it does not support the
+> model this optimizer is built on.
+>
+> | | |
+> |---|---|
+> | Response time vs. distance from nearest station | **Pearson −0.0024** |
+> | Response time vs. distance from the vehicle's own inferred base | **Pearson −0.0077** |
+> | Median response, 0.5 km away | **16.0 min** |
+> | Median response, 8–100 km away | **16.3 min** |
+>
+> Ambulance response time in Delhi is flat in distance. It is dominated by dispatch and
+> availability, not travel. MEXCLP optimises *where vehicles park*, so the quantity this
+> tool improves is one this data cannot show to matter.
+>
+> The numbers below are **not withdrawn and not wrong as computed** — they remain a correct
+> analysis of a stated model. What has changed is the evidence for the model's premise. The
+> measurement, the two hypotheses tested, and the confounds that remain open are in
+> [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](../docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+> `build/` is unchanged, and deliberately so.
+
 Run the steps in order. Each writes to `build/` and `figures/` and prints what it
 found.
 
@@ -76,12 +100,23 @@ credibility of every number downstream rests on it.
 | Response times (calibration target) | 5,074 dispatch→on-scene durations | **Real** |
 | Incident geography | 2,270 georeferenced fatal crashes | **Real** |
 | Hospitals | OpenStreetMap (`amenity=hospital`) | **Real, external** |
-| Ambulance fleet + bases | *no ambulance data exists in any source file* | **Synthesised — stated assumption** |
+| Ambulance fleet + bases | *no ambulance data existed when this was built; `datasets/ambulance-2018.xlsx` now exists and refutes the substitution* | **Synthesised — assumption now contradicted** |
 
-The source datasets contain **no ambulances and no hospitals at all**. Hospitals
-are therefore sourced from OSM, and the fleet is synthesised onto the 174 police
-stations as candidate bases. Both are design decisions, declared here rather than
-buried.
+The source datasets used to build this contain **no ambulances and no hospitals at
+all**. Hospitals are therefore sourced from OSM, and the fleet is synthesised onto the
+174 police stations as candidate bases. Both are design decisions, declared here rather
+than buried.
+
+> **⚠ Superseded, 7 August 2026.** `datasets/ambulance-2018.xlsx` — 170,913 usable real
+> CATS ambulance runs with coordinates and response times — arrived after everything in
+> this README was computed. It does not merely fill the gap in this row; it **contradicts
+> the assumption the row declares**. Ambulances are not based at police stations, they are
+> not based anywhere fixed, and their response time does not vary with distance at all.
+> The travel-time model below, the `T_i` budgets, the 42.8% uncoverable figure and the
+> fleet sweep all inherit that. Full measurement and method:
+> [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](../docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+> **Nothing in `build/` has been changed** — see §"What was deliberately not done" in that
+> document for why adopting the ambulance calibration would make the model worse, not better.
 
 ### Why 52% of the dispatch log is dropped
 
@@ -115,10 +150,29 @@ has not seen.
 does not perform. `step3_traveltime.py` now prints the same comparison under IN-SAMPLE
 FIT rather than VALIDATION.*
 
+> **⚠ The `R² = 0.958` above is weaker evidence than it looks — measured, 7 August 2026.**
+> Quantile matching sorts both series before regressing one on the other, so it returns a
+> near-perfect R² even when the two variables have **no per-row relationship at all**. This
+> is not a theoretical worry: on `datasets/ambulance-2018.xlsx`, where distance and time sit
+> on the *same row* and can be checked directly, the quantile-matched fit returns
+> **R² = 0.983** while the true per-row Pearson correlation is **−0.0024**. Same data, same
+> method, and the statistic is ~0.98 on inputs that are unrelated.
+>
+> So `R² = 0.958` measures how well a line fits two sorted distributions. It is **not**
+> evidence that the model *form* — time rising with distance — is correct. That form has now
+> been tested directly for ambulances and fails; see
+> [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](../docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
+> It remains untested for police vehicles, because the police data cannot pair the two
+> quantities per incident — which is the reason quantile matching was used in the first place.
+
 The fitted `turnout` is **zero** — 6.6 × 10⁻²² minutes, which is the lower bound of the
 `[0, 5]` box the fit was constrained to, so the fit wanted a negative turnout and was
 stopped at zero. The model carries no mobilisation time at all. The term is written into
 the formula above because it is in the code, not because it does any work.
+
+*Real ambulances record a median **pre-travel delay of 2.18 minutes** on 170,913 runs
+(`Pre-travel delay (in secs)`, measured 7 August 2026). Every modelled ambulance run in
+this project therefore omits roughly two minutes of mobilisation that really happens.*
 
 **Trap 1 — queueing masquerading as travel.** The observed response times have a long
 tail (p90 = 38 min) that distance cannot explain: time varies nearly twice as much as
@@ -259,8 +313,8 @@ The honest claim is therefore:
 ## The third result: the one fleet in the data that is real (steps 7 and 8)
 
 Everything above optimises a **synthesised** ambulance fleet, because no ambulance data
-exists in any source file. Steps 7 and 8 turn to the one deployed fleet the data does
-contain: Delhi's police MPV units — **817 units across 165 stations**
+existed in any source file when steps 1–6 were built. Steps 7 and 8 turn to the one
+deployed fleet the data contained at the time: Delhi's police MPV units — **817 units across 165 stations**
 (`training-kit/build/calibration.json`), of which **814 across 164 bases** survive the
 join from unit records to station coordinates by name, against **137,791** January-2019
 dispatches.
@@ -426,6 +480,17 @@ which was used.
 - `FLEET_SIZE = 150` in `config.py` has **no source anywhere in this repository**. It is a
   round number, not a documented figure for any real Delhi fleet. The fleet-size sweep is
   what the coverage results actually rest on.
+  *A real figure now exists: `datasets/ambulance-2018.xlsx` records **267 distinct ambulance
+  call-signs** operating in Delhi over the covered period. `FLEET_SIZE` has not been changed
+  to match — it is not load-bearing (see the comment at `config.py:45-49`), and the sweep's
+  top grid point is 100, so no run in this README covers a fleet of that size.*
+- **The central premise — that where a vehicle parks determines how fast it arrives — is
+  unsupported by the only real ambulance outcome data in the project.** On 170,842 real runs,
+  distance from a vehicle's own inferred base to the incident correlates with response time
+  at **Pearson −0.0077**; response stays flat at ~16 minutes from 0.5 km to 100 km. MEXCLP
+  optimises placement, and placement does not measurably move the outcome this data records.
+  This is the most serious limitation on the list and it postdates every result above:
+  [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](../docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md).
 - **Step 8's queue model is unvalidated** and cannot be validated with this data — there is
   no measurement of how long a call waits for a vehicle. Its 0.2-minute prediction is
   reported as a prediction.

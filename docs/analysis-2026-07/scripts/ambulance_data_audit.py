@@ -1,5 +1,21 @@
 """Does ANY ambulance dispatch data exist in this project's files? Audited, not assumed.
 
+ITS ANSWER WAS OVERTURNED ON 7 AUGUST 2026 — READ THIS FIRST
+------------------------------------------------------------
+This audit concluded, correctly, that no ambulance dispatch record existed in the 22 files
+it searched. On 7 August 2026 a 23rd file was added: `datasets/ambulance-2018.xlsx`, holding
+199,391 real Delhi CATS incidents with vehicle call-signs and per-incident response times.
+
+The audit is not wrong and has not been changed. It searched what was there. The lesson is
+about scope, not method: an exhaustive search of the files you have says nothing about the
+files you could ask for, and "closed as impossible" was the wrong label to hang on the
+result. It stood for seven days.
+
+The reasoning below about WHY Delhi Police logs lack ambulances (CATS is a separate agency)
+is still correct, and is exactly why the data had to arrive from outside the project.
+
+See `docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`.
+
 WHY THIS EXISTS
 ---------------
 The dispatch policy learns police-vehicle counts from 77,342 real incidents. The

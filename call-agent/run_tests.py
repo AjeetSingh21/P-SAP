@@ -1,27 +1,55 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # the three gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all eight gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
-Why this exists: the four tests each need the right interpreter, the right working
+Why this exists: every test below needs the right interpreter, the right working
 directory, and Ollama already serving — and they need to be read in the right order,
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-Three of the four are GATES: they exit non-zero and the suite fails.
+All eight are GATES: any one of them exits non-zero and the suite fails.
 
-    stress_test.py   28 hostile calls. Asserts a dispatch outcome for each, because a
-                     crash is not the failure that matters here - a plausible-looking
-                     WRONG ambulance is.
-    cue_safety.py    5,000 ASR-degraded transcripts, scanned for a cue that can be
-                     reached from a different word. This is the one that caught `look`
-                     decaying into `loot` and rerouting a cardiac arrest to the police.
-    pipeline_test.py 8 scenarios end to end, real speech through real Whisper.
+    junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
+    hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
+    zone_match_test.py   a location the geo-engine is unsure of is not reported as
+                         certain - the failure that sent an ambulance to the wrong
+                         district with full confidence.
+    handoff_test.py      Stage-2 hand-back to a human fires when it must, and not
+                         otherwise.
+    clarify_fold_test.py a caller's answer survives being folded into the incident.
+                         This is the one that caught a spoken "two" being discarded
+                         before anyone could read it.
+    stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
+                         a crash is not the failure that matters here - a plausible-
+                         looking WRONG ambulance is.
+    cue_safety.py        5,000 ASR-degraded transcripts, scanned for a cue that can be
+                         reached from a different word. This is the one that caught
+                         `look` decaying into `loot` and rerouting a cardiac arrest to
+                         the police. Slow: ~6 min.
+    pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
+                         Slowest: ~11 min, and the only gate that exercises audio.
 
-The fourth, e2e_live.py, is a MEASUREMENT, not a gate. It scores 30 calls against ground
-truth and reports; there is no threshold it can fail, and a 1B model moves a couple of
-points between runs, so wiring it to a pass/fail line would only produce a flaky build.
-It is also slow (~11 min), hence --full.
+They run cheapest-first on purpose. The first six finish in about fifteen seconds
+between them, so a broken environment or an obvious regression surfaces immediately
+rather than seventeen minutes in.
+
+e2e_live.py is a MEASUREMENT, not a gate. It scores 30 calls against ground truth and
+reports; there is no threshold it can fail, and a 1B model moves a couple of points
+between runs, so wiring it to a pass/fail line would only produce a flaky build. It is
+also slow (~11 min), hence --full.
+
+EXIT CODES, AND WHY THEY ARE DIFFERENT
+--------------------------------------
+    0  every gate passed
+    1  a gate FAILED - the system is wrong, scroll up and read which
+    2  the suite never STARTED - Ollama is not serving, or lacks the tag
+
+2 is deliberately not 1. This project has already recorded an environment failure as a
+measurement once: a run started with too little memory got HTTP 500 on all 149 requests
+and wrote 149 rows of `valid=0` as though they were results. A machine that cannot load
+the model has measured nothing, and must not be able to report a failure that looks like
+a finding.
 """
 from __future__ import annotations
 

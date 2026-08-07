@@ -34,12 +34,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
-sys.path.insert(0, r"E:\PSAP\call-agent\frontend")
+sys.path.insert(0, rf"{ROOT}\call-agent\frontend")
 import dispatch_policy                                 # noqa: E402
 
-DATA = Path(r"E:\PSAP\text-analyzer\Data\Police Data_Delhi.xlsx")
-OUT = Path(r"E:\PSAP\docs\analysis-2026-07\results\ambulance_grounding.csv")
+DATA = Path(rf"{ROOT}\text-analyzer\Data\Police Data_Delhi.xlsx")
+OUT = Path(rf"{ROOT}\docs\analysis-2026-07\results\ambulance_grounding.csv")
 
 K = "No.of persons Killed"
 G = "No.of persons greviously injured"

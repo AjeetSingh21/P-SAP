@@ -23,7 +23,9 @@ from pathlib import Path
 
 import pandas as pd
 
-RESULTS = Path("E:/PSAP/docs/analysis-2026-07/results")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+RESULTS = Path(f"{ROOT}/docs/analysis-2026-07/results")
 PRIVATE = RESULTS / "private"
 
 # Files that contain FIR-extracted addresses. One per run — see fir_agent1_test.py

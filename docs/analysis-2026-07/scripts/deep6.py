@@ -7,6 +7,8 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfReader
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
 DEVA = re.compile(r"[\u0900-\u097F]")
 
@@ -23,7 +25,7 @@ def mask(s):
 
 # ---------------------------------------------------------------- Marathi
 hr("accident_details_1.xlsx — 46,536 narratives. What are they, really?")
-d = pd.read_excel("E:/PSAP/datasets/accident_details_1.xlsx")
+d = pd.read_excel(f"{ROOT}/datasets/accident_details_1.xlsx")
 t = d["accident description"].dropna().astype(str)
 print(f"rows {len(d):,}   non-null narratives {len(t):,}   unique {t.nunique():,}")
 print(f"duplicate narratives: {len(t) - t.nunique():,}")
@@ -50,7 +52,7 @@ print(f"accident id sample: {d['accident id'].head(3).tolist()}")
 
 # ---------------------------------------------------------------- Bengaluru PDFs
 hr("The 566 Bengaluru FIR PDFs — sample and characterise")
-base = Path("E:/PSAP/datasets/FIR dataset/fir yogesh")
+base = Path(f"{ROOT}/datasets/FIR dataset/fir yogesh")
 stations = [p for p in base.iterdir() if p.is_dir()]
 print("stations:")
 for s in stations:

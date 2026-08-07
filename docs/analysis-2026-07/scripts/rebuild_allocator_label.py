@@ -41,10 +41,12 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, "E:/PSAP/docs/analysis-2026-07/scripts")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+sys.path.insert(0, f"{ROOT}/docs/analysis-2026-07/scripts")
 import fir_full                                       # noqa: E402
 
-OUT = Path("E:/PSAP/docs/analysis-2026-07/results/allocator_label_rebuilt.csv")
+OUT = Path(f"{ROOT}/docs/analysis-2026-07/results/allocator_label_rebuilt.csv")
 
 # Terms an FIR uses for a unit that ATTENDED, mapped to the service the rest of the
 # system speaks in. Deliberately narrow: a term that could equally describe a crashed
@@ -67,7 +69,7 @@ def responders(text: str) -> list[str]:
 
 def main() -> None:
     seen: dict[str, Path] = {}
-    for p in Path("E:/PSAP/datasets/FIR_delhi_north").rglob("*.html"):
+    for p in Path(f"{ROOT}/datasets/FIR_delhi_north").rglob("*.html"):
         seen.setdefault(p.name, p)
     firs = [fir_full.parse(p) for p in seen.values()]
     print(f"parsed {len(firs)} FIRs\n")

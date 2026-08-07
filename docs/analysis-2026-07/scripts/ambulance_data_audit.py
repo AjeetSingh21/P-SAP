@@ -29,6 +29,8 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
 
 AMB = re.compile(
@@ -40,8 +42,8 @@ AMB = re.compile(
 COUNT_HINTS = ("ambulance", "amb_", "unit", "vehicle", "call-sign", "callsign",
                "dispatch", "resource", "responder")
 
-ROOTS = [r"E:\PSAP\datasets", r"E:\PSAP\training-kit",
-         r"E:\PSAP\resource-allocation\DATA", r"E:\PSAP\text-analyzer\Data"]
+ROOTS = [rf"{ROOT}\datasets", rf"{ROOT}\training-kit",
+         rf"{ROOT}\resource-allocation\DATA", rf"{ROOT}\text-analyzer\Data"]
 
 
 def main() -> None:

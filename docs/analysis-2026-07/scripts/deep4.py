@@ -15,8 +15,10 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
-D = Path("E:/PSAP/training-kit/C.Files.deidentified")
+D = Path(f"{ROOT}/training-kit/C.Files.deidentified")
 KEY, VEH = "CR.D.D.No.", "Call Passed to MPV No.\n(Call-Sign)"
 DIFF = "MPV Differen-ce\n(Min.)\n(C-B)"
 RECV = "Call Received at PA-100\n(A)"

@@ -36,11 +36,13 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
 
-ROOTS = [r"E:\PSAP\datasets", r"E:\PSAP\training-kit",
-         r"E:\PSAP\resource-allocation", r"E:\PSAP\text-analyzer\Data",
-         r"E:\PSAP\coverage-optimizer"]
+ROOTS = [rf"{ROOT}\datasets", rf"{ROOT}\training-kit",
+         rf"{ROOT}\resource-allocation", rf"{ROOT}\text-analyzer\Data",
+         rf"{ROOT}\coverage-optimizer"]
 
 SKIP_DIRS = ("node_modules", ".venv", "__pycache__", "build\\dispatch_jan_feb")
 
@@ -123,7 +125,7 @@ def main() -> None:
 
     for f in files:
         size = f.stat().st_size / 1024**2
-        print(f"\n{'-'*96}\n{f.relative_to('E:/PSAP')}   ({size:.1f} MB)\n{'-'*96}")
+        print(f"\n{'-'*96}\n{f.relative_to(ROOT)}   ({size:.1f} MB)\n{'-'*96}")
         try:
             if f.suffix.lower() == ".csv":
                 profile(pd.read_csv(f, low_memory=False), f.name)

@@ -35,11 +35,16 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfReader
 
-sys.path.insert(0, "E:/PSAP/call-agent/frontend")
+# `ROOT` was already taken here — it names the FIR directory, not the repository — so the
+# repo root gets its own name rather than being folded into it. Both were hardcoded to
+# `E:\PSAP\...`, a drive that predates the repository merge.
+REPO = Path(__file__).resolve().parents[3]
+
+sys.path.insert(0, str(REPO / "call-agent" / "frontend"))
 import extract_v2                                      # noqa: E402
 
-ROOT = Path(r"E:\PSAP\datasets\FIR dataset\fir yogesh")
-OUT = Path(r"E:\PSAP\docs\analysis-2026-07\results\private")
+ROOT = REPO / "datasets" / "FIR dataset" / "fir yogesh"
+OUT = REPO / "docs" / "analysis-2026-07" / "results" / "private"
 # Two different populations, so two files. The unrestricted run includes
 # traffic-enforcement stops (drunk driving, no licence) where no crash occurred;
 # the hurt-only run is incidents a 112 line would actually receive. Scoring them

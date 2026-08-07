@@ -15,8 +15,10 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
-D = Path("E:/PSAP/training-kit/C.Files.deidentified")
+D = Path(f"{ROOT}/training-kit/C.Files.deidentified")
 
 
 def hr(t):

@@ -13,8 +13,10 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
-D = Path("E:/PSAP/training-kit/C.Files.deidentified")
+D = Path(f"{ROOT}/training-kit/C.Files.deidentified")
 
 
 def hr(t):
@@ -43,7 +45,7 @@ g = g[g["count"] >= 50].sort_values("mean", ascending=False)
 print(g.head(30).to_string())
 
 hr("Does the shipped dispatch_policy.json match this data?")
-pol = json.load(open("E:/PSAP/call-agent/frontend/dispatch_policy.json"))
+pol = json.load(open(f"{ROOT}/call-agent/frontend/dispatch_policy.json"))
 print(f"policy says it used   : {pol['n_rows_used']:,} rows from {pol['source']}")
 print(f"this file has         : {len(j):,} rows / {len(per):,} incidents")
 print(f"policy percentile     : p{pol['percentile']}  unit_kind={pol['unit_kind']}")

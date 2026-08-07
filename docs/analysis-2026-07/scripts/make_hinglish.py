@@ -14,8 +14,10 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 OUT = Path(__file__).resolve().parent
-SRC = Path("E:/PSAP/call-agent/frontend/demo_dataset.json")
+SRC = Path(f"{ROOT}/call-agent/frontend/demo_dataset.json")
 
 OP = "Operator: Emergency services, what is your emergency?"
 

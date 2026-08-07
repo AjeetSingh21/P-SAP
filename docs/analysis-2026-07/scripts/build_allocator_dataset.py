@@ -33,11 +33,13 @@ from pathlib import Path
 
 import pandas as pd
 
-XLSX = Path(r"E:\PSAP\resource-allocation\DATA\FIR_Dataset.xlsx")
-LABEL = Path(r"E:\PSAP\docs\analysis-2026-07\results\allocator_label_rebuilt.csv")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+XLSX = Path(rf"{ROOT}\resource-allocation\DATA\FIR_Dataset.xlsx")
+LABEL = Path(rf"{ROOT}\docs\analysis-2026-07\results\allocator_label_rebuilt.csv")
 # The joined file carries Gemini-rewritten narratives that still name real people
 # ("I, Constable Nisant, was on duty at..."), so it stays out of the repo.
-PRIVATE = Path(r"E:\PSAP\docs\analysis-2026-07\results\private")
+PRIVATE = Path(rf"{ROOT}\docs\analysis-2026-07\results\private")
 OUT = PRIVATE / "allocator_training_corrected.csv"
 
 

@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
 
 
@@ -23,7 +25,7 @@ def hr(t):
 
 # ================================================================ A
 hr("A. Delhi_Accident_2018_data.xlsx — 99,489 crash records")
-a = pd.read_excel("E:/PSAP/text-analyzer/Data/Delhi_Accident_2018_data.xlsx")
+a = pd.read_excel(f"{ROOT}/text-analyzer/Data/Delhi_Accident_2018_data.xlsx")
 print(f"rows {len(a):,}  cols {len(a.columns)}")
 KEY = "CR.D.D.No."
 VEH = next((c for c in a.columns if "Call-Sign" in str(c)), None)
@@ -43,7 +45,7 @@ print(tab.groupby("nat")["n"].agg(["count", "mean", "median",
 
 print("\n-- does it overlap the 2018 severity files? --")
 try:
-    inj = pd.read_csv("E:/PSAP/training-kit/C.Files.deidentified/2018__injury2018.csv",
+    inj = pd.read_csv(f"{ROOT}/training-kit/C.Files.deidentified/2018__injury2018.csv",
                       low_memory=False, usecols=[KEY])
     ov = len(set(a[KEY].dropna().astype(str)) & set(inj[KEY].dropna().astype(str)))
     print(f"   overlap with injury2018: {ov:,}")
@@ -59,7 +61,7 @@ for c in a.columns:
 
 # ================================================================ B
 hr("B. coverage-optimizer/build — what Agent 3 runs on")
-B = Path("E:/PSAP/coverage-optimizer/build")
+B = Path(f"{ROOT}/coverage-optimizer/build")
 for f in sorted(B.glob("*.csv")):
     d = pd.read_csv(f)
     print(f"\n-- {f.name}  rows={len(d):,}  cols={list(d.columns)[:9]}")
@@ -67,7 +69,7 @@ for f in sorted(B.glob("*.csv")):
 
 # ================================================================ C
 hr("C. call_flow_feb2019 — the 95.8%-filled response times")
-cf = pd.read_csv("E:/PSAP/training-kit/C.Files.deidentified/call_flow_feb2019__extracted.csv",
+cf = pd.read_csv(f"{ROOT}/training-kit/C.Files.deidentified/call_flow_feb2019__extracted.csv",
                  low_memory=False)
 lp = pd.to_numeric(cf["LP Difference (Min.) (E-D)"], errors="coerce")
 lp = lp[(lp >= 0) & (lp <= 240)]

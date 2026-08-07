@@ -31,8 +31,11 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfReader
 
-ROOT = Path(r"E:\PSAP\datasets\FIR dataset\fir yogesh")
-OUT = Path(r"E:\PSAP\docs\analysis-2026-07\results\bengaluru_firs.csv")
+# `ROOT` here names the FIR directory, not the repository, so the repo root gets its own
+# name. Both were hardcoded to `E:\PSAP\...`, a drive that predates the repository merge.
+REPO = Path(__file__).resolve().parents[3]
+ROOT = REPO / "datasets" / "FIR dataset" / "fir yogesh"
+OUT = REPO / "docs" / "analysis-2026-07" / "results" / "bengaluru_firs.csv"
 
 SEC = re.compile(r"U/s-([\d(),A-Za-z\-]+)")
 FIRNO = re.compile(r"\b(\d{4}/\d{4})\b")

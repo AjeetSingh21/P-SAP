@@ -38,13 +38,27 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "E:/PSAP/training-kit")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+sys.path.insert(0, f"{ROOT}/training-kit")
 import learn_dispatch_policy as L                     # noqa: E402
 
-DATA = Path(r"E:\PSAP\training-kit\C.Files.deidentified\jan2019__Sheet1.csv")
-SCRATCH = Path(r"C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP"
-               r"\058a8436-e3d3-4a2a-9230-e8af481858a3\scratchpad")
-OUT = Path(r"E:\PSAP\docs\analysis-2026-07\results\fleet_contention.csv")
+DATA = Path(rf"{ROOT}\training-kit\C.Files.deidentified\jan2019__Sheet1.csv")
+# THIS SCRIPT'S INPUTS WERE NEVER COMMITTED, AND THAT IS WORSE THAN A WRONG PATH.
+#
+# It used to read policy_p75.json / policy_p90.json out of a temporary scratch directory -
+# `C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\058a8436-...\scratchpad` - a temporary
+# directory belonging to a session that ended, on a drive that no longer exists. Those two
+# files are in no commit and on no disk, so the fleet-contention table in
+# PROJECT_STATUS_LIVE.md (p75 vs p90 against fleet size) currently cannot be reproduced by
+# anyone, including on this machine.
+#
+# Repointed at the repository's own build directory, which is where learn_dispatch_policy.py
+# already writes. That does not conjure the files back - see the check in main() - but it
+# means regenerating them puts them somewhere this script will find, and somewhere a second
+# person could too.
+POLICY_DIR = Path(__file__).resolve().parents[3] / "training-kit" / "build"
+OUT = Path(rf"{ROOT}\docs\analysis-2026-07\results\fleet_contention.csv")
 
 TYPE_COL = "Nature of Call"
 GROUP_COL = "CR.D.D.No."
@@ -130,7 +144,22 @@ def main() -> None:
 
     policies = {}
     for tag in ("p75", "p90"):
-        policies[tag] = json.loads((SCRATCH / f"policy_{tag}.json").read_text())
+        f = POLICY_DIR / f"policy_{tag}.json"
+        if not f.exists():
+            raise SystemExit(
+                f"\nMissing input: {f}\n\n"
+                f"This test replays January 2019 against two dispatch policies, and it "
+                f"used to read them from a temporary scratch directory that no longer "
+                f"exists. They were never committed, so they have to be regenerated:\n\n"
+                f"    cd training-kit\n"
+                f"    ..\\call-agent\\.venv\\Scripts\\python.exe learn_dispatch_policy.py "
+                f"build/dispatch_all_logs.csv \\\n"
+                f"        --type-col \"Nature of Call\" --percentile 75 ...\n\n"
+                f"then save the result as {f.name} (and the same at --percentile 90).\n"
+                f"See training-kit/README.md for the full argument list.\n"
+                f"Until then the fleet-contention table in PROJECT_STATUS_LIVE.md cannot "
+                f"be reproduced.")
+        policies[tag] = json.loads(f.read_text())
 
     rows = []
     for tag, pol in policies.items():

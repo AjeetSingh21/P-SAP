@@ -15,8 +15,10 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
-D = Path("E:/PSAP/training-kit/C.Files.deidentified")
+D = Path(f"{ROOT}/training-kit/C.Files.deidentified")
 
 
 def hr(t):
@@ -67,7 +69,7 @@ except Exception as e:
 
 # ---------------------------------------------------------------- police data
 hr("Police Data_Delhi.xlsx — the human-filled version of Sample.xlsx's template")
-P = "E:/PSAP/text-analyzer/Data/Police Data_Delhi.xlsx"
+P = f"{ROOT}/text-analyzer/Data/Police Data_Delhi.xlsx"
 sheets = pd.read_excel(P, sheet_name=None)
 print(f"sheets: {list(sheets)}")
 for name, df in sheets.items():

@@ -27,7 +27,9 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(r"E:\PSAP\training-kit\C.Files.deidentified\jan2019__Sheet1.csv")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+DATA = Path(rf"{ROOT}\training-kit\C.Files.deidentified\jan2019__Sheet1.csv")
 
 A = "Call Received at PA-100\n(A)"
 B = "Time of Call Dispatched to MPV\n(B)"

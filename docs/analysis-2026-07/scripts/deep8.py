@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
 warnings.filterwarnings("ignore")
 
 
@@ -17,7 +19,7 @@ def hr(t):
 
 # ---------------------------------------------------------------- 1
 hr("1. Police Data_Delhi — the 3 sheets I never opened")
-P = "E:/PSAP/text-analyzer/Data/Police Data_Delhi.xlsx"
+P = f"{ROOT}/text-analyzer/Data/Police Data_Delhi.xlsx"
 sh = pd.read_excel(P, sheet_name=None)
 veh = sh["vehicledetails"]
 print(f"vehicledetails: {len(veh):,} rows over "
@@ -41,7 +43,7 @@ print(drv["Injury type"].value_counts().to_string())
 
 # ---------------------------------------------------------------- 2
 hr("2. call_log_2019_challan — 15,601 rows")
-c = pd.read_csv("E:/PSAP/training-kit/C.Files.deidentified/call_log_2019_challan__Sheet1.csv",
+c = pd.read_csv(f"{ROOT}/training-kit/C.Files.deidentified/call_log_2019_challan__Sheet1.csv",
                 low_memory=False)
 print(f"rows {len(c):,}  cols {list(c.columns)}")
 print(f"\ncomplaint:\n{c['complaint'].value_counts().to_string()}")
@@ -54,7 +56,7 @@ print("\nis there any vehicle/unit column? ->",
 hr("3. The Delhi_Accident derived files — new data or slices?")
 for f in ["Delhi_Accident_2018_data_cleaned.xlsx", "Delhi_Accident_Filtered.xlsx",
           "Delhi_Accident_Grouped.xlsx"]:
-    d = pd.read_excel(f"E:/PSAP/text-analyzer/Data/{f}")
+    d = pd.read_excel(f"{ROOT}/text-analyzer/Data/{f}")
     print(f"\n-- {f}: rows={len(d):,} cols={list(d.columns)}")
     if "Nature of call" in d.columns:
         print(d["Nature of call"].value_counts().to_string())
@@ -65,7 +67,7 @@ for f in ["Delhi_Accident_2018_data_cleaned.xlsx", "Delhi_Accident_Filtered.xlsx
 
 # ---------------------------------------------------------------- 4
 hr("4. overrides.jsonl — real operator decisions?")
-p = Path("E:/PSAP/call-agent/frontend/overrides/overrides.jsonl")
+p = Path(f"{ROOT}/call-agent/frontend/overrides/overrides.jsonl")
 if p.exists():
     rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     print(f"rows: {len(rows)}")
@@ -80,10 +82,10 @@ else:
 
 # ---------------------------------------------------------------- 5
 hr("5. Small files: PSLL, police_stations_incidents, Models Predictions, emergency_logs")
-for path in ["E:/PSAP/text-analyzer/Data/PSLL.xlsx",
-             "E:/PSAP/text-analyzer/Data/police_stations_incidents.csv",
-             "E:/PSAP/resource-allocation/Models Predictions.csv",
-             "E:/PSAP/resource-allocation/emergency_logs.xlsx"]:
+for path in [f"{ROOT}/text-analyzer/Data/PSLL.xlsx",
+             f"{ROOT}/text-analyzer/Data/police_stations_incidents.csv",
+             f"{ROOT}/resource-allocation/Models Predictions.csv",
+             f"{ROOT}/resource-allocation/emergency_logs.xlsx"]:
     try:
         d = pd.read_excel(path) if path.endswith(("xlsx", "xls")) else pd.read_csv(path)
         print(f"\n-- {Path(path).name}: rows={len(d):,} cols={list(d.columns)[:9]}")
@@ -93,8 +95,8 @@ for path in ["E:/PSAP/text-analyzer/Data/PSLL.xlsx",
 
 # ---------------------------------------------------------------- 6
 hr("6. datasets/Firs + 2013 FIR folder — other states")
-for d in [Path("E:/PSAP/datasets/Firs"),
-          Path("E:/PSAP/datasets/FIR_delhi_north/FIR_delhi_north/2013 FIR")]:
+for d in [Path(f"{ROOT}/datasets/Firs"),
+          Path(f"{ROOT}/datasets/FIR_delhi_north/FIR_delhi_north/2013 FIR")]:
     print(f"\n-- {d}")
     if d.exists():
         for f in sorted(d.rglob("*"))[:12]:

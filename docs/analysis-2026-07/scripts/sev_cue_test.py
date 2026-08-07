@@ -17,7 +17,9 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "E:/PSAP/docs/analysis-2026-07/scripts")
+ROOT = Path(__file__).resolve().parents[3]   # repo root, not a hardcoded drive
+
+sys.path.insert(0, f"{ROOT}/docs/analysis-2026-07/scripts")
 import fir_full                                        # noqa: E402
 
 CRITICAL_CANDIDATES = [
@@ -32,7 +34,7 @@ HIGH_CANDIDATES = [
 
 def main() -> None:
     seen: dict[str, Path] = {}
-    for p in Path("E:/PSAP/datasets/FIR_delhi_north").rglob("*.html"):
+    for p in Path(f"{ROOT}/datasets/FIR_delhi_north").rglob("*.html"):
         seen.setdefault(p.name, p)
     firs = [fir_full.parse(p) for p in seen.values()]
 

@@ -1,8 +1,12 @@
 """Close look at the two files that could actually train the call-agent extractor."""
 import re
+from pathlib import Path
+
 import pandas as pd
 
-ROOT = "E:/PSAP/"
+# A string, not a Path, because every use below is `ROOT + "some/relative/path"`.
+# Hardcoded to "E:/PSAP/" before — a drive that predates the repository merge.
+ROOT = Path(__file__).resolve().parents[3].as_posix() + "/"
 
 print("=" * 90)
 print("A. Police Data_Delhi.xlsx  -- real Delhi crash records with a written Description")

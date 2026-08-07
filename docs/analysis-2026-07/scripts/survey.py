@@ -13,7 +13,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 pd.set_option("display.width", 200)
 
-ROOT = Path("E:/PSAP")
+ROOT = Path(__file__).resolve().parents[3]
 MAX_ROWS = 120_000          # cap so a 42 MB csv doesn't eat the 8 GB laptop
 
 FILES = [

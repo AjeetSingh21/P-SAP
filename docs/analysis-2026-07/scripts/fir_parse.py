@@ -15,7 +15,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-ROOT = Path("E:/PSAP/datasets/FIR_delhi_north")
+# `ROOT` names the FIR directory here. Hardcoded to `E:/PSAP/...` before, a drive that
+# predates the repository merge.
+ROOT = Path(__file__).resolve().parents[3] / "datasets" / "FIR_delhi_north"
 DEVA = re.compile(r"[\u0900-\u097F]")
 
 

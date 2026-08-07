@@ -180,6 +180,31 @@ browser's microphone posts to: `"…crash on Ring Road near Karol Bagh"` → `"t
 22.7, no question repeated. Whisper heard "Karol Bagh" as *"Carol Baja"* and it still
 routed, because the geo-engine matches fuzzily.
 
+*What re-running this does and does not confirm (clarified 7 August 2026). The dispatch
+tuple above — AMB-060-1 / SARAI ROHILLA / 10.0 min / 22.7 — reappears in `pipeline_test.py`,
+but from a **different call**: a building collapse with three casualties, not this
+two-casualty crash. Both resolve to zone **KAROL BAGH**, and from that zone the nearest base
+is SARAI ROHILLA at 10.0 min and the nearest hospital Sir Ganga Ram at 2.7 min **whatever
+the incident is** — casualty count and hazards do not enter the ETA. So a repeat of these
+numbers demonstrates that the optimizer's zone→dispatch mapping is deterministic geometry.
+It is **not** a re-run of this call, and should not be read as one.
+
+A third scenario shows the same thing from the other side. Spoken "Ring Road near Karol
+Bagh", Whisper heard "Carroll Bog", and the geo-engine matched **D.B.G.ROAD at 0.63** rather
+than KAROL BAGH — dispatching the same AMB-060-1 from SARAI ROHILLA, but at ETA 11.3 min
+instead of 10.0. That is not a misroute: the two zones are **0.26 km apart** — DBG Road runs
+through Karol Bagh — so the ambulance goes to the same place either way.
+
+Both ETAs are the travel model applied to the base→zone distance and nothing else:
+
+    SARAI ROHILLA -> KAROL BAGH   1.74 km  x 5.754 min/km + 0 turnout =  9.99 min  (10.0)
+    SARAI ROHILLA -> D.B.G.ROAD   1.97 km  x 5.754 min/km + 0 turnout = 11.32 min  (11.3)
+
+The 1.3-minute gap is the 0.23 km difference in how far each zone sits **from the base** —
+not the 0.26 km between the zones themselves, which is a different quantity that happens to
+be similar here. Casualty count, hazards and severity change how many units are sent; they
+never touch the ETA.*
+
 ## Optimizer headline results (real 2018 Delhi data)
 
 > **⚠ Read with §"No real ambulance data" below (updated 7 August 2026).** Every figure in

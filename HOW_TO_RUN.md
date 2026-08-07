@@ -197,15 +197,32 @@ previous (`/previous`), dispatches (`/dispatches`), and a detail page at
 > Pinned to the 20.x LTS line. `npm install` now succeeds with no flags, `npm run build`
 > compiles, and `tsc --noEmit` reports zero errors.
 
-> **`npm test` finds no tests, and the one test file cannot run.**
-> `tests/frontend/App.test.tsx` sits outside `src/`, where react-scripts' `testMatch`
-> never looks. It also imports `../../src/App`, a path that does not exist (the app is
-> under `frontend/src/`), and it needs `@testing-library/react` and `jest-dom`, neither of
-> which is a dependency. Underneath all that its assertions target a navigation UI
-> `App.tsx` does not have, and `/Emergency Dashboard/i` does not match the heading it
-> actually renders, *"Emergency Call Dashboard"*. This is the same defect already found
-> and fixed on the backend — a test that appears in the tree as coverage that does not
-> exist. It is **not** fixed here yet.
+**Checking the frontend still works:**
+
+```
+cd resource-allocation\emergency-dashboard\frontend
+npm test -- --watchAll=false
+```
+
+Expect `14 passed`, across `src/App.test.tsx` (the shell, routing, loading, empty, API
+failure, and null-vs-zero casualty rendering) and `src/services/api.test.ts` (the
+snake_case ↔ camelCase translation at the API boundary).
+
+> **`npm test` used to report "No tests found", and the one test file could not run.**
+> `tests/frontend/App.test.tsx` sat outside `src/`, where react-scripts' `testMatch` never
+> looks. It also imported `../../src/App`, a path that does not exist (the app is under
+> `frontend/src/`), and it needed `@testing-library/react` and `jest-dom`, neither of which
+> was a dependency. Underneath all that its assertions targeted a navigation UI `App.tsx`
+> does not have, and `/Emergency Dashboard/i` does not match the heading it actually
+> renders, *"Emergency Call Dashboard"*. Same defect as the backend's `test_calls.py` — a
+> test that appears in the tree as coverage that does not exist.
+>
+> Replaced by the two suites above, and each assertion was checked by breaking the source
+> and confirming the test caught it: changing the heading fails 1, breaking the
+> `event_id → eventId` mapping fails 2, dropping the `updated_at ?? created_at` fallback
+> fails 1. The API boundary gets its own file because that translation is the only real
+> logic in the frontend, and when it breaks nothing crashes — the dashboard just renders
+> blank fields, which is the worst way for an emergency display to be wrong.
 
 > **None of this had ever run.** `requirements.txt` asked pip for `json`, `wave`,
 > `tempfile` and `subprocess` — all part of Python itself, so pip stopped on the first one

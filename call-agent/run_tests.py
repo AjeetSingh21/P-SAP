@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All eight are GATES: any one of them exits non-zero and the suite fails.
+All nine are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -20,6 +20,10 @@ All eight are GATES: any one of them exits non-zero and the suite fails.
     clarify_fold_test.py a caller's answer survives being folded into the incident.
                          This is the one that caught a spoken "two" being discarded
                          before anyone could read it.
+    turnout_test.py      the ETA an operator sees includes the 2.18 min a real CATS
+                         ambulance takes to leave, and adding it moved no ambulance.
+                         The other gates cannot catch this - every pipeline scenario
+                         clears 30 minutes with or without the mobilisation time.
     stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
                          a crash is not the failure that matters here - a plausible-
                          looking WRONG ambulance is.
@@ -30,7 +34,7 @@ All eight are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first six finish in about fifteen seconds
+They run cheapest-first on purpose. The first seven finish in about fifteen seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -71,6 +75,7 @@ GATES = [
     ("zone_match_test.py", "a location the geo-engine is unsure of is not reported as certain"),
     ("handoff_test.py", "Stage-2 hand-back to a human fires when it must, and not otherwise"),
     ("clarify_fold_test.py", "a caller's answer survives being folded into the incident"),
+    ("turnout_test.py", "the reported ETA includes real mobilisation, and no unit moved"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),
     ("pipeline_test.py", "8 scenarios end to end, real speech through real Whisper"),

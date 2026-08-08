@@ -1166,10 +1166,16 @@ def _parse_victims(raw, transcript: str = "") -> str:
 _NEGATIONS = ("nahi", "nahin", "nhi", "not", "no one", "koi nahi", "nobody",
               "none", "नहीं", "नही", "koi bhi nahi")
 
-# Word edges that survive Devanagari. `\w` excludes combining marks, so a `\b` placed
-# after "नहीं" (which ends in one) never matches — see `_negated` for what that cost.
-_WORD_L = r"(?<![0-9A-Za-zऀ-ॿ])"
-_WORD_R = r"(?![0-9A-Za-zऀ-ॿ])"
+# The class must name EVERY script the cue table contains. A script it omits has no
+# boundaries at all: every character in that script reads as a non-word character, so a
+# negation matches anywhere, including inside an unrelated word.
+#
+# Devanagari (U+0900-U+097F) was added when `\bनहीं\b` was found never to match — the
+# anusvara ं is category Mn and not alphanumeric, so Hindi negation had never worked.
+# Kannada (U+0C80-U+0CFF) is here for the same reason and was found the same way: the
+# ordinary suffixed negation ಗಾಯಗೊಂಡಿಲ್ಲ ("not injured") was not detected at all.
+_WORD_L = r"(?<![0-9A-Za-zऀ-ॿಀ-೿])"
+_WORD_R = r"(?![0-9A-Za-zऀ-ॿಀ-೿])"
 
 
 def _negation_present(word: str, text: str) -> bool:

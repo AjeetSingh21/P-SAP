@@ -74,6 +74,26 @@ def main() -> int:
         print(f"  {'PASS' if ok else 'FAIL'}  {script:12} negation is word-anchored")
 
     print("\n" + "=" * 78)
+    print("  3. a script with no cue vocabulary returns None, not False")
+    print("=" * 78)
+    # Kannada for "a man is injured". Until Kannada cues exist, _injured must report that
+    # it CANNOT TELL — returning False here is what would withhold an ambulance from every
+    # Kannada accident, which is c6940c2 in a third language.
+    kannada_injury = "ವ್ಯಕ್ತಿ ಗಾಯಗೊಂಡಿದ್ದಾರೆ"
+    got = e._injured(f"caller: {kannada_injury}")
+    ok = got is None
+    if not ok:
+        fails.append(f"Kannada text returned {got!r}; expected None (no cue vocabulary)")
+    print(f"  {'PASS' if ok else 'FAIL'}  kannada -> {got!r}")
+
+    english_clear = "caller: nobody is hurt, everyone is fine"
+    got_en = e._injured(english_clear)
+    ok_en = got_en is False
+    if not ok_en:
+        fails.append(f"English 'nobody is hurt' returned {got_en!r}; expected False")
+    print(f"  {'PASS' if ok_en else 'FAIL'}  english no-injury -> {got_en!r}")
+
+    print("\n" + "=" * 78)
     if fails:
         print(f"  {len(fails)} FAILURE(S)")
         for f in fails[:20]:

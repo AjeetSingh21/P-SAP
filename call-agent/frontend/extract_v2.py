@@ -774,9 +774,57 @@ _INJURY_CUES = (
 )
 
 
-def _injured(transcript: str) -> bool:
-    """Did the CALLER report that somebody is hurt?"""
+# Unicode blocks for the scripts this file's cue tables are written in. A script absent
+# from here is one `_injured` cannot read, which is a different state from "nobody is hurt"
+# and must be reported differently — see `_injured`.
+_SCRIPT_RANGES = {
+    "devanagari": (0x0900, 0x097F),
+    "kannada": (0x0C80, 0x0CFF),
+}
+
+
+def _dominant_script(text: str) -> str:
+    """Which script supplies most of this text's letters. 'latin' when nothing else does.
+
+    Romanised Hindi is Latin and is covered by the Latin cues, so Hinglish callers are
+    unaffected by anything that keys off this.
+    """
+    counts: dict[str, int] = {}
+    for ch in text:
+        if ch.isascii():
+            if ch.isalpha():
+                counts["latin"] = counts.get("latin", 0) + 1
+            continue
+        o = ord(ch)
+        for name, (lo, hi) in _SCRIPT_RANGES.items():
+            if lo <= o <= hi:
+                counts[name] = counts.get(name, 0) + 1
+                break
+    return max(counts, key=lambda k: counts[k]) if counts else "latin"
+
+
+# The scripts `_INJURY_CUES` actually covers, computed once at import. A plain constant
+# rather than a cached function: this file imports only json, re and SequenceMatcher, and
+# one derived frozenset does not justify adding functools to that list.
+_CUE_SCRIPTS = frozenset(_dominant_script(c) for c in _INJURY_CUES)
+
+
+def _injured(transcript: str) -> bool | None:
+    """Did the CALLER report that somebody is hurt?
+
+    True  — they reported an injury.
+    False — we could read this text and they reported none.
+    None  — this script has NO injury vocabulary in `_INJURY_CUES`, so nothing could have
+            been detected. That is not the same as "nobody is hurt", and conflating the two
+            is what makes a bare bool dangerous: the dispatch gate withholds an ambulance on
+            False, and returning False for a language we cannot read would withhold one from
+            every call in that language. Measured on 158 Kannada FIRs, where `injured` came
+            back false on all of them and there was no way to tell whether that was a
+            reading or a shrug.
+    """
     t = _caller_speech(transcript).lower()
+    if _dominant_script(t) not in _CUE_SCRIPTS:
+        return None
     return any(_cue_present(c, t, _SEVERITY_FUZZY_THRESHOLD) and not _negated(t, c)
                for c in _INJURY_CUES)
 

@@ -71,11 +71,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "frontend"))
 
 import extract_v2 as e  # noqa: E402
 
-# Scripts the boundary class must name. A script present in the cue table but absent here
-# has no word boundaries at all.
+# Scripts the boundary class must name, each with a negation AND a neighbouring letter of
+# the SAME script to bury it in.
+#
+# The neighbour must match the script under test. Surrounding a Kannada negation with ASCII
+# "x"/"y" passes whether or not the class covers Kannada -- the ASCII letters are in the
+# class and stop the match by themselves, giving a test that is green before AND after the
+# fix. The leak only shows when the neighbours are characters the class omits, which is
+# exactly what a real Kannada FIR is made of. Verified before this plan was written: with
+# Kannada neighbours _negation_present returns True (the negation matches inside a word)
+# until the class is extended; with Devanagari neighbours it already returns False.
 REQUIRED_IN_BOUNDARY = {
-    "devanagari": "\u0928\u0939\u0940\u0902",   # नहीं
-    "kannada": "\u0c87\u0cb2\u0acd\u0cb2",       # ಇಲ್ಲ  (illa — "no/not")
+    "devanagari": ("नहीं", "द"),   # nahi, neighbour da
+    "kannada": ("ಇಲ્ಲ", "ಗ"),      # illa ("not"), neighbour ka
 }
 
 
@@ -97,10 +105,11 @@ def main() -> int:
     print("\n" + "=" * 78)
     print("  2. the negation boundary class names every script the cues use")
     print("=" * 78)
-    for script, neg in REQUIRED_IN_BOUNDARY.items():
+    for script, (neg, neighbour) in REQUIRED_IN_BOUNDARY.items():
         # A boundary class that omits this script treats its letters as non-word
-        # characters, so the negation matches inside an unrelated word.
-        inside_a_word = "x" + neg + "y"
+        # characters, so the negation matches inside an unrelated word. The neighbours
+        # must be of that same script -- see the note on REQUIRED_IN_BOUNDARY.
+        inside_a_word = neighbour + neg + neighbour
         leaks = e._negation_present(neg, inside_a_word)
         ok = not leaks
         if not ok:

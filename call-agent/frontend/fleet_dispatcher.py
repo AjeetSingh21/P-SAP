@@ -36,6 +36,21 @@ BUILD = ROOT / "coverage-optimizer" / "build"
 TOTAL_BUDGET_MIN = 30.0
 ON_SCENE_MIN = 10.0
 
+# Median pre-travel delay over 170,913 real CATS runs (datasets/ambulance-2018.xlsx,
+# "Pre-travel delay (in secs)"), measured by
+# coverage-optimizer/recalibrate_on_ambulances.py on 2026-08-07.
+#
+# The optimizer's own fitted turnout is 0.0 - step3's fit hit the lower bound of its
+# [0,5] box and the term does no work - so tt_base_to_zone.npy is pure distance x slope
+# and every ETA read straight from it is short by roughly this much.
+#
+# Added HERE rather than rebuilt into the matrix on purpose: refitting the travel model
+# on ambulance data was tested on 2026-08-07 and REFUSED (per-row R2 = -0.017, worse than
+# predicting the mean, implied speed 3.3 km/h). Mobilisation is the one quantity in that
+# dataset that is cleanly measured, so it is the only one adopted.
+# See docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md
+TURNOUT_MIN = 2.18
+
 # Below this match score, the caller's location did not clearly name a known zone.
 # The dispatch is still computed so the operator has something concrete to correct,
 # but it is marked needs_confirmation and must not be acted on unconfirmed — an
@@ -209,7 +224,8 @@ class Assignment:
     unit: str             # stable call-sign, e.g. AMB-042-1
     base_id: int
     base_name: str
-    eta_min: float        # base -> scene, in minutes
+    travel_min: float     # base -> scene DRIVING only, straight from tt_base_to_zone.npy
+    eta_min: float        # travel_min + TURNOUT_MIN: when the vehicle is actually there
     within_budget: bool   # eta <= T_i, i.e. this unit can still close the 30-min chain
 
 
@@ -511,12 +527,14 @@ class FleetDispatcher:
             base_id = int(base_id)
             while remaining[base_id] > 0 and len(assignments) < n:
                 seq = int(self.alloc[base_id] - remaining[base_id]) + 1
-                eta = float(self.tt[base_id, zone_id])
+                travel = float(self.tt[base_id, zone_id])
+                eta = travel + TURNOUT_MIN
                 assignments.append(
                     Assignment(
                         unit=f"AMB-{base_id:03d}-{seq}",
                         base_id=base_id,
                         base_name=str(self.bases.station_name.iloc[base_id]),
+                        travel_min=travel,
                         eta_min=eta,
                         within_budget=eta <= Ti,
                     )

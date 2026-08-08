@@ -267,6 +267,11 @@ class Dispatch:
         return self.lead.eta_min if self.lead else float("nan")
 
     @property
+    def driving_only(self) -> float:
+        """The base → scene leg without mobilisation, as stored by dispatch()."""
+        return self.lead.travel_min if self.lead else float("nan")
+
+    @property
     def total_min(self) -> float:
         return self.travel_to_scene + ON_SCENE_MIN + self.hospital_min
 
@@ -275,9 +280,18 @@ class Dispatch:
         return bool(self.lead) and self.total_min <= TOTAL_BUDGET_MIN
 
     def chain(self) -> list[tuple[str, float]]:
-        """The 30-minute chain, leg by leg — what the operator actually needs to see."""
+        """The 30-minute chain, leg by leg — what the operator actually needs to see.
+
+        Mobilise is its own leg rather than being folded into the travel time. Without
+        the split the total simply grows by two minutes for no reason a reader can see,
+        and the first number on screen would stop being the driving time it is labelled
+        as. Consumers must NOT index this positionally — the number of legs has changed
+        once already, and the two places that did index it were both silently wrong for
+        a while before anyone noticed.
+        """
         return [
-            ("Base → scene", self.travel_to_scene),
+            ("Mobilise", TURNOUT_MIN),
+            ("Base → scene", self.driving_only),
             ("Care on scene", ON_SCENE_MIN),
             ("Scene → hospital", self.hospital_min),
         ]

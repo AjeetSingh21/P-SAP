@@ -987,13 +987,13 @@ def section_unit_assignment():
     # --- the 30-minute chain ----------------------------------------------
     st.markdown("##### ⏱️ The 30-minute chain")
     legs = d.chain()
-    m = st.columns(4)
+    m = st.columns(len(legs) + 1)
     for col, (label, mins) in zip(m, legs):
         col.metric(label, f"{mins:.1f} min")
     headroom = fleet.TOTAL_BUDGET_MIN - d.total_min
-    m[3].metric("Total", f"{d.total_min:.1f} min",
-                delta=f"{headroom:+.1f} min vs 30",
-                delta_color="normal" if d.meets_standard else "inverse")
+    m[len(legs)].metric("Total", f"{d.total_min:.1f} min",
+                        delta=f"{headroom:+.1f} min vs 30",
+                        delta_color="normal" if d.meets_standard else "inverse")
 
     st.caption(f"🏥 Receiving hospital: **{d.hospital_name}** "
                f"({d.hospital_min:.1f} min from the scene) · "

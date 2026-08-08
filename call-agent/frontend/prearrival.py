@@ -18,7 +18,7 @@ below is used verbatim — it is complete on its own, not a degraded fallback.
 """
 from __future__ import annotations
 
-from fleet_dispatcher import Dispatch
+from fleet_dispatcher import ON_SCENE_MIN, Dispatch
 
 _SEVERITY_PREP = {
     "critical": "Resuscitation bay and trauma team on standby.",
@@ -50,7 +50,7 @@ def facts(extracted: dict, d: Dispatch) -> dict:
         "hazards": _clean(extracted.get("hazards"), "none reported"),
         "location": _clean(extracted.get("location")),
         "eta_to_scene_min": round(d.travel_to_scene, 1),
-        "on_scene_min": round(d.chain()[1][1], 1),
+        "on_scene_min": round(ON_SCENE_MIN, 1),
         "scene_to_hospital_min": round(d.hospital_min, 1),
         "arrival_at_hospital_min": round(d.total_min, 1),
         "within_30_min_standard": d.meets_standard,

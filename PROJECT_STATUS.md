@@ -205,6 +205,24 @@ not the 0.26 km between the zones themselves, which is a different quantity that
 be similar here. Casualty count, hazards and severity change how many units are sent; they
 never touch the ETA.*
 
+*Mobilisation added to the ETA, 8 August 2026.* Every ETA above is the driving leg alone:
+`tt_base_to_zone.npy` is `distance × slope` and step3's fitted turnout is 0.0, so the
+console was reporting arrival about two minutes early on every call. Real Delhi CATS runs
+record a **median 2.18-minute pre-travel delay** over 170,913 dispatches, and the console
+now adds it — shown as its own `Mobilise` leg so the total explains itself.
+
+This changes what the 30-minute standard reports. Against the current fleet plan,
+**159 of 174 zones** now close the chain, carrying **89.88% of demand**, where the
+travel-only figure was 174 zones and 100%. The 15 zones that moved were never meeting the
+standard; the screen said they were. The median chain is 24.1 min, up from 21.9.
+
+**The optimizer's own figures are unchanged and are not directly comparable** — they remain
+on the zero-turnout model, because refitting the travel model on ambulance data was tested
+and refused (per-row R² = −0.017). Only mobilisation, the one cleanly measured quantity in
+that dataset, was adopted. See
+[`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md)
+and [`docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md`](docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md).
+
 ## Optimizer headline results (real 2018 Delhi data)
 
 > **⚠ Read with §"No real ambulance data" below (updated 7 August 2026).** Every figure in

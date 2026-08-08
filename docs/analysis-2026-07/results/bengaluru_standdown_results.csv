@@ -1,0 +1,159 @@
+file,station,sections,valid,type,sev,victims,injured,ambulance,police,fire,kannada_chars,locout_len
+10443177820170059.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,0,0,0,2,0,1389,64
+10443177820170061.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,0,0,0,2,0,1379,43
+10443177820170063.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1373,42
+10443177820170064.pdf,malleswaram traffic PS 55-134,"187,134(B)),279)",1,accident,high,1,0,1,2,0,1301,72
+10443177820170065.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1377,40
+10443177820170073.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1339,62
+10443177820170074.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,3,0,2,2,0,1360,64
+10443177820170077.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1381,23
+10443177820170079.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,0,0,1,2,0,1356,64
+10443177820170086.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1354,53
+10443177820170087.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,2,0,1,2,0,1358,53
+10443177820170092.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,48,0,0,2,0,1377,64
+10443177820170093.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1365,53
+10443177820170094.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,1,0,0,2,0,1379,64
+10443177820170096.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,1,0,0,2,0,1364,49
+10443177820170098.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1373,23
+10443177820170099.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,2,0,1,2,0,1375,70
+10443177820170103.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,0,0,1,2,0,1381,71
+10443177820170104.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,1,0,0,2,0,1375,64
+10443177820170107.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1360,53
+10443177820170111.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,1,0,0,2,0,1379,76
+10443177820170118.pdf,malleswaram traffic PS 55-134,"187,134(B)),279)",1,accident,high,0,0,1,2,0,1434,97
+10443177820170119.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,43,0,6,2,0,1369,65
+10443177820170122.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,crime,high,1,0,0,2,0,1425,42
+10443177820170126.pdf,malleswaram traffic PS 55-134,"115),279)",1,accident,high,1,0,1,2,0,1383,59
+10443177820170128.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,1,0,1,2,0,1359,51
+10443177820170129.pdf,malleswaram traffic PS 55-134,"181,185),279)",1,accident,high,41,0,6,2,0,1370,54
+0002.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1615,25
+0003.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1615,25
+0004.pdf,Peenya,"3(1),181,185),279)",1,accident,high,30,0,6,2,0,1492,16
+0005.pdf,Peenya,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1471,68
+0006.pdf,Peenya,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1501,64
+0007.pdf,Peenya,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1570,68
+0009.pdf,Peenya,"279),185,3(1),181)",1,accident,high,3,0,2,2,0,1471,57
+0010.pdf,Peenya,"279),185,3(1),181)",1,accident,high,23,0,6,2,0,1494,79
+0011.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1487,43
+0012.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1465,49
+0015.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1472,16
+0016.pdf,Peenya,"279),185,3(1),181)",1,crime,high,1,0,0,2,0,1465,16
+0017.pdf,Peenya,279),1,accident,high,1,0,1,2,0,1238,70
+0019.pdf,Peenya,"279),185,3(1),181,129,177)",1,accident,high,0,0,1,2,0,1505,49
+0020.pdf,Peenya,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1481,47
+0021.pdf,Peenya,"279),185,3(1),181)",1,accident,high,2,0,1,2,0,1606,49
+0025.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1478,16
+0027.pdf,Peenya,"3(1),181,185),279)",1,crime,high,0,0,0,2,0,1460,48
+0037.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1514,38
+0038.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1505,38
+0046.pdf,Peenya,279),1,accident,high,51,0,6,2,0,1371,93
+0050.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1503,43
+0073.pdf,Peenya,"279),3(1),181,185)",1,accident,high,0,0,1,2,0,1418,48
+0075.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1552,49
+0077.pdf,Peenya,"279),3(1),181,185)",1,accident,high,0,0,1,2,0,1424,34
+0080.pdf,Peenya,"279),185,3(1),181,129,177)",1,accident,high,0,0,1,2,0,1200,16
+0081.pdf,Peenya,"279),185,3(1),181,129,177)",1,crime,high,0,0,0,2,0,1566,47
+0087.pdf,Peenya,"3(1),181),279),185)",1,accident,high,2,0,1,2,0,1224,76
+0089.pdf,Peenya,"279),185,3(1),181)",1,accident,high,24,0,6,2,0,1539,30
+0091.pdf,Peenya,"279),3(1),181,185)",1,accident,high,1,0,1,2,0,1474,59
+0092.pdf,Peenya,"3(1),181,185),279)",1,accident,high,3,0,2,2,0,1456,64
+0098.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1574,6
+0101.pdf,Peenya,"279),134(B),187)",1,accident,critical,1,0,2,3,0,1392,17
+0102.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1568,70
+0104.pdf,Peenya,"279),134(B),187)",1,accident,high,1,0,1,2,0,1509,22
+0116.pdf,Peenya,"279),185,3(1),181)",1,accident,high,3,0,2,2,0,1466,22
+0117.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1451,41
+0118.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1464,52
+0120.pdf,Peenya,"279),185,3(1),181)",1,accident,high,28,0,6,2,0,1548,25
+0121.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1480,51
+0122.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1630,49
+0123.pdf,Peenya,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1607,25
+0131.pdf,Peenya,"187,134(B)),279)",1,accident,high,1,0,1,2,1,1219,89
+0132.pdf,Peenya,"279),134(B),187)",1,accident,high,1,0,1,2,0,1287,33
+0134.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1478,25
+0135.pdf,Peenya,"279),185,3(1),181)",1,accident,high,30,0,6,2,0,1552,47
+0141.pdf,Peenya,"187,134(B)),279)",1,accident,high,1,0,1,2,0,1299,90
+0142.pdf,Peenya,"187,134(B)),279)",1,accident,high,0,0,1,2,0,1302,61
+0149.pdf,Peenya,"3(1),181,185),279)",1,accident,high,0,0,1,2,0,1526,25
+0168.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1434,52
+0169.pdf,Peenya,"279),185,129,177,3(1),181)",1,accident,high,1,0,1,2,0,1425,52
+0198.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1619,25
+0200.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1517,45
+0218.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1527,33
+0219.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1552,44
+0220.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1550,44
+0226.pdf,Peenya,"279),185,3(1),181,14,177)",1,accident,high,1,0,1,2,0,1469,23
+0228.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1545,53
+0229.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1556,25
+0231.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1536,48
+0232.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1556,45
+0233.pdf,Peenya,"3(1),181,185),279)",1,accident,high,0,0,1,2,0,1586,25
+0234.pdf,Peenya,"279),185,3(1),181)",1,accident,high,3,0,2,2,0,1489,44
+0235.pdf,Peenya,"279),185,3(1),181)",1,accident,high,26,0,6,2,0,1567,44
+0237.pdf,Peenya,279),1,accident,high,1,0,1,2,0,1286,25
+0238.pdf,Peenya,"279),185,3(1),181)",1,accident,high,2,0,1,2,0,1522,46
+0239.pdf,Peenya,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1211,17
+0240.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1530,44
+0241.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1590,56
+0244.pdf,Peenya,"279),185,3(1),181)",1,accident,high,1,0,1,2,0,1465,76
+0245.pdf,Peenya,"279),185,3(1),181)",1,accident,high,53,0,6,2,0,1477,17
+0247.pdf,Peenya,"3(1),181,185),279)",1,accident,high,38,0,6,2,0,1464,68
+0252.pdf,Peenya,"279),183,185,5(1),181)",1,accident,high,1,0,1,2,0,1533,54
+0253.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1559,45
+0254.pdf,Peenya,"279),185,3(1),181)",1,accident,high,0,0,1,2,0,1626,4
+0257.pdf,Peenya,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1568,51
+0002.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,35,0,0,2,0,1250,55
+0007.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1243,43
+0009.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,0,0,0,2,0,1362,54
+0010.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,0,0,0,2,0,1312,60
+0012.pdf,R.T NAGAR,"129,177,184),279)",1,crime,high,0,0,0,2,0,1166,52
+0013.pdf,R.T NAGAR,"3(1),181,185),279)",1,crime,high,23,0,0,2,0,1259,52
+0014.pdf,R.T NAGAR,"3(1),128(1),181,184,129,177),279),185)",1,crime,high,1,0,0,2,0,1335,15
+0016.pdf,R.T NAGAR,"279),134(B),187)",1,accident,high,1,0,1,2,0,1200,62
+0031.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,2,0,0,2,0,1261,53
+0033.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1256,54
+0036.pdf,R.T NAGAR,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1243,38
+0038.pdf,R.T NAGAR,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1261,15
+0042.pdf,R.T NAGAR,"3(1),181,185),279)",1,crime,high,3,0,0,2,0,1247,62
+0048.pdf,R.T NAGAR,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1206,74
+0051.pdf,R.T NAGAR,"279),185,3(1),181)",1,crime,high,1,0,0,2,0,1242,45
+0053.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1077,13
+0056.pdf,R.T NAGAR,"279),129,177,134(B),187)",1,accident,critical,1,0,2,3,0,1359,56
+0058.pdf,R.T NAGAR,"279),185,3(1),181)",1,crime,high,0,0,0,2,0,1238,47
+0059.pdf,R.T NAGAR,"3(1),181),279),185)",1,accident,high,0,0,1,2,0,1237,46
+0063.pdf,R.T NAGAR,"3(1),181,185),279)",1,accident,high,3,0,2,2,0,1227,46
+0066.pdf,R.T NAGAR,"3(1),181,185),279)",1,crime,high,0,0,0,2,0,1092,70
+0070.pdf,R.T NAGAR,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1244,46
+0072.pdf,R.T NAGAR,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1249,35
+0075.pdf,R.T NAGAR,"3(1),181),279),185)",1,crime,high,3,0,0,2,0,1248,40
+0091.pdf,R.T NAGAR,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1250,62
+0101.pdf,R.T NAGAR,"279),189,129,177)",1,accident,high,1,0,1,2,0,1266,64
+0001.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1257,49
+0002.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,3,0,2,2,0,1255,50
+0003.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1257,49
+0004.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,37,0,6,2,0,1258,49
+0006.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,2,0,1,2,0,1258,49
+0007.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1263,49
+0008.pdf,Rajajinagar,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1260,50
+0009.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1268,50
+0010.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1257,37
+0012.pdf,Rajajinagar,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1270,56
+0013.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,3,0,2,2,0,1248,49
+0014.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,35,0,0,2,0,1258,49
+0019.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1260,60
+0020.pdf,Rajajinagar,279),1,accident,high,1,0,1,2,0,1368,68
+0022.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,0,0,0,2,0,1273,50
+0025.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,0,0,1,2,0,1263,49
+0026.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,32,0,0,2,0,1274,52
+0028.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1266,44
+0029.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1268,47
+0030.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,3,0,2,2,0,1289,52
+0035.pdf,Rajajinagar,"3(1),181,185),279)",1,crime,high,1,0,0,2,0,1282,61
+0036.pdf,Rajajinagar,"3(1),181,185),279)",1,crime,high,32,0,0,2,0,1275,52
+0037.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1270,49
+0039.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,0,0,0,2,0,1271,61
+0042.pdf,Rajajinagar,"3(1),181),279),185)",1,accident,high,1,0,1,2,0,1277,49
+0044.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1270,52
+0056.pdf,Rajajinagar,"3(1),181,185),279)",1,crime,high,0,0,0,2,0,1261,49
+0057.pdf,Rajajinagar,"3(1),181,185),279)",1,accident,high,1,0,1,2,0,1264,49
+0060.pdf,Rajajinagar,"3(1),181),279),185)",1,crime,high,1,0,0,2,0,1292,66

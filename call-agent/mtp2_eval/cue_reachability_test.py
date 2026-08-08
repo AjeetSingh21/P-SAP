@@ -93,6 +93,36 @@ def main() -> int:
         fails.append(f"English 'nobody is hurt' returned {got_en!r}; expected False")
     print(f"  {'PASS' if ok_en else 'FAIL'}  english no-injury -> {got_en!r}")
 
+    # Pure Tamil -- a script with no cue vocabulary and NOT named in _SCRIPT_RANGES at
+    # all. _unreadable_scripts must still flag it (via the "other" bucket), not silently
+    # read it as latin because ch.isascii() is False for every character in it.
+    tamil_injury = "காயமடைந்தனர்"
+    got_ta = e._injured(f"caller: {tamil_injury}")
+    ok_ta = got_ta is None
+    if not ok_ta:
+        fails.append(f"Tamil text returned {got_ta!r}; expected None (no cue vocabulary)")
+    print(f"  {'PASS' if ok_ta else 'FAIL'}  tamil -> {got_ta!r}")
+
+    # Code-switch: mostly Latin filler ("sir please come fast to MG Road") plus a Kannada
+    # injury clause. A DOMINANT-script test reads this as English, finds no cue, and
+    # reports False -- that we read it and nobody is hurt. We did not read the Kannada
+    # clause at all, so this must be None, not False.
+    code_switch = "sir please come fast to MG Road " + kannada_injury
+    got_cs = e._injured(f"caller: {code_switch}")
+    ok_cs = got_cs is None
+    if not ok_cs:
+        fails.append(f"Kannada/English code-switch returned {got_cs!r}; expected None "
+                      f"(Latin filler must not mask an unreadable-script injury clause)")
+    print(f"  {'PASS' if ok_cs else 'FAIL'}  kannada+english code-switch -> {got_cs!r}")
+
+    # Regression guards: the fix must not make readable scripts return None.
+    english_injury = "caller: he is bleeding"
+    got_hurt = e._injured(english_injury)
+    ok_hurt = got_hurt is True
+    if not ok_hurt:
+        fails.append(f"English 'he is bleeding' returned {got_hurt!r}; expected True")
+    print(f"  {'PASS' if ok_hurt else 'FAIL'}  english injury -> {got_hurt!r}")
+
     print("\n" + "=" * 78)
     if fails:
         print(f"  {len(fails)} FAILURE(S)")

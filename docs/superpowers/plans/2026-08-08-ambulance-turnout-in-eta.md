@@ -280,9 +280,20 @@ call-agent/.venv/Scripts/python.exe call-agent/mtp2_eval/pipeline_test.py
 
 Expected: 8/8 scenarios pass. This is slow (~11-17 min); it is run here because `pipeline_test.py` is the only gate that exercises the pre-arrival notification end to end.
 
-- [ ] **Step 3: Split `chain()`**
+- [ ] **Step 3: Add a `driving_only` property and split `chain()`**
 
-Replace `chain()` (lines 261-267):
+`travel_to_scene` returns `lead.eta_min`, which now includes mobilisation. The driving leg must come from the stored `travel_min` rather than being reconstructed by subtracting the constant back off — reconstructing a value the object already holds is how the two drift apart later.
+
+Add this property immediately after `travel_to_scene` (line 249-251):
+
+```python
+    @property
+    def driving_only(self) -> float:
+        """The base → scene leg without mobilisation, as stored by dispatch()."""
+        return self.lead.travel_min if self.lead else float("nan")
+```
+
+Then replace `chain()` (lines 261-267):
 
 ```python
     def chain(self) -> list[tuple[str, float]]:
@@ -291,18 +302,19 @@ Replace `chain()` (lines 261-267):
         Mobilise is its own leg rather than being folded into the travel time. Without
         the split the total simply grows by two minutes for no reason a reader can see,
         and the first number on screen would stop being the driving time it is labelled
-        as. Consumers must not index this positionally - the number of legs has changed
-        once already.
+        as. Consumers must NOT index this positionally — the number of legs has changed
+        once already, and the two places that did index it were both silently wrong for
+        a while before anyone noticed.
         """
         return [
             ("Mobilise", TURNOUT_MIN),
-            ("Base → scene", self.travel_to_scene - TURNOUT_MIN),
+            ("Base → scene", self.driving_only),
             ("Care on scene", ON_SCENE_MIN),
             ("Scene → hospital", self.hospital_min),
         ]
 ```
 
-`travel_to_scene` returns `lead.eta_min`, which now includes turnout, so subtracting it recovers the driving leg. The four legs sum to `total_min` exactly, as before.
+The four legs sum to `total_min` exactly, as the three did before.
 
 - [ ] **Step 4: Widen the Streamlit chain display**
 
@@ -481,9 +493,10 @@ git commit -m "Record that the console's ETA now counts mobilisation, and what i
 
 ### Task 5: Full regression
 
-**Files:** none modified. This task only runs things.
+**Files:**
+- Modify: `call-agent/run_tests.py` (the `GATES` list at line 40, and the module docstring)
 
-**Interfaces:** Consumes everything from Tasks 1-4.
+**Interfaces:** Consumes everything from Tasks 1-4. Steps 1-5 only run things; Steps 6-8 register the new gate with the runner.
 
 - [ ] **Step 1: Confirm no build artifact was disturbed**
 

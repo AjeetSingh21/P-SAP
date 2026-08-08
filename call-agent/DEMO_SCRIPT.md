@@ -30,21 +30,29 @@
    ```
    D:\PSAP\psap\call-agent\.venv\Scripts\python.exe D:\PSAP\psap\call-agent\run_tests.py
    ```
-   This runs all **nine** gates in order and prints a summary. Expect (real timings from
-   a run on this machine, 6 August):
+   This runs all **nine** gates in order and prints a summary. Expect (real timings, one
+   nine-gate run on this machine, 8 August):
 
    ```
-     PASS     junk_guard_test.py     1.4s
-     PASS     hindi_call_test.py     2.6s
-     PASS     zone_match_test.py     2.6s
-     PASS     handoff_test.py        2.2s
-     PASS     clarify_fold_test.py   0.8s
-     PASS     turnout_test.py        2.6s
-     PASS     stress_test.py         5.9s
-     PASS     cue_safety.py        449.4s
-     PASS     pipeline_test.py     569.0s
+     PASS     junk_guard_test.py     1.5s
+     PASS     hindi_call_test.py     4.3s
+     PASS     zone_match_test.py     3.2s
+     PASS     handoff_test.py        2.8s
+     PASS     clarify_fold_test.py   0.6s
+     PASS     turnout_test.py        2.0s
+     PASS     stress_test.py         6.7s
+     PASS     cue_safety.py        361.5s
+     PASS     pipeline_test.py     752.4s
      All gates pass.
    ```
+
+   Treat the numbers as indicative, not a threshold — nothing fails on time. The two slow
+   gates in particular swing with free memory: `pipeline_test` has been measured anywhere
+   between 569s and 752s on this machine depending on what else was loaded.
+
+   `turnout_test.py` gained two more assertions after the run above (the chain-sum identity
+   and a pin on the 2.18 constant), so it now takes closer to 3s. Everything else is as
+   measured.
 
    `turnout_test.py` is the newest gate: the reported ETA includes real mobilisation, and
    no unit moved.

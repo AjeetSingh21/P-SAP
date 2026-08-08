@@ -189,9 +189,13 @@ def _add_road_times(assignment: dict, disp) -> None:
     screen must not blur them:
 
         eta_min, total_min          the calibrated model — a straight line, a detour
-                                    factor and a fitted speed. Always present.
-        road_eta_min, road_km       actual roads, when a router answered.
-        road_hospital_min           scene -> hospital, likewise.
+                                    factor and a fitted speed, plus TURNOUT_MIN.
+                                    Always present.
+        road_eta_min                actual roads, when a router answered, plus the same
+                                    TURNOUT_MIN so it is the same claim as eta_min.
+        road_travel_min, road_km    the router's raw drive time and distance.
+        road_hospital_min           scene -> hospital, likewise. No turnout: the vehicle
+                                    mobilises once, at the start.
 
     Two coordinates per leg leave the machine when this is on, which is why it is off
     unless someone turns it on. A router that is slow or down returns None and nothing
@@ -212,7 +216,11 @@ def _add_road_times(assignment: dict, disp) -> None:
     if base and scene:
         leg = road_eta.minutes(base, scene)
         if leg:
-            assignment["road_eta_min"] = round(leg.minutes, 1)
+            # Same basis as the modelled eta_min: mobilisation, then movement. A router
+            # returns driving time only, so without this the road figure and the modelled
+            # figure would be different quantities sitting next to each other on screen.
+            assignment["road_travel_min"] = round(leg.minutes, 1)
+            assignment["road_eta_min"] = round(leg.minutes + fleet.TURNOUT_MIN, 1)
             assignment["road_km"] = round(leg.km, 1)
     if scene and hosp:
         leg = road_eta.minutes(scene, hosp)

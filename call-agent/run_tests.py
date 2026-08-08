@@ -34,7 +34,7 @@ All nine are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first seven finish in about fifteen seconds
+They run cheapest-first on purpose. The first seven finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 

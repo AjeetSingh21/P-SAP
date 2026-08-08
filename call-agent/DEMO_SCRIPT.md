@@ -26,11 +26,11 @@
    loads the model into memory and takes ~30 seconds; every one after is fast. Warm it up
    or the demo opens with a 30-second stall.
 
-4. *(Recommended, ~17 min)* Prove the whole chain still works before she walks in:
+4. *(Recommended, ~19 min)* Prove the whole chain still works before she walks in:
    ```
    D:\PSAP\psap\call-agent\.venv\Scripts\python.exe D:\PSAP\psap\call-agent\run_tests.py
    ```
-   This runs all **eight** gates in order and prints a summary. Expect (real timings from
+   This runs all **nine** gates in order and prints a summary. Expect (real timings from
    a run on this machine, 6 August):
 
    ```
@@ -39,11 +39,15 @@
      PASS     zone_match_test.py     2.6s
      PASS     handoff_test.py        2.2s
      PASS     clarify_fold_test.py   0.8s
+     PASS     turnout_test.py        2.6s
      PASS     stress_test.py         5.9s
      PASS     cue_safety.py        449.4s
      PASS     pipeline_test.py     569.0s
      All gates pass.
    ```
+
+   `turnout_test.py` is the newest gate: the reported ETA includes real mobilisation, and
+   no unit moved.
 
    `pipeline_test.py` alone drives **eight** spoken scenarios through
    voice -> Agent 1 -> Agent 2 -> optimizer and prints **8/8 scenarios pass**.

@@ -51,7 +51,7 @@ once asked whether anyone was hurt.
 
 An **eight-scenario** voice test (`mtp2_eval/pipeline_test.py`, two different synthetic
 speakers) drives the entire chain and asserts a dispatch outcome for each. It passes
-**8/8**, and it is one of **eight gates** in `run_tests.py` — all eight pass.
+**8/8**, and it is one of **nine gates** in `run_tests.py` — all nine pass.
 
 ## The dialogue does real work — a worked example
 Spoken: *"There has been a bad car crash on Ring Road near Karol Bagh. Two people are
@@ -67,8 +67,9 @@ Whisper mishears **"Karol Bagh"** as **"Carol Bogg"**. What happens next is the 
    added**, while the incident correctly stays an `accident` (a leaking tank is an accident
    *with a fire hazard*, not a fire).
 4. Dispatch: **1 ambulance, 1 police, 1 fire engine.**
-5. Optimizer: unit **AMB-156-1** from **BARA HINDU RAO**, ETA 8.1 min -> **Sir Ganga Ram
-   Hospital** -> **20.8 min total, inside the 30-minute standard.**
+5. Optimizer: unit **AMB-156-1** from **BARA HINDU RAO**, ETA 10.3 min (includes 2.18 min
+   of mobilisation — older printouts of this example show 8.1) -> **Sir Ganga Ram
+   Hospital** -> **23.0 min total, inside the 30-minute standard.**
 
 Without the dialogue, that ambulance drives to the wrong part of the city.
 

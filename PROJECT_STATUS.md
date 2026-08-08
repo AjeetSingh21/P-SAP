@@ -171,7 +171,15 @@ commit before `zone_match_test.py` was added.*
 | House fire, Narela | 2 amb + 1 fire | NARELA | under 1 min | closes (15.6) |
 
 Every ETA under 14 minutes, the chain closes on all ten, and the assigned base is local to
-the incident in every case. Counts scale with the incident — a six-casualty collapse pulls
+the incident in every case.
+
+*This table was measured before mobilisation was counted. Adding 2.18 min to every total
+moves exactly one scenario across the line: Bus crash, Pitampura goes from 28.1 to 30.3 and
+now MISSES the 30-minute standard. The other nine still close — next worst is Gas cylinder
+blast, Shahdara at 27.38. The longest ETA becomes 15.5 min, not 13.3. This is the same
+failure the console fix addresses: a chain reported as closing when it does not.*
+
+Counts scale with the incident — a six-casualty collapse pulls
 four ambulances, a single cardiac arrest two, a robbery with no injuries none.
 
 A complete call was also driven **entirely as audio** through the same endpoint the

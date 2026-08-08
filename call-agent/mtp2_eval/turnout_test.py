@@ -52,6 +52,15 @@ def main() -> int:
     print("=" * 78)
     print("  1. eta_min = travel_min + TURNOUT_MIN, and travel_min is the raw matrix value")
     print("=" * 78)
+    # Pin the constant itself, not just its use below. Every check in this file compares
+    # TURNOUT_MIN against itself, so an upward "correction" (e.g. someone rounding it to
+    # 2.5) would pass all of them silently. 2.18 is the median pre-travel delay measured
+    # over 170,913 real Delhi CATS dispatches - see
+    # docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md.
+    const_good = abs(fleet.TURNOUT_MIN - 2.18) < 1e-9
+    if not const_good:
+        fails.append(f"TURNOUT_MIN = {fleet.TURNOUT_MIN} (expected 2.18)")
+    print(f"  {'PASS' if const_good else 'FAIL'}  TURNOUT_MIN == 2.18")
     for zone_id, name in zones[:SAMPLE]:
         disp = d.dispatch(zone_id, 1)
         a = disp.lead
@@ -105,6 +114,34 @@ def main() -> int:
         print(f"  {'PASS' if good else 'FAIL'}  travel-only {travel_only:.1f} min (<=30), "
               f"with mobilisation {disp.total_min:.1f} min -> "
               f"{'MEETS' if disp.meets_standard else 'MISSES'}")
+
+    # --- 4. chain() splits into exactly 4 legs, Mobilise first, and they sum to total_min
+    print("\n" + "=" * 78)
+    print("  4. chain() is Mobilise + 3 legs, in order, summing back to total_min")
+    print("=" * 78)
+    match4 = [zid for zid, nm in zones if nm == BOUNDARY_ZONE]
+    chain_zone = match4[0] if match4 else zones[0][0]
+    disp4 = d.dispatch(chain_zone, 1)
+    if disp4.lead is None:
+        fails.append("check 4: no dispatch available to check chain() against")
+        print("  FAIL  no lead assignment to check chain() against")
+    else:
+        # This guards against a specific regression: if ("Base -> scene", self.driving_only)
+        # in chain() is ever "simplified" to self.travel_to_scene, mobilisation would be
+        # counted twice - once as its own leg, once folded into the driving leg - and the
+        # four displayed legs would sum to total_min + TURNOUT_MIN instead of total_min.
+        # No other gate in this project would notice.
+        legs = disp4.chain()
+        legs_sum = sum(v for _, v in legs)
+        good = (len(legs) == 4
+                and legs[0][0] == "Mobilise"
+                and abs(legs_sum - disp4.total_min) < 1e-9)
+        if not good:
+            fails.append(f"chain(): len={len(legs)} legs[0]={legs[0][0] if legs else None} "
+                         f"sum={legs_sum:.4f} total_min={disp4.total_min:.4f}")
+        print(f"  {'PASS' if good else 'FAIL'}  len(legs)={len(legs)}, "
+              f"legs[0]={legs[0][0]!r}, sum(legs)={legs_sum:.2f} == "
+              f"total_min={disp4.total_min:.2f}")
 
     print("\n" + "=" * 78)
     if fails:

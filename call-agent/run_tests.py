@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all eight gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all nine gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working

@@ -28,6 +28,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import road_eta   # no cycle: road_eta imports only os, threading, time and requests
+
 # call-agent/frontend/ -> call-agent/ -> repo root
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "coverage-optimizer" / "build"
@@ -358,13 +360,20 @@ class FleetDispatcher:
         self._generic = {w for w, n in df.items() if n >= 3}
 
     # -- coordinates, for anything that wants to route the legs for real ----
-    def leg_coords(self, disp: "Dispatch") -> dict:
+    def leg_coords(self, disp: "Dispatch", assignment: "Assignment | None" = None) -> dict:
         """(lat, lon) for the three points of the chain: base, scene, hospital.
 
         Everything else in this module works in ZONE space, because that is what the
         optimizer solves in and what its travel-time matrices are indexed by. A router
         needs actual points, so they are looked up here — beside the frames they come
         from — rather than in the console, which should not know the shape of these CSVs.
+
+        `assignment` names WHICH ambulance's base to start from. Left None it is the lead,
+        which is what every caller wanted while only the lead was ever displayed. Passing
+        it matters the moment more than one unit is shown: a dispatch routinely draws from
+        several stations — Connaught Place pulls from Kamla Market, South Avenue and Tuglak
+        Road — and quoting the lead's drive time beside a unit leaving one of the others is
+        a wrong number with the appearance of a measured one.
 
         Any point that cannot be resolved comes back None instead of a guess. A missing
         hospital coordinate must cost that one leg its real time, not the whole dispatch.
@@ -378,7 +387,8 @@ class FleetDispatcher:
         except Exception:                              # noqa: BLE001
             pass
         try:
-            b = self.bases.loc[self.bases["base_id"] == int(disp.lead.base_id)]
+            unit = assignment if assignment is not None else disp.lead
+            b = self.bases.loc[self.bases["base_id"] == int(unit.base_id)]
             if len(b):
                 out["base"] = (float(b.iloc[0]["lat"]), float(b.iloc[0]["lon"]))
         except Exception:                              # noqa: BLE001
@@ -391,6 +401,21 @@ class FleetDispatcher:
         except Exception:                              # noqa: BLE001
             pass
         return out
+
+    def unit_road_times(self, disp: "Dispatch") -> list[dict]:
+        """One road annotation per assignment, in `disp.assignments` order.
+
+        Lives here rather than as a loop in each app for the same reason `annotate_legs`
+        does: `session.py` and `streamlit_app.py` are mirrored by hand and have drifted
+        twice. A three-line loop is exactly the size of thing that gets copied and then
+        edited in one place only.
+
+        Every entry describes its own unit leaving its own base. The scene -> hospital leg
+        is identical across them — it does not depend on which ambulance attends — and the
+        router cache means asking for it once per unit costs one request, not N.
+        """
+        return [road_eta.annotate_legs(self.leg_coords(disp, a), TURNOUT_MIN)
+                for a in disp.assignments]
 
     # -- fleet facts -------------------------------------------------------
     @property

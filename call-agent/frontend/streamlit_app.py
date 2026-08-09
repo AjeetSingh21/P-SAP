@@ -958,9 +958,13 @@ def section_unit_assignment():
 
     # --- the units ---------------------------------------------------------
     st.markdown("##### 🚑 Units assigned")
-    road = road_eta.annotate_legs(fd.leg_coords(d), fleet.TURNOUT_MIN)
+    # One annotation per ambulance, each measured from the base THAT unit is leaving.
+    # A dispatch to Connaught Place draws from Kamla Market, South Avenue and Tuglak Road;
+    # quoting one drive time against all three would be a wrong number with the appearance
+    # of a measured one.
+    per_unit = fd.unit_road_times(d)
     rows = []
-    for a in d.assignments:
+    for a, road in zip(d.assignments, per_unit):
         row = {
             "Unit": a.unit,
             "From base": a.base_name,
@@ -971,25 +975,18 @@ def section_unit_assignment():
         # factor; the road one is an actual route. Showing one number and letting the
         # operator guess which they are looking at is how "about 10 minutes" gets quoted
         # in a review as though a map produced it. Same wording as the console.
-        #
-        # THE LEAD UNIT ONLY. `leg_coords` resolves `disp.lead.base_id`, so `road` describes
-        # one vehicle leaving one base. Writing it against every row would put the lead's
-        # drive time beside a unit coming from a different station entirely — a wrong number
-        # that looks like a measured one. The console has the same scope: `_add_road_times`
-        # is called once, on the lead's assignment dict.
         if "road_eta_min" in road:
-            row["By road, to scene"] = (
-                (f"{road['road_eta_min']:.1f} min"
-                 + (f" · {road['road_km']:.1f} km" if "road_km" in road else ""))
-                if a.unit == d.lead.unit else "—")
+            row["By road, to scene"] = (f"{road['road_eta_min']:.1f} min"
+                                        + (f" · {road['road_km']:.1f} km" if "road_km" in road else ""))
         rows.append(row)
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    if road:
+    source = next((r["road_source"] for r in per_unit if "road_source" in r), "")
+    if source:
         st.caption(
             "**About the two times** — *ETA to scene* is the calibrated model: a straight "
             "line, a fitted detour factor and real Delhi response times. *By road* is an "
-            "actual route from " + road["road_source"] + ", and is shown for the lead unit "
-            "only. Road geometry, not traffic conditions — neither figure knows about a jam.")
+            "actual route from " + source + ", measured per unit from its own base. Road "
+            "geometry, not traffic conditions — neither figure knows about a jam.")
 
     # --- reconcile NEEDED against REACHABLE ---------------------------------
     # The policy said how many this incident warrants; the optimizer has just said how

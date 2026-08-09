@@ -188,8 +188,8 @@ def _units_for(ex: dict) -> dict:
 # ---------------------------------------------------------------------------
 # Which ambulance, from where, to which hospital
 # ---------------------------------------------------------------------------
-def _add_road_times(assignment: dict, disp) -> None:
-    """Attach REAL road times to the assignment, when road routing is switched on.
+def _add_road_times(out: dict, disp) -> None:
+    """Attach REAL road times, per unit, when road routing is switched on.
 
     The modelled figures stay exactly where they are and keep their names. These are added
     ALONGSIDE them, under their own keys, because the two are not the same claim and the
@@ -212,16 +212,34 @@ def _add_road_times(assignment: dict, disp) -> None:
     not the jam on them right now. That distinction is carried through to the UI label
     rather than being quietly rounded off into "ETA".
 
-    The legs themselves are computed in `road_eta.annotate_legs`, not here. They used to be
-    computed here and were about to be copied into `streamlit_app.py` as a third
+    The legs themselves are computed in `fleet_dispatcher.unit_road_times`, not here. They
+    used to be computed here and were about to be copied into `streamlit_app.py` as a third
     hand-mirrored pair — which is exactly how the injury gate came to exist in one file and
     not the other. One implementation, two callers.
+
+    PER UNIT, and that is the whole point of the list. A dispatch routinely draws from
+    several stations, and the first version of this attached the LEAD's drive time to the
+    response with no unit attached to it. The moment more than one ambulance is shown, that
+    single number sits beside a vehicle leaving a different garage and reads as measured.
+
+        out["assignment"]   the lead, unchanged — every existing reader keeps working
+        out["assignments"]  one entry per ambulance, each with its own road figures
     """
     try:
-        pts = fleet.get_dispatcher().leg_coords(disp)
+        fd = fleet.get_dispatcher()
+        per_unit = fd.unit_road_times(disp)
     except Exception:                                  # noqa: BLE001
         return
-    assignment.update(road_eta.annotate_legs(pts, fleet.TURNOUT_MIN))
+    out["assignments"] = [
+        {"unit_id": a.unit, "base": a.base_name, "eta_min": round(a.eta_min, 1),
+         "within_budget": bool(a.within_budget), **road}
+        for a, road in zip(disp.assignments, per_unit)
+    ]
+    # The lead's road fields stay on `assignment` too. `app.js` reads them there, and the
+    # spoken closing line is built from that dict — moving them would be a silent API break
+    # for one cosmetic gain.
+    if per_unit and isinstance(out.get("assignment"), dict):
+        out["assignment"].update(per_unit[0])
 
 
 def _dispatch(ex: dict, units: dict) -> tuple[dict, bool]:
@@ -264,7 +282,7 @@ def _dispatch(ex: dict, units: dict) -> tuple[dict, bool]:
         "chain_closes": bool(disp.meets_standard),
         "total_min": round(disp.total_min, 1),
     }
-    _add_road_times(out["assignment"], disp)
+    _add_road_times(out, disp)
     # Every fact in the summary is INJECTED from the Dispatch object above, never authored
     # by a model — a hallucinated ETA is structurally impossible.
     out["prearrival"] = prearrival.template(prearrival.facts(ex, disp))

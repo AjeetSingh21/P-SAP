@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all thirteen gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all fourteen gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working
@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All thirteen are GATES: any one of them exits non-zero and the suite fails.
+All fourteen are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -40,6 +40,11 @@ All thirteen are GATES: any one of them exits non-zero and the suite fails.
                          they now share one implementation instead of mirroring it. Also
                          asserts neither file calls road_eta.minutes directly, so the
                          mirror cannot be reintroduced by a later edit.
+    road_perunit_test.py each ambulance's road time is measured from the base THAT unit is
+                         leaving. leg_coords resolved only the lead, so a dispatch drawing
+                         from three stations showed one drive time against all three - a
+                         plausible number in the wrong place, which is this project's
+                         recurring failure shape.
     stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
                          a crash is not the failure that matters here - a plausible-
                          looking WRONG ambulance is.
@@ -50,7 +55,7 @@ All thirteen are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first eleven finish in about twenty seconds
+They run cheapest-first on purpose. The first twelve finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -96,6 +101,7 @@ GATES = [
     ("turnout_test.py", "the reported ETA includes real mobilisation, and no unit moved"),
     ("road_enable_test.py", "road ETAs switch on for your own router, and stay off otherwise"),
     ("road_parity_test.py", "the console and Streamlit quote the same road numbers"),
+    ("road_perunit_test.py", "each ambulance's road time is measured from ITS OWN base"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),
     ("pipeline_test.py", "8 scenarios end to end, real speech through real Whisper"),

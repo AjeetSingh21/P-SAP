@@ -536,6 +536,38 @@ function renderDispatch(d) {
       }
       el.dispatchBody.appendChild(chain);
 
+      // EVERY UNIT, EACH MEASURED FROM ITS OWN BASE.
+      //
+      // The card above is the LEAD. A multi-casualty dispatch draws from several stations —
+      // Connaught Place pulls from Kamla Market, South Avenue and Tuglak Road — and until
+      // this list existed the operator saw one unit and one drive time, with no way to tell
+      // that the other two were coming from somewhere else entirely. `road_eta_min` here is
+      // resolved per assignment, so each line is that vehicle's own route.
+      //
+      // Only shown when there is more than one: repeating the lead card as a one-line list
+      // is noise, and noise on this panel is what stops it being read.
+      const units = Array.isArray(d.assignments) ? d.assignments : [];
+      if (units.length > 1) {
+        const box = elem('div', 'dsp-note');
+        box.appendChild(elem('b', null, 'All ' + units.length + ' units, by base'));
+        units.forEach(u => {
+          const bits = [u.unit_id || '(unnamed unit)'];
+          if (u.base) bits.push('from ' + u.base);
+          if (isNum(u.eta_min)) {
+            bits.push('ETA ' + (u.eta_min < 1 ? 'under 1 min' : u.eta_min.toFixed(1) + ' min'));
+          }
+          if (isNum(u.road_eta_min)) {
+            bits.push('by road ' + u.road_eta_min.toFixed(1) + ' min'
+              + (isNum(u.road_km) ? ' · ' + u.road_km.toFixed(1) + ' km' : ''));
+          }
+          // Stated, not colour-coded: a unit that cannot make the budget is the reason an
+          // operator would escalate, and it must survive being read in a hurry.
+          if (u.within_budget === false) bits.push('MISSES the 30-minute budget');
+          box.appendChild(elem('span', null, bits.join(' — ')));
+        });
+        el.dispatchBody.appendChild(box);
+      }
+
       // TWO TIMES ON ONE CARD IS A TRAP UNLESS THE CARD SAYS WHICH IS WHICH.
       //
       // Measured on a real dispatch: modelled 10.0 min, by road 4.6 min over 2.4 km. The

@@ -211,31 +211,17 @@ def _add_road_times(assignment: dict, disp) -> None:
     NOT live traffic. OSRM answers from a fixed speed profile, so this knows the roads and
     not the jam on them right now. That distinction is carried through to the UI label
     rather than being quietly rounded off into "ETA".
+
+    The legs themselves are computed in `road_eta.annotate_legs`, not here. They used to be
+    computed here and were about to be copied into `streamlit_app.py` as a third
+    hand-mirrored pair — which is exactly how the injury gate came to exist in one file and
+    not the other. One implementation, two callers.
     """
-    if not road_eta.enabled():
-        return
     try:
         pts = fleet.get_dispatcher().leg_coords(disp)
     except Exception:                                  # noqa: BLE001
         return
-
-    base, scene, hosp = pts.get("base"), pts.get("scene"), pts.get("hospital")
-    if base and scene:
-        leg = road_eta.minutes(base, scene)
-        if leg:
-            # Same basis as the modelled eta_min: mobilisation, then movement. A router
-            # returns driving time only, so without this the road figure and the modelled
-            # figure would be different quantities sitting next to each other on screen.
-            assignment["road_travel_min"] = round(leg.minutes, 1)
-            assignment["road_eta_min"] = round(leg.minutes + fleet.TURNOUT_MIN, 1)
-            assignment["road_km"] = round(leg.km, 1)
-    if scene and hosp:
-        leg = road_eta.minutes(scene, hosp)
-        if leg:
-            assignment["road_hospital_min"] = round(leg.minutes, 1)
-            assignment["road_hospital_km"] = round(leg.km, 1)
-    if "road_eta_min" in assignment or "road_hospital_min" in assignment:
-        assignment["road_source"] = road_eta.base_url()
+    assignment.update(road_eta.annotate_legs(pts, fleet.TURNOUT_MIN))
 
 
 def _dispatch(ex: dict, units: dict) -> tuple[dict, bool]:

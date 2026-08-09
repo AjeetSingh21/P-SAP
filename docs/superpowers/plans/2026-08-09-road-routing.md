@@ -229,7 +229,7 @@ git commit -m "A router you host yourself is consent, not a third party"
 
 **Files:**
 - Modify: `call-agent/frontend/road_eta.py` (add `annotate_legs`)
-- Modify: `call-agent/console/session.py:196-238` (`_attach_road_eta` delegates)
+- Modify: `call-agent/console/session.py:196-238` (`_add_road_times` delegates)
 - Modify: `call-agent/frontend/streamlit_app.py:958-967` (show the road columns)
 - Create: `call-agent/mtp2_eval/road_parity_test.py`
 
@@ -424,7 +424,7 @@ def annotate_legs(pts: dict, turnout_min: float) -> dict:
 
 - [ ] **Step 4: Make `session.py` delegate**
 
-Replace the body of `_attach_road_eta` after its docstring (`session.py:215-238`) with:
+Replace the body of `_add_road_times` after its docstring (`session.py:215-238`) with:
 
 ```python
     try:
@@ -1397,3 +1397,26 @@ No gaps.
 **One inconsistency deliberately preserved:** `params` carries both `minutes_per_km` and `minutes_per_straightline_km` after Task 4. `travel_minutes()` and unaudited downstream readers depend on the older name, and renaming it is a separate change with its own blast radius. Task 5's comparison reads the metric-appropriate key from each build.
 
 **Ordering is load-bearing:** Task 1 before Task 2 (the annotation is unobservable while the feature is off). Task 3 before Task 4 (the fit cannot be re-derived without the router client). Task 4 before Task 5 (nothing to compare otherwise). Tasks 1 and 2 land without Docker; Tasks 4 and 5 do not.
+
+---
+
+## Execution notes (Tasks 1-2, 9 August 2026)
+
+Two corrections found while executing, recorded so a later reader is not misled by the plan
+above:
+
+1. **The console function is `_add_road_times`, not `_attach_road_eta`.** Corrected inline
+   above. The edit itself matched on the body, so nothing was applied to the wrong place.
+
+2. **Task 2 Step 5's Streamlit snippet was wrong, and wrong in the direction this project
+   cares about.** It wrote the road figure into every row of the units table. But
+   `leg_coords` resolves `disp.lead.base_id`, so `annotate_legs` describes ONE vehicle
+   leaving ONE base — putting it beside a unit dispatched from a different station is a
+   wrong number wearing the appearance of a measured one. The console has the same scope
+   (`_add_road_times` is called once, on the lead's assignment dict) and the plan copied the
+   call without carrying the scope across. The shipped code shows the road figure on the
+   lead's row and an em dash elsewhere, and the caption says "for the lead unit only".
+
+   Per-unit road ETAs would need `leg_coords` to resolve each assignment's own base rather
+   than only the lead's. That is a real improvement and it is NOT in this plan — the console
+   would need it too, or the two diverge again.

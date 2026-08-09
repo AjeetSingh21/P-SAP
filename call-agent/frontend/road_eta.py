@@ -165,6 +165,44 @@ def _valid(p) -> bool:
     return 27.5 <= lat <= 29.5 and 76.0 <= lon <= 78.5
 
 
+def annotate_legs(pts: dict, turnout_min: float) -> dict:
+    """Road time and distance for the two legs of a dispatch chain.
+
+    `pts` is `{"base": (lat, lon) | None, "scene": ..., "hospital": ...}` — exactly what
+    `fleet_dispatcher.leg_coords` returns. Returns only the keys it could fill:
+
+        road_travel_min, road_eta_min, road_km     base -> scene
+        road_hospital_min, road_hospital_km        scene -> hospital
+        road_source                                which router answered
+
+    `road_eta_min` carries `turnout_min` and `road_hospital_min` deliberately does not.
+    The modelled `eta_min` counts mobilisation, so the road figure must too or the two are
+    different quantities sitting next to each other on a screen. By the hospital leg the
+    vehicle is already moving and there is nothing to mobilise.
+
+    Lives here rather than in either app because both need it and hand-mirroring is how
+    the injury gate came to exist in one file and not the other.
+    """
+    if not enabled():
+        return {}
+    out: dict = {}
+    base, scene, hosp = pts.get("base"), pts.get("scene"), pts.get("hospital")
+    if base and scene:
+        leg = minutes(base, scene)
+        if leg:
+            out["road_travel_min"] = round(leg.minutes, 1)
+            out["road_eta_min"] = round(leg.minutes + turnout_min, 1)
+            out["road_km"] = round(leg.km, 1)
+    if scene and hosp:
+        leg = minutes(scene, hosp)
+        if leg:
+            out["road_hospital_min"] = round(leg.minutes, 1)
+            out["road_hospital_km"] = round(leg.km, 1)
+    if out:
+        out["road_source"] = base_url()
+    return out
+
+
 def reset() -> None:
     """Forget the cache and the failure count. For tests."""
     global _fails

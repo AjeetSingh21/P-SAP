@@ -68,6 +68,7 @@ from evaluation.metrics import score_call          # noqa: E402
 import allocator_client as alloc  # noqa: E402
 import local_allocator as local   # noqa: E402
 import fleet_dispatcher as fleet  # noqa: E402
+import road_eta                   # noqa: E402  opt-in real road times
 import override_log               # noqa: E402
 import prearrival                 # noqa: E402
 import baseline                   # noqa: E402
@@ -957,14 +958,38 @@ def section_unit_assignment():
 
     # --- the units ---------------------------------------------------------
     st.markdown("##### 🚑 Units assigned")
-    st.dataframe(
-        pd.DataFrame([{
+    road = road_eta.annotate_legs(fd.leg_coords(d), fleet.TURNOUT_MIN)
+    rows = []
+    for a in d.assignments:
+        row = {
             "Unit": a.unit,
             "From base": a.base_name,
             "ETA to scene": f"{a.eta_min:.1f} min",
             "Can still make 30 min": "✅" if a.within_budget else "❌",
-        } for a in d.assignments]),
-        hide_index=True, width="stretch")
+        }
+        # Two ETAs, labelled. The modelled one is a straight line with a fitted detour
+        # factor; the road one is an actual route. Showing one number and letting the
+        # operator guess which they are looking at is how "about 10 minutes" gets quoted
+        # in a review as though a map produced it. Same wording as the console.
+        #
+        # THE LEAD UNIT ONLY. `leg_coords` resolves `disp.lead.base_id`, so `road` describes
+        # one vehicle leaving one base. Writing it against every row would put the lead's
+        # drive time beside a unit coming from a different station entirely — a wrong number
+        # that looks like a measured one. The console has the same scope: `_add_road_times`
+        # is called once, on the lead's assignment dict.
+        if "road_eta_min" in road:
+            row["By road, to scene"] = (
+                (f"{road['road_eta_min']:.1f} min"
+                 + (f" · {road['road_km']:.1f} km" if "road_km" in road else ""))
+                if a.unit == d.lead.unit else "—")
+        rows.append(row)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    if road:
+        st.caption(
+            "**About the two times** — *ETA to scene* is the calibrated model: a straight "
+            "line, a fitted detour factor and real Delhi response times. *By road* is an "
+            "actual route from " + road["road_source"] + ", and is shown for the lead unit "
+            "only. Road geometry, not traffic conditions — neither figure knows about a jam.")
 
     # --- reconcile NEEDED against REACHABLE ---------------------------------
     # The policy said how many this incident warrants; the optimizer has just said how

@@ -1,0 +1,141 @@
+{
+  "source": "ambulance-2018.xlsx",
+  "n_rows_used": 59241,
+  "percentile": 90,
+  "unit_kind": "ambulance",
+  "has_severity": true,
+  "has_victims": false,
+  "policy": {
+    "accident|emergency|0": 1,
+    "accident|high|0": 1,
+    "accident|low|0": 1,
+    "accident|medium|0": 1,
+    "crime|high|0": 1,
+    "crime|low|0": 1,
+    "crime|medium|0": 1,
+    "fire|emergency|0": 1,
+    "fire|low|0": 1,
+    "medical|high|0": 1,
+    "medical|low|0": 1,
+    "medical|medium|0": 1
+  },
+  "fallback_by_type": {
+    "accident": 1,
+    "crime": 1,
+    "fire": 1,
+    "medical": 1
+  },
+  "under_dispatch_rate": 0.0212,
+  "naive_rule_under_dispatch_rate": null,
+  "max_units_ever_sent": 5,
+  "cells": [
+    {
+      "type": "accident",
+      "severity": "emergency",
+      "victims": "0",
+      "n": 685,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 2
+    },
+    {
+      "type": "accident",
+      "severity": "high",
+      "victims": "0",
+      "n": 29526,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 3
+    },
+    {
+      "type": "accident",
+      "severity": "low",
+      "victims": "0",
+      "n": 284,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 1
+    },
+    {
+      "type": "accident",
+      "severity": "medium",
+      "victims": "0",
+      "n": 440,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 4
+    },
+    {
+      "type": "crime",
+      "severity": "high",
+      "victims": "0",
+      "n": 435,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 2
+    },
+    {
+      "type": "crime",
+      "severity": "low",
+      "victims": "0",
+      "n": 30,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 1
+    },
+    {
+      "type": "crime",
+      "severity": "medium",
+      "victims": "0",
+      "n": 3706,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 3
+    },
+    {
+      "type": "fire",
+      "severity": "emergency",
+      "victims": "0",
+      "n": 4220,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 5
+    },
+    {
+      "type": "fire",
+      "severity": "low",
+      "victims": "0",
+      "n": 21,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 1
+    },
+    {
+      "type": "medical",
+      "severity": "high",
+      "victims": "0",
+      "n": 5864,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 3
+    },
+    {
+      "type": "medical",
+      "severity": "low",
+      "victims": "0",
+      "n": 143,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 1
+    },
+    {
+      "type": "medical",
+      "severity": "medium",
+      "victims": "0",
+      "n": 13886,
+      "median": 1.0,
+      "chosen": 1,
+      "max": 3
+    }
+  ]
+}

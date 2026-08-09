@@ -33,6 +33,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 POLICY_PATH = HERE / "dispatch_policy.json"
+# Learned from datasets/ambulance-2018.xlsx by training-kit/learn_dispatch_policy.py.
+# Kept beside the police table rather than read out of training-kit/build/, so the
+# frontend's system-of-record is one directory and a build artefact cannot change
+# dispatch behaviour by being regenerated.
+AMBULANCE_POLICY_PATH = HERE / "dispatch_policy_ambulance.json"
 
 BANDS = [(0, 0, "0"), (1, 1, "1"), (2, 3, "2-3"), (4, 9, "4-9"), (10, 10_000, "10+")]
 
@@ -54,8 +59,36 @@ def _policy() -> dict | None:
         return None
 
 
+@lru_cache(maxsize=1)
+def _policies() -> tuple[dict, ...]:
+    """Every learned table available, one per vehicle kind.
+
+    There used to be exactly one, and the single-table assumption ran all the way through
+    `units_for`: whichever kind that log recorded got a learned number and every other
+    vehicle sat on the conservative rule. That was right while the only log was a police
+    MPV log. It stopped being right when `datasets/ambulance-2018.xlsx` arrived, and the
+    code kept saying "no data on this vehicle" for a year's worth of CATS dispatches.
+
+    Each table still drives ONLY the field matching its own `unit_kind`. A police log
+    cannot teach you about ambulances and the reverse is equally true; the whole point of
+    keying on `unit_kind` is that a count can never land in the wrong field and cite real
+    dispatches for it.
+    """
+    out = []
+    for path in (POLICY_PATH, AMBULANCE_POLICY_PATH):
+        if not path.exists():
+            continue
+        try:
+            p = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(p, dict) and p.get("policy") is not None:
+            out.append(p)
+    return tuple(out)
+
+
 def is_learned() -> bool:
-    return _policy() is not None
+    return bool(_policies())
 
 
 # Which output field a learned table is allowed to drive. A log records ONE kind of
@@ -102,16 +135,41 @@ def source() -> str:
 # not a harmless simplification of that: it is false, it invites the next reader to go
 # looking for a dataset already in the repository, and it hides a human decision behind what
 # looks like a missing file.
-_LEARNED_BUT_UNADOPTED = {
-    "ambulance": (
-        "conservative default — a learned ambulance policy EXISTS and was NOT ADOPTED. "
-        "59,241 Delhi CATS incidents (datasets/ambulance-2018.xlsx, p90, under-dispatch "
-        "2.12%) put every cell at 1. It was rejected because CATS may have sent one "
-        "ambulance because one was FREE, not because one sufficed — the data cannot "
-        "separate fleet scarcity from clinical need, so the higher count stands. "
-        "See docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md"
-    ),
-}
+# Nothing is in here now. The ambulance policy WAS in this position — learned, and
+# deliberately not used — and the operator was told so. It was adopted on 9 August 2026 by
+# the project owner, who was shown the counts it would produce (3 -> 1 on multi-casualty)
+# and the recorded argument against, and asked for the real numbers anyway.
+#
+# The argument against has not gone away and is not refuted by adopting: CATS may have sent
+# one ambulance because one was FREE rather than because one sufficed, and
+# `datasets/ambulance-2018.xlsx` cannot separate fleet scarcity from clinical need. What
+# changed is who is carrying that risk, and that they did so knowingly.
+# See docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md §1.
+_LEARNED_BUT_UNADOPTED: dict[str, str] = {}
+
+# CATS grades its top tier "emergency"; this system calls it "critical". Same tier, two
+# vocabularies, and without this the WORST calls would miss every learned cell and drop to
+# the conservative rule — the one case where a silent fallback matters most. Mapped rather
+# than left to chance, and only for the ambulance table, which is the only one that uses
+# CATS's words.
+_SEVERITY_ALIASES = {"critical": "emergency"}
+
+# AT OR ABOVE THIS MANY CASUALTIES THE LEARNED AMBULANCE TABLE IS NOT TRUSTED.
+#
+# `datasets/ambulance-2018.xlsx` has no casualty column. `has_victims` is False and every
+# learned cell therefore sits in band "0" — the table has never once distinguished a
+# ten-casualty crash from a single-patient call. Its answer of 1 is well evidenced for
+# ordinary incidents, where 199,391 of them averaged 1.03 vehicles, and is pure
+# extrapolation above them, on precisely the incidents where too few ambulances is worst.
+#
+# So the learned number is used where the data speaks and the conservative rule takes over
+# where it does not. The threshold is 4 because `BANDS` already calls 4-9 a band; using the
+# module's own boundary rather than inventing a second one means there is one definition of
+# "multi-casualty" here, not two that can drift.
+#
+# `max` of the two, never the learned one alone: if CATS ever recorded MORE than the
+# conservative rule would send, the real number wins. This can only ever raise a count.
+MASS_CASUALTY_VICTIMS = 4
 
 
 def _unlearned_reason(field: str, p: dict) -> str:
@@ -161,6 +219,12 @@ def _lookup(p: dict, itype: str, severity: str, victims: int) -> tuple[int | Non
     # crash with two victims would then be dispatched as an ordinary one.
     if p.get("has_severity") or p.get("has_victims"):
         sev = severity if p.get("has_severity") else "unknown"
+        # CATS writes "emergency" where this system writes "critical". Without the alias
+        # the most serious calls miss every cell and fall through to the conservative
+        # rule — quietly, and precisely where a wrong number costs the most.
+        if p.get("policy") and f"{itype}|{sev}|{band(victims) if p.get('has_victims') else '0'}" \
+                not in p["policy"]:
+            sev = _SEVERITY_ALIASES.get(sev, sev)
         vband = band(victims) if p.get("has_victims") else "0"
         key = f"{itype}|{sev}|{vband}"
         hit = p["policy"].get(key)
@@ -202,18 +266,34 @@ def units_for(itype: str, severity: str, victims: int) -> dict:
     }
     why = {k: "conservative default (no learned policy loaded)" for k in out}
 
-    p = _policy()
-    if p:
+    policies = _policies()
+    if policies:
         for k in why:
-            why[k] = _unlearned_reason(k, p)
-        field = _FIELD_FOR_KIND.get(p.get("unit_kind", ""))
-        if field:
+            why[k] = _unlearned_reason(k, policies[0])
+        for p in policies:
+            field = _FIELD_FOR_KIND.get(p.get("unit_kind", ""))
+            if not field:
+                continue
             n, prov = _lookup(p, itype, severity, victims)
-            if n is not None:
-                out[field] = n
-                why[field] = prov
-            else:
-                why[field] = f"conservative default ({itype!r} not in the learned policy)"
+            if n is None:
+                why[field] = (f"conservative default ({itype!r} not in the learned "
+                              f"{p.get('unit_kind', 'policy')} table)")
+                continue
+            if field == "ambulance" and victims >= MASS_CASUALTY_VICTIMS \
+                    and not p.get("has_victims"):
+                safe = _fallback_ambulances(itype, severity, victims)
+                if safe > n:
+                    out[field] = safe
+                    why[field] = (
+                        f"conservative rule, NOT the learned table: {victims} casualties is "
+                        f"at or above the {MASS_CASUALTY_VICTIMS}-casualty threshold, and "
+                        f"{p.get('source', 'the learned log')} carries no casualty column — "
+                        f"every learned cell sits in band '0', so its answer of {n} has "
+                        f"never distinguished a mass-casualty incident from a single-patient "
+                        f"one. Learned counts are used below the threshold.")
+                    continue
+            out[field] = n
+            why[field] = prov
 
     out["why"] = why
     out["learned_fields"] = [k for k, v in why.items() if v.startswith("learned")]

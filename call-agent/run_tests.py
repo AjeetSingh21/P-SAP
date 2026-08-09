@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all seventeen gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all eighteen gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working
@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All seventeen are GATES: any one of them exits non-zero and the suite fails.
+All eighteen are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -57,6 +57,11 @@ All seventeen are GATES: any one of them exits non-zero and the suite fails.
                          ambulance count said "the learned log has no data on this vehicle"
                          while a policy learned from 59,241 CATS incidents sat in the repo,
                          rejected on purpose. A decision was being shown as an absence.
+    sarvam_asr_test.py   the opt-in remote ear is OFF unless switched on, and every
+                         failure falls back to local Whisper. Whisper `small` is the
+                         largest that fits beside Gemma and mishears Hindi badly enough
+                         to break dispatch: "दो लोग घायल हैं" -> "तो लोग गायल है", and
+                         one consonant is the whole number. Never contacts the network.
     stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
                          a crash is not the failure that matters here - a plausible-
                          looking WRONG ambulance is.
@@ -67,7 +72,7 @@ All seventeen are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first fifteen finish in about twenty seconds
+They run cheapest-first on purpose. The first sixteen finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -117,6 +122,7 @@ GATES = [
     ("hazard_cue_test.py", "a hazard the caller names is recorded, whatever words they use"),
     ("gazetteer_test.py", "Delhi localities resolve, and a weak match never claims certainty"),
     ("provenance_honesty_test.py", "the console's reason for a unit count is true"),
+    ("sarvam_asr_test.py", "the remote ear is off by default and never costs a dispatch"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),
     ("pipeline_test.py", "8 scenarios end to end, real speech through real Whisper"),

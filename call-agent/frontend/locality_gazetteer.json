@@ -1,0 +1,6507 @@
+{
+ "_source": "derived from incident_addr/ps_name in jan2019.xlsx, 2018.xlsx",
+ "_min_count": 12,
+ "_min_share": 0.6,
+ "_heldout_coverage": 0.6013,
+ "_heldout_accuracy": 0.7365,
+ "entries": {
+  "JANAKPURI": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 108,
+   "share": 0.778
+  },
+  "HAYAT": {
+   "zone_id": 35,
+   "station": "R.K.PURAM",
+   "n": 48,
+   "share": 0.75
+  },
+  "INDIA": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 129,
+   "share": 0.62
+  },
+  "INDIA GATE": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 101,
+   "share": 0.792
+  },
+  "SAKET": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 179,
+   "share": 0.804
+  },
+  "PASS BAWANA": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 18,
+   "share": 0.667
+  },
+  "BAWANA": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 402,
+   "share": 0.734
+  },
+  "MADANGIR": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "DHOLA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 154,
+   "share": 0.643
+  },
+  "DELHI CANTT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 216,
+   "share": 0.782
+  },
+  "CANTT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 228,
+   "share": 0.781
+  },
+  "DHOLA KUAN": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 65,
+   "share": 0.723
+  },
+  "VIKAS PURI": {
+   "zone_id": 58,
+   "station": "VIKAS PURI",
+   "n": 125,
+   "share": 0.824
+  },
+  "JANAK": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 147,
+   "share": 0.789
+  },
+  "JANAK PURI": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 135,
+   "share": 0.807
+  },
+  "NANGLOI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 310,
+   "share": 0.661
+  },
+  "CANNAUGHT": {
+   "zone_id": 106,
+   "station": "CONNAUGHT PLACE",
+   "n": 14,
+   "share": 0.857
+  },
+  "KHURD RITHALA": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 12,
+   "share": 1.0
+  },
+  "RITHALA": {
+   "zone_id": 85,
+   "station": "VIJAY VIHAR",
+   "n": 125,
+   "share": 0.696
+  },
+  "AAGE SEC": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 22,
+   "share": 0.818
+  },
+  "HUE MAHADEV": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 12,
+   "share": 1.0
+  },
+  "RITHALA JATE": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 13,
+   "share": 0.923
+  },
+  "KHERA KHURD": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 36,
+   "share": 0.611
+  },
+  "SEC WALE": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 15,
+   "share": 0.933
+  },
+  "SEEMA PURI": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 68,
+   "share": 0.882
+  },
+  "SEEMA": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 80,
+   "share": 0.775
+  },
+  "DILSHAD": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 136,
+   "share": 0.625
+  },
+  "KAROL": {
+   "zone_id": 95,
+   "station": "KAROL BAGH",
+   "n": 192,
+   "share": 0.62
+  },
+  "KAROL BAGH": {
+   "zone_id": 95,
+   "station": "KAROL BAGH",
+   "n": 180,
+   "share": 0.617
+  },
+  "MADI PUR": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 36,
+   "share": 0.972
+  },
+  "MADI": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 39,
+   "share": 0.897
+  },
+  "GOVINDPURI": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 45,
+   "share": 0.733
+  },
+  "GOVINDPURI METRO": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 28,
+   "share": 0.607
+  },
+  "MAHIPALPUR": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 104,
+   "share": 0.846
+  },
+  "TILAK MARG": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 35,
+   "share": 0.943
+  },
+  "BHAGWAN DAS": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 14,
+   "share": 0.786
+  },
+  "GHAZIPUR": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 100,
+   "share": 0.85
+  },
+  "PATEL NAGAR": {
+   "zone_id": 90,
+   "station": "PATEL NAGAR",
+   "n": 68,
+   "share": 0.897
+  },
+  "WEST PATEL": {
+   "zone_id": 90,
+   "station": "PATEL NAGAR",
+   "n": 18,
+   "share": 0.833
+  },
+  "SUBASH": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 30,
+   "share": 0.8
+  },
+  "RAJAPURI": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 0.667
+  },
+  "MALVIYA NGR": {
+   "zone_id": 39,
+   "station": "MALVIYA NAGAR",
+   "n": 13,
+   "share": 0.846
+  },
+  "MALVIYA": {
+   "zone_id": 39,
+   "station": "MALVIYA NAGAR",
+   "n": 56,
+   "share": 0.893
+  },
+  "KASHMIRI GATE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 81,
+   "share": 0.667
+  },
+  "KASHMIRI": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 84,
+   "share": 0.643
+  },
+  "CONNAUGHT": {
+   "zone_id": 106,
+   "station": "CONNAUGHT PLACE",
+   "n": 45,
+   "share": 0.933
+  },
+  "CONNAUGHT PLACE": {
+   "zone_id": 106,
+   "station": "CONNAUGHT PLACE",
+   "n": 31,
+   "share": 0.935
+  },
+  "JASOLA": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 95,
+   "share": 0.895
+  },
+  "USMAN": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 69,
+   "share": 0.971
+  },
+  "USMAN PUR": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 60,
+   "share": 0.967
+  },
+  "PUSTA USMAN": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "RAJOKARI": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 50,
+   "share": 0.76
+  },
+  "MAYUR": {
+   "zone_id": 36,
+   "station": "MAYUR VIHAR",
+   "n": 324,
+   "share": 0.701
+  },
+  "MAYUR VIHAR": {
+   "zone_id": 36,
+   "station": "MAYUR VIHAR",
+   "n": 305,
+   "share": 0.715
+  },
+  "MAHIPAL PUR": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 304,
+   "share": 0.806
+  },
+  "DHAULA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 254,
+   "share": 0.61
+  },
+  "MAHIPAL": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 328,
+   "share": 0.814
+  },
+  "DHAULA KUAN": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 155,
+   "share": 0.619
+  },
+  "PALAM FLY": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 43,
+   "share": 0.907
+  },
+  "APOLLO HOSPITAL": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 15,
+   "share": 0.867
+  },
+  "SARITA": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 265,
+   "share": 0.883
+  },
+  "APOLLO": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 22,
+   "share": 0.864
+  },
+  "SARITA VIHAR": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 255,
+   "share": 0.91
+  },
+  "SHAKUR": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 40,
+   "share": 0.6
+  },
+  "SHAKUR PUR": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 23,
+   "share": 0.957
+  },
+  "BRITANIA": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 54,
+   "share": 0.685
+  },
+  "BRITANIA CHOWK": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 31,
+   "share": 0.742
+  },
+  "BHAIRO": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 17,
+   "share": 0.647
+  },
+  "BHAIRO MANDIR": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 12,
+   "share": 0.667
+  },
+  "MAIDAN": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 95,
+   "share": 0.611
+  },
+  "PRAGATI MAIDAN": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 35,
+   "share": 0.8
+  },
+  "PRAGATI": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 54,
+   "share": 0.778
+  },
+  "BEGUMPUR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 32,
+   "share": 0.938
+  },
+  "BAKNER": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 18,
+   "share": 1.0
+  },
+  "NARELA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 319,
+   "share": 0.865
+  },
+  "MANGOLPURI": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 164,
+   "share": 0.841
+  },
+  "KALKAJI": {
+   "zone_id": 56,
+   "station": "KALKAJI",
+   "n": 104,
+   "share": 0.808
+  },
+  "BHARO": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 12,
+   "share": 0.75
+  },
+  "KHAJURI": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 243,
+   "share": 0.712
+  },
+  "ITO FLYOVER": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 35,
+   "share": 0.629
+  },
+  "PUNJABI BAGH": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 335,
+   "share": 0.678
+  },
+  "PUNJABI": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 364,
+   "share": 0.657
+  },
+  "PASCHIM": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 183,
+   "share": 0.732
+  },
+  "PASCHIM VIHAR": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 171,
+   "share": 0.778
+  },
+  "JHILMIL": {
+   "zone_id": 125,
+   "station": "G.T.B. ENCLAVE",
+   "n": 54,
+   "share": 0.648
+  },
+  "WAZIRA BAD": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 49,
+   "share": 0.633
+  },
+  "WAZIRA": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 49,
+   "share": 0.633
+  },
+  "MANGOL PURI": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 235,
+   "share": 0.796
+  },
+  "MANGOL": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 246,
+   "share": 0.801
+  },
+  "HAUZ": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 113,
+   "share": 0.726
+  },
+  "HAUZ KHAS": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 100,
+   "share": 0.73
+  },
+  "TILAK NAGAR": {
+   "zone_id": 98,
+   "station": "TILAK NAGAR",
+   "n": 73,
+   "share": 0.863
+  },
+  "CITY MALL": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 15,
+   "share": 0.6
+  },
+  "CROWN": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 101,
+   "share": 0.634
+  },
+  "CROWN PLAZA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 89,
+   "share": 0.64
+  },
+  "CROSS RIVER": {
+   "zone_id": 104,
+   "station": "ANAND VIHAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "RIVER MALL": {
+   "zone_id": 104,
+   "station": "ANAND VIHAR",
+   "n": 12,
+   "share": 0.667
+  },
+  "ALIPUR": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 232,
+   "share": 0.815
+  },
+  "OKHLA PHASE": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 58,
+   "share": 1.0
+  },
+  "OKHLA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 460,
+   "share": 0.683
+  },
+  "SHALIMAR": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 174,
+   "share": 0.799
+  },
+  "SHALIMAR BAGH": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 137,
+   "share": 0.891
+  },
+  "KHAMPUR": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 34,
+   "share": 0.853
+  },
+  "KHAMPUR RED": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 16,
+   "share": 1.0
+  },
+  "SINDHU BORDER": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 18,
+   "share": 0.722
+  },
+  "GAZIPUR": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 117,
+   "share": 0.923
+  },
+  "SUNLIGHT": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 12,
+   "share": 0.75
+  },
+  "KAPASHERA": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 87,
+   "share": 0.943
+  },
+  "DHAULA KUA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 45,
+   "share": 0.711
+  },
+  "KUA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 97,
+   "share": 0.639
+  },
+  "SUBHASH PLACE": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 12,
+   "share": 0.917
+  },
+  "KALE": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 291,
+   "share": 0.684
+  },
+  "KALE KHAN": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 165,
+   "share": 0.727
+  },
+  "ASHRAM CHOWK": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 26,
+   "share": 0.885
+  },
+  "SHAHDRA": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 92,
+   "share": 0.717
+  },
+  "MUNIRKA": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 97,
+   "share": 0.887
+  },
+  "BER SARAI": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 13,
+   "share": 0.923
+  },
+  "BER": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 16,
+   "share": 0.938
+  },
+  "SHASTRI NAGAR": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 61,
+   "share": 0.787
+  },
+  "UTTAM NGR": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 63,
+   "share": 0.603
+  },
+  "TEEN": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 21,
+   "share": 0.619
+  },
+  "MOHAN GARDEN": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 43,
+   "share": 0.628
+  },
+  "OKHLA MANDI": {
+   "zone_id": 66,
+   "station": "AMAR COLONY",
+   "n": 30,
+   "share": 0.633
+  },
+  "TRAINING CENTER": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 12,
+   "share": 0.667
+  },
+  "KHAJURI PUSTA": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 17,
+   "share": 0.765
+  },
+  "RANHOLA": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 83,
+   "share": 0.88
+  },
+  "NAGLOI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 39,
+   "share": 0.718
+  },
+  "SEELAMPUR": {
+   "zone_id": 40,
+   "station": "SEELAM PUR",
+   "n": 73,
+   "share": 0.63
+  },
+  "RAJORI GARDEN": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 23,
+   "share": 0.913
+  },
+  "GARDEN FLY": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 30,
+   "share": 0.6
+  },
+  "RAJORI": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 33,
+   "share": 0.818
+  },
+  "KHAJURI CHOWK": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 40,
+   "share": 0.75
+  },
+  "HARI NGR": {
+   "zone_id": 96,
+   "station": "HARI NAGAR",
+   "n": 16,
+   "share": 0.938
+  },
+  "KRISHNA NGR": {
+   "zone_id": 147,
+   "station": "KRISHNA NAGAR",
+   "n": 18,
+   "share": 0.667
+  },
+  "PANKHA": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 68,
+   "share": 0.632
+  },
+  "PANKHA ROAD": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 68,
+   "share": 0.632
+  },
+  "VIKASH PURI": {
+   "zone_id": 58,
+   "station": "VIKAS PURI",
+   "n": 39,
+   "share": 0.718
+  },
+  "CANT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 70,
+   "share": 0.843
+  },
+  "MEHRAM": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 14,
+   "share": 1.0
+  },
+  "DELHI CANT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 67,
+   "share": 0.836
+  },
+  "RAJINDER": {
+   "zone_id": 143,
+   "station": "RAJINDER NAGAR",
+   "n": 16,
+   "share": 0.75
+  },
+  "JAHANGIR PURI": {
+   "zone_id": 92,
+   "station": "JAHANGIR PURI",
+   "n": 116,
+   "share": 0.698
+  },
+  "JAHANGIR": {
+   "zone_id": 92,
+   "station": "JAHANGIR PURI",
+   "n": 127,
+   "share": 0.724
+  },
+  "RANI JHANSI": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 19,
+   "share": 0.632
+  },
+  "JHANSI": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 21,
+   "share": 0.667
+  },
+  "DWARKA RED": {
+   "zone_id": 16,
+   "station": "DWARKA SOUTH",
+   "n": 64,
+   "share": 0.641
+  },
+  "MANDAWLI": {
+   "zone_id": 30,
+   "station": "MANDAWALI",
+   "n": 15,
+   "share": 0.933
+  },
+  "NIGAM BODH": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 30,
+   "share": 0.933
+  },
+  "NIGAM": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 35,
+   "share": 0.886
+  },
+  "BODH GHAT": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 32,
+   "share": 0.906
+  },
+  "BODH": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 36,
+   "share": 0.917
+  },
+  "KRISHANA NAGAR": {
+   "zone_id": 147,
+   "station": "KRISHNA NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "JAMIA NAGAR": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 21,
+   "share": 0.952
+  },
+  "JAMIA": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 29,
+   "share": 0.862
+  },
+  "AAYA": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 22,
+   "share": 0.727
+  },
+  "KANJHAWALA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 86,
+   "share": 0.721
+  },
+  "VIJAY VIHAR": {
+   "zone_id": 85,
+   "station": "VIJAY VIHAR",
+   "n": 37,
+   "share": 0.865
+  },
+  "BIJWASAN": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 81,
+   "share": 0.889
+  },
+  "ASHOK VIHAR": {
+   "zone_id": 70,
+   "station": "ASHOK VIHAR",
+   "n": 132,
+   "share": 0.788
+  },
+  "LAJPAT NAGAR": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 134,
+   "share": 0.754
+  },
+  "LAJPAT": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 197,
+   "share": 0.751
+  },
+  "JAITPUR": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 65,
+   "share": 0.877
+  },
+  "KHADAR": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 75,
+   "share": 0.693
+  },
+  "DWARKA MOD": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 51,
+   "share": 0.627
+  },
+  "MUNDKA METRO": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 57,
+   "share": 0.982
+  },
+  "MUNDKA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 224,
+   "share": 0.835
+  },
+  "PUSP": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 15,
+   "share": 0.667
+  },
+  "PUSP VIHAR": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 12,
+   "share": 0.833
+  },
+  "BURADI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 23,
+   "share": 0.826
+  },
+  "TOWN": {
+   "zone_id": 94,
+   "station": "MODEL TOWN",
+   "n": 109,
+   "share": 0.853
+  },
+  "MAYA PURI": {
+   "zone_id": 81,
+   "station": "MAYA PURI",
+   "n": 114,
+   "share": 0.728
+  },
+  "VIVEK VIHAR": {
+   "zone_id": 102,
+   "station": "VIVEK VIHAR",
+   "n": 79,
+   "share": 0.886
+  },
+  "VIVEK": {
+   "zone_id": 102,
+   "station": "VIVEK VIHAR",
+   "n": 83,
+   "share": 0.843
+  },
+  "ROAD ALIPUR": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 17,
+   "share": 0.882
+  },
+  "MANDIR MARG": {
+   "zone_id": 99,
+   "station": "MANDIR MARG",
+   "n": 25,
+   "share": 0.88
+  },
+  "RITHALA METRO": {
+   "zone_id": 85,
+   "station": "VIJAY VIHAR",
+   "n": 59,
+   "share": 0.898
+  },
+  "BARWALA": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 24,
+   "share": 0.625
+  },
+  "AKSHARDHAM MANDIR": {
+   "zone_id": 30,
+   "station": "MANDAWALI",
+   "n": 25,
+   "share": 0.88
+  },
+  "SHAHBAD": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 81,
+   "share": 0.765
+  },
+  "WAZIRABAD": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 271,
+   "share": 0.616
+  },
+  "TIMAR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 40,
+   "share": 0.95
+  },
+  "TIMAR PUR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 36,
+   "share": 1.0
+  },
+  "PREM NAGAR": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 52,
+   "share": 0.615
+  },
+  "PAS NARELA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 16,
+   "share": 0.812
+  },
+  "SHAHDRA FLY": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 17,
+   "share": 0.941
+  },
+  "GOKAL PURI": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 25,
+   "share": 0.8
+  },
+  "GOKAL": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 26,
+   "share": 0.808
+  },
+  "NITHARI": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 19,
+   "share": 1.0
+  },
+  "BEGAM PUR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 15,
+   "share": 1.0
+  },
+  "BEGAM": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 15,
+   "share": 1.0
+  },
+  "NIHAL VIHAR": {
+   "zone_id": 127,
+   "station": "NIHAL VIHAR",
+   "n": 52,
+   "share": 0.942
+  },
+  "NIHAL": {
+   "zone_id": 127,
+   "station": "NIHAL VIHAR",
+   "n": 54,
+   "share": 0.944
+  },
+  "GHAZI": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 36,
+   "share": 0.917
+  },
+  "GHAZI PUR": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 36,
+   "share": 0.917
+  },
+  "RED FORT": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 16,
+   "share": 0.938
+  },
+  "MIANWALI": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 15,
+   "share": 1.0
+  },
+  "TIMARPUR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 30,
+   "share": 0.933
+  },
+  "FORCE STN": {
+   "zone_id": 83,
+   "station": "SANGAM VIHAR",
+   "n": 13,
+   "share": 0.615
+  },
+  "BANGLA": {
+   "zone_id": 118,
+   "station": "PARLIAMENT STREET",
+   "n": 21,
+   "share": 0.667
+  },
+  "MOTI NAGAR": {
+   "zone_id": 73,
+   "station": "MOTI NAGAR",
+   "n": 70,
+   "share": 0.757
+  },
+  "NAJAFGRAH": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 13,
+   "share": 0.769
+  },
+  "PUSHP VIHAR": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 30,
+   "share": 0.633
+  },
+  "PUSHP": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 31,
+   "share": 0.645
+  },
+  "CIVIL LINE": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 76,
+   "share": 0.921
+  },
+  "CIVIL": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 97,
+   "share": 0.938
+  },
+  "RANI BAGH": {
+   "zone_id": 67,
+   "station": "RANI BAGH",
+   "n": 79,
+   "share": 0.658
+  },
+  "SUBHAS PLACE": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 14,
+   "share": 0.786
+  },
+  "NETA": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 15,
+   "share": 0.733
+  },
+  "PURANA KILA": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 23,
+   "share": 0.87
+  },
+  "KASHMERE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 90,
+   "share": 0.7
+  },
+  "KASHMERE GATE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 84,
+   "share": 0.726
+  },
+  "GUJJAR": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 13,
+   "share": 0.692
+  },
+  "BHALSWA DAIRY": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 51,
+   "share": 0.961
+  },
+  "BHALSWA": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 102,
+   "share": 0.843
+  },
+  "RAJOURI GARDEN": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 102,
+   "share": 0.902
+  },
+  "RAJOURI": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 114,
+   "share": 0.904
+  },
+  "KIRTI NAGAR": {
+   "zone_id": 111,
+   "station": "KIRTI NAGAR",
+   "n": 93,
+   "share": 0.925
+  },
+  "KIRTI": {
+   "zone_id": 111,
+   "station": "KIRTI NAGAR",
+   "n": 142,
+   "share": 0.901
+  },
+  "AJMERI": {
+   "zone_id": 123,
+   "station": "KAMLA MARKET",
+   "n": 26,
+   "share": 0.885
+  },
+  "AJMERI GATE": {
+   "zone_id": 123,
+   "station": "KAMLA MARKET",
+   "n": 26,
+   "share": 0.885
+  },
+  "MAYAPURI": {
+   "zone_id": 81,
+   "station": "MAYA PURI",
+   "n": 94,
+   "share": 0.649
+  },
+  "IGI AIRPORT": {
+   "zone_id": 133,
+   "station": "IGI T-3",
+   "n": 32,
+   "share": 0.656
+  },
+  "KRISHNA NAGAR": {
+   "zone_id": 147,
+   "station": "KRISHNA NAGAR",
+   "n": 31,
+   "share": 0.839
+  },
+  "DEVI HOSPITAL": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 18,
+   "share": 0.611
+  },
+  "JAGAT": {
+   "zone_id": 135,
+   "station": "JAGAT PURI",
+   "n": 68,
+   "share": 0.618
+  },
+  "JAGAT PURI": {
+   "zone_id": 135,
+   "station": "JAGAT PURI",
+   "n": 46,
+   "share": 0.783
+  },
+  "DAV SCHOOL": {
+   "zone_id": 58,
+   "station": "VIKAS PURI",
+   "n": 20,
+   "share": 0.65
+  },
+  "MANGLA PURI": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 29,
+   "share": 0.724
+  },
+  "MANGLA": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 36,
+   "share": 0.611
+  },
+  "LIGHT DELHI": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 24,
+   "share": 0.875
+  },
+  "GOVIND": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 103,
+   "share": 0.699
+  },
+  "GOVIND PURI": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 94,
+   "share": 0.766
+  },
+  "SARAI KALE": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 231,
+   "share": 0.697
+  },
+  "SHAKTI NAGAR": {
+   "zone_id": 152,
+   "station": "ROOP NAGAR",
+   "n": 17,
+   "share": 0.706
+  },
+  "DBG ROAD": {
+   "zone_id": 129,
+   "station": "D.B.G.ROAD",
+   "n": 13,
+   "share": 0.692
+  },
+  "DBG": {
+   "zone_id": 129,
+   "station": "D.B.G.ROAD",
+   "n": 14,
+   "share": 0.714
+  },
+  "CHANKYA PURI": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 16,
+   "share": 1.0
+  },
+  "CHANKYA": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 21,
+   "share": 0.857
+  },
+  "POOTH KHURD": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 26,
+   "share": 0.846
+  },
+  "LADO SARAI": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 71,
+   "share": 0.69
+  },
+  "LADO": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 76,
+   "share": 0.671
+  },
+  "CHHATARPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 64,
+   "share": 0.781
+  },
+  "KHANPUR RED": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 15,
+   "share": 0.6
+  },
+  "MURGA MANDI": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 18,
+   "share": 0.833
+  },
+  "KALE KHA": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 88,
+   "share": 0.659
+  },
+  "NANGOLI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 19,
+   "share": 0.684
+  },
+  "BABA PUL": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 19,
+   "share": 0.632
+  },
+  "KAKROLA MOR": {
+   "zone_id": 14,
+   "station": "DWARKA NORTH",
+   "n": 12,
+   "share": 1.0
+  },
+  "KAKROLA": {
+   "zone_id": 14,
+   "station": "DWARKA NORTH",
+   "n": 82,
+   "share": 0.695
+  },
+  "BADARPUR BORDER": {
+   "zone_id": 54,
+   "station": "BADARPUR",
+   "n": 23,
+   "share": 1.0
+  },
+  "BADARPUR": {
+   "zone_id": 54,
+   "station": "BADARPUR",
+   "n": 174,
+   "share": 0.644
+  },
+  "PAS MAYUR": {
+   "zone_id": 36,
+   "station": "MAYUR VIHAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "ROAD SARITA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 12,
+   "share": 0.667
+  },
+  "PAS RAJ": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 15,
+   "share": 0.733
+  },
+  "GULABI": {
+   "zone_id": 153,
+   "station": "GULABI BAGH",
+   "n": 47,
+   "share": 0.787
+  },
+  "SARASWATI VIHAR": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 15,
+   "share": 0.6
+  },
+  "SULTANPURI": {
+   "zone_id": 116,
+   "station": "SULTAN PURI",
+   "n": 56,
+   "share": 0.857
+  },
+  "LOHA MANDI": {
+   "zone_id": 91,
+   "station": "NARAINA",
+   "n": 26,
+   "share": 0.654
+  },
+  "MOTI BAGH": {
+   "zone_id": 86,
+   "station": "SOUTH CAMPUS",
+   "n": 136,
+   "share": 0.809
+  },
+  "DAULA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 20,
+   "share": 0.9
+  },
+  "NAND": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 177,
+   "share": 0.751
+  },
+  "NAGRI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 128,
+   "share": 0.836
+  },
+  "NAND NAGRI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 114,
+   "share": 0.816
+  },
+  "JHILMIL METRO": {
+   "zone_id": 125,
+   "station": "G.T.B. ENCLAVE",
+   "n": 21,
+   "share": 0.81
+  },
+  "SEELAM": {
+   "zone_id": 40,
+   "station": "SEELAM PUR",
+   "n": 75,
+   "share": 0.733
+  },
+  "SEELAM PUR": {
+   "zone_id": 40,
+   "station": "SEELAM PUR",
+   "n": 68,
+   "share": 0.779
+  },
+  "GARHI CHOWK": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 16,
+   "share": 0.688
+  },
+  "GOPALPUR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 17,
+   "share": 1.0
+  },
+  "GHITORNI": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 41,
+   "share": 0.78
+  },
+  "BAMDOLI": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 30,
+   "share": 0.8
+  },
+  "KHAMBA": {
+   "zone_id": 141,
+   "station": "BARA KHAMBA ROAD",
+   "n": 19,
+   "share": 0.842
+  },
+  "HAIDARPUR": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 12,
+   "share": 0.75
+  },
+  "LAXMI NGR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 66,
+   "share": 0.682
+  },
+  "LAXMI": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 248,
+   "share": 0.613
+  },
+  "PAHAR GANJ": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 38,
+   "share": 0.947
+  },
+  "PAHAR": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 46,
+   "share": 0.913
+  },
+  "CHHATAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 31,
+   "share": 0.677
+  },
+  "CHHATAR PUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 30,
+   "share": 0.667
+  },
+  "SADE": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 15,
+   "share": 0.667
+  },
+  "USMANPUR": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 37,
+   "share": 0.973
+  },
+  "VISHWAS NAGAR": {
+   "zone_id": 144,
+   "station": "FARSH BAZAR",
+   "n": 13,
+   "share": 0.923
+  },
+  "VISHWAS": {
+   "zone_id": 144,
+   "station": "FARSH BAZAR",
+   "n": 28,
+   "share": 0.714
+  },
+  "SULTAN PURI": {
+   "zone_id": 116,
+   "station": "SULTAN PURI",
+   "n": 56,
+   "share": 0.679
+  },
+  "KANJHAWLA ROAD": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 21,
+   "share": 0.619
+  },
+  "KANJHAWLA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 30,
+   "share": 0.733
+  },
+  "PATPAR": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 16,
+   "share": 0.625
+  },
+  "PATPAR GANJ": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 16,
+   "share": 0.625
+  },
+  "MODAL": {
+   "zone_id": 94,
+   "station": "MODEL TOWN",
+   "n": 15,
+   "share": 0.6
+  },
+  "BHALASWA": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 19,
+   "share": 0.947
+  },
+  "RAO TULA": {
+   "zone_id": 35,
+   "station": "R.K.PURAM",
+   "n": 21,
+   "share": 0.619
+  },
+  "PARBAT": {
+   "zone_id": 139,
+   "station": "ANAND PARBAT",
+   "n": 51,
+   "share": 0.784
+  },
+  "ANAND PARBAT": {
+   "zone_id": 139,
+   "station": "ANAND PARBAT",
+   "n": 51,
+   "share": 0.784
+  },
+  "SAMAIPUR": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 26,
+   "share": 0.654
+  },
+  "SAMAIPUR BADLI": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 25,
+   "share": 0.64
+  },
+  "MAJLIS": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 42,
+   "share": 0.905
+  },
+  "MAJLIS PARK": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 40,
+   "share": 0.9
+  },
+  "SANT NAGAR": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 52,
+   "share": 0.865
+  },
+  "KESHAV PURAM": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 41,
+   "share": 0.854
+  },
+  "RAMPURA": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 16,
+   "share": 0.625
+  },
+  "RAGHUBIR NAGAR": {
+   "zone_id": 149,
+   "station": "KHYALA",
+   "n": 22,
+   "share": 0.727
+  },
+  "SAVTRI": {
+   "zone_id": 108,
+   "station": "GREATER KAILASH",
+   "n": 13,
+   "share": 0.692
+  },
+  "ARMY": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 35,
+   "share": 0.657
+  },
+  "VASANT VIHAR": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 145,
+   "share": 0.869
+  },
+  "KHICHRI": {
+   "zone_id": 117,
+   "station": "KALYAN PURI",
+   "n": 15,
+   "share": 0.867
+  },
+  "KHICHRI PUR": {
+   "zone_id": 117,
+   "station": "KALYAN PURI",
+   "n": 14,
+   "share": 0.857
+  },
+  "DND": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 142,
+   "share": 0.718
+  },
+  "EAST KAILASH": {
+   "zone_id": 66,
+   "station": "AMAR COLONY",
+   "n": 31,
+   "share": 0.968
+  },
+  "KAILASH COLONY": {
+   "zone_id": 66,
+   "station": "AMAR COLONY",
+   "n": 17,
+   "share": 0.706
+  },
+  "LAJWANTI": {
+   "zone_id": 81,
+   "station": "MAYA PURI",
+   "n": 14,
+   "share": 0.857
+  },
+  "SEEMAPURI": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 37,
+   "share": 0.946
+  },
+  "SHAHBAD DAIRY": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 57,
+   "share": 0.912
+  },
+  "TIKRI": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 102,
+   "share": 0.667
+  },
+  "TIKRI BORDER": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 17,
+   "share": 0.941
+  },
+  "RAJDHANI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 89,
+   "share": 0.674
+  },
+  "KHAN MKT": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 15,
+   "share": 0.667
+  },
+  "KARKARDUMA": {
+   "zone_id": 104,
+   "station": "ANAND VIHAR",
+   "n": 43,
+   "share": 0.791
+  },
+  "KARKARDUMA METRO": {
+   "zone_id": 104,
+   "station": "ANAND VIHAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "KARKARDUMA COURT": {
+   "zone_id": 104,
+   "station": "ANAND VIHAR",
+   "n": 13,
+   "share": 0.769
+  },
+  "MODEL TOWN": {
+   "zone_id": 94,
+   "station": "MODEL TOWN",
+   "n": 78,
+   "share": 0.949
+  },
+  "MODEL": {
+   "zone_id": 94,
+   "station": "MODEL TOWN",
+   "n": 115,
+   "share": 0.687
+  },
+  "PEERAGARHI CHOWK": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 15,
+   "share": 0.867
+  },
+  "CANTT METRO": {
+   "zone_id": 91,
+   "station": "NARAINA",
+   "n": 29,
+   "share": 0.655
+  },
+  "SADAR": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 98,
+   "share": 0.612
+  },
+  "OKHALA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 64,
+   "share": 0.609
+  },
+  "KANHIYA": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 16,
+   "share": 0.75
+  },
+  "AIR POT": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 21,
+   "share": 0.857
+  },
+  "POT": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 22,
+   "share": 0.818
+  },
+  "SAMAY PUR": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 19,
+   "share": 0.842
+  },
+  "HIGH COURT": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 17,
+   "share": 0.941
+  },
+  "GOKUL PURI": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 57,
+   "share": 0.912
+  },
+  "GOKUL": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 67,
+   "share": 0.91
+  },
+  "MOOLCHAND FLY": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 16,
+   "share": 0.625
+  },
+  "NSP": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 14,
+   "share": 0.929
+  },
+  "BURARI FLYOVER": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 23,
+   "share": 0.652
+  },
+  "BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 489,
+   "share": 0.701
+  },
+  "SANT NGR": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 20,
+   "share": 0.8
+  },
+  "GHEWRA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 39,
+   "share": 0.769
+  },
+  "ROAD MUNDKA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 12,
+   "share": 0.75
+  },
+  "KAKROLA MOD": {
+   "zone_id": 14,
+   "station": "DWARKA NORTH",
+   "n": 14,
+   "share": 0.714
+  },
+  "ALIPUR ROAD": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 15,
+   "share": 0.6
+  },
+  "SAMNE MUNDKA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 14,
+   "share": 0.786
+  },
+  "KHADAR NAHAR": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 12,
+   "share": 0.833
+  },
+  "MITHA": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 37,
+   "share": 0.784
+  },
+  "MITHA PUR": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 37,
+   "share": 0.784
+  },
+  "SUBHASH PARK": {
+   "zone_id": 131,
+   "station": "WELCOME",
+   "n": 14,
+   "share": 0.643
+  },
+  "KINGSWAY": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 17,
+   "share": 0.941
+  },
+  "KINGSWAY CAMP": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 16,
+   "share": 0.938
+  },
+  "SHIV MURTI": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 44,
+   "share": 0.864
+  },
+  "MAHIPALPUR FLYOVER": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 28,
+   "share": 0.857
+  },
+  "SHIVAJI PARK": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 33,
+   "share": 0.606
+  },
+  "CHANDAN DEVI": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 14,
+   "share": 0.714
+  },
+  "BEGUM PUR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 57,
+   "share": 0.772
+  },
+  "BEGUM": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 57,
+   "share": 0.772
+  },
+  "NGRI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 16,
+   "share": 1.0
+  },
+  "NAND NGRI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "MANDAWALI": {
+   "zone_id": 30,
+   "station": "MANDAWALI",
+   "n": 54,
+   "share": 0.963
+  },
+  "INDER LOK": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 32,
+   "share": 0.75
+  },
+  "LODHI": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 106,
+   "share": 0.689
+  },
+  "LODHI ROAD": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 57,
+   "share": 0.684
+  },
+  "AMBEDKAR NGR": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 17,
+   "share": 0.882
+  },
+  "RAJPURA ROAD": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 15,
+   "share": 0.933
+  },
+  "RAJPURA": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 15,
+   "share": 0.933
+  },
+  "LAL KUAN": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 26,
+   "share": 0.923
+  },
+  "AMAR CLY": {
+   "zone_id": 66,
+   "station": "AMAR COLONY",
+   "n": 12,
+   "share": 0.75
+  },
+  "PATEL NGR": {
+   "zone_id": 90,
+   "station": "PATEL NAGAR",
+   "n": 22,
+   "share": 0.864
+  },
+  "NIZAMUDDIN": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 95,
+   "share": 0.6
+  },
+  "DURGA PARK": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 14,
+   "share": 0.929
+  },
+  "CIVIL LINES": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 22,
+   "share": 0.955
+  },
+  "LINES": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 34,
+   "share": 0.618
+  },
+  "MUKUNDPUR": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 69,
+   "share": 0.696
+  },
+  "SUBRATO": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 13,
+   "share": 0.846
+  },
+  "SUBRATO PARK": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 13,
+   "share": 0.846
+  },
+  "SAMALKHA": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 21,
+   "share": 1.0
+  },
+  "SAMALKHA RED": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 14,
+   "share": 1.0
+  },
+  "MINAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 71,
+   "share": 0.873
+  },
+  "QUTUB MINAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 27,
+   "share": 0.815
+  },
+  "MINAR METRO": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 38,
+   "share": 1.0
+  },
+  "TILAK NGR": {
+   "zone_id": 98,
+   "station": "TILAK NAGAR",
+   "n": 35,
+   "share": 0.8
+  },
+  "PUSTA KHAJURI": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 20,
+   "share": 0.7
+  },
+  "JNU": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 31,
+   "share": 0.774
+  },
+  "BANGLA SAHIB": {
+   "zone_id": 118,
+   "station": "PARLIAMENT STREET",
+   "n": 12,
+   "share": 0.75
+  },
+  "SHAHADRA": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 14,
+   "share": 0.929
+  },
+  "TOWN RED": {
+   "zone_id": 94,
+   "station": "MODEL TOWN",
+   "n": 19,
+   "share": 1.0
+  },
+  "RTR": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 25,
+   "share": 0.72
+  },
+  "GURGAON TARAF": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 26,
+   "share": 0.654
+  },
+  "BHAJANPURA": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 63,
+   "share": 0.73
+  },
+  "RANG PURI": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 31,
+   "share": 0.968
+  },
+  "RANG": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 44,
+   "share": 0.75
+  },
+  "DHOLA KUA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 31,
+   "share": 0.613
+  },
+  "MATRAM": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 13,
+   "share": 0.692
+  },
+  "PUL PRAHLAD": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 20,
+   "share": 0.9
+  },
+  "THANE PICHHE": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 18,
+   "share": 0.778
+  },
+  "PACHIM VIHAR": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 12,
+   "share": 0.75
+  },
+  "PACHIM": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 15,
+   "share": 0.8
+  },
+  "MUNIRKA FLY": {
+   "zone_id": 10,
+   "station": "VASANT VIHAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "DABRI": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 187,
+   "share": 0.631
+  },
+  "SANGAM": {
+   "zone_id": 83,
+   "station": "SANGAM VIHAR",
+   "n": 184,
+   "share": 0.62
+  },
+  "SANGAM VIHAR": {
+   "zone_id": 83,
+   "station": "SANGAM VIHAR",
+   "n": 148,
+   "share": 0.723
+  },
+  "HERA": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 18,
+   "share": 0.611
+  },
+  "KARAWAL": {
+   "zone_id": 128,
+   "station": "KARAWAL NAGAR",
+   "n": 95,
+   "share": 0.884
+  },
+  "KARAWAL NAGAR": {
+   "zone_id": 128,
+   "station": "KARAWAL NAGAR",
+   "n": 74,
+   "share": 0.892
+  },
+  "GANDHI VIHAR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 41,
+   "share": 0.878
+  },
+  "GANGA TOLI": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 14,
+   "share": 1.0
+  },
+  "TOLI": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 15,
+   "share": 1.0
+  },
+  "SWROOP": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 24,
+   "share": 0.625
+  },
+  "TARA": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 41,
+   "share": 0.61
+  },
+  "SURAJMAL": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 22,
+   "share": 0.864
+  },
+  "NEHRU STADIUM": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 21,
+   "share": 0.905
+  },
+  "NEB": {
+   "zone_id": 109,
+   "station": "NEB SARAI",
+   "n": 42,
+   "share": 0.857
+  },
+  "NEB SARAI": {
+   "zone_id": 109,
+   "station": "NEB SARAI",
+   "n": 38,
+   "share": 0.895
+  },
+  "AZAD PUR": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 154,
+   "share": 0.636
+  },
+  "GIR": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 15,
+   "share": 0.8
+  },
+  "MADAN GIR": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "PASS NARELA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 14,
+   "share": 0.714
+  },
+  "SEC BAWANA": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 85,
+   "share": 0.918
+  },
+  "MITHAPUR": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 22,
+   "share": 0.909
+  },
+  "NTPC": {
+   "zone_id": 54,
+   "station": "BADARPUR",
+   "n": 24,
+   "share": 0.75
+  },
+  "KUNJ SOUTH": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 19,
+   "share": 1.0
+  },
+  "SWAROOP NAGAR": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 64,
+   "share": 0.75
+  },
+  "SWAROOP": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 108,
+   "share": 0.75
+  },
+  "APOLO": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 35,
+   "share": 0.743
+  },
+  "SHAHDARA": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 97,
+   "share": 0.608
+  },
+  "RANGPURI": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 33,
+   "share": 0.788
+  },
+  "GOKALPURI": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 23,
+   "share": 0.957
+  },
+  "VIHAR MANDIR": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 23,
+   "share": 0.957
+  },
+  "INDERPURI": {
+   "zone_id": 132,
+   "station": "INDERPURI",
+   "n": 26,
+   "share": 0.923
+  },
+  "SAMOSA": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 16,
+   "share": 0.625
+  },
+  "LAXMI NAGAR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 131,
+   "share": 0.718
+  },
+  "ROAD ITO": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 13,
+   "share": 0.615
+  },
+  "MAR BAGH": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 21,
+   "share": 0.952
+  },
+  "SHALI": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 24,
+   "share": 0.833
+  },
+  "SHALI MAR": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 24,
+   "share": 0.833
+  },
+  "CHUNGI": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 36,
+   "share": 0.639
+  },
+  "HAYAT HOTEL": {
+   "zone_id": 35,
+   "station": "R.K.PURAM",
+   "n": 33,
+   "share": 0.727
+  },
+  "KALKA": {
+   "zone_id": 56,
+   "station": "KALKAJI",
+   "n": 70,
+   "share": 0.671
+  },
+  "LAWRENCE": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 19,
+   "share": 0.947
+  },
+  "LAWRENCE ROAD": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 18,
+   "share": 0.944
+  },
+  "WELCOME": {
+   "zone_id": 131,
+   "station": "WELCOME",
+   "n": 67,
+   "share": 0.731
+  },
+  "WELCOME METRO": {
+   "zone_id": 131,
+   "station": "WELCOME",
+   "n": 28,
+   "share": 1.0
+  },
+  "VIHAR PUSTA": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 28,
+   "share": 0.929
+  },
+  "HARSH": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 40,
+   "share": 0.7
+  },
+  "HARSH VIHAR": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 39,
+   "share": 0.718
+  },
+  "KHAJURI KHAS": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 50,
+   "share": 0.88
+  },
+  "PUSTE PAR": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 13,
+   "share": 0.615
+  },
+  "WAZIRABAD FLYOVER": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 28,
+   "share": 0.964
+  },
+  "DEVLI": {
+   "zone_id": 109,
+   "station": "NEB SARAI",
+   "n": 33,
+   "share": 0.727
+  },
+  "KHAN BUS": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 22,
+   "share": 1.0
+  },
+  "BHAJAN": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 72,
+   "share": 0.778
+  },
+  "BHAJAN PURA": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 71,
+   "share": 0.775
+  },
+  "BURARI FLY": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 31,
+   "share": 0.935
+  },
+  "HOUSE COURT": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 15,
+   "share": 1.0
+  },
+  "YAMUNA VIHAR": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 84,
+   "share": 0.821
+  },
+  "MULTAN": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 23,
+   "share": 0.913
+  },
+  "MOD METRO": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 23,
+   "share": 0.609
+  },
+  "LONI GOL": {
+   "zone_id": 88,
+   "station": "JYOTI NAGAR",
+   "n": 39,
+   "share": 0.923
+  },
+  "CRIME": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 16,
+   "share": 0.625
+  },
+  "PARK MUNDKA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 17,
+   "share": 0.941
+  },
+  "BHOGAL RED": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 12,
+   "share": 1.0
+  },
+  "BHOGAL": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 58,
+   "share": 0.793
+  },
+  "NAGAR EAST": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 18,
+   "share": 0.889
+  },
+  "PUSHPA BHAWAN": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 17,
+   "share": 0.941
+  },
+  "PUSHPA": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 22,
+   "share": 0.773
+  },
+  "SAROJANI": {
+   "zone_id": 107,
+   "station": "SAROJINI NAGAR",
+   "n": 13,
+   "share": 0.769
+  },
+  "DABRI SAMNE": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 16,
+   "share": 1.0
+  },
+  "SHAKAR PUR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 37,
+   "share": 0.811
+  },
+  "SHAKAR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 39,
+   "share": 0.769
+  },
+  "VIJAY ENCLAVE": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 14,
+   "share": 1.0
+  },
+  "RAJA GARDEN": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 58,
+   "share": 0.741
+  },
+  "AMBEDKAR NAGAR": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 13,
+   "share": 0.923
+  },
+  "MAHARANI BAGH": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 69,
+   "share": 0.681
+  },
+  "MAHARANI": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 74,
+   "share": 0.662
+  },
+  "JYOTI NAGAR": {
+   "zone_id": 88,
+   "station": "JYOTI NAGAR",
+   "n": 25,
+   "share": 0.76
+  },
+  "HASANPUR": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 25,
+   "share": 0.64
+  },
+  "TIRLOK": {
+   "zone_id": 36,
+   "station": "MAYUR VIHAR",
+   "n": 14,
+   "share": 0.714
+  },
+  "TIRLOK PURI": {
+   "zone_id": 36,
+   "station": "MAYUR VIHAR",
+   "n": 14,
+   "share": 0.714
+  },
+  "JAIT PUR": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 33,
+   "share": 0.909
+  },
+  "JAIT": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 33,
+   "share": 0.909
+  },
+  "DELHI CANNT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 21,
+   "share": 1.0
+  },
+  "CANNT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 21,
+   "share": 1.0
+  },
+  "DEV HOSPITAL": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 0.833
+  },
+  "DWARKA ROAD": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 16,
+   "share": 0.625
+  },
+  "LAJPAT NGR": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 46,
+   "share": 0.783
+  },
+  "SHAHDRA FLYOVER": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 13,
+   "share": 1.0
+  },
+  "GOPAL PUR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 65,
+   "share": 0.862
+  },
+  "GAGAN CINEMA": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 50,
+   "share": 0.98
+  },
+  "GAGAN": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 74,
+   "share": 0.851
+  },
+  "TAHIRPUR": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 22,
+   "share": 0.727
+  },
+  "MITRAON": {
+   "zone_id": 122,
+   "station": "BABA HARIDAS NAGAR",
+   "n": 12,
+   "share": 0.75
+  },
+  "BRITANIYA": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 26,
+   "share": 0.692
+  },
+  "PARGATI MAIDAN": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 19,
+   "share": 0.895
+  },
+  "PARGATI": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 38,
+   "share": 0.816
+  },
+  "NEW KONDLI": {
+   "zone_id": 74,
+   "station": "NEW ASHOK NAGAR",
+   "n": 17,
+   "share": 0.882
+  },
+  "PASS NAJAFGARH": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 13,
+   "share": 0.846
+  },
+  "AIIMS HOSPITAL": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 18,
+   "share": 0.667
+  },
+  "BRANCH": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 15,
+   "share": 0.667
+  },
+  "CRIME BRANCH": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 14,
+   "share": 0.714
+  },
+  "BURARI CHOWK": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 23,
+   "share": 0.957
+  },
+  "KHAJURI FLYOVER": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 12,
+   "share": 0.833
+  },
+  "NANGLOI METRO": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 35,
+   "share": 0.886
+  },
+  "CHATER PUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 20,
+   "share": 0.65
+  },
+  "CHATER": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 20,
+   "share": 0.65
+  },
+  "CHATARPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 18,
+   "share": 0.889
+  },
+  "TAGOR": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 12,
+   "share": 0.917
+  },
+  "GARDEN FLYOVER": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 25,
+   "share": 0.84
+  },
+  "BAD FLY": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 15,
+   "share": 0.8
+  },
+  "NARAINA FLY": {
+   "zone_id": 91,
+   "station": "NARAINA",
+   "n": 19,
+   "share": 0.895
+  },
+  "SAGARPUR": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 38,
+   "share": 0.605
+  },
+  "MANDOLI": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 67,
+   "share": 0.866
+  },
+  "KUAN METRO": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 21,
+   "share": 0.905
+  },
+  "MALVIYA NAGAR": {
+   "zone_id": 39,
+   "station": "MALVIYA NAGAR",
+   "n": 39,
+   "share": 0.897
+  },
+  "MORI": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 35,
+   "share": 0.686
+  },
+  "MORI GATE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 35,
+   "share": 0.686
+  },
+  "RAJDHANI PARK": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 60,
+   "share": 0.933
+  },
+  "JAHANGIRPURI": {
+   "zone_id": 92,
+   "station": "JAHANGIR PURI",
+   "n": 27,
+   "share": 0.815
+  },
+  "HARI NAGAR": {
+   "zone_id": 96,
+   "station": "HARI NAGAR",
+   "n": 70,
+   "share": 0.6
+  },
+  "PASS HARI": {
+   "zone_id": 96,
+   "station": "HARI NAGAR",
+   "n": 12,
+   "share": 0.75
+  },
+  "NIRANKARI": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 85,
+   "share": 0.647
+  },
+  "PREET VIHAR": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 75,
+   "share": 0.907
+  },
+  "PREET": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 77,
+   "share": 0.896
+  },
+  "JHARODA KALAN": {
+   "zone_id": 122,
+   "station": "BABA HARIDAS NAGAR",
+   "n": 24,
+   "share": 0.917
+  },
+  "ARVINDO MARG": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 14,
+   "share": 0.714
+  },
+  "GANDHI NAGAR": {
+   "zone_id": 145,
+   "station": "GANDHI NAGAR",
+   "n": 27,
+   "share": 0.741
+  },
+  "INDERLOK": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 47,
+   "share": 0.787
+  },
+  "INDERLOK METRO": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 19,
+   "share": 1.0
+  },
+  "AZADPUR MANDI": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 17,
+   "share": 0.824
+  },
+  "LINE BUS": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 13,
+   "share": 0.615
+  },
+  "ZAFRABAD": {
+   "zone_id": 150,
+   "station": "ZAFRABAD",
+   "n": 25,
+   "share": 0.92
+  },
+  "ADARSH": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 70,
+   "share": 0.843
+  },
+  "GARH METRO": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 12,
+   "share": 1.0
+  },
+  "MADIPUR": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 52,
+   "share": 1.0
+  },
+  "PRAHLADPUR": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 38,
+   "share": 0.605
+  },
+  "AMAN": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 44,
+   "share": 0.795
+  },
+  "AMAN VIHAR": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 32,
+   "share": 0.906
+  },
+  "ADRASH": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 13,
+   "share": 0.769
+  },
+  "GOLA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 37,
+   "share": 0.784
+  },
+  "FATEHPUR": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 28,
+   "share": 0.857
+  },
+  "DERA": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 44,
+   "share": 0.841
+  },
+  "BERI": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 42,
+   "share": 0.81
+  },
+  "FATEHPUR BERI": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 25,
+   "share": 0.96
+  },
+  "KAMLA MKT": {
+   "zone_id": 123,
+   "station": "KAMLA MARKET",
+   "n": 14,
+   "share": 1.0
+  },
+  "KAMLA": {
+   "zone_id": 123,
+   "station": "KAMLA MARKET",
+   "n": 40,
+   "share": 0.7
+  },
+  "LOKESH": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 19,
+   "share": 0.947
+  },
+  "LOKESH CINEMA": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 17,
+   "share": 1.0
+  },
+  "DILSAD": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 23,
+   "share": 0.696
+  },
+  "HARISH": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 27,
+   "share": 0.889
+  },
+  "BARAKHAMBA": {
+   "zone_id": 141,
+   "station": "BARA KHAMBA ROAD",
+   "n": 18,
+   "share": 0.944
+  },
+  "ROAD UTTAM": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 16,
+   "share": 0.688
+  },
+  "QUTAB": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 23,
+   "share": 0.826
+  },
+  "QUTAB MINAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 19,
+   "share": 0.947
+  },
+  "PAHARGANJ": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 35,
+   "share": 0.886
+  },
+  "THOKAR": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 15,
+   "share": 0.667
+  },
+  "WAZIRABAD PUL": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 33,
+   "share": 0.727
+  },
+  "SAINIK FARM": {
+   "zone_id": 109,
+   "station": "NEB SARAI",
+   "n": 21,
+   "share": 0.619
+  },
+  "ISBT KASHMERE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 20,
+   "share": 0.7
+  },
+  "SHAKARPUR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 21,
+   "share": 0.952
+  },
+  "KAPASERA": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 19,
+   "share": 0.842
+  },
+  "SUBHASH NGR": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 20,
+   "share": 0.85
+  },
+  "GHONDA": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 15,
+   "share": 0.6
+  },
+  "LODHI CLY": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 13,
+   "share": 0.769
+  },
+  "NETAJI SUBASH": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 14,
+   "share": 1.0
+  },
+  "NETAJI": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 28,
+   "share": 0.964
+  },
+  "SUBASH PLACE": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 12,
+   "share": 1.0
+  },
+  "BARAKHAMBA ROAD": {
+   "zone_id": 141,
+   "station": "BARA KHAMBA ROAD",
+   "n": 15,
+   "share": 0.933
+  },
+  "KHAJOORI": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 17,
+   "share": 0.765
+  },
+  "ITO YAMUNA": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 12,
+   "share": 0.667
+  },
+  "KALKAJI MANDIR": {
+   "zone_id": 56,
+   "station": "KALKAJI",
+   "n": 12,
+   "share": 0.917
+  },
+  "ADARSH NAGAR": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 46,
+   "share": 0.891
+  },
+  "BAWANA SEC": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 25,
+   "share": 0.92
+  },
+  "HASTSAL": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 24,
+   "share": 0.708
+  },
+  "MEET NAGAR": {
+   "zone_id": 88,
+   "station": "JYOTI NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "MEET": {
+   "zone_id": 88,
+   "station": "JYOTI NAGAR",
+   "n": 34,
+   "share": 0.941
+  },
+  "HIRAN KUDNA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 12,
+   "share": 0.917
+  },
+  "HIRAN": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 28,
+   "share": 0.786
+  },
+  "KUDNA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 12,
+   "share": 0.917
+  },
+  "PALLA": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 35,
+   "share": 0.8
+  },
+  "KIRTI NGR": {
+   "zone_id": 111,
+   "station": "KIRTI NAGAR",
+   "n": 40,
+   "share": 0.875
+  },
+  "ITBP": {
+   "zone_id": 83,
+   "station": "SANGAM VIHAR",
+   "n": 14,
+   "share": 0.643
+  },
+  "TAJ HOTEL": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 16,
+   "share": 0.938
+  },
+  "PATEL MARG": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 28,
+   "share": 0.75
+  },
+  "PATEL CHOWK": {
+   "zone_id": 118,
+   "station": "PARLIAMENT STREET",
+   "n": 31,
+   "share": 0.871
+  },
+  "GOYLA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 14,
+   "share": 0.929
+  },
+  "DILSAD GARDEN": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 17,
+   "share": 0.765
+  },
+  "PREM BARI": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 27,
+   "share": 0.667
+  },
+  "SONIYA": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 23,
+   "share": 0.783
+  },
+  "SONIYA VIHAR": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 21,
+   "share": 0.857
+  },
+  "BRIJPURI": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 12,
+   "share": 0.917
+  },
+  "BAND ROAD": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 40,
+   "share": 0.625
+  },
+  "AYA": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 28,
+   "share": 0.821
+  },
+  "SATBARI": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 19,
+   "share": 0.789
+  },
+  "SARDAR PATEL": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 35,
+   "share": 0.743
+  },
+  "DELHI UNIVERSITY": {
+   "zone_id": 142,
+   "station": "MAURICE NAGAR",
+   "n": 19,
+   "share": 0.789
+  },
+  "NASIRPUR": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 17,
+   "share": 0.647
+  },
+  "KUKREJA": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 16,
+   "share": 0.812
+  },
+  "SOUTH PART": {
+   "zone_id": 113,
+   "station": "K.M.PUR",
+   "n": 23,
+   "share": 0.87
+  },
+  "GULABI BAGH": {
+   "zone_id": 153,
+   "station": "GULABI BAGH",
+   "n": 35,
+   "share": 0.771
+  },
+  "VAN": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 90,
+   "share": 0.622
+  },
+  "COURT RED": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 20,
+   "share": 0.85
+  },
+  "KEWAL PARK": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 21,
+   "share": 0.81
+  },
+  "KEWAL": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 21,
+   "share": 0.81
+  },
+  "DWARKA LINK": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 17,
+   "share": 0.706
+  },
+  "SINGHU BORDER": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 69,
+   "share": 0.797
+  },
+  "SINGHU": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 79,
+   "share": 0.772
+  },
+  "PUL PRAHLADPUR": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 14,
+   "share": 1.0
+  },
+  "KIRARI": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 67,
+   "share": 0.806
+  },
+  "SULEMAN": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "DDU": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 15,
+   "share": 0.667
+  },
+  "BJP OFFICE": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 13,
+   "share": 0.615
+  },
+  "KALINDI KUNJ": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 73,
+   "share": 0.63
+  },
+  "KALINDI": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 75,
+   "share": 0.613
+  },
+  "DISTT CENTER": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 18,
+   "share": 0.889
+  },
+  "NAGAR TERMINAL": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "ROAD PUNJABI": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 12,
+   "share": 0.917
+  },
+  "CLUB ROAD": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 33,
+   "share": 0.818
+  },
+  "RAJOKRI": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 47,
+   "share": 0.979
+  },
+  "YAMUNA BAZAR": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 32,
+   "share": 0.781
+  },
+  "KUNJ FLY": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 12,
+   "share": 0.75
+  },
+  "SOUTH MOTI": {
+   "zone_id": 86,
+   "station": "SOUTH CAMPUS",
+   "n": 15,
+   "share": 0.933
+  },
+  "GREATER": {
+   "zone_id": 108,
+   "station": "GREATER KAILASH",
+   "n": 16,
+   "share": 0.938
+  },
+  "GREATER KAILASH": {
+   "zone_id": 108,
+   "station": "GREATER KAILASH",
+   "n": 15,
+   "share": 0.933
+  },
+  "KARKARI": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 23,
+   "share": 0.739
+  },
+  "BARAPULA FLY": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 13,
+   "share": 0.769
+  },
+  "NEW USMAN": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 27,
+   "share": 0.926
+  },
+  "KUNJ FLYOVER": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 12,
+   "share": 0.75
+  },
+  "PASS BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 17,
+   "share": 0.824
+  },
+  "FILMISTAN": {
+   "zone_id": 129,
+   "station": "D.B.G.ROAD",
+   "n": 15,
+   "share": 0.667
+  },
+  "AZAD MKT": {
+   "zone_id": 156,
+   "station": "BARA HINDU RAO",
+   "n": 14,
+   "share": 0.643
+  },
+  "NEW FRIENDS": {
+   "zone_id": 75,
+   "station": "NEW FRIENDS COLONY",
+   "n": 20,
+   "share": 1.0
+  },
+  "FRIENDS": {
+   "zone_id": 75,
+   "station": "NEW FRIENDS COLONY",
+   "n": 30,
+   "share": 0.667
+  },
+  "FRIENDS COLONY": {
+   "zone_id": 75,
+   "station": "NEW FRIENDS COLONY",
+   "n": 15,
+   "share": 0.933
+  },
+  "JHANSI ROAD": {
+   "zone_id": 101,
+   "station": "PAHAR GANJ",
+   "n": 16,
+   "share": 0.625
+  },
+  "SAKET COURT": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 13,
+   "share": 0.923
+  },
+  "BARAR": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 12,
+   "share": 0.75
+  },
+  "SAROJNI": {
+   "zone_id": 107,
+   "station": "SAROJINI NAGAR",
+   "n": 17,
+   "share": 0.941
+  },
+  "NAGRI BUS": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 12,
+   "share": 0.917
+  },
+  "BLOCK JAHANGIR": {
+   "zone_id": 92,
+   "station": "JAHANGIR PURI",
+   "n": 12,
+   "share": 1.0
+  },
+  "KOHAT": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 25,
+   "share": 0.8
+  },
+  "KOHAT ENCLAVE": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 16,
+   "share": 0.812
+  },
+  "TEEN MURTI": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 14,
+   "share": 0.929
+  },
+  "WAZIRPUR": {
+   "zone_id": 70,
+   "station": "ASHOK VIHAR",
+   "n": 100,
+   "share": 0.66
+  },
+  "SAKAR": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 13,
+   "share": 0.615
+  },
+  "ASHOK PARK": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 15,
+   "share": 1.0
+  },
+  "BAKOLI": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 20,
+   "share": 1.0
+  },
+  "MADANPUR KHADAR": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 28,
+   "share": 0.821
+  },
+  "MADANPUR": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 39,
+   "share": 0.641
+  },
+  "BAPROLA": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 31,
+   "share": 0.903
+  },
+  "TUGLAKABAD MAIN": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 12,
+   "share": 0.833
+  },
+  "MAYAPURI FLYOVER": {
+   "zone_id": 81,
+   "station": "MAYA PURI",
+   "n": 14,
+   "share": 0.714
+  },
+  "LODI": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 12,
+   "share": 0.833
+  },
+  "TIHAR": {
+   "zone_id": 96,
+   "station": "HARI NAGAR",
+   "n": 42,
+   "share": 0.857
+  },
+  "TIHAR JAIL": {
+   "zone_id": 96,
+   "station": "HARI NAGAR",
+   "n": 40,
+   "share": 0.875
+  },
+  "CHATTARPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 22,
+   "share": 0.818
+  },
+  "KARALA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 75,
+   "share": 0.787
+  },
+  "NAGAR BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 25,
+   "share": 0.8
+  },
+  "CHHAWLA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 50,
+   "share": 0.76
+  },
+  "SHADI": {
+   "zone_id": 90,
+   "station": "PATEL NAGAR",
+   "n": 30,
+   "share": 0.7
+  },
+  "SHADI PUR": {
+   "zone_id": 90,
+   "station": "PATEL NAGAR",
+   "n": 29,
+   "share": 0.724
+  },
+  "ARCHNA": {
+   "zone_id": 108,
+   "station": "GREATER KAILASH",
+   "n": 18,
+   "share": 1.0
+  },
+  "ALI PUR": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 98,
+   "share": 0.857
+  },
+  "ITO RED": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 41,
+   "share": 0.951
+  },
+  "ENCLAVE BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 15,
+   "share": 1.0
+  },
+  "KAUSHIK ENCLAVE": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 12,
+   "share": 0.833
+  },
+  "KAUSHIK": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 15,
+   "share": 0.867
+  },
+  "DAYA": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 20,
+   "share": 0.75
+  },
+  "DAYA BASTI": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 19,
+   "share": 0.789
+  },
+  "PURA BUS": {
+   "zone_id": 87,
+   "station": "BHAJAN PURA",
+   "n": 14,
+   "share": 0.857
+  },
+  "PURA RED": {
+   "zone_id": 40,
+   "station": "SEELAM PUR",
+   "n": 23,
+   "share": 0.609
+  },
+  "PASS OKHLA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 21,
+   "share": 0.81
+  },
+  "SONIA VIHAR": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 92,
+   "share": 0.87
+  },
+  "SONIA": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 111,
+   "share": 0.739
+  },
+  "ROAD KAROL": {
+   "zone_id": 95,
+   "station": "KAROL BAGH",
+   "n": 27,
+   "share": 0.667
+  },
+  "PUSTA NEW": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 25,
+   "share": 0.92
+  },
+  "KALKA MANDIR": {
+   "zone_id": 56,
+   "station": "KALKAJI",
+   "n": 18,
+   "share": 0.667
+  },
+  "BLOCK MANGOLPURI": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 19,
+   "share": 1.0
+  },
+  "CHATTAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 16,
+   "share": 0.812
+  },
+  "CHATTAR PUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 16,
+   "share": 0.812
+  },
+  "NATHU COLONY": {
+   "zone_id": 137,
+   "station": "MANSAROVER PARK",
+   "n": 19,
+   "share": 0.789
+  },
+  "INDER PURI": {
+   "zone_id": 132,
+   "station": "INDERPURI",
+   "n": 35,
+   "share": 0.943
+  },
+  "GHEVRA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 51,
+   "share": 0.725
+  },
+  "HASAN": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 19,
+   "share": 0.947
+  },
+  "KUAN PAS": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 17,
+   "share": 0.882
+  },
+  "PILLOR DHAULA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 13,
+   "share": 1.0
+  },
+  "HASAN PUR": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 18,
+   "share": 0.944
+  },
+  "CHHATERPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 19,
+   "share": 0.632
+  },
+  "TAGORE GARDEN": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 20,
+   "share": 1.0
+  },
+  "TAGORE": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 31,
+   "share": 0.903
+  },
+  "PREMBARI": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 13,
+   "share": 0.846
+  },
+  "LODHI COLONY": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 21,
+   "share": 0.714
+  },
+  "MANGOLPURI BLOCK": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 16,
+   "share": 1.0
+  },
+  "LIBERTY": {
+   "zone_id": 129,
+   "station": "D.B.G.ROAD",
+   "n": 17,
+   "share": 0.882
+  },
+  "LIBERTY CINEMA": {
+   "zone_id": 129,
+   "station": "D.B.G.ROAD",
+   "n": 13,
+   "share": 0.923
+  },
+  "MANGOLPUR": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 16,
+   "share": 1.0
+  },
+  "WEST ENCLAVE": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 21,
+   "share": 1.0
+  },
+  "CHATERPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 22,
+   "share": 0.773
+  },
+  "MUKAND PUR": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 39,
+   "share": 0.744
+  },
+  "MUKAND": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 42,
+   "share": 0.69
+  },
+  "AMBEDKAR HOSPITAL": {
+   "zone_id": 120,
+   "station": "NORTH ROHINI",
+   "n": 21,
+   "share": 0.857
+  },
+  "SHASTRI NGR": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 16,
+   "share": 0.75
+  },
+  "DHULA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 22,
+   "share": 0.727
+  },
+  "GHAZIPUR FLYOVER": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 14,
+   "share": 0.714
+  },
+  "MOHAN ESTATE": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 20,
+   "share": 1.0
+  },
+  "ESTATE": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 32,
+   "share": 0.625
+  },
+  "SAMNE SANGAM": {
+   "zone_id": 83,
+   "station": "SANGAM VIHAR",
+   "n": 15,
+   "share": 0.867
+  },
+  "LAL CHOWK": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 17,
+   "share": 0.882
+  },
+  "SHRI LAL": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 13,
+   "share": 0.846
+  },
+  "UDYOG": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 24,
+   "share": 0.667
+  },
+  "GOLA DAIRY": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 28,
+   "share": 0.893
+  },
+  "GTB NAGAR": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 24,
+   "share": 0.667
+  },
+  "KHERI": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 16,
+   "share": 0.812
+  },
+  "SAMNE OKHLA": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 17,
+   "share": 0.882
+  },
+  "HARISH CHANDER": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 16,
+   "share": 0.938
+  },
+  "RAJA HARISH": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 14,
+   "share": 1.0
+  },
+  "GHOGHA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 20,
+   "share": 1.0
+  },
+  "ASHRAM FLYOVER": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 27,
+   "share": 1.0
+  },
+  "VIKASPURI": {
+   "zone_id": 58,
+   "station": "VIKAS PURI",
+   "n": 76,
+   "share": 0.645
+  },
+  "MAJLISH PARK": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "MAJLISH": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "PURANA KAKROLA": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 15,
+   "share": 1.0
+  },
+  "KAKROLA ROAD": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 22,
+   "share": 0.818
+  },
+  "TUDA": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 16,
+   "share": 1.0
+  },
+  "TUDA MANDI": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 16,
+   "share": 1.0
+  },
+  "SAMNE UTTAM": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 15,
+   "share": 0.667
+  },
+  "NAWADA": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 32,
+   "share": 0.906
+  },
+  "GATE BUS": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 27,
+   "share": 0.852
+  },
+  "CHAWALA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 21,
+   "share": 0.762
+  },
+  "BADLI METRO": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 16,
+   "share": 0.625
+  },
+  "DEEP VIHAR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 21,
+   "share": 0.619
+  },
+  "CHOTA": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 17,
+   "share": 0.647
+  },
+  "SWAROOP NGR": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 33,
+   "share": 0.727
+  },
+  "NANGLOI RAILWAY": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 18,
+   "share": 0.722
+  },
+  "VAN CHOWK": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 13,
+   "share": 0.615
+  },
+  "SHANTI VAN": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 67,
+   "share": 0.657
+  },
+  "VAN RED": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 26,
+   "share": 0.654
+  },
+  "DWARKA SIDE": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 13,
+   "share": 0.769
+  },
+  "MUKUNDPUR FLYOVER": {
+   "zone_id": 37,
+   "station": "BHALSWA DAIRY",
+   "n": 14,
+   "share": 0.857
+  },
+  "AKSARDHAM": {
+   "zone_id": 30,
+   "station": "MANDAWALI",
+   "n": 13,
+   "share": 0.615
+  },
+  "ROOP": {
+   "zone_id": 152,
+   "station": "ROOP NAGAR",
+   "n": 25,
+   "share": 0.72
+  },
+  "PAR BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 13,
+   "share": 0.846
+  },
+  "DABRI MORE": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 0.75
+  },
+  "BIJWASAN ROAD": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 13,
+   "share": 0.923
+  },
+  "PLACE RED": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 28,
+   "share": 0.75
+  },
+  "PARPAR": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 14,
+   "share": 0.643
+  },
+  "BABAR PUR": {
+   "zone_id": 131,
+   "station": "WELCOME",
+   "n": 14,
+   "share": 0.714
+  },
+  "BABAR": {
+   "zone_id": 131,
+   "station": "WELCOME",
+   "n": 15,
+   "share": 0.667
+  },
+  "NIRMAN": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 33,
+   "share": 0.879
+  },
+  "NIRMAN VIHAR": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 31,
+   "share": 0.903
+  },
+  "RAJENDER NAGAR": {
+   "zone_id": 143,
+   "station": "RAJINDER NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "PAS NANGLOI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 16,
+   "share": 0.875
+  },
+  "VIKAS NAGAR": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 25,
+   "share": 0.64
+  },
+  "DHOULA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 16,
+   "share": 0.75
+  },
+  "SHAHIN BAGH": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "APOLO HOSPITAL": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 17,
+   "share": 0.941
+  },
+  "SHAHIN": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 17,
+   "share": 0.765
+  },
+  "NAWADA METRO": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 20,
+   "share": 0.9
+  },
+  "GANDHI TRANSPORT": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 29,
+   "share": 0.621
+  },
+  "KANCHAN": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 29,
+   "share": 0.759
+  },
+  "BARA KHAMBA": {
+   "zone_id": 141,
+   "station": "BARA KHAMBA ROAD",
+   "n": 12,
+   "share": 1.0
+  },
+  "SEKH": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 26,
+   "share": 0.615
+  },
+  "SEKH SARAI": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 26,
+   "share": 0.615
+  },
+  "BUDHA": {
+   "zone_id": 47,
+   "station": "CHANAKYA PURI",
+   "n": 15,
+   "share": 0.667
+  },
+  "GOKULPURI": {
+   "zone_id": 97,
+   "station": "GOKUL PURI",
+   "n": 29,
+   "share": 1.0
+  },
+  "PUSTA SHASTRI": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 13,
+   "share": 0.615
+  },
+  "PARK KHAJURI": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 13,
+   "share": 0.615
+  },
+  "GARDEN RED": {
+   "zone_id": 46,
+   "station": "RAJOURI GARDEN",
+   "n": 16,
+   "share": 0.812
+  },
+  "SUNDER NAGRI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "MITRAU": {
+   "zone_id": 122,
+   "station": "BABA HARIDAS NAGAR",
+   "n": 13,
+   "share": 0.769
+  },
+  "SURAJMAL STADIUM": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 13,
+   "share": 1.0
+  },
+  "KHAS METRO": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 13,
+   "share": 1.0
+  },
+  "TAHIR PUR": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 41,
+   "share": 0.756
+  },
+  "TAHIR": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 41,
+   "share": 0.756
+  },
+  "MANDOLI CHUNGI": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 21,
+   "share": 0.857
+  },
+  "NIZAMUDEEN": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 20,
+   "share": 0.75
+  },
+  "KHAN FLYOVER": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 15,
+   "share": 1.0
+  },
+  "PHQ": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 13,
+   "share": 1.0
+  },
+  "CHANDNI CHOWK": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 12,
+   "share": 1.0
+  },
+  "CHANDNI": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 14,
+   "share": 1.0
+  },
+  "BHATI": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 26,
+   "share": 0.846
+  },
+  "KAPASHERA BORDER": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 14,
+   "share": 1.0
+  },
+  "TURA": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 18,
+   "share": 1.0
+  },
+  "TURA MANDI": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 18,
+   "share": 1.0
+  },
+  "GOPINATH": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 15,
+   "share": 1.0
+  },
+  "TANKI ROAD": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 14,
+   "share": 0.857
+  },
+  "OLD SEEMA": {
+   "zone_id": 80,
+   "station": "SEEMA PURI",
+   "n": 12,
+   "share": 0.667
+  },
+  "BASE HOSPITAL": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 22,
+   "share": 0.773
+  },
+  "KESHAVPUR": {
+   "zone_id": 149,
+   "station": "KHYALA",
+   "n": 12,
+   "share": 0.917
+  },
+  "DND FLYOVER": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 33,
+   "share": 0.606
+  },
+  "SUKHI NAHAR": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 22,
+   "share": 0.636
+  },
+  "LAMPUR": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 19,
+   "share": 1.0
+  },
+  "SEC POCKET": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 13,
+   "share": 0.615
+  },
+  "NANGLOI FLYOVER": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 12,
+   "share": 1.0
+  },
+  "EDM": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 16,
+   "share": 0.75
+  },
+  "EDM MALL": {
+   "zone_id": 49,
+   "station": "MADHU VIHAR",
+   "n": 15,
+   "share": 0.733
+  },
+  "MADIPUR METRO": {
+   "zone_id": 12,
+   "station": "PUNJABI BAGH",
+   "n": 22,
+   "share": 1.0
+  },
+  "SAMAI PUR": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 21,
+   "share": 0.762
+  },
+  "CHHAWALA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 15,
+   "share": 0.867
+  },
+  "VIJAY NAGAR": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 35,
+   "share": 0.629
+  },
+  "ITO FLY": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 18,
+   "share": 0.833
+  },
+  "NAGARI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 39,
+   "share": 0.872
+  },
+  "ANDREWS": {
+   "zone_id": 89,
+   "station": "DEFENCE COLONY",
+   "n": 12,
+   "share": 0.75
+  },
+  "BAWANA INDUSTRIAL": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 24,
+   "share": 1.0
+  },
+  "HARKESH": {
+   "zone_id": 19,
+   "station": "OKHLA INDUSTRIAL AREA",
+   "n": 38,
+   "share": 0.605
+  },
+  "NEW ASHOK": {
+   "zone_id": 74,
+   "station": "NEW ASHOK NAGAR",
+   "n": 37,
+   "share": 1.0
+  },
+  "TILAK PUL": {
+   "zone_id": 11,
+   "station": "JANAK PURI",
+   "n": 15,
+   "share": 0.733
+  },
+  "BABA HARIDAS": {
+   "zone_id": 122,
+   "station": "BABA HARIDAS NAGAR",
+   "n": 16,
+   "share": 0.875
+  },
+  "HARIDAS": {
+   "zone_id": 122,
+   "station": "BABA HARIDAS NAGAR",
+   "n": 16,
+   "share": 0.875
+  },
+  "HAIDERPUR": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 18,
+   "share": 0.889
+  },
+  "AWANTIKA": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 14,
+   "share": 0.643
+  },
+  "MAYA HOSPITAL": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 14,
+   "share": 0.643
+  },
+  "KAYA MAYA": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 38,
+   "share": 0.763
+  },
+  "KAYA": {
+   "zone_id": 71,
+   "station": "PUL PRAHLAD PUR",
+   "n": 39,
+   "share": 0.744
+  },
+  "KISHANGARH": {
+   "zone_id": 77,
+   "station": "VASANT KUNJ NORTH",
+   "n": 12,
+   "share": 0.833
+  },
+  "KAUN": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 13,
+   "share": 0.615
+  },
+  "AIIMS SAMNE": {
+   "zone_id": 32,
+   "station": "HAUZ KHAS",
+   "n": 12,
+   "share": 0.917
+  },
+  "AALI": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 38,
+   "share": 0.921
+  },
+  "BAL BHAWAN": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 12,
+   "share": 0.917
+  },
+  "NARAINA FLYOVER": {
+   "zone_id": 91,
+   "station": "NARAINA",
+   "n": 17,
+   "share": 1.0
+  },
+  "MANDI NAJAFGARH": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 18,
+   "share": 0.778
+  },
+  "BANK COLONY": {
+   "zone_id": 138,
+   "station": "HARSH VIHAR",
+   "n": 16,
+   "share": 0.688
+  },
+  "SANJAY POINT": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 14,
+   "share": 0.929
+  },
+  "BEGAMPUR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 29,
+   "share": 1.0
+  },
+  "SAHIN": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 14,
+   "share": 0.929
+  },
+  "KANCHAN KUNJ": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 19,
+   "share": 1.0
+  },
+  "SAROJ HOSPITAL": {
+   "zone_id": 59,
+   "station": "PARSHANT VIHAR",
+   "n": 13,
+   "share": 0.615
+  },
+  "APPOLO HOSPITAL": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 15,
+   "share": 1.0
+  },
+  "APPOLO": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 31,
+   "share": 0.871
+  },
+  "TODA PUR": {
+   "zone_id": 132,
+   "station": "INDERPURI",
+   "n": 13,
+   "share": 1.0
+  },
+  "DASS": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 25,
+   "share": 0.64
+  },
+  "CHATTER PUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 15,
+   "share": 0.867
+  },
+  "CHATTER": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 21,
+   "share": 0.762
+  },
+  "MAR DEYA": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 17,
+   "share": 0.706
+  },
+  "PATHAR": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 14,
+   "share": 0.714
+  },
+  "AIIMS FLYOVER": {
+   "zone_id": 107,
+   "station": "SAROJINI NAGAR",
+   "n": 15,
+   "share": 0.6
+  },
+  "NEAR ISKON": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 12,
+   "share": 0.667
+  },
+  "PATPARGANJ PREET": {
+   "zone_id": 119,
+   "station": "PREET VIHAR",
+   "n": 20,
+   "share": 1.0
+  },
+  "JALEBI": {
+   "zone_id": 116,
+   "station": "SULTAN PURI",
+   "n": 33,
+   "share": 0.758
+  },
+  "JALEBI CHOWK": {
+   "zone_id": 116,
+   "station": "SULTAN PURI",
+   "n": 31,
+   "share": 0.742
+  },
+  "AZAD MARKET": {
+   "zone_id": 156,
+   "station": "BARA HINDU RAO",
+   "n": 21,
+   "share": 0.81
+  },
+  "KHA BUS": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 12,
+   "share": 0.917
+  },
+  "SAMOSA CHOWK": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 14,
+   "share": 0.714
+  },
+  "PUR RAILWAY": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 19,
+   "share": 0.632
+  },
+  "PRATAP BAGH": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 12,
+   "share": 0.667
+  },
+  "GAON RED": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 13,
+   "share": 0.615
+  },
+  "AALI GAON": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 20,
+   "share": 0.95
+  },
+  "PARVAT": {
+   "zone_id": 139,
+   "station": "ANAND PARBAT",
+   "n": 16,
+   "share": 0.938
+  },
+  "ANAND PARVAT": {
+   "zone_id": 139,
+   "station": "ANAND PARBAT",
+   "n": 14,
+   "share": 1.0
+  },
+  "POT RED": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "BHWAN": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 25,
+   "share": 0.72
+  },
+  "NEAR SAFARDGANG": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "BHWAN OPP": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "SAFARDGANG": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "RAJIV GANDI": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 19,
+   "share": 0.947
+  },
+  "SAFARDGANG AIR": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "GANDI BHWAN": {
+   "zone_id": 105,
+   "station": "TUGLAK ROAD",
+   "n": 18,
+   "share": 1.0
+  },
+  "LEE": {
+   "zone_id": 118,
+   "station": "PARLIAMENT STREET",
+   "n": 12,
+   "share": 0.667
+  },
+  "MUNDAKA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 13,
+   "share": 0.923
+  },
+  "KANHIYA NAGAR": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 14,
+   "share": 0.714
+  },
+  "MOHAN SINGH": {
+   "zone_id": 35,
+   "station": "R.K.PURAM",
+   "n": 15,
+   "share": 0.733
+  },
+  "PUSTA UPAR": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 12,
+   "share": 0.833
+  },
+  "GADE MAR": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 16,
+   "share": 0.75
+  },
+  "RTV WALA": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "RTV": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "WALA GADE": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "SAMNE RTV": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "PICHA KAR": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 17,
+   "share": 0.706
+  },
+  "DEYA PICHA": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 12,
+   "share": 1.0
+  },
+  "KAR RAHA": {
+   "zone_id": 65,
+   "station": "DABRI",
+   "n": 15,
+   "share": 0.8
+  },
+  "SADAR BAJAR": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 15,
+   "share": 1.0
+  },
+  "JONAPUR": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 18,
+   "share": 1.0
+  },
+  "MULTAN NGR": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "SHANTIVAN": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 12,
+   "share": 0.75
+  },
+  "BHAGWAN MAHAVEER": {
+   "zone_id": 120,
+   "station": "NORTH ROHINI",
+   "n": 12,
+   "share": 0.667
+  },
+  "KALYANPURI": {
+   "zone_id": 117,
+   "station": "KALYAN PURI",
+   "n": 21,
+   "share": 1.0
+  },
+  "PUR MANDIR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 16,
+   "share": 0.75
+  },
+  "NAGLI PUNA": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 13,
+   "share": 0.615
+  },
+  "MUKHERJI NAGAR": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 22,
+   "share": 0.955
+  },
+  "MUKHERJI": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 24,
+   "share": 0.917
+  },
+  "DAKSHIN": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 27,
+   "share": 0.741
+  },
+  "DAKSHIN PURI": {
+   "zone_id": 57,
+   "station": "AMBEDKAR NAGAR",
+   "n": 26,
+   "share": 0.769
+  },
+  "VIKAS NGR": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 21,
+   "share": 0.762
+  },
+  "JOR": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 30,
+   "share": 0.867
+  },
+  "JOR BAGH": {
+   "zone_id": 79,
+   "station": "LODHI COLONY",
+   "n": 26,
+   "share": 0.923
+  },
+  "GOLDEN GATE": {
+   "zone_id": 81,
+   "station": "MAYA PURI",
+   "n": 15,
+   "share": 1.0
+  },
+  "AYA NAGAR": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 19,
+   "share": 0.895
+  },
+  "PUSTA SONIA": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "LALITA PARK": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 17,
+   "share": 1.0
+  },
+  "LALITA": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 18,
+   "share": 0.944
+  },
+  "TIKRI KALAN": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 15,
+   "share": 1.0
+  },
+  "DND FLY": {
+   "zone_id": 2,
+   "station": "SUNLIGHT COLONY",
+   "n": 51,
+   "share": 0.804
+  },
+  "MUKHARJI": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 22,
+   "share": 0.864
+  },
+  "DEFENCE CLY": {
+   "zone_id": 89,
+   "station": "DEFENCE COLONY",
+   "n": 17,
+   "share": 0.706
+  },
+  "TARA APPT": {
+   "zone_id": 76,
+   "station": "GOVIND PURI",
+   "n": 12,
+   "share": 0.75
+  },
+  "ASIAN MARKET": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 16,
+   "share": 0.688
+  },
+  "ASIAN": {
+   "zone_id": 43,
+   "station": "SAKET",
+   "n": 22,
+   "share": 0.636
+  },
+  "GUPTA MARKET": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 12,
+   "share": 0.667
+  },
+  "GANDHI NGR": {
+   "zone_id": 145,
+   "station": "GANDHI NAGAR",
+   "n": 33,
+   "share": 0.697
+  },
+  "BARI PUL": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 16,
+   "share": 0.688
+  },
+  "PASS AZAD": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 13,
+   "share": 0.615
+  },
+  "ROHINI SECT": {
+   "zone_id": 59,
+   "station": "PARSHANT VIHAR",
+   "n": 12,
+   "share": 0.667
+  },
+  "AZADPUR FLYOVER": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 19,
+   "share": 0.684
+  },
+  "ADARSH NGR": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "SIRASPUR": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 15,
+   "share": 0.733
+  },
+  "SAMALKA": {
+   "zone_id": 33,
+   "station": "KAPASHERA",
+   "n": 13,
+   "share": 1.0
+  },
+  "RAJ NGR": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 12,
+   "share": 0.917
+  },
+  "ROAD JAITPUR": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "SAHIN BAGH": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "NEHRU VIHAR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 20,
+   "share": 0.65
+  },
+  "SOUTH CAMPUS": {
+   "zone_id": 86,
+   "station": "SOUTH CAMPUS",
+   "n": 17,
+   "share": 0.882
+  },
+  "MOHAN MANDIR": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 18,
+   "share": 0.889
+  },
+  "GNO NALA": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 14,
+   "share": 1.0
+  },
+  "ROAD DABRI": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 21,
+   "share": 0.857
+  },
+  "MANDIR GNO": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 14,
+   "share": 1.0
+  },
+  "GNO": {
+   "zone_id": 134,
+   "station": "SAGAR PUR",
+   "n": 19,
+   "share": 0.737
+  },
+  "KIRBI PLACE": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 21,
+   "share": 1.0
+  },
+  "KIRBI": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 22,
+   "share": 1.0
+  },
+  "RAMA VIHAR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 23,
+   "share": 0.739
+  },
+  "ITO LAXMI": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 25,
+   "share": 0.64
+  },
+  "SEELAMPUR METRO": {
+   "zone_id": 40,
+   "station": "SEELAM PUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "NAND NAGARI": {
+   "zone_id": 55,
+   "station": "NAND NAGRI",
+   "n": 27,
+   "share": 0.852
+  },
+  "PAR SARITA": {
+   "zone_id": 5,
+   "station": "SARITA VIHAR",
+   "n": 17,
+   "share": 0.882
+  },
+  "NFC": {
+   "zone_id": 75,
+   "station": "NEW FRIENDS COLONY",
+   "n": 21,
+   "share": 0.762
+  },
+  "NEHRU NAGAR": {
+   "zone_id": 45,
+   "station": "LAJPAT NAGAR",
+   "n": 21,
+   "share": 0.619
+  },
+  "ASHRAM METRO": {
+   "zone_id": 99,
+   "station": "MANDIR MARG",
+   "n": 12,
+   "share": 0.75
+  },
+  "KOTWALI": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 15,
+   "share": 0.933
+  },
+  "KHALE KHA": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 13,
+   "share": 0.615
+  },
+  "ROHINI EAST": {
+   "zone_id": 120,
+   "station": "NORTH ROHINI",
+   "n": 19,
+   "share": 0.737
+  },
+  "NIRANKARI COLONY": {
+   "zone_id": 63,
+   "station": "MUKHERJI NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "AIRPORT PASS": {
+   "zone_id": 133,
+   "station": "IGI T-3",
+   "n": 12,
+   "share": 0.75
+  },
+  "VIDHAN": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 17,
+   "share": 0.941
+  },
+  "VIDHAN SABHA": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 17,
+   "share": 0.941
+  },
+  "SABHA": {
+   "zone_id": 68,
+   "station": "CIVIL LINES",
+   "n": 20,
+   "share": 0.9
+  },
+  "HOLA": {
+   "zone_id": 29,
+   "station": "FATEHPUR BERI",
+   "n": 16,
+   "share": 0.875
+  },
+  "TODAPUR": {
+   "zone_id": 132,
+   "station": "INDERPURI",
+   "n": 16,
+   "share": 0.875
+  },
+  "KARAWAL NGR": {
+   "zone_id": 128,
+   "station": "KARAWAL NAGAR",
+   "n": 16,
+   "share": 0.875
+  },
+  "BURARI AUTHORITY": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 12,
+   "share": 0.667
+  },
+  "TRI": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 13,
+   "share": 0.615
+  },
+  "SHYAM LAL": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 19,
+   "share": 0.632
+  },
+  "SAROJINI NAGAR": {
+   "zone_id": 107,
+   "station": "SAROJINI NAGAR",
+   "n": 22,
+   "share": 0.955
+  },
+  "SAROJINI": {
+   "zone_id": 107,
+   "station": "SAROJINI NAGAR",
+   "n": 34,
+   "share": 0.971
+  },
+  "BAWANA COLONY": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 23,
+   "share": 0.609
+  },
+  "CHATAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 13,
+   "share": 0.769
+  },
+  "MUBARAK": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 24,
+   "share": 0.792
+  },
+  "MUBARAK PUR": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 19,
+   "share": 0.737
+  },
+  "NATHU PURA": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 16,
+   "share": 0.75
+  },
+  "NILOTHI": {
+   "zone_id": 127,
+   "station": "NIHAL VIHAR",
+   "n": 23,
+   "share": 0.739
+  },
+  "BAZAR HANUMAN": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 12,
+   "share": 0.917
+  },
+  "PALAM SIDE": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 12,
+   "share": 0.75
+  },
+  "SAMNE MAHIPAL": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 12,
+   "share": 1.0
+  },
+  "CHATTERPUR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 33,
+   "share": 0.697
+  },
+  "GANESH NAGAR": {
+   "zone_id": 30,
+   "station": "MANDAWALI",
+   "n": 18,
+   "share": 0.611
+  },
+  "ZOO": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 32,
+   "share": 0.656
+  },
+  "RANI KHERA": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 13,
+   "share": 0.846
+  },
+  "AIMS TARAF": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 12,
+   "share": 0.75
+  },
+  "LAWRANCE": {
+   "zone_id": 112,
+   "station": "KESHAV PURAM",
+   "n": 12,
+   "share": 0.917
+  },
+  "SUBROTO": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 15,
+   "share": 0.867
+  },
+  "SUBROTO PARK": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 12,
+   "share": 0.833
+  },
+  "PAHLE RED": {
+   "zone_id": 151,
+   "station": "IGI T-1",
+   "n": 16,
+   "share": 0.688
+  },
+  "ARJUN PARK": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 15,
+   "share": 0.733
+  },
+  "GAZI": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 21,
+   "share": 0.857
+  },
+  "GAZI PUR": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 20,
+   "share": 0.85
+  },
+  "PAR NARELA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 18,
+   "share": 1.0
+  },
+  "ANDHERIA": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 16,
+   "share": 0.812
+  },
+  "ASHOK NGR": {
+   "zone_id": 74,
+   "station": "NEW ASHOK NAGAR",
+   "n": 19,
+   "share": 0.632
+  },
+  "PASS NANGLOI": {
+   "zone_id": 22,
+   "station": "NANGLOI",
+   "n": 18,
+   "share": 0.722
+  },
+  "AJMAL": {
+   "zone_id": 95,
+   "station": "KAROL BAGH",
+   "n": 12,
+   "share": 0.833
+  },
+  "ZAKHIRA FLYOVER": {
+   "zone_id": 60,
+   "station": "SARAI ROHILLA",
+   "n": 12,
+   "share": 0.667
+  },
+  "LAL BAGH": {
+   "zone_id": 23,
+   "station": "ADARSH NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "OVER UTERTE": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 15,
+   "share": 0.8
+  },
+  "KUTUB MINAR": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 18,
+   "share": 0.944
+  },
+  "LOHIYA": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 22,
+   "share": 0.773
+  },
+  "ASHOKA ROAD": {
+   "zone_id": 118,
+   "station": "PARLIAMENT STREET",
+   "n": 23,
+   "share": 0.739
+  },
+  "KARAM PURA": {
+   "zone_id": 73,
+   "station": "MOTI NAGAR",
+   "n": 15,
+   "share": 0.8
+  },
+  "KARAM": {
+   "zone_id": 73,
+   "station": "MOTI NAGAR",
+   "n": 16,
+   "share": 0.75
+  },
+  "MODI MIL": {
+   "zone_id": 66,
+   "station": "AMAR COLONY",
+   "n": 21,
+   "share": 0.619
+  },
+  "ROHINI JAIL": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 21,
+   "share": 0.619
+  },
+  "DAIRY FARM": {
+   "zone_id": 61,
+   "station": "GHAZIPUR",
+   "n": 24,
+   "share": 0.958
+  },
+  "CHANCHAL": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 13,
+   "share": 0.923
+  },
+  "CHANCHAL PARK": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 12,
+   "share": 1.0
+  },
+  "DWARKA MORE": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 25,
+   "share": 0.64
+  },
+  "NANAKSAR": {
+   "zone_id": 93,
+   "station": "SONIA VIHAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "UDYOG NAGAR": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 13,
+   "share": 1.0
+  },
+  "SHAHDARA FLYOVER": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 26,
+   "share": 0.885
+  },
+  "PASS UTTAM": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 16,
+   "share": 0.688
+  },
+  "SHYAMLAL": {
+   "zone_id": 72,
+   "station": "SHAHDARA",
+   "n": 13,
+   "share": 0.692
+  },
+  "JAGAT PUR": {
+   "zone_id": 3,
+   "station": "TIMAR PUR",
+   "n": 14,
+   "share": 0.643
+  },
+  "NGR BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 12,
+   "share": 0.917
+  },
+  "KUNA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 22,
+   "share": 0.773
+  },
+  "DHAULA KUNA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 14,
+   "share": 0.714
+  },
+  "PALAM FATAK": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 12,
+   "share": 1.0
+  },
+  "ROAD BURARI": {
+   "zone_id": 8,
+   "station": "BURARI",
+   "n": 22,
+   "share": 0.818
+  },
+  "SAMNE BAWANA": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 14,
+   "share": 0.857
+  },
+  "VISHRAM": {
+   "zone_id": 124,
+   "station": "SOUTH ROHINI",
+   "n": 14,
+   "share": 0.643
+  },
+  "VISHRAM CHOWK": {
+   "zone_id": 124,
+   "station": "SOUTH ROHINI",
+   "n": 12,
+   "share": 0.75
+  },
+  "PVC": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 15,
+   "share": 0.933
+  },
+  "WAJIRPUR": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 14,
+   "share": 0.857
+  },
+  "GARHI FLYOVER": {
+   "zone_id": 18,
+   "station": "PASCHIM VIHAR",
+   "n": 17,
+   "share": 0.765
+  },
+  "KHAJURI THANE": {
+   "zone_id": 50,
+   "station": "KHAJURI KHAS",
+   "n": 13,
+   "share": 1.0
+  },
+  "RISHAL": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 18,
+   "share": 0.722
+  },
+  "PILLAR UTTAM": {
+   "zone_id": 13,
+   "station": "UTTAM NAGAR",
+   "n": 13,
+   "share": 0.846
+  },
+  "UPAR TOWARDS": {
+   "zone_id": 24,
+   "station": "SUBHASH PLACE",
+   "n": 15,
+   "share": 0.667
+  },
+  "HOSPITAL ROHINI": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 15,
+   "share": 0.6
+  },
+  "KALYAN PURI": {
+   "zone_id": 117,
+   "station": "KALYAN PURI",
+   "n": 17,
+   "share": 0.824
+  },
+  "SHIVA MARKET": {
+   "zone_id": 67,
+   "station": "RANI BAGH",
+   "n": 12,
+   "share": 1.0
+  },
+  "KASHMERI": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 15,
+   "share": 0.6
+  },
+  "KASHMERI GATE": {
+   "zone_id": 27,
+   "station": "KASHMERE GATE",
+   "n": 15,
+   "share": 0.6
+  },
+  "PANSALI CHOWK": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 14,
+   "share": 0.929
+  },
+  "PANSALI": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 20,
+   "share": 0.95
+  },
+  "BINDA PUR": {
+   "zone_id": 130,
+   "station": "BINDA PUR",
+   "n": 13,
+   "share": 0.923
+  },
+  "BINDA": {
+   "zone_id": 130,
+   "station": "BINDA PUR",
+   "n": 15,
+   "share": 0.933
+  },
+  "GALI AUR": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 12,
+   "share": 0.917
+  },
+  "CHOTA FATAK": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 13,
+   "share": 0.846
+  },
+  "PALAM COLONY": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 17,
+   "share": 0.824
+  },
+  "KANTI": {
+   "zone_id": 147,
+   "station": "KRISHNA NAGAR",
+   "n": 24,
+   "share": 0.833
+  },
+  "KANTI NAGAR": {
+   "zone_id": 147,
+   "station": "KRISHNA NAGAR",
+   "n": 24,
+   "share": 0.833
+  },
+  "BAWANA NAHAR": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 13,
+   "share": 0.692
+  },
+  "KHERA KALAN": {
+   "zone_id": 15,
+   "station": "SAMAIPUR BADLI",
+   "n": 19,
+   "share": 1.0
+  },
+  "RAJ NAGAR": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 15,
+   "share": 0.733
+  },
+  "BLOCK SHALIMAR": {
+   "zone_id": 48,
+   "station": "SHALIMAR BAGH",
+   "n": 13,
+   "share": 1.0
+  },
+  "BAKKAR WALA": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 14,
+   "share": 0.714
+  },
+  "BAKKAR": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 17,
+   "share": 0.765
+  },
+  "ZAKHIRA PUL": {
+   "zone_id": 73,
+   "station": "MOTI NAGAR",
+   "n": 17,
+   "share": 0.824
+  },
+  "GOGA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 13,
+   "share": 0.692
+  },
+  "PRATAP NAGAR": {
+   "zone_id": 153,
+   "station": "GULABI BAGH",
+   "n": 17,
+   "share": 0.882
+  },
+  "PAR MAHIPAL": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 13,
+   "share": 0.923
+  },
+  "MALLU": {
+   "zone_id": 7,
+   "station": "MEHRAULI",
+   "n": 12,
+   "share": 0.75
+  },
+  "LOHIYA PUL": {
+   "zone_id": 51,
+   "station": "JAITPUR",
+   "n": 15,
+   "share": 0.933
+  },
+  "KHAJURI TARAF": {
+   "zone_id": 34,
+   "station": "NEW USMANPUR",
+   "n": 13,
+   "share": 0.615
+  },
+  "LIBASPUR BUS": {
+   "zone_id": 64,
+   "station": "SWAROOP NAGAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "KIRARI SULEMAN": {
+   "zone_id": 84,
+   "station": "AMAN VIHAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "PASS SHAHBAD": {
+   "zone_id": 31,
+   "station": "SHAHBAD DAIRY",
+   "n": 12,
+   "share": 1.0
+  },
+  "GHOGA": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 22,
+   "share": 1.0
+  },
+  "JUNG PURA": {
+   "zone_id": 42,
+   "station": "HAZRAT NIZAMUDDIN",
+   "n": 16,
+   "share": 0.75
+  },
+  "PASS PURANA": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 20,
+   "share": 0.65
+  },
+  "OLD RAILWAY": {
+   "zone_id": 52,
+   "station": "KOTWALI",
+   "n": 12,
+   "share": 0.917
+  },
+  "ITO CHOWK": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 14,
+   "share": 1.0
+  },
+  "NARELA RLY": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 16,
+   "share": 1.0
+  },
+  "AREA RAILWAY": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "JUGGIYO": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 24,
+   "share": 0.75
+  },
+  "PURI INDUSTRIAL": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 23,
+   "share": 0.783
+  },
+  "PASS JUGGIYO": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "JUGGIYO BAHAR": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 18,
+   "share": 1.0
+  },
+  "PASS ASHOK": {
+   "zone_id": 70,
+   "station": "ASHOK VIHAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "JHATIKRA": {
+   "zone_id": 78,
+   "station": "CHHAWLA",
+   "n": 14,
+   "share": 1.0
+  },
+  "KUAN NARAINA": {
+   "zone_id": 0,
+   "station": "DELHI CANTT.",
+   "n": 16,
+   "share": 0.875
+  },
+  "AGENCY SAMNE": {
+   "zone_id": 28,
+   "station": "KANJHAWALA",
+   "n": 13,
+   "share": 0.615
+  },
+  "SWARN PARK": {
+   "zone_id": 21,
+   "station": "MUNDKA",
+   "n": 22,
+   "share": 0.682
+  },
+  "HIGHT": {
+   "zone_id": 17,
+   "station": "TILAK MARG",
+   "n": 14,
+   "share": 0.643
+  },
+  "MANGOLPURI FLYOVER": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 12,
+   "share": 0.667
+  },
+  "GARI": {
+   "zone_id": 82,
+   "station": "MIANWALI NAGAR",
+   "n": 13,
+   "share": 0.692
+  },
+  "ANMOL": {
+   "zone_id": 62,
+   "station": "RANHOLA",
+   "n": 16,
+   "share": 0.688
+  },
+  "TENT WALA": {
+   "zone_id": 150,
+   "station": "ZAFRABAD",
+   "n": 15,
+   "share": 0.8
+  },
+  "SHYAMA": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 15,
+   "share": 0.867
+  },
+  "BHORGARH": {
+   "zone_id": 9,
+   "station": "NARELA",
+   "n": 12,
+   "share": 1.0
+  },
+  "MEET NGR": {
+   "zone_id": 88,
+   "station": "JYOTI NAGAR",
+   "n": 14,
+   "share": 0.857
+  },
+  "JUGI SEC": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 18,
+   "share": 1.0
+  },
+  "JUGI": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 18,
+   "share": 1.0
+  },
+  "PURI BEGAMPUR": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 12,
+   "share": 1.0
+  },
+  "SEC SULTAN": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 12,
+   "share": 1.0
+  },
+  "NAGAR ITO": {
+   "zone_id": 41,
+   "station": "SHAKAR PUR",
+   "n": 13,
+   "share": 0.923
+  },
+  "ALIPUR RED": {
+   "zone_id": 6,
+   "station": "ALIPUR",
+   "n": 18,
+   "share": 1.0
+  },
+  "DALLU": {
+   "zone_id": 74,
+   "station": "NEW ASHOK NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "DALLU PURA": {
+   "zone_id": 74,
+   "station": "NEW ASHOK NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "SPINAL": {
+   "zone_id": 1,
+   "station": "VASANT KUNJ SOUTH",
+   "n": 13,
+   "share": 0.846
+  },
+  "BAWANA IND": {
+   "zone_id": 26,
+   "station": "BAWANA",
+   "n": 13,
+   "share": 1.0
+  },
+  "SHOWROOM BIKE": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "BIKE PAS": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "SHYAMA SHOWROOM": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 13,
+   "share": 1.0
+  },
+  "VIHAR KALI": {
+   "zone_id": 38,
+   "station": "BEGUM PUR",
+   "n": 13,
+   "share": 0.692
+  },
+  "FAMILY HOSPITAL": {
+   "zone_id": 136,
+   "station": "JAMIA NAGAR",
+   "n": 14,
+   "share": 0.786
+  },
+  "INDOOR STADIUM": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 14,
+   "share": 1.0
+  },
+  "IGI INDOOR": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 14,
+   "share": 1.0
+  },
+  "INDOOR": {
+   "zone_id": 20,
+   "station": "I.P. ESTATE",
+   "n": 14,
+   "share": 1.0
+  },
+  "DWARKA AND": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 14,
+   "share": 1.0
+  },
+  "AND AIRPORT": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 14,
+   "share": 1.0
+  },
+  "HUYE DWARKA": {
+   "zone_id": 44,
+   "station": "PALAM VILLAGE",
+   "n": 14,
+   "share": 1.0
+  },
+  "AIRPORT PAHLE": {
+   "zone_id": 151,
+   "station": "IGI T-1",
+   "n": 12,
+   "share": 0.917
+  },
+  "EKTA MODEL": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 14,
+   "share": 1.0
+  },
+  "PICHHE GURUDWARA": {
+   "zone_id": 4,
+   "station": "MANGOL PURI",
+   "n": 14,
+   "share": 1.0
+  },
+  "ROAD TURA": {
+   "zone_id": 25,
+   "station": "NAJAFGARH",
+   "n": 12,
+   "share": 1.0
+  },
+  "MARKIT WAJIRPUR": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 12,
+   "share": 1.0
+  },
+  "PAPU": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "DAIRY MACHHALI": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "PAPU DAIRY": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "MACHHALI MARKIT": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 16,
+   "share": 1.0
+  },
+  "MACHHALI": {
+   "zone_id": 146,
+   "station": "BHARAT NAGAR",
+   "n": 16,
+   "share": 1.0
+  }
+ }
+}

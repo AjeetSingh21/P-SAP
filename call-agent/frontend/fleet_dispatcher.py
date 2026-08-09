@@ -19,6 +19,7 @@ are missing, available() says so rather than inventing a fallback.
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
@@ -33,6 +34,7 @@ import road_eta   # no cycle: road_eta imports only os, threading, time and requ
 # call-agent/frontend/ -> call-agent/ -> repo root
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "coverage-optimizer" / "build"
+HERE = Path(__file__).resolve().parent
 
 # The service standard the optimizer was built against (coverage-optimizer/config.py).
 TOTAL_BUDGET_MIN = 30.0
@@ -314,6 +316,24 @@ class FleetDispatcher:
         self.tt = np.load(BUILD / "tt_base_to_zone.npy")          # (n_bases, n_zones) minutes
         self.Ti = np.load(BUILD / "time_budget_Ti.npy")           # (n_zones,) minutes to reach
 
+        # DELHI PLACE NAMES, WHICH ARE NOT POLICE STATION NAMES.
+        #
+        # `zones.csv` holds 174 station names and callers say localities — Nehru Place,
+        # Chandni Chowk, ITO. For those the fuzzy matcher has no correct answer available
+        # and returns whichever station sounds closest. Measured on 1,500 held-out real
+        # dispatch addresses: 33% accurate overall, and 54% accurate on the answers it
+        # called CONFIDENT.
+        #
+        # This maps locality -> zone, derived from `incident_addr`/`ps_name` in the real
+        # logs by docs/analysis-2026-07/scripts/derive_locality_gazetteer.py. Absent file
+        # means absent feature: the matcher behaves exactly as it did before.
+        self.gazetteer: dict = {}
+        try:
+            raw = json.loads((HERE / "locality_gazetteer.json").read_text(encoding="utf-8"))
+            self.gazetteer = raw.get("entries", {}) or {}
+        except Exception:                              # noqa: BLE001 — never fatal
+            self.gazetteer = {}
+
         # Emergency-capable hospitals, and the travel speed the build itself used.
         # The speed is recovered from the build's own numbers rather than assumed, so the
         # ED distance is quoted on exactly the same basis as every other time on screen.
@@ -516,6 +536,75 @@ class FleetDispatcher:
         """
         if not _norm(location):
             return []
+
+        fuzzy = self._fuzzy_match(location, top_k)
+        gz = self._gazetteer_match(location)
+        if gz is None:
+            return fuzzy
+
+        # WHEN THE TWO AGREE, THE GAZETTEER MUST NOT LOWER THE CONFIDENCE.
+        #
+        # They are independent: one is character similarity against the station list, the
+        # other is what real dispatchers did with that place name. Agreement is stronger
+        # evidence than either alone, so the higher score stands. Getting this wrong is not
+        # theoretical — the first version pinned every weak-share entry to just under the
+        # threshold, and `zone_match_test` caught it downgrading "Seelampur" -> SEELAM PUR
+        # from 0.95 confident to 0.59 unsure. Refusing a correct address is not the safe
+        # side of this trade: it makes the agent re-ask an address the caller already gave,
+        # on a call where seconds count.
+        if fuzzy and fuzzy[0].zone_id == gz.zone_id:
+            best = fuzzy[0] if fuzzy[0].score >= gz.score else gz
+            return [best] + fuzzy[1:top_k]
+        return [gz] + [m for m in fuzzy if m.zone_id != gz.zone_id][:max(0, top_k - 1)]
+
+    # The share at which a derived entry may be called CONFIDENT. Calibrated, not chosen:
+    # measured on held-out real addresses, accuracy by agreement share runs 62% / 74% / 83%
+    # / 87% across the 0.6-0.7 / 0.7-0.8 / 0.8-0.9 / 0.9+ bands. Monotonic, so share is a
+    # real signal — but nothing reaches 95%, so no entry is trusted outright. At 0.80 the
+    # confident answers are 83% right where the fuzzy matcher's were 54%.
+    GAZ_CONFIDENT_SHARE = 0.80
+
+    def _gazetteer_match(self, location: str) -> "ZoneMatch | None":
+        """The zone a real Delhi call-taker sent to, for a locality the caller named.
+
+        Returns None when nothing matches, which is the ordinary case for two thirds of
+        addresses — the fuzzy matcher then runs exactly as before.
+
+        The longest matching phrase wins, not the most frequent: "NEHRU PLACE" must beat
+        "NEHRU", because the two-word form is the one that identifies a place. Frequency
+        breaks ties.
+        """
+        if not self.gazetteer:
+            return None
+        text = " ".join(re.findall(r"[a-z]+", (location or "").lower()))
+        if not text:
+            return None
+        padded = f" {text} "
+        best_key = None
+        best = None
+        for key, entry in self.gazetteer.items():
+            k = key.lower()
+            if f" {k} " not in padded:
+                continue
+            if best is None or (len(k), entry["n"]) > (len(best_key), best["n"]):
+                best_key, best = k, entry
+        if best is None:
+            return None
+        share = float(best.get("share", 0.0))
+        # Below the calibrated bar the ZONE is still the best available answer — it beat
+        # fuzzy 74% to 45% head to head — but it must not be presented as certain, so the
+        # score is pinned just under the confidence threshold and the operator is asked.
+        score = share if share >= self.GAZ_CONFIDENT_SHARE else min(share, MATCH_CONFIDENT - 0.01)
+        i = self.zones.index[self.zones["zone_id"] == int(best["zone_id"])]
+        if not len(i):
+            return None
+        row = self.zones.loc[i[0]]
+        return ZoneMatch(zone_id=int(best["zone_id"]), name=str(row["station_name"]),
+                         score=round(float(score), 3),
+                         demand_weight=float(row["demand_weight"]))
+
+    def _fuzzy_match(self, location: str, top_k: int = 4) -> list["ZoneMatch"]:
+        """Character/token similarity against the 174 station names. See `match_zone`."""
 
         # The caller's phrase, plus each part of it. Split on commas and on the locative
         # connectors people actually use — "near the metro", "opposite the bank",

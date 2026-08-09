@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all fourteen gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all seventeen gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working
@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All fourteen are GATES: any one of them exits non-zero and the suite fails.
+All seventeen are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -45,6 +45,18 @@ All fourteen are GATES: any one of them exits non-zero and the suite fails.
                          from three stations showed one drive time against all three - a
                          plausible number in the wrong place, which is this project's
                          recurring failure shape.
+    hazard_cue_test.py   a hazard the caller names is recorded whatever words they choose.
+                         Caught on a spoken call: "a strong smell of gas" recorded NO
+                         hazard, because the table held "gas smell" and only that word
+                         order. An ambulance went to a gas leak and no engine did.
+    gazetteer_test.py    a Delhi locality that is not a police station name still resolves,
+                         and a weak derived match is never called certain. Measured on
+                         1,500 held-out real addresses: the matcher was 33% accurate and
+                         54% accurate on the answers it called confident.
+    provenance_honesty_test.py  the reason the console gives for a unit count is TRUE. The
+                         ambulance count said "the learned log has no data on this vehicle"
+                         while a policy learned from 59,241 CATS incidents sat in the repo,
+                         rejected on purpose. A decision was being shown as an absence.
     stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
                          a crash is not the failure that matters here - a plausible-
                          looking WRONG ambulance is.
@@ -55,7 +67,7 @@ All fourteen are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first twelve finish in about twenty seconds
+They run cheapest-first on purpose. The first fifteen finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -102,6 +114,9 @@ GATES = [
     ("road_enable_test.py", "road ETAs switch on for your own router, and stay off otherwise"),
     ("road_parity_test.py", "the console and Streamlit quote the same road numbers"),
     ("road_perunit_test.py", "each ambulance's road time is measured from ITS OWN base"),
+    ("hazard_cue_test.py", "a hazard the caller names is recorded, whatever words they use"),
+    ("gazetteer_test.py", "Delhi localities resolve, and a weak match never claims certainty"),
+    ("provenance_honesty_test.py", "the console's reason for a unit count is true"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),
     ("pipeline_test.py", "8 scenarios end to end, real speech through real Whisper"),

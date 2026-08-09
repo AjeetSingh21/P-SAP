@@ -67,6 +67,10 @@ import wave
 
 import numpy as np
 
+# The opt-in remote ear. Imported unconditionally because it is inert unless switched on:
+# `enabled()` is false without PSAP_SARVAM_ASR, and every call then returns None.
+import sarvam_asr
+
 try:                                   # optional: only used to report memory honestly
     import psutil
 except Exception:                      # noqa: BLE001
@@ -707,7 +711,20 @@ def _transcribe(source, language) -> str:
 
 
 def transcribe_wav(wav_bytes: bytes, language: str | None = UNSPECIFIED_LANGUAGE) -> str:
-    """Transcribe a WAV recorded by st.audio_input or posted by the console."""
+    """Transcribe a WAV recorded by st.audio_input or posted by the console.
+
+    SARVAM FIRST WHEN IT IS SWITCHED ON, WHISPER ALWAYS OTHERWISE. `small` is the largest
+    Whisper this machine can hold beside Gemma and it mishears Hindi badly enough to break
+    dispatch — "दो लोग घायल हैं" came back "तो लोग गायल है", and one consonant is the whole
+    number. See `sarvam_asr` for the measurements and for what leaves the machine.
+
+    `sarvam_asr.transcribe` returns None for every failure and whenever it is switched off,
+    which is the ordinary case — so this falls through to the local model without a branch
+    for it. A caller never loses their dispatch to a third-party API.
+    """
+    remote = sarvam_asr.transcribe(wav_bytes)
+    if remote is not None:
+        return remote
     return _transcribe(decode_wav(wav_bytes), language)
 
 

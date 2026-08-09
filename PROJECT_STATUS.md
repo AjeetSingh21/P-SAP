@@ -4,6 +4,103 @@
 
 > ## ⚠ Where this stands right now — 9 August 2026, read this first
 >
+> **Resolved and landed. The headline number got worse, and that is the finding.**
+> The stand-down work is complete through Task 4. `23fccfb` inverted the injury rule, and a
+> replay of the gate over the recorded 158 shows the measured stand-down falling from
+> **48/158 (31%) to 17/157 (11%)**. Nothing regressed. The 30% was withholding ambulances on
+> a signal that was never earned, and removing it is the point.
+>
+> | Task | State |
+> |---|---|
+> | 1. Kannada word boundaries + cue-reachability gate | **committed** `f92498b` |
+> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `c1231c9` |
+> | 3. The dispatch gate, both files | **committed** `23fccfb` — *was BLOCKED, now resolved* |
+> | 4. Derive Kannada injury cues from labelled FIRs | **committed** `063c239` — **cues NOT adoptable, see below** |
+> | 5. Adopt cues, re-measure, document | **closed as "do not adopt"** — the spec's stated fallback |
+>
+> ### What Task 3 was blocked on, and how it was resolved
+>
+> The gate was right; the signal under it was not. `_injured` returned a confident `False`
+> for `"someone is trapped and dying"` — *we read the text and nobody is hurt*, about a man
+> who is dying — because **trapped, dying, dead, crushed, drowning, choking, buried** and
+> **"not moving"** were not in `_INJURY_CUES`. Harmless until the gate began reading that
+> value; the gate change converted every gap in the vocabulary into a withheld ambulance.
+> `stress_test.py` caught it at 27/28.
+>
+> **The missing words were not added.** That would have turned the test green and left the
+> class of defect intact — the next missing word is the next withheld ambulance, found when
+> it happens. No cue table in any language is complete, so *"no cue matched"* can never be
+> evidence of safety. Instead the rule was inverted:
+>
+> | `_injured` | means | withholds? |
+> |---|---|---|
+> | `True` | an injury cue fired | no |
+> | `False` | an injury cue fired **and was negated** — "nobody is hurt", "koi ghayal nahi" | **yes, only here** |
+> | `None` | silence, or a script with no vocabulary | no |
+>
+> **Withholding now requires that somebody said so.** Absence of evidence that anyone is
+> hurt is no longer treated as evidence that nobody is.
+> `cue_reachability_test.py` check 4 pins this with seven English descriptions of a person
+> in mortal danger the table has no word for, and asserts the converse, so the narrowing
+> cannot silently disable stand-down altogether.
+>
+> ### Why the number went down, which is the honest result
+>
+> Replayed by [`docs/analysis-2026-07/scripts/standdown_gate_replay.py`](docs/analysis-2026-07/scripts/standdown_gate_replay.py)
+> — the recorded model output held fixed, only `_injured` and the gate recomputed, seconds
+> instead of four hours:
+>
+> ```
+> ambulance withheld, as recorded :  48/157  (31%)
+> ambulance withheld, replayed    :  17/157  (11%)
+> _injured over all 157           :  None (cannot tell)  ×157
+> ```
+>
+> All 157 return `None`: `_INJURY_CUES` has no Kannada, so the system cannot claim nobody is
+> hurt, and the ambulance goes. **Every stand-down that disappeared was a stand-down on a
+> `False` that only ever meant "no cue matched".** *(This is a projection, not an end-to-end
+> measurement — the model is not re-run. The four-hour `bengaluru_standdown_test.py` is still
+> the number of record, and until it is repeated the last end-to-end figure remains 48/158.)*
+>
+> ### Task 4 measured 100% recall, and the number is invalid
+>
+> The derivation ran clean, untuned, and reported **37/37 (100%)** held-out recall — over
+> the ≥80% bar Task 5 was gated on. It was not adopted, because the recall is
+> self-consistent rather than valid: **the FIR PDFs have a broken ToUnicode cmap.** Every
+> combining vowel sign and virama extracts as a base consonant (U+0CCD and U+0CBE both
+> arrive as ರ), so `ಕರ್ನಾಟಕ` comes out `ಕರರರಟಕ`. Across an 80-file sample: 6 vowel marks
+> total against ~100k letters, and the well-formed spellings of *accident, injury, hospital,
+> collision* — including `ಗಾಯ`, the exact word being hunted — appear in **0 of 80**. The
+> cues were matched against more output from the same broken extractor. Real caller
+> transcripts are well-formed Unicode, in which not one of those 40 strings can occur.
+>
+> Note that `cue_reachability_test.py` check 1 **cannot** catch this: it feeds each cue back
+> through `_injured`, so a mangled cue matches itself and passes.
+>
+> Under the *old* semantics adopting them would have been catastrophic — `kannada` enters
+> `_CUE_SCRIPTS`, `None` stops being returned, and every Kannada call reports a confident
+> `False`. Verified directly that the Task 3 inversion removes that failure mode: with
+> `kannada` forced into `_CUE_SCRIPTS` and no cue able to match, `_injured` returns `None`,
+> not `False`. The design change is load-bearing beyond the test that motivated it.
+>
+> **So Kannada remains unreadable and the stand-down number stays unearned until the text
+> layer is fixed** (a different extractor, OCR, or the source's legacy-font mapping). That is
+> the next piece of work and it is not in this plan.
+>
+> ### Still open, unrelated to the gate
+>
+> **11% of the 158 records report ≥10 victims** — up to 53 — for single-vehicle checkpoint
+> stops, and those alone account for 72 of the 181 ambulances. An extraction defect,
+> independent of the gate, deliberately out of scope, not yet measured. It now matters *more*:
+> with `_injured` returning `None` on Kannada, `hurt` falls back to `victims > 0`, so an
+> invented victim count is what dispatches.
+>
+> ---
+>
+> <details>
+> <summary><em>Superseded — the 8 August failure report, kept because the numbers below are
+> still the last end-to-end measurement</em></summary>
+>
 > **The most important measurement in this project was made on 8 August, and the system
 > failed it.** The stand-down test — the only test that asks whether the system knows when
 > *not* to dispatch — ran to completion on 158 Bengaluru FIRs in which nobody was hurt.
@@ -131,6 +228,8 @@
 > **11% of the 158 records report ≥10 victims** — up to 53 — for single-vehicle checkpoint
 > stops, and those alone account for 72 of the 181 ambulances. That is an extraction defect,
 > independent of the gate, deliberately out of scope for this plan, and not yet measured.
+>
+> </details>
 
 > **Performance numbers were corrected on 30 July.** Everything published before 27 July
 > came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,

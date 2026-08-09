@@ -2,10 +2,10 @@
   "n_calls": 30,
   "engine": "Agent1=local Gemma-3 (live) \u00b7 Agent2=rule-based dispatch",
   "extractor": "v2",
-  "secs": 1833,
+  "secs": 1200,
   "AGENT1_extraction": {
-    "field_acc_strict": 0.867,
-    "field_acc_lenient": 0.881,
+    "field_acc_strict": 0.862,
+    "field_acc_lenient": 0.876,
     "task_success_strict": 0.667,
     "task_success_lenient": 0.667,
     "per_field_lenient": {
@@ -15,20 +15,20 @@
       "services": 1.0,
       "victims": 0.8,
       "hazards": 0.9,
-      "emotion": 0.867
+      "emotion": 0.833
     }
   },
   "AGENT2_dispatch_isolated_on_ground_truth": {
-    "service_precision": 1.0,
+    "service_precision": 0.863,
     "service_recall": 1.0,
-    "service_f1": 1.0,
-    "exact_set_match": 1.0
+    "service_f1": 0.926,
+    "exact_set_match": 0.767
   },
   "AGENT2_dispatch_end_to_end_on_live_extraction": {
-    "service_precision": 1.0,
-    "service_recall": 0.932,
-    "service_f1": 0.965,
-    "exact_set_match": 0.9
+    "service_precision": 0.875,
+    "service_recall": 0.955,
+    "service_f1": 0.913,
+    "exact_set_match": 0.733
   },
-  "END_TO_END_task_success (extraction crit + correct services)": 0.667
+  "END_TO_END_task_success (extraction crit + correct services)": 0.567
 }

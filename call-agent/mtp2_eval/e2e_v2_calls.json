@@ -79,6 +79,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "high",
@@ -113,6 +114,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "high",
@@ -183,6 +185,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "high",
@@ -290,6 +293,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "medium",
@@ -343,6 +347,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "high",
@@ -488,6 +493,7 @@
       "police"
     ],
     "live_services": [
+      "ambulance",
       "police"
     ],
     "gt_severity": "high",
@@ -500,13 +506,14 @@
   {
     "call": 29,
     "gt_type": "accident",
-    "live_type": "medical",
+    "live_type": "crime",
     "gt_services": [
       "ambulance",
       "police"
     ],
     "live_services": [
-      "ambulance"
+      "ambulance",
+      "police"
     ],
     "gt_severity": "medium",
     "live_severity": "high",

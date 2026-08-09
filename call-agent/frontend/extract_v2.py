@@ -104,27 +104,72 @@ _HAZARDS_FOR_TYPE = {
 # `_starts_word` already anchors on `str.isalnum()` rather than `\w` FOR THIS REASON, so
 # Devanagari cues need no other machinery. Stems only, no inflected endings: Hindi inflects
 # at the end and the anchor is at the start, so "फंस" reaches "फंसे", "फंसा", "फंसी".
+# ENGLISH CUES ARE STEMS AND PHRASINGS, NOT ONE SENTENCE EACH.
+#
+# The Hindi entries were always written as stems, for the reason above. The English ones
+# were written as whole phrases, and a caller who chose a different grammatical form was
+# recorded as reporting no hazard at all. Measured on a spoken Delhi call, 9 August 2026:
+# "there is a strong smell of gas" produced `hazards=[]`, because the table held "gas smell"
+# and the caller said it the other way round. An ambulance went to a gas leak and nothing
+# went to the gas. Probing the rest of the table found nine more, the worst being
+# "the building has collapsed" — the cue was the NOUN "building collapse".
+#
+# `_starts_word` anchors at the START, so "collaps" reaches collapse/collapsed/collapsing
+# for free. That is the same property the Hindi stems rely on.
+#
+# GENEROSITY IS CORRECT HERE, and it is not correct everywhere. Hazards only ever ADD a
+# vehicle on top of the type-derived floor; they never withhold one. So a missing cue
+# under-dispatches silently and a spurious cue costs an engine that gets stood down — the
+# trade this file already names for a leaking fuel tank. That is the OPPOSITE of `_injured`,
+# where reading cue absence as evidence withheld an ambulance; do not carry this table's
+# generosity across to that one.
+#
+# Bounded, though. A bare "gas" cue is three characters, takes the `_starts_word` path, and
+# would match "gasping" — putting a fire engine on "he is gasping for air", which is the
+# `gun`/"begun" collision this file was bitten by once already. Short broad words are how
+# that happens; phrases and stems are how it is avoided.
 _HAZARD_CUES = {
     "fuel leak":    ("petrol", "diesel", "fuel", "leaking petrol", "tank is leaking",
                      "पेट्रोल", "डीज़ल", "डीजल", "ईंधन", "तेल लीक"),
     "gas leak":     ("gas leak", "gas is leaking", "cylinder", "lpg", "gas smell",
+                     # Both word orders, and the verb form. "gas smell" alone missed
+                     # "smell of gas", which is how the caller actually said it.
+                     "smell of gas", "smell gas", "smells like gas", "smelling gas",
                      "गैस", "सिलेंडर", "सिलिंडर"),
     "fire":         ("on fire", "caught fire", "flames", "aag lag", "fire is spreading",
+                     "burning", "burnt down",
                      "आग", "लपट", "जल रह", "जल रही"),
     "smoke":        ("smoke", "dhuan", "dhuaan", "धुआं", "धुआँ", "धुंआ", "धुएं"),
     "live wire":    ("live wire", "electric wire", "current", "bijli ka taar",
+                     "sparking", "sparks",
                      "बिजली का तार", "करंट", "करेंट"),
-    "weapon":       ("knife", "gun", "chaku", "bandook", "weapon", "pistol",
+    "weapon":       ("knife", "gun", "chaku", "bandook", "weapon", "pistol", "sword",
                      "चाकू", "बंदूक", "हथियार", "पिस्तौल", "छुरा"),
-    "collapse":     ("building collapse", "wall collapsed", "roof fell", "malba",
+    # "collaps" subsumes the old "building collapse" and "wall collapsed" and reaches every
+    # inflection of the verb. The roof phrasings stay explicit: "came down" on its own is
+    # far too broad to be a structural-collapse cue.
+    "collapse":     ("collaps", "roof fell", "roof came down", "roof has come down", "malba",
                      "मलबा", "इमारत गिर", "दीवार गिर", "छत गिर"),
-    "trapped":      ("trapped", "stuck inside", "phas ga", "phans", "फंस", "फँस"),
-    "crowd":        ("mob", "crowd is getting", "bheed", "भीड़", "मजमा"),
+    "trapped":      ("trapped", "stuck inside", "buried", "rubble", "phas ga", "phans",
+                     "फंस", "फँस"),
+    "crowd":        ("mob", "crowd", "bheed", "भीड़", "मजमा"),
 }
 
 
 def _reported_hazards(transcript: str) -> list[str]:
-    """Dangers the caller actually named. Negation-aware: "no gas leak" is not a gas leak.
+    """Dangers the caller actually named.
+
+    NEGATION-AWARE, BUT ONLY AS FAR AS `_NEGATIONS` GOES, AND THAT IS NOT ALL THE WAY. This
+    docstring used to claim that "no gas leak" is not a gas leak. It is one: `_NEGATIONS`
+    carries "not", "nobody" and "no one" but no bare "no", so "there is no gas leak" records
+    one, and "nobody has a weapon" records a weapon because the negation window does not
+    reach back that far.
+
+    Both are left standing deliberately. `_NEGATIONS` is shared with `_injured`, and "no" is
+    a discourse marker in ordinary speech — "no, he is bleeding" would negate the bleeding
+    and withhold an ambulance. Over-recording a hazard costs an engine that gets stood down;
+    negating on a bare "no" costs a casualty. The asymmetry decides it. `hazard_cue_test.py`
+    pins both behaviours so neither is mistaken for an oversight later.
 
     THE CALLER'S TURNS ONLY — because WE ASK ABOUT HAZARDS BY NAMING THEM. question_planner's
     hazard question is, verbatim: "Is there anything dangerous there right now — fire, smoke, a

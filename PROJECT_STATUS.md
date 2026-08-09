@@ -31,39 +31,77 @@
 > |---|---|
 > | 1. Kannada word boundaries + cue-reachability gate | **committed** `f92498b` |
 > | 2. Tri-state `_injured` (True / False / **None**) | **committed** `c1231c9` |
-> | 3. The dispatch gate, both files | **written, tested, NOT COMMITTED** |
+> | 3. The dispatch gate, both files | **BLOCKED — suite fails, must NOT be committed** |
 > | 4. Derive Kannada injury cues from labelled FIRs | not started |
 > | 5. Adopt cues, re-measure stand-down, document | not started |
 >
-> ### Task 3 is uncommitted work in the working tree — finish or stash it before anything else
->
-> An implementer died mid-task (API error) after making the changes but before committing.
-> `git status` shows four paths. They are **correct and green** as far as they go:
+> ### ⛔ Task 3 fails the suite and must not be committed. It is uncommitted in the working tree.
 >
 > ```
-> M  call-agent/console/session.py          gate fixed
-> M  call-agent/frontend/streamlit_app.py   mirrored gate fixed
-> M  call-agent/run_tests.py                GATES has 11 entries — but see below
-> ?? call-agent/mtp2_eval/standdown_gate_test.py   new gate, 10/10 passing
+> M  call-agent/console/session.py                  gate changed
+> M  call-agent/frontend/streamlit_app.py           mirrored gate changed
+> M  call-agent/run_tests.py                        GATES = 11, docstring counts corrected
+> ?? call-agent/mtp2_eval/standdown_gate_test.py    new gate, 10/10 passing
 > ```
 >
-> `standdown_gate_test.py` passes 10/10 and confirms both mirrored gates agree. **Two things
-> remain before it can be committed:**
+> The eleven-gate suite was run against it on 9 August: **10 of 11 pass, `stress_test.py`
+> FAILS.** The failing case is the one that matters most:
 >
-> 1. **`run_tests.py`'s docstring is stale.** `GATES` now holds **11** entries, but the prose
->    still says *"All **nine** are GATES"* and *"The first **seven** finish…"*. Correct values
->    are **eleven** and **nine** (the two slow gates are `cue_safety` and `pipeline_test`), and
->    the docstring's gate list needs the two new entries added in the same position they hold
->    in `GATES`. This exact staleness has been corrected twice before; do not commit without it.
-> 2. **The full suite has never been run against this change.** It is the first change in this
->    sequence that alters behaviour, so a green suite is not a formality here.
+> ```
+> FAIL   Model says LOW, caller says someone is trapped and dying
+>        -> fire/critical  hurt=False  [fire=1]
+>        !! NO AMBULANCE — a hurt person got no medical help
+> ```
+>
+> `pipeline_test` passed 8/8 including both regression guards, and the new gate test passes
+> 10/10 with both mirrored gates agreeing. The architecture is right. The signal underneath
+> it is not.
+>
+> ### Why it fails, and why this is bigger than one test case
+>
+> `_INJURY_CUES` has no English entry for **trapped, dying, dead, died, crushed, drowning,
+> choking, buried,** or **"not moving"**. Verified directly:
+>
+> ```
+> _injured("someone is trapped and dying")  ->  False
+> _injured("a man is trapped inside")       ->  False
+> ```
+>
+> That is a confident `False` — *we read the text and nobody is hurt* — about a person who is
+> dying. Before the gate change it was harmless, because `type=fire` dispatched an ambulance
+> regardless. **The gate change converts every gap in the cue vocabulary into a withheld
+> ambulance.**
+>
+> The tri-state fixed the wrong half of the problem. It distinguishes *"this script has no
+> vocabulary"* (`None`) from *"we read it"* (`False`) — but within a script it treats
+> **cue absence as injury absence**, and that is false in every language, English included.
+> `False` does not mean "nobody is hurt". It means **"no cue matched"**.
+>
+> This is the third appearance of the `c6940c2` mechanism, and the first in English.
+>
+> ### Do not simply add the missing words and move on
+>
+> Adding *trapped, dying, crushed…* fixes this test and leaves the class of defect intact —
+> the next missing word is a withheld ambulance nobody finds until it happens. Whatever comes
+> next has to answer the general question: **on what evidence is the system entitled to say
+> "nobody is hurt"?** Options worth weighing before touching code:
+>
+> - **Withhold only on an explicit denial** — a negated injury cue ("nobody is hurt", "koi
+>   ghayal nahi"), not on the mere absence of a positive one. Narrow, and it matches how the
+>   158 checkpoint FIRs actually read.
+> - **Ask the model directly** rather than inferring from cues. `injured` is currently derived
+>   only from `extract_v2._injured`; the model is never asked.
+> - **Restrict withholding to `crime`**, i.e. accept today's over-triage for `accident`/`fire`
+>   and close the 30% a different way.
+>
+> Re-running the suite is the check either way:
 >
 > ```bash
 > call-agent\.venv\Scripts\python.exe call-agent\run_tests.py
 > ```
 >
-> Needs Ollama serving and ~2 GB free. Watch `pipeline_test` specifically: *"Stabbing — crime
-> WITH a casualty"* must still dispatch and *"Phone snatching, nobody hurt"* must still not.
+> Needs Ollama serving and ~2 GB free. `stress_test.py` alone is 5 seconds and needs no model —
+> run that first, it is the one that catches this.
 >
 > ### The safety property that governs the rest of the work
 >

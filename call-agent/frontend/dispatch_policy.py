@@ -81,8 +81,15 @@ def source() -> str:
            f"{p['under_dispatch_rate']:.1%}).")
     others = [f for f in ("ambulance", "pcr", "fire_engine") if f != field]
     if field:
-        msg += (f" The log contains no {' or '.join(others)} data, so those counts "
-                f"remain on the conservative fallback.")
+        unlearned = [f for f in others if f not in _LEARNED_BUT_UNADOPTED]
+        if unlearned:
+            msg += (f" The log contains no {' or '.join(unlearned)} data, so those counts "
+                    f"remain on the conservative fallback.")
+        for f in others:
+            if f in _LEARNED_BUT_UNADOPTED:
+                msg += (f" The {f} count is a conservative default even though a learned "
+                        f"policy exists for it — see units_for()['why'] for why it was not "
+                        f"adopted.")
     if not p.get("has_severity") or not p.get("has_victims"):
         missing = [n for n, k in (("severity", "has_severity"),
                                   ("casualty count", "has_victims")) if not p.get(k)]
@@ -91,8 +98,42 @@ def source() -> str:
     return msg
 
 
+# A learned ambulance policy EXISTS and was deliberately not adopted. Saying "no data" is
+# not a harmless simplification of that: it is false, it invites the next reader to go
+# looking for a dataset already in the repository, and it hides a human decision behind what
+# looks like a missing file.
+_LEARNED_BUT_UNADOPTED = {
+    "ambulance": (
+        "conservative default — a learned ambulance policy EXISTS and was NOT ADOPTED. "
+        "59,241 Delhi CATS incidents (datasets/ambulance-2018.xlsx, p90, under-dispatch "
+        "2.12%) put every cell at 1. It was rejected because CATS may have sent one "
+        "ambulance because one was FREE, not because one sufficed — the data cannot "
+        "separate fleet scarcity from clinical need, so the higher count stands. "
+        "See docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md"
+    ),
+}
+
+
+def _unlearned_reason(field: str, p: dict) -> str:
+    """Why this vehicle's count is not learned — accurately, per vehicle.
+
+    Every field used to share one sentence claiming the log had no data on that vehicle.
+    True for the fire engine. False for the ambulance since 7 August 2026, and a dispatcher
+    reading that string was being told a decision was an absence.
+    """
+    if field in _LEARNED_BUT_UNADOPTED:
+        return _LEARNED_BUT_UNADOPTED[field]
+    kind = p.get("unit_kind", "the learned log")
+    return (f"conservative default — {p.get('source', 'the learned log')} records "
+            f"{kind} dispatches only and carries no data on this vehicle")
+
+
 def _fallback_ambulances(itype: str, severity: str, victims: int) -> int:
     """No table? Then be conservative, and SUBLINEAR in casualties.
+
+    NOT because the number is unknown. A learned policy from 59,241 real CATS incidents
+    says 1 for every cell; see `_LEARNED_BUT_UNADOPTED` for why it is not used. This rule
+    is a deliberate over-dispatch, and the direction it errs in is the survivable one.
 
     One ambulance takes more than one patient. Roughly one per two casualties, floor of
     one for anything medical, and never fewer than one when life is threatened. Escalate
@@ -164,7 +205,7 @@ def units_for(itype: str, severity: str, victims: int) -> dict:
     p = _policy()
     if p:
         for k in why:
-            why[k] = "conservative default (the learned log has no data on this vehicle)"
+            why[k] = _unlearned_reason(k, p)
         field = _FIELD_FOR_KIND.get(p.get("unit_kind", ""))
         if field:
             n, prov = _lookup(p, itype, severity, victims)

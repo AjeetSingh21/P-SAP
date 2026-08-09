@@ -2,6 +2,98 @@
 
 *Updated 2026-08-03. Every number below is measured and its source file is named.*
 
+> ## ⚠ Where this stands right now — 9 August 2026, read this first
+>
+> **The most important measurement in this project was made on 8 August, and the system
+> failed it.** The stand-down test — the only test that asks whether the system knows when
+> *not* to dispatch — ran to completion on 158 Bengaluru FIRs in which nobody was hurt.
+>
+> | | |
+> |---|---|
+> | Ambulance correctly withheld | **48/158 (30%)** |
+> | False positives | **110** crews rolled to a drunk-driving checkpoint |
+> | `injured` flag correctly not set | 158/158 (100%) |
+>
+> **The model was not what failed.** Extraction got the safety-critical field right every
+> time. The dispatch gate ignored it, because `"ambulance" in services` is derived from
+> incident *type* and short-circuited the injury check before it was ever read. The injury
+> gate could only ever withhold from a `crime`. Evidence:
+> [`docs/analysis-2026-07/results/bengaluru_standdown_results.csv`](docs/analysis-2026-07/results/bengaluru_standdown_results.csv),
+> 158 rows, locations reduced to a length.
+>
+> ### A fix is half-landed. Do not assume the tree is finished.
+>
+> Design: [`docs/superpowers/specs/2026-08-08-injury-gate-standdown-design.md`](docs/superpowers/specs/2026-08-08-injury-gate-standdown-design.md)
+> Plan: [`docs/superpowers/plans/2026-08-08-injury-gate-standdown.md`](docs/superpowers/plans/2026-08-08-injury-gate-standdown.md)
+> Live progress ledger: `.superpowers/sdd/2026-08-08-injury-gate-standdown/progress.md` (git-ignored)
+>
+> | Task | State |
+> |---|---|
+> | 1. Kannada word boundaries + cue-reachability gate | **committed** `f92498b` |
+> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `c1231c9` |
+> | 3. The dispatch gate, both files | **written, tested, NOT COMMITTED** |
+> | 4. Derive Kannada injury cues from labelled FIRs | not started |
+> | 5. Adopt cues, re-measure stand-down, document | not started |
+>
+> ### Task 3 is uncommitted work in the working tree — finish or stash it before anything else
+>
+> An implementer died mid-task (API error) after making the changes but before committing.
+> `git status` shows four paths. They are **correct and green** as far as they go:
+>
+> ```
+> M  call-agent/console/session.py          gate fixed
+> M  call-agent/frontend/streamlit_app.py   mirrored gate fixed
+> M  call-agent/run_tests.py                GATES has 11 entries — but see below
+> ?? call-agent/mtp2_eval/standdown_gate_test.py   new gate, 10/10 passing
+> ```
+>
+> `standdown_gate_test.py` passes 10/10 and confirms both mirrored gates agree. **Two things
+> remain before it can be committed:**
+>
+> 1. **`run_tests.py`'s docstring is stale.** `GATES` now holds **11** entries, but the prose
+>    still says *"All **nine** are GATES"* and *"The first **seven** finish…"*. Correct values
+>    are **eleven** and **nine** (the two slow gates are `cue_safety` and `pipeline_test`), and
+>    the docstring's gate list needs the two new entries added in the same position they hold
+>    in `GATES`. This exact staleness has been corrected twice before; do not commit without it.
+> 2. **The full suite has never been run against this change.** It is the first change in this
+>    sequence that alters behaviour, so a green suite is not a formality here.
+>
+> ```bash
+> call-agent\.venv\Scripts\python.exe call-agent\run_tests.py
+> ```
+>
+> Needs Ollama serving and ~2 GB free. Watch `pipeline_test` specifically: *"Stabbing — crime
+> WITH a casualty"* must still dispatch and *"Phone snatching, nobody hurt"* must still not.
+>
+> ### The safety property that governs the rest of the work
+>
+> **`None` must never withhold an ambulance.** `_injured` is now tri-state: `True` (injury
+> reported), `False` (we read the text and nobody is hurt), `None` (the text contains a script
+> the cue table has no vocabulary for). Only `False` withholds.
+>
+> This is not pedantry. `_INJURY_CUES` has no Kannada entries at all, so before Task 2 every
+> Kannada call returned `False` — indistinguishable from "nobody is hurt". Gating on that
+> would have withheld an ambulance from every Kannada accident, which is exactly commit
+> `c6940c2` (*"A stabbing in Hindi reported no injury, so no ambulance went"*) in a third
+> language. A review caught a second instance of the same trap during Task 2: the original
+> design used *dominant* script, so a caller saying "sir please come fast to MG Road" plus a
+> Kannada injury clause resolved to Latin and returned `False`. It is now per-character — any
+> unreadable script anywhere in the utterance means `None`.
+>
+> ### The headline number will not move until Task 5
+>
+> Tasks 1–3 fix the architecture and change nothing on the Kannada corpus: those records
+> become `None`, and `None` dispatches. **The 30% only improves once Kannada cues exist.**
+> Task 5 is explicitly gated — if held-out cue recall is under 80%, do not adopt the cues;
+> ship the architecture and report the stand-down number as unchanged. Weak cues would turn
+> an honest `None` into a confident, wrong `False`, and that withholds ambulances.
+>
+> ### Also open, unrelated to the gate
+>
+> **11% of the 158 records report ≥10 victims** — up to 53 — for single-vehicle checkpoint
+> stops, and those alone account for 72 of the 181 ambulances. That is an extraction defect,
+> independent of the gate, deliberately out of scope for this plan, and not yet measured.
+
 > **Performance numbers were corrected on 30 July.** Everything published before 27 July
 > came from a 1B model that was running by accident — the backend asked for `gemma3:7b`,
 > an alias pointing at the 1B. Figures here are re-measured on Gemma 3 4B. Working notes

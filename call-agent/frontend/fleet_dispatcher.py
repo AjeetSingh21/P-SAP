@@ -576,7 +576,16 @@ class FleetDispatcher:
         """
         if not self.gazetteer:
             return None
-        text = " ".join(re.findall(r"[a-z]+", (location or "").lower()))
+        # TRANSLITERATE FIRST. The keys are Latin, because they were derived from a log a
+        # Delhi call-taker typed in Latin. A Hindi caller's words are Devanagari, and the
+        # first version of this extracted [a-z]+ from them — which returns NOTHING, so the
+        # gazetteer was silently dead for every Hindi call. `_norm` already carries
+        # extract_v2's transliterator for exactly this reason; not using it was the bug.
+        #
+        # Crude transliteration will not reach every key ("करोल बाग" -> "KROL BAG" against
+        # a "KAROL BAGH" entry), so this is a partial recovery rather than parity with a
+        # Latin caller. It is the difference between some entries matching and none.
+        text = " ".join(re.findall(r"[a-z]+", _norm(location or "").lower()))
         if not text:
             return None
         padded = f" {text} "
@@ -609,8 +618,36 @@ class FleetDispatcher:
         # The caller's phrase, plus each part of it. Split on commas and on the locative
         # connectors people actually use — "near the metro", "opposite the bank",
         # "market ke paas" — so the place name is scored free of its landmark.
+        # THE DEVANAGARI CONNECTIVES WERE MISSING, AND THAT LOST THE PLACE NAME.
+        #
+        # The romanised forms were here from the start; their Devanagari equivalents were
+        # not, so a Hindi caller's sentence was never split and the place name never got
+        # scored on its own. Measured on the live console, 9 August 2026:
+        #
+        #   "लोटस टेम्पल है करोल बाग के पास।"  -> SHALIMAR BAGH  0.419  not confident
+        #   "करोल बाग"                          -> KAROL BAGH     0.889  CONFIDENT
+        #
+        # The system had the right answer inside the sentence and could not see it: "बाग"
+        # transliterates into the same generic "BAG" that SHALIMAR BAGH ends with, and over
+        # a whole sentence the generic half outweighs the distinctive one. This is the same
+        # failure the docstring above describes for "Seelampur, near the police STATION",
+        # arriving in the other script.
+        #
+        # `है` (is) is included deliberately. It is a verb, not a locative, but Hindi
+        # locative sentences are built as "X है Y के पास" and splitting there is what
+        # isolates the place name. It cannot cost a correct match: the whole string stays
+        # in `candidates` and scoring takes the best.
+        #
+        # NO \b ON THE DEVANAGARI ALTERNATIVES. `है` ends in the vowel sign ै (category Mn),
+        # which is not a word character, so `\bहै\b` can never match — there is no word
+        # boundary between ै and the following space. This repository has been bitten by
+        # that exact fact three times before (`\bनहीं\b` in the negation list, `दो` in
+        # question_planner, the whole Kannada boundary class), and writing `\bहै\b` here
+        # made it four: the split silently did nothing and the place name stayed buried.
         parts = re.split(r",|\bnear\b|\bopposite\b|\bbehind\b|\bnext to\b|\bin front of\b|"
-                         r"\bke paas\b|\bke samne\b|\bke pass\b", location, flags=re.I)
+                         r"\bke paas\b|\bke samne\b|\bke pass\b|"
+                         r"के पास|के सामने|के नज़दीक|के नजदीक|के बगल|के करीब|के क़रीब|"
+                         r"पर है|में है|है|।", location, flags=re.I)
         candidates = [location] + [p for p in parts if len(_norm(p)) > 2]
         prepared = [(_norm(c), _tokens(c)) for c in candidates]
         prepared = [(q, qt) for q, qt in prepared if q]

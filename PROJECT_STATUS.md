@@ -87,6 +87,49 @@
 > layer is fixed** (a different extractor, OCR, or the source's legacy-font mapping). That is
 > the next piece of work and it is not in this plan.
 >
+> ### The zone list is complete for its source, and its source is not complete for Delhi
+>
+> *Added 9 August 2026, and it corrects a claim made earlier the same day.*
+>
+> `zones.csv` holds **174** zones. That is **correct**: `PSLL.xlsx` lists 175 police
+> stations, all 175 fall inside the Delhi bounding box, and two of them are the same
+> station spelled differently (`K.N. KATJU MARG` / `K.N.KATJU MARG`), correctly merged.
+> Nothing is dropped in error.
+>
+> *An earlier note in this session said `zones.csv` was "missing stations that exist in
+> Delhi (LAXMI NAGAR, MOHAN GARDEN, SHASTRI PARK)". **SHASTRI PARK was wrong** — it is
+> present as `SHASTRI PARK METRO STATION`. That list was read off the `ps_name` column of
+> `2018.xlsx`, which is contaminated with incident addresses ("ITO RED LIGHT", "VASANT
+> VIHAR FLYOVER KE NICHE"), and was not checked against the source file.*
+>
+> What is real: **LAXMI NAGAR, MOHAN GARDEN and KALINDI KUNJ** are Delhi police stations
+> absent from `PSLL.xlsx`. The project therefore has **no coordinates for them anywhere**,
+> and an address in those areas cannot resolve to a zone. This is a gap in the source data,
+> not a defect in the build.
+>
+> **Deriving the coordinates from CATS was tried and refused.**
+> `datasets/ambulance-2018.xlsx` carries LAT/LONG on every dispatch, so taking the median of
+> rows whose address names each area looked like the method that produced the locality
+> gazetteer. A positive control killed it —
+> [`docs/analysis-2026-07/scripts/derive_station_coords_control.py`](docs/analysis-2026-07/scripts/derive_station_coords_control.py):
+>
+> ```
+> derived vs KNOWN station coordinates, 10 controls
+>   median error  4.7 km        worst (NARELA, 5,036 rows)  23.6 km
+>   p90 spread of the rows themselves: 16-24 km on every station
+> ```
+>
+> More rows made it worse, not better: `Patient Address` and `LAT`/`LONG` do not describe the
+> same place. At the fitted 5.754 min per straight-line km, a 4.7 km siting error fabricates
+> **~27 minutes** of ETA, and a demand zone is also an ambulance BASE here, so every travel
+> time computed from it would be wrong in both directions.
+>
+> Adding zones also reshapes every build artefact — `tt_base_to_zone` (174×174),
+> `tt_zone_to_hospital` (174×990), `alloc_static`, `time_budget_Ti` — so steps 1–5 must be
+> re-run and every published coverage number changes. Worth doing with **real** coordinates
+> from an authoritative source; not worth doing with guessed ones, which would be
+> undetectable and permanent.
+>
 > ### Still open, unrelated to the gate
 >
 > **11% of the 158 records report ≥10 victims** — up to 53 — for single-vehicle checkpoint

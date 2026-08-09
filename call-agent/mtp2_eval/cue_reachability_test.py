@@ -124,6 +124,52 @@ def main() -> int:
     print(f"  {'PASS' if ok_hurt else 'FAIL'}  english injury -> {got_hurt!r}")
 
     print("\n" + "=" * 78)
+    print("  4. SILENCE IS NOT A DENIAL — cue absence must return None, never False")
+    print("=" * 78)
+    # The cue table is not, and can never be, a complete inventory of the ways a caller can
+    # say somebody is dying. Every entry below is a real English description of a person in
+    # mortal danger that `_INJURY_CUES` has NO word for. Under the first tri-state they all
+    # returned False -- "we read the text and nobody is hurt" -- and once the dispatch gate
+    # began reading that value, each one was a withheld ambulance.
+    #
+    # The first of these is not hypothetical: `stress_test.py` caught it on 9 August 2026
+    # and it is why this check exists. Do NOT fix a failure here by adding the missing word
+    # to _INJURY_CUES. That turns this check green and leaves the defect: the next missing
+    # word is the next withheld ambulance. `_injured` must return None whenever no cue
+    # fired, whatever the vocabulary happens to contain on any given day.
+    NO_VOCABULARY = [
+        "someone is trapped and dying",
+        "a man is trapped inside",
+        "he is not moving at all",
+        "my father is drowning",
+        "the child is choking",
+        "they are buried under the rubble",
+        "the driver was crushed",
+    ]
+    for phrase in NO_VOCABULARY:
+        got_s = e._injured(f"caller: {phrase}")
+        # True is fine -- a cue happening to cover it is a bonus. False is the failure.
+        ok_s = got_s is not False
+        if not ok_s:
+            fails.append(f"silence read as denial: {phrase!r} -> False. No cue matched, and "
+                         f"'no cue matched' is not 'nobody is hurt'.")
+        print(f"  {'PASS' if ok_s else 'FAIL'}  {phrase:38} -> {got_s!r}")
+
+    # And the converse, so the narrowing did not simply disable withholding altogether:
+    # an explicit denial must still read as False, or the stand-down gate can never fire.
+    DENIALS = [
+        ("caller: nobody is hurt, everyone is fine", False),
+        ("caller: koi ghayal nahi hai", False),
+    ]
+    for phrase, want in DENIALS:
+        got_d = e._injured(phrase)
+        ok_d = got_d is want
+        if not ok_d:
+            fails.append(f"explicit denial {phrase!r} returned {got_d!r}; expected {want!r} "
+                         f"— without this the system can never stand down")
+        print(f"  {'PASS' if ok_d else 'FAIL'}  {phrase:38} -> {got_d!r}")
+
+    print("\n" + "=" * 78)
     if fails:
         print(f"  {len(fails)} FAILURE(S)")
         for f in fails[:20]:

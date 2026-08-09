@@ -848,22 +848,56 @@ def _injured(transcript: str) -> bool | None:
     """Did the CALLER report that somebody is hurt?
 
     True  — they reported an injury.
-    False — we could read this text and they reported none.
-    None  — this text contains a script `_INJURY_CUES` has no vocabulary for, so nothing
-            could have been detected there. That is not the same as "nobody is hurt", and
-            conflating the two is what makes a bare bool dangerous: the dispatch gate
-            withholds an ambulance on False, and returning False for a language we cannot
-            read would withhold one from every call in that language — including a call
-            that CODE-SWITCHES into a readable script, since more Latin filler ("sir please
-            come fast") does not mean the injury clause in an unreadable script was read.
-            Measured on 158 Kannada FIRs, where `injured` came back false on all of them and
-            there was no way to tell whether that was a reading or a shrug.
+    False — they DENIED one. An injury cue is present and negated: "nobody is hurt",
+            "koi ghayal nahi". This is the only state that licenses withholding an
+            ambulance, and it is deliberately narrow.
+    None  — we cannot tell. No cue fired either way, or the text contains a script
+            `_INJURY_CUES` has no vocabulary for.
+
+    WHY SILENCE IS NOT A DENIAL
+    ---------------------------
+    This function used to return `any(cue fired)` — a bare bool in which False meant only
+    "no cue matched". That is not the same claim as "nobody is hurt", and the difference is
+    an ambulance.
+
+    The tri-state's first version fixed half of it: it separated "no vocabulary for this
+    SCRIPT" (None) from "we read it" (False). But WITHIN a script it still treated cue
+    absence as injury absence, and the cue table is not a complete inventory of ways to say
+    somebody is dying. Caught by `stress_test.py` on 9 August 2026, in English:
+
+        _injured("someone is trapped and dying")  ->  False   (old)
+        _injured("a man is trapped inside")       ->  False   (old)
+
+    A confident "we read the text and nobody is hurt" about a man who is dying. It was
+    harmless only until the dispatch gate started reading it, at which point every gap in
+    the cue vocabulary became a withheld ambulance. Third appearance of the `c6940c2`
+    mechanism ("A stabbing in Hindi reported no injury, so no ambulance went"), and the
+    first in English — which is the point: NO cue table in ANY language is complete, so
+    "the cue list didn't fire" can never be evidence of safety.
+
+    Adding *trapped, dying, crushed* would have turned this test green and left the class of
+    defect intact; the next missing word is a withheld ambulance nobody finds until it
+    happens. So the rule is inverted instead: the system may withhold only on POSITIVE
+    evidence that nobody is hurt — someone said so — never on the absence of evidence that
+    somebody is.
+
+    (The unreadable-script check below is now strictly redundant: a script with no
+    vocabulary cannot produce a hit, so it would fall through to None anyway. It is kept
+    because it states the intent at the point of decision and costs one pass over the
+    string, and because `cue_reachability_test.py` check 3 pins that behaviour directly.)
+
+    Measured on 158 Kannada FIRs, where `injured` came back false on all of them and there
+    was no way to tell whether that was a reading or a shrug.
     """
     t = _caller_speech(transcript).lower()
     if _unreadable_scripts(t):
         return None
-    return any(_cue_present(c, t, _SEVERITY_FUZZY_THRESHOLD) and not _negated(t, c)
-               for c in _INJURY_CUES)
+    hits = [c for c in _INJURY_CUES if _cue_present(c, t, _SEVERITY_FUZZY_THRESHOLD)]
+    if any(not _negated(t, c) for c in hits):
+        return True          # somebody said someone is hurt
+    if hits:
+        return False         # every cue that fired was negated — an explicit denial
+    return None              # nobody said anything either way. We do not know.
 
 
 # Rough Devanagari -> Latin, for COMPARISON ONLY — never for anything shown to an

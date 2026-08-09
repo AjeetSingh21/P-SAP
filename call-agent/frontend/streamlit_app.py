@@ -308,7 +308,9 @@ def rule_based_dispatch(extracted: dict) -> dict:
     # whether anyone is hurt" is the one that sends the ambulance.
     injured = extracted.get("injured")
     hurt = (victims > 0) if injured is None else bool(injured)
-    ambulance = n("ambulance", "ambulance" in services or itype == "medical" or hurt)
+    known_uninjured = injured is not None and not bool(injured)
+    ambulance = n("ambulance", itype == "medical" or hurt
+                  or ("ambulance" in services and not known_uninjured))
     # Police (PCR) — crimes and anything the extractor flagged for police.
     pcr = n("pcr", "police" in services or itype == "crime")
     # Fire engine — genuine fire/gas/explosion incidents, and any FUEL LEAK. A crash with

@@ -166,9 +166,16 @@ def _units_for(ex: dict) -> dict:
 
     injured = ex.get("injured")
     hurt = (victims > 0) if injured is None else bool(injured)
+    # POSITIVE knowledge that nobody is hurt. `injured is None` is the opposite — no injury
+    # vocabulary for this script, nothing could have been detected — and must never withhold.
+    known_uninjured = injured is not None and not bool(injured)
     fire_triggers = ("fire", "gas", "smoke", "explos", "burn", "fuel", "petrol", "diesel")
     return {
-        "ambulance": n("ambulance", "ambulance" in services or itype == "medical" or hurt),
+        # `"ambulance" in services` is derived from TYPE, so before this conjunct existed it
+        # short-circuited `hurt` and the injury gate could only ever withhold from `crime`.
+        # Measured: 110 of 158 no-injury FIRs got an ambulance anyway.
+        "ambulance": n("ambulance", itype == "medical" or hurt
+                       or ("ambulance" in services and not known_uninjured)),
         "police": n("pcr", "police" in services or itype == "crime"),
         "fire": n("fire_engine", itype == "fire"
                   or any(any(k in h for k in fire_triggers) for h in hazards)),

@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all nine gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all eleven gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working
@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All nine are GATES: any one of them exits non-zero and the suite fails.
+All eleven are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -20,6 +20,15 @@ All nine are GATES: any one of them exits non-zero and the suite fails.
     clarify_fold_test.py a caller's answer survives being folded into the incident.
                          This is the one that caught a spoken "two" being discarded
                          before anyone could read it.
+    cue_reachability_test.py  every injury cue can fire, and every script the cues use has
+                         word boundaries. Three times a cue has shipped here that could
+                         never match - `\bनहीं\b` never matched anything, because the
+                         anusvara is category Mn and not alphanumeric, so Hindi negation
+                         had never worked.
+    standdown_gate_test.py    an ambulance is withheld only where nobody is KNOWN to be
+                         hurt. Measured before this gate existed: 110 of 158 no-injury
+                         FIRs got one anyway, because incident TYPE short-circuited the
+                         injury check.
     turnout_test.py      the ETA an operator sees includes the 2.18 min a real CATS
                          ambulance takes to leave, and adding it moved no ambulance.
                          The other gates cannot catch this - every pipeline scenario
@@ -34,7 +43,7 @@ All nine are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first seven finish in about twenty seconds
+They run cheapest-first on purpose. The first nine finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -75,6 +84,8 @@ GATES = [
     ("zone_match_test.py", "a location the geo-engine is unsure of is not reported as certain"),
     ("handoff_test.py", "Stage-2 hand-back to a human fires when it must, and not otherwise"),
     ("clarify_fold_test.py", "a caller's answer survives being folded into the incident"),
+    ("cue_reachability_test.py", "every injury cue can fire, and every script has boundaries"),
+    ("standdown_gate_test.py", "an ambulance is withheld only where nobody is KNOWN to be hurt"),
     ("turnout_test.py", "the reported ETA includes real mobilisation, and no unit moved"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),

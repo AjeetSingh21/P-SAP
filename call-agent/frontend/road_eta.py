@@ -76,7 +76,20 @@ class Leg:
 
 
 def enabled() -> bool:
-    return os.environ.get("PSAP_ROAD_ETA", "").strip().lower() in {"1", "true", "yes", "on"}
+    """Is this on?
+
+    Three states, not two. An explicit PSAP_ROAD_ETA always wins, in either direction.
+    With it unset, a PSAP_OSRM_URL naming something other than the public demo server is
+    taken as consent: a router you host is inside your own network, so the privacy reason
+    this defaults off does not apply to it. A clone with neither variable set behaves
+    exactly as it did before this function was touched.
+    """
+    flag = os.environ.get("PSAP_ROAD_ETA", "").strip().lower()
+    if flag in {"1", "true", "yes", "on"}:
+        return True
+    if flag in {"0", "false", "no", "off"}:
+        return False
+    return base_url() != DEFAULT_OSRM
 
 
 def base_url() -> str:
@@ -87,12 +100,17 @@ def status() -> tuple[bool, str]:
     """(on, why) — the string is written to be shown to an operator verbatim."""
     if not enabled():
         return False, ("off — ETAs are the calibrated model. Set PSAP_ROAD_ETA=1 for real "
-                       "road times (sends two coordinates per call to " + base_url() + ").")
+                       "road times (sends two coordinates per call to " + base_url() + "), "
+                       "or point PSAP_OSRM_URL at your own OSRM instance, which switches "
+                       "this on by itself and sends nothing off your network.")
     if requests is None:
         return False, "on, but `requests` is not installed, so the modelled time is used."
     if _fails >= _MAX_FAILS:
         return False, (f"on, but {base_url()} failed {_fails} times and was given up on. "
                        "Modelled times are being used.")
+    if not os.environ.get("PSAP_ROAD_ETA", "").strip():
+        return True, (f"on — real road times from your own router at {base_url()}. Nothing "
+                      f"leaves your network. Road geometry, not traffic conditions.")
     return True, f"on — real road times from {base_url()}."
 
 

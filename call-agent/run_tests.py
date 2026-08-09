@@ -1,6 +1,6 @@
 """Run the Call Agent test suite in one command.
 
-    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all eleven gates
+    call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py          # all twelve gates
     call-agent\\.venv\\Scripts\\python.exe call-agent\\run_tests.py --full   # plus the accuracy run
 
 Why this exists: every test below needs the right interpreter, the right working
@@ -8,7 +8,7 @@ directory, and Ollama already serving — and they need to be read in the right 
 because a pass on the fast one means nothing if the safety scan is failing. That
 sequence used to live only in RUNBOOK.md and in one person's head.
 
-All eleven are GATES: any one of them exits non-zero and the suite fails.
+All twelve are GATES: any one of them exits non-zero and the suite fails.
 
     junk_guard_test.py   a collapsed Whisper decode is refused, and real speech is not.
     hindi_call_test.py   a Hindi caller is understood, and answered, in Hindi.
@@ -33,6 +33,9 @@ All eleven are GATES: any one of them exits non-zero and the suite fails.
                          ambulance takes to leave, and adding it moved no ambulance.
                          The other gates cannot catch this - every pipeline scenario
                          clears 30 minutes with or without the mobilisation time.
+    road_enable_test.py  road ETAs switch themselves on for a router you host, and stay
+                         off otherwise. The case that matters is the fresh clone: it must
+                         send nothing off-box for a user who never asked.
     stress_test.py       28 hostile calls. Asserts a dispatch outcome for each, because
                          a crash is not the failure that matters here - a plausible-
                          looking WRONG ambulance is.
@@ -43,7 +46,7 @@ All eleven are GATES: any one of them exits non-zero and the suite fails.
     pipeline_test.py     8 scenarios end to end, real speech through real Whisper.
                          Slowest: ~11 min, and the only gate that exercises audio.
 
-They run cheapest-first on purpose. The first nine finish in about twenty seconds
+They run cheapest-first on purpose. The first ten finish in about twenty seconds
 between them, so a broken environment or an obvious regression surfaces immediately
 rather than seventeen minutes in.
 
@@ -87,6 +90,7 @@ GATES = [
     ("cue_reachability_test.py", "every injury cue can fire, and every script has boundaries"),
     ("standdown_gate_test.py", "an ambulance is withheld only where nobody is KNOWN to be hurt"),
     ("turnout_test.py", "the reported ETA includes real mobilisation, and no unit moved"),
+    ("road_enable_test.py", "road ETAs switch on for your own router, and stay off otherwise"),
     ("stress_test.py", "28 hostile calls, each asserting a dispatch outcome"),
     ("cue_safety.py", "5,000 ASR-degraded transcripts scanned for cue collisions"),
     ("pipeline_test.py", "8 scenarios end to end, real speech through real Whisper"),

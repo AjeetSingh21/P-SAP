@@ -3,7 +3,7 @@
 # the 1B moved between 0.367 and 0.467 across five runs, so a single 4B number could be
 # luck. Two more runs give a range to report instead of a point.
 set -u
-SP="C:/Users/ajeet/AppData/Local/Temp/scratch/E--PSAP/b8a0831a-9d56-481a-8a08-6943e6b81691/scratchpad"
+SP="${PSAP_SCRATCH:-./scratch}"   # scratch dir for run artefacts; override with PSAP_SCRATCH
 EVAL=/e/PSAP/call-agent/mtp2_eval
 RESULTS="$SP/results"
 
@@ -31,7 +31,7 @@ done
 log "ALL RUNS DONE"
 python - <<'PY'
 import glob, json, os, statistics
-fs = sorted(glob.glob(r"C:/Users/ajeet/AppData/Local/Temp/scratch/E--PSAP/b8a0831a-9d56-481a-8a08-6943e6b81691/scratchpad/results/e2e_4b*_report.json"))
+fs = sorted(glob.glob(os.environ.get("PSAP_SCRATCH", "./scratch") + "/results/e2e_4b*_report.json"))
 key = 'END_TO_END_task_success (extraction crit + correct services)'
 vals = []
 print(f"\n{'run':28} {'task_success':>13} {'field_acc':>10} {'secs':>6}")

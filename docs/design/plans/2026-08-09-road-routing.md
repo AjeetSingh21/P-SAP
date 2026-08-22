@@ -1,6 +1,5 @@
 # Real Road Distances Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace straight-line distance with real road-network distance everywhere this system quotes one — the live console, the Streamlit app, and the coverage optimizer that decides which ambulance goes.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python 3.12, `numpy`, `pandas`, `scipy.optimize`, `requests`, OSRM (local, via Docker). Tests are plain scripts that print a verdict and exit non-zero — no pytest.
 
-**Spec:** `docs/superpowers/specs/2026-08-09-road-routing-design.md`
+**Spec:** `docs/design/specs/2026-08-09-road-routing-design.md`
 
 ## Global Constraints
 
@@ -1363,7 +1362,7 @@ git commit -m "What the roads cost, measured before anything is republished"
 
 ---
 
-## Self-Review
+## Review against the design
 
 **Spec coverage:**
 

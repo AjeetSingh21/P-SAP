@@ -4,7 +4,7 @@
 **Status:** design approved, not yet implemented
 **Touches:** `call-agent/console/static/index.html`, `call-agent/console/static/app.js`,
 `call-agent/console/server.py`, `call-agent/console/session.py`,
-`call-agent/console/console_test.py`, `docs/superpowers/specs/2026-08-02-live-call-console-design.md`
+`call-agent/console/console_test.py`, `docs/design/specs/2026-08-02-live-call-console-design.md`
 
 ## The problem
 
@@ -191,7 +191,7 @@ mid-call, and confirm the system note appears in the conversation stream.
 
 ## Documentation
 
-`docs/superpowers/specs/2026-08-02-live-call-console-design.md:89` records the upload as
+`docs/design/specs/2026-08-02-live-call-console-design.md:89` records the upload as
 `multipart/form-data`: `session_id` (str), `audio` (WAV file, any sample rate) — which this
 change makes incomplete. It gains the optional `language` field and the resolution table
 from §5.

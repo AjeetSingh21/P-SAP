@@ -32,7 +32,7 @@ import fleet_dispatcher as fleet  # noqa: E402
 
 # A zone that meets the 30-minute standard on travel alone and misses it with
 # mobilisation counted. One of 15 such zones measured across all 174 on 2026-08-07;
-# see docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md
+# see docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md
 BOUNDARY_ZONE = "VASANT VIHAR"
 
 SAMPLE = 25          # zones to check for the arithmetic; all zones are checked for selection

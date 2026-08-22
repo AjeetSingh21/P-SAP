@@ -163,9 +163,8 @@
 >
 > ### A fix is half-landed. Do not assume the tree is finished.
 >
-> Design: [`docs/superpowers/specs/2026-08-08-injury-gate-standdown-design.md`](docs/superpowers/specs/2026-08-08-injury-gate-standdown-design.md)
-> Plan: [`docs/superpowers/plans/2026-08-08-injury-gate-standdown.md`](docs/superpowers/plans/2026-08-08-injury-gate-standdown.md)
-> Live progress ledger: `.superpowers/sdd/2026-08-08-injury-gate-standdown/progress.md` (git-ignored)
+> Design: [`docs/design/specs/2026-08-08-injury-gate-standdown-design.md`](docs/design/specs/2026-08-08-injury-gate-standdown-design.md)
+> Plan: [`docs/design/plans/2026-08-08-injury-gate-standdown.md`](docs/design/plans/2026-08-08-injury-gate-standdown.md)
 >
 > | Task | State |
 > |---|---|
@@ -501,7 +500,7 @@ on the zero-turnout model, because refitting the travel model on ambulance data 
 and refused (per-row R² = −0.017). Only mobilisation, the one cleanly measured quantity in
 that dataset, was adopted. See
 [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md)
-and [`docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md`](docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md).
+and [`docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md`](docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md).
 
 ## Optimizer headline results (real 2018 Delhi data)
 

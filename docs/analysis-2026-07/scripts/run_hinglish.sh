@@ -4,7 +4,7 @@
 # hinglish_test.py always asks Ollama for the tag `gemma3:7b`, so the model under test
 # is swapped by repointing that alias. The alias is restored to the 1B at the end.
 set -u
-SP="C:/Users/ajeet/AppData/Local/Temp/scratch/E--PSAP/b8a0831a-9d56-481a-8a08-6943e6b81691/scratchpad"
+SP="${PSAP_SCRATCH:-./scratch}"   # scratch dir for run artefacts; override with PSAP_SCRATCH
 KIT=/e/PSAP/training-kit
 DATA="$SP/hinglish_calls.xlsx"
 mkdir -p "$SP/hinglish_results"

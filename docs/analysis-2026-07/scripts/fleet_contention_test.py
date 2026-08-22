@@ -46,9 +46,8 @@ import learn_dispatch_policy as L                     # noqa: E402
 DATA = Path(rf"{ROOT}\training-kit\C.Files.deidentified\jan2019__Sheet1.csv")
 # THIS SCRIPT'S INPUTS WERE NEVER COMMITTED, AND THAT IS WORSE THAN A WRONG PATH.
 #
-# It used to read policy_p75.json / policy_p90.json out of a temporary scratch directory -
-# `C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\058a8436-...\scratchpad` - a temporary
-# directory belonging to a session that ended, on a drive that no longer exists. Those two
+# It used to read policy_p75.json / policy_p90.json out of a temporary scratch directory
+# outside the repository, on a drive that no longer exists. Those two
 # files are in no commit and on no disk, so the fleet-contention table in
 # PROJECT_STATUS_LIVE.md (p75 vs p90 against fleet size) currently cannot be reproduced by
 # anyone, including on this machine.

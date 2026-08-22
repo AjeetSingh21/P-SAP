@@ -99,7 +99,7 @@ keys: ['ts', 'operator', 'state', 'agent_decision', 'human_decision', 'direction
   state.type                               {'accident': 71, 'fire': 51, 'crime': 50, 'medical': 27}
   state.severity                           {'critical': 126, 'high': 73}
 Traceback (most recent call last):
-  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\deep8.py", line 76, in <module>
+  File "scratch\deep8.py", line 76, in <module>
     if df[c].nunique() < 12:
        ^^^^^^^^^^^^^^^
   File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\base.py", line 1063, in nunique

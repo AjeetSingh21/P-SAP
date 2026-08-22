@@ -1,6 +1,5 @@
 # Injury Gate Stand-Down Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Stop dispatching an ambulance to incidents where the system positively knows nobody is hurt, without withholding one wherever it merely cannot tell.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python 3.12, `re`, `pypdf` (already used by the stand-down test). Tests are plain scripts that print a verdict and exit non-zero — no pytest. Run with `call-agent/.venv/Scripts/python.exe`.
 
-**Spec:** `docs/superpowers/specs/2026-08-08-injury-gate-standdown-design.md`
+**Spec:** `docs/design/specs/2026-08-08-injury-gate-standdown-design.md`
 
 ## Global Constraints
 
@@ -759,7 +758,7 @@ git commit -m "Kannada can finally say that somebody was hurt"
 
 ---
 
-## Self-Review
+## Review against the design
 
 **Spec coverage:**
 

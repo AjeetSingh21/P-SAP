@@ -7,7 +7,7 @@
 # so PROJECT_STATUS's numbers stay valid.
 
 set -u
-SP="C:/Users/ajeet/AppData/Local/Temp/scratch/E--PSAP/b8a0831a-9d56-481a-8a08-6943e6b81691/scratchpad"
+SP="${PSAP_SCRATCH:-./scratch}"   # scratch dir for run artefacts; override with PSAP_SCRATCH
 EVAL=/e/PSAP/call-agent/mtp2_eval
 RESULTS="$SP/results"
 mkdir -p "$RESULTS"

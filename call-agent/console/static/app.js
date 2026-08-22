@@ -1,6 +1,6 @@
 /* Live Call Console — browser side.
  *
- * Talks to the four endpoints in docs/superpowers/specs/2026-08-02-live-call-console-design.md
+ * Talks to the four endpoints in docs/design/specs/2026-08-02-live-call-console-design.md
  * and nothing else. No CDN, no framework, no build step: the console has to work with the
  * network cable pulled out, because that is the promise the rest of this project makes.
  *

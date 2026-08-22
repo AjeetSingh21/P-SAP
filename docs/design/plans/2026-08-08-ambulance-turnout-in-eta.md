@@ -1,6 +1,5 @@
 # Ambulance Turnout in the Console ETA — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add the 2.18 minutes of measured mobilisation time to every ETA the console reports, so a dispatcher is told when the ambulance actually arrives.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python 3.12, numpy, pandas, dataclasses. Tests are plain scripts that print a verdict and exit non-zero — no pytest. Run with `call-agent/.venv/Scripts/python.exe`.
 
-**Spec:** `docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md`
+**Spec:** `docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md`
 
 ## Global Constraints
 
@@ -70,7 +69,7 @@ import fleet_dispatcher as fleet  # noqa: E402
 
 # A zone that meets the 30-minute standard on travel alone and misses it with
 # mobilisation counted. One of 15 such zones measured across all 174 on 2026-08-07;
-# see docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md
+# see docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md
 BOUNDARY_ZONE = "VASANT VIHAR"
 
 SAMPLE = 25          # zones to check for the arithmetic; all zones are checked for selection
@@ -479,7 +478,7 @@ on the zero-turnout model, because refitting the travel model on ambulance data 
 and refused (per-row R² = −0.017). Only mobilisation, the one cleanly measured quantity in
 that dataset, was adopted. See
 [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md)
-and [`docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md`](docs/superpowers/specs/2026-08-07-ambulance-turnout-in-eta-design.md).
+and [`docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md`](docs/design/specs/2026-08-07-ambulance-turnout-in-eta-design.md).
 ```
 
 - [ ] **Step 2: Commit**
@@ -590,7 +589,7 @@ git commit -m "The turnout gate joins the suite that could not have caught it"
 
 ---
 
-## Self-Review
+## Review against the design
 
 **Spec coverage:**
 

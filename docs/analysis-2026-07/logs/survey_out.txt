@@ -769,11 +769,11 @@ Station                         fill=98.4%  uniq=    778  avglen=    4  [id/num]
         e.g.: [ADDRESS REDACTED - see datasets/ on disk]
     incident_addr                          fill=99.6%  uniq=  71582  avglen=   42  [TEXT]
 Traceback (most recent call last):
-  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 109, in <module>
+  File "scratch\survey.py", line 109, in <module>
     main()
-  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 105, in main
+  File "scratch\survey.py", line 105, in main
     describe(df)
-  File "C:\Users\ajeet\AppData\Local\Temp\scratch\E--PSAP\b8a0831a-9d56-481a-8a08-6943e6b81691\scratchpad\survey.py", line 85, in describe
+  File "scratch\survey.py", line 85, in describe
     print(f"        e.g.: {ex}")
   File "C:\Users\ajeet\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
     return codecs.charmap_encode(input,self.errors,encoding_table)[0]

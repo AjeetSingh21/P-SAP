@@ -84,7 +84,7 @@ Write-Host '  There is no baseline yet - this measurement has' -ForegroundColor 
 Write-Host '  never been made. Anything below 100% is a crew'  -ForegroundColor Cyan
 Write-Host '  sent to a drunk-driving checkpoint.'             -ForegroundColor Cyan
 Write-Host ''
-Write-Host '  Copy the summary above and keep it with the run notes.'   -ForegroundColor Cyan
+Write-Host '  Record the summary above with the run notes.'   -ForegroundColor Cyan
 Write-Host '=================================================' -ForegroundColor Cyan
 Write-Host ''
 Read-Host 'Press Enter to close'

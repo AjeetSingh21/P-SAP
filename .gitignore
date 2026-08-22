@@ -93,8 +93,6 @@ Thumbs.db
 # Eval run logs (regenerated on every run)
 *.log
 
-# subagent-driven-development scratch (progress ledger, briefs, reports)
-.superpowers/
 
 # The console's per-turn log holds caller speech — never commit it.
 call-agent/console/turns.log

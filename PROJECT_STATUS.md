@@ -5,17 +5,17 @@
 > ## ⚠ Where this stands right now — 9 August 2026, read this first
 >
 > **Resolved and landed. The headline number got worse, and that is the finding.**
-> The stand-down work is complete through Task 4. `e2602e9` inverted the injury rule, and a
+> The stand-down work is complete through Task 4. `f7de52d` inverted the injury rule, and a
 > replay of the gate over the recorded 158 shows the measured stand-down falling from
 > **48/158 (31%) to 17/157 (11%)**. Nothing regressed. The 30% was withholding ambulances on
 > a signal that was never earned, and removing it is the point.
 >
 > | Task | State |
 > |---|---|
-> | 1. Kannada word boundaries + cue-reachability gate | **committed** `826b2ac` |
-> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `c6d0e7e` |
-> | 3. The dispatch gate, both files | **committed** `e2602e9` — *was BLOCKED, now resolved* |
-> | 4. Derive Kannada injury cues from labelled FIRs | **committed** `db382e4` — **cues NOT adoptable, see below** |
+> | 1. Kannada word boundaries + cue-reachability gate | **committed** `039403a` |
+> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `8b32013` |
+> | 3. The dispatch gate, both files | **committed** `f7de52d` — *was BLOCKED, now resolved* |
+> | 4. Derive Kannada injury cues from labelled FIRs | **committed** `ebad7e1` — **cues NOT adoptable, see below** |
 > | 5. Adopt cues, re-measure, document | **closed as "do not adopt"** — the spec's stated fallback |
 >
 > ### What Task 3 was blocked on, and how it was resolved
@@ -168,8 +168,8 @@
 >
 > | Task | State |
 > |---|---|
-> | 1. Kannada word boundaries + cue-reachability gate | **committed** `826b2ac` |
-> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `c6d0e7e` |
+> | 1. Kannada word boundaries + cue-reachability gate | **committed** `039403a` |
+> | 2. Tri-state `_injured` (True / False / **None**) | **committed** `8b32013` |
 > | 3. The dispatch gate, both files | **BLOCKED — suite fails, must NOT be committed** |
 > | 4. Derive Kannada injury cues from labelled FIRs | not started |
 > | 5. Adopt cues, re-measure stand-down, document | not started |
@@ -216,7 +216,7 @@
 > **cue absence as injury absence**, and that is false in every language, English included.
 > `False` does not mean "nobody is hurt". It means **"no cue matched"**.
 >
-> This is the third appearance of the `fa81017` mechanism, and the first in English.
+> This is the third appearance of the `6194f68` mechanism, and the first in English.
 >
 > ### Do not simply add the missing words and move on
 >
@@ -251,7 +251,7 @@
 > This is not pedantry. `_INJURY_CUES` has no Kannada entries at all, so before Task 2 every
 > Kannada call returned `False` — indistinguishable from "nobody is hurt". Gating on that
 > would have withheld an ambulance from every Kannada accident, which is exactly commit
-> `fa81017` (*"A stabbing in Hindi reported no injury, so no ambulance went"*) in a third
+> `6194f68` (*"A stabbing in Hindi reported no injury, so no ambulance went"*) in a third
 > language. A review caught a second instance of the same trap during Task 2: the original
 > design used *dominant* script, so a caller saying "sir please come fast to MG Road" plus a
 > Kannada injury clause resolved to Latin and returned `False`. It is now per-character — any

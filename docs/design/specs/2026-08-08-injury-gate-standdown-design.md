@@ -71,7 +71,7 @@ Latin, 35 Devanagari, **0 Kannada**. On a Kannada call the detector cannot fire,
 is always false. Gating accidents on it would withhold an ambulance from *every* Kannada
 accident, including fatal ones.
 
-This repository has already had this failure once. Commit `fa81017` — *"A stabbing in Hindi
+This repository has already had this failure once. Commit `6194f68` — *"A stabbing in Hindi
 reported no injury, so no ambulance went"* — was the same shape: English had "stabbed", Hindi
 did not, and a stabbing victim got police and no ambulance. Doing it again in a third language
 with the test corpus in hand would be worse than not fixing it.
@@ -158,7 +158,7 @@ non-word character and the boundary is vacuous. Verified directly: the standalon
 `ಇಲ್ಲ` matches trivially, while the ordinary suffixed form `ಗಾಯಗೊಂಡಿಲ್ಲ` ("not injured")
 is **not** detected as a negation at all.
 
-This is the third appearance of one bug family. `fa81017` records the first two: `\bनहीं\b`
+This is the third appearance of one bug family. `6194f68` records the first two: `\bनहीं\b`
 never matched because the anusvara is category `Mn` and not alphanumeric, so **Hindi negation
 had never worked**; `question_planner` had the identical bug on "दो".
 
@@ -192,7 +192,7 @@ same incident. Assert it over the decision table rather than trusting the commen
 
 **Regression guards that must not move:** `pipeline_test.py`'s *"Stabbing — crime WITH a
 casualty"* and *"Phone snatching, nobody hurt"*, and `hindi_call_test.py`, which encodes the
-`fa81017` stabbing. The full nine-gate suite must stay green.
+`6194f68` stabbing. The full nine-gate suite must stay green.
 
 **Re-run the stand-down test.** It resumes from a results file, so the existing 158 rows must
 be moved aside first to force a clean measurement.

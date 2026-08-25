@@ -547,7 +547,7 @@ In `call-agent/run_tests.py`, add to the `GATES` list after the `clarify_fold_te
     ("turnout_test.py", "the reported ETA includes real mobilisation, and no unit moved"),
 ```
 
-Then update the docstring in the same file. It was corrected on 7 August (commit `de9b7ea`) precisely because it described three gates while running eight, so leaving it saying "eight" while running nine reintroduces the bug that commit fixed.
+Then update the docstring in the same file. It was corrected on 7 August (commit `c065952`) precisely because it described three gates while running eight, so leaving it saying "eight" while running nine reintroduces the bug that commit fixed.
 
 Two edits are needed. Change the line:
 

@@ -169,7 +169,7 @@ Expected: both checks PASS, exit 0.
 call-agent/.venv/Scripts/python.exe call-agent/mtp2_eval/hindi_call_test.py
 ```
 
-Expected: 101/101 checks pass. This file encodes the `2553eed` stabbing and is the direct regression guard for boundary changes.
+Expected: 101/101 checks pass. This file encodes the `db28b55` stabbing and is the direct regression guard for boundary changes.
 
 - [ ] **Step 6: Commit**
 
@@ -352,7 +352,7 @@ the `or` returned before `hurt` was ever read. The injury gate could only withho
 
 The fix must NOT become "accident and hurt". `injured` is None wherever the cue table has
 no vocabulary for the caller's script, and treating that as "nobody is hurt" would withhold
-an ambulance from every call in that language — which is `2553eed` ("A stabbing in Hindi
+an ambulance from every call in that language — which is `db28b55` ("A stabbing in Hindi
 reported no injury, so no ambulance went") in a third language.
 
 So the table below is the whole specification, and the None row is the safety-critical one.
@@ -551,7 +551,7 @@ WHY DERIVE RATHER THAN TRANSLATE
 Translating the English list would be faster and is the wrong tool. A mistranslated or
 non-colloquial term fails SILENTLY and in the under-triage direction — it reads as "no
 injury", the gate withholds an ambulance, and nothing in this repository could tell you it
-happened. `2553eed` is what that looks like when it ships.
+happened. `db28b55` is what that looks like when it ships.
 
 IPC sections give ground truth for free: 337 (hurt), 338 (grievous hurt) and 304A (death by
 negligence) mean somebody was injured; 279 alone means nobody was. So the discriminating

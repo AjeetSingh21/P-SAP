@@ -18,15 +18,23 @@ before. Read this first; it routes you to the deeper documents rather than repea
 Neither is code. **This repository is public**, which is what makes them worth doing now
 rather than eventually.
 
-1. **Get the two Gemini keys revoked.** They were committed during earlier development and
-   have been removed from every commit in this repository — the three affected files under
-   `text-analyzer/` carry `YOUR_GEMINI_API_KEY` placeholders in the working tree and in all
-   history behind it, so **nothing here exposes them**. They still need revoking, because
-   they survive in the private repository this one succeeds and in any copy taken of it.
-   Only the Google account that issued them can do it, and it is not the previous
-   maintainer's account. `SECURITY_KEYS_TO_REVOKE.md` is written to be forwarded to whoever
-   owns it. Note that removing a key from a repository never revokes it; these two are live
-   until someone clicks revoke.
+1. **Get four credentials revoked.** Two Google (Gemini) API keys, a Hugging Face access
+   token, and a Sarvam AI key were committed during earlier development. All four have been
+   removed from every commit in this repository — the affected files carry
+   `YOUR_GEMINI_API_KEY`, `YOUR_HUGGINGFACE_TOKEN` and `YOUR_SARVAM_API_KEY` placeholders in
+   the working tree and in all history behind them, so **nothing here exposes them**.
+
+   They still need revoking, because they survive in the private repository this one succeeds
+   and in any copy taken of it. Removing a key from a repository has never revoked it.
+   `SECURITY_KEYS_TO_REVOKE.md` lists which is which and where each is revoked; the Gemini
+   pair belongs to an account the previous maintainer never controlled, so that part is
+   written to be forwarded.
+
+   Two of the four were found only when GitHub's push protection rejected the first attempt
+   to publish. The audit before it searched for Google key formats and found exactly those.
+   If you audit this repository again, scan for credential **shapes** across every format —
+   and treat notebooks with suspicion: three of the four were in `.ipynb` files, one inside a
+   commented-out line.
 
 2. **Bring your own credentials for two optional paths.** Two live credential files used to
    sit in this folder — a `.env` holding a `SARVAM_API_KEY`, and a Google service-account

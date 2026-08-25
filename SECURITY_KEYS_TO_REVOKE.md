@@ -1,24 +1,35 @@
 # Credentials: what to revoke, and what to keep out of the repository
 
-**Status as of 25 August 2026: this repository's history is clean.** Two Google (Gemini)
-API keys were committed during earlier development. They were removed from every commit
-before this repository was published, so nothing in this history contains a usable
-credential — the affected files carry the placeholder `YOUR_GEMINI_API_KEY` in the working
-tree *and* in every commit behind it.
+**Status as of 26 August 2026: this repository's history is clean.** Four credentials were
+committed during earlier development — two Google (Gemini) API keys, a Hugging Face access
+token, and a Sarvam AI key. All four were removed from every commit before this repository
+was published, so nothing in this history contains a usable credential: the affected files
+carry `YOUR_GEMINI_API_KEY`, `YOUR_HUGGINGFACE_TOKEN` and `YOUR_SARVAM_API_KEY` placeholders
+in the working tree *and* in every commit behind it.
 
 That is not the same as the keys being safe. Read on.
 
 ---
 
-## 1. Two Gemini keys still need revoking
+## 1. Four credentials still need revoking
 
-| Key | Identify it by |
-|---|---|
-| `AIzaSyAQd7…wajg` | first and last characters, shown in Google AI Studio |
-| `AIzaSyCNPY…MrZs` | same |
+| Credential | Identify it by | Originally committed in |
+|---|---|---|
+| Google (Gemini) API key | `AIzaSyAQd7…wajg` | `text-analyzer/Voxtral.py`, `text-analyzer/chat_with_gemini.ipynb` |
+| Google (Gemini) API key | `AIzaSyCNPY…MrZs` | `text-analyzer/basic_model.ipynb` |
+| Hugging Face user access token | `hf_uKIz…TmjR` | `text-analyzer/AUtomate.ipynb` |
+| Sarvam AI API key | `sk_lj7a…r11X` | `voice-assistant/Untitled0.ipynb` |
 
-They were originally committed in `text-analyzer/Voxtral.py`,
-`text-analyzer/chat_with_gemini.ipynb`, and `text-analyzer/basic_model.ipynb`.
+Revoke the Hugging Face token at **huggingface.co → Settings → Access Tokens**, and the
+Sarvam key in the **Sarvam AI dashboard**. The two Gemini keys are covered below.
+
+*The last two were found late, by GitHub's own push protection rejecting the first attempt
+to publish — not by the audit that preceded it, which searched for Google key formats and
+did not think to look for the others. Worth recording: the search was for the credential
+that was known about, and it found exactly that. The Hugging Face token sat inside a
+commented-out `login(...)` line, which is why reading the file casually would not surface it
+either. If you audit this repository again, scan for credential **shapes** across every
+format, not for the ones you already know are there.*
 
 **Scrubbing this repository does not revoke them.** The keys still exist in:
 
@@ -26,15 +37,17 @@ They were originally committed in `text-analyzer/Voxtral.py`,
 - any **clone, fork, or ZIP** taken of that repository before the cleanup
 - anywhere else they were pasted during development
 
-So they remain live credentials on someone's Google account until that account's owner
-revokes them. Revocation is the only action that actually kills a key; removing it from one
-copy of one repository does not.
+So all four remain live credentials on their respective accounts until an owner revokes
+them. Revocation is the only action that actually kills a key; removing it from one copy of
+one repository does not.
 
-**Revoke at:** Google AI Studio → API keys, or Google Cloud Console → APIs & Services →
-Credentials, for the project that issued them.
+**Revoke the Gemini keys at:** Google AI Studio → API keys, or Google Cloud Console → APIs &
+Services → Credentials, for the project that issued them.
 
-**Who does it:** not the current maintainer, who did not create these keys and has no access
-to the issuing account. This section exists to be forwarded to whoever owns it.
+**Who does it:** the Gemini keys were not created by the current maintainer, who has no
+access to the issuing account — that part of this document exists to be forwarded to whoever
+owns it. The Hugging Face and Sarvam credentials belong to accounts used during development
+and should be revoked by whoever holds them.
 
 The full key values are deliberately not written down here, and should not be added. If you
 need to confirm which key is which, match the leading and trailing characters in the console.
@@ -86,8 +99,14 @@ every commit:
 | `"type": "service_account"` | **0** |
 | `client_email` | **0** |
 
-No service-account key and no private key has ever been committed to this project. Two
-Gemini API keys were the whole of it, and they are no longer in this history.
+No service-account key and no private key has ever been committed to this project. The
+committed credentials were the four API keys and tokens listed in section 1, and none of
+them is in this history any more.
+
+*This section previously ended "Two Gemini API keys is the whole of it." That was true of
+what had been searched for, not of what was there — the Hugging Face token and the Sarvam
+key were both present and both missed. The claim about service-account keys still stands and
+was verified across every commit; the claim about completeness did not.*
 
 ---
 
@@ -97,17 +116,26 @@ Gemini API keys were the whole of it, and they are no longer in this history.
 `social-media-aut-*.json`. What it cannot block is a key typed directly into a `.py` or
 `.ipynb`, which is exactly how the Gemini keys got in.
 
-The pattern to reject is `AIza` followed by 35 characters. A pre-commit hook matching that
-would have stopped every one of those commits:
+A pre-commit hook rejecting the common credential shapes would have stopped every one of
+those commits. Note it must cover more than the format you happen to know about — the
+Hugging Face token in this repository went unnoticed by an audit that searched only for
+Google keys:
 
 ```bash
 # .git/hooks/pre-commit
-if git diff --cached | grep -qE 'AIza[0-9A-Za-z_-]{35}'; then
-  echo "Refusing commit: looks like a Google API key."
+if git diff --cached | grep -qE 'AIza[0-9A-Za-z_-]{35}|hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|sk_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY'; then
+  echo "Refusing commit: this looks like a credential."
   exit 1
 fi
 ```
 
-GitHub's own secret scanning will also flag this key format on a public repository, but it
-reports after the push, not before — by which point the key must be treated as compromised
-regardless.
+Notebooks deserve particular suspicion. Three of the four credentials here were in `.ipynb`
+files, one of them inside a commented-out line, and notebooks also store execution output —
+so a key can survive in a saved traceback even after the code that used it is changed.
+
+GitHub's **push protection** is the reason this repository is clean rather than merely
+believed to be: it rejected the first publication attempt outright and named the file, line
+and commit of the Hugging Face token. That is a block before the objects are accepted, not an
+alert afterwards. Do not rely on it as the primary control — it fires late, after a full
+upload, and it only knows the formats it knows — but do not disable it either. Here it caught
+what a deliberate audit had missed.

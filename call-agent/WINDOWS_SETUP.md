@@ -1,13 +1,13 @@
 # PSAP Call Agent — Windows 11
 
-> **The repository is private.** The GitHub links on this page work only for accounts that
-> have been given access — everyone else gets a 404. If someone sent you this project, they
-> most likely sent a ZIP of the folder; extract that and skip to Step 3.
+> **The repository is public.** The GitHub links on this page work for anyone, with no
+> account needed. If someone sent you this project as a ZIP instead, extract that and skip
+> to Step 3.
 
 ## ⭐ Easiest way (no coding — just download and double-click)
 
 **Step 1 — Get the project**
-If you have repo access: go to <https://github.com/AjeetSingh21/PSAP> → click the green
+Go to <https://github.com/AjeetSingh21/P-SAP> → click the green
 **`< > Code`** button → **Download ZIP**. Otherwise use the ZIP you were sent. Then
 **right-click the ZIP → Extract All**.
 
@@ -49,9 +49,9 @@ browser. Keep the terminal open while it runs. (In VS Code, use a **PowerShell**
 the default on Windows.)
 
 > There is also a `call-agent\install.ps1`, meant to be fetched straight off the web with
-> `irm … | iex` so it downloads the project for you as well. That cannot work while the
-> repository is private — the raw URL 404s — so it is kept for the day the repo is
-> published rather than used today.
+> `irm … | iex` so it downloads the project for you as well. Now that the repository is
+> public that address resolves and the route works — though `bootstrap.ps1` above is the
+> better-tested path, and the one to prefer if either misbehaves.
 
 ---
 

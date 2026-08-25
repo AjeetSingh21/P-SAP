@@ -29,42 +29,31 @@ leaves the machine. Tick it and the screen tells you the call text is being sent
 
 > 🆕 **Brand new computer, nothing installed?** Start with
 > **[`SETUP_ON_A_NEW_COMPUTER.md`](SETUP_ON_A_NEW_COMPUTER.md)**. It is written for someone
-> with no Python, no Node, no Ollama and no Git: how to get a copy while the repo is
-> private, the one command that installs everything, the live call console on port 8600,
+> with no Python, no Node, no Ollama and no Git: how to get a copy, the one command that
+> installs everything, the live call console on port 8600,
 > what the machine actually needs, and the two things (microphone permission and a Hindi
 > voice) you have to do by hand.
 
-> **Getting a copy.** This repository is **private**, so the download links below only
-> work for accounts that have been given access — to anyone else GitHub returns a 404.
-> If you are sharing this with someone, either add them as a collaborator, or send them
-> a ZIP of the folder directly (right-click the `PSAP` folder → **Send to → Compressed
-> folder**). Making the repo public would fix the links — but see the two credential
-> notes below before doing it.
+> **Getting a copy.** This repository is **public**. Clone it, or use the green
+> **`< > Code`** button → **Download ZIP**. No access request needed.
 
-> **Before publishing: two credentials, and they need opposite things.**
+> **A note on credentials, because this repository is public.**
 >
-> **1. Two Google (Gemini) API keys ARE in the git history**, across 69 commits. The
-> working tree is clean — all three files carry `YOUR_GEMINI_API_KEY` placeholders — but
-> history is not, and anyone who can clone can recover them. **They must be revoked before
-> the repository is made public, not after.** Rewriting history does not help: every
-> existing clone keeps them, and GitHub retains unreferenced objects. Which keys, which
-> files, and who can revoke them: [`SECURITY_KEYS_TO_REVOKE.md`](SECURITY_KEYS_TO_REVOKE.md).
+> **Nothing in this history contains a usable key.** Two Google (Gemini) API keys were
+> committed during earlier development; they were removed from every commit before this
+> repository was published. The three affected files under `text-analyzer/` carry the
+> placeholder `YOUR_GEMINI_API_KEY` in the working tree and in all history behind it.
+> Those two keys still need revoking by the Google account that issued them — not because
+> of anything in this repository, but because they exist in the private repository this one
+> succeeds, and in any copy taken of it. See
+> [`SECURITY_KEYS_TO_REVOKE.md`](SECURITY_KEYS_TO_REVOKE.md).
 >
-> **2. A Google service-account key sits in the working tree** — `resource-allocation/`,
-> matching the `social-media-aut-*.json` rule in `.gitignore`. It is a **live credential
-> with a real private key**, and it has **never been committed**. Publishing the repository
-> does not expose it; the thing protecting it is one `.gitignore` line, so what it needs is
-> to be **rotated and moved out of the working tree**, not scrubbed from anywhere. Verified
-> two ways: no commit contains the file under any name, and no commit anywhere in the
-> repository contains a private-key payload line.
->
-> *This block previously read "do not [publish] until the Google service-account key in
-> `resource-allocation/` has been rotated and **scrubbed from the git history** — publishing
-> exposes it permanently." Both halves were wrong about which credential is which. The
-> service-account key is not in the history, so scrubbing it is a task that cannot be done
-> and publishing does not expose it. The keys that publishing genuinely does expose are the
-> two Gemini keys, which that sentence did not mention. The correction matters because the
-> old wording pointed the reader at the safe credential and away from the dangerous one.*
+> **Two live credentials do sit in the working tree and are excluded by `.gitignore`** —
+> `resource-allocation/social-media-aut-*.json` (a Google service-account key with a real
+> private key) and `.env` (a `SARVAM_API_KEY`). They have never been committed, so cloning
+> this repository does not give them to you. **But `.gitignore` does not apply to a ZIP**:
+> if you hand this project to someone by compressing the folder, delete both files from the
+> copy first. Rotate them and keep them outside the project directory.
 
 ### Windows (easiest — no coding at all)
 
@@ -96,8 +85,8 @@ powershell -ExecutionPolicy Bypass -File call-agent\bootstrap.ps1
 ```
 
 (`call-agent\install.ps1` is the download-and-install version, meant to be fetched over
-the web with `irm … | iex`. It cannot work while the repository is private — the raw URL
-returns 404 — so it is kept for the day the repo is published, not for use today.)
+the web with `irm … | iex`. Now that the repository is public that address resolves, so
+this route works — though `bootstrap.ps1` above is the better-tested one.)
 
 ### Mac / Linux
 
@@ -114,7 +103,7 @@ brew install ollama
 repo (see the note above); with a ZIP, just `cd` into the extracted folder instead.
 
 ```bash
-git clone https://github.com/AjeetSingh21/PSAP.git
+git clone https://github.com/AjeetSingh21/P-SAP.git
 cd PSAP
 ollama serve &                     # start the model runner in the background
 ollama pull gemma3:4b              # ~3.3 GB; the Windows installer pulls this one too

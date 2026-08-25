@@ -588,6 +588,14 @@ The exposure is **bounded, not urgent**: the working tree is clean, the keys sit
 history, and the repository is private. It becomes urgent the moment anyone makes the
 repo public — so this must be settled **before** that decision, not after.
 
+*Update 25 August 2026: the paragraph above no longer describes this repository. The keys
+were stripped from every commit **before** the project was published to a new public
+repository, so this history is clean — a pre-publication scrub works precisely because it
+happens before the first push, which is what the "rewriting does not help" argument above
+was about and is not the same case. Revocation is still outstanding and still matters: the
+keys survive in the private repository this one succeeds, and in any copy taken of it.
+Removing a key from a repository has never revoked it.*
+
 *Also corrected 31 July: the docs claimed a GCP service-account key was leaked too.
 Searched every commit — there is no service-account key. Two Gemini API keys is the whole
 of it, and the old wording was overstating it.*

@@ -10,20 +10,22 @@ before it that you cannot skip, so please read the next section first.
 
 ## Step 0 — getting a copy of the project (read this, it is the part that trips people up)
 
-**The GitHub repository is private.** Checked today: `github.com/AjeetSingh21/PSAP`
-answers **404 Not Found** to anyone who is not signed in with access. That means:
+**The GitHub repository is public**, so no account or access request is needed. Both of
+these work for anyone:
 
-- `git clone https://github.com/AjeetSingh21/PSAP.git` **fails** — "repository not found".
-- The one-line web installer you may have seen —
-  `irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/call-agent/install.ps1 | iex`
-  — **also fails**. That address returns 404 as well. Do not paste it; it cannot work
-  until the repository is made public.
+- `git clone https://github.com/AjeetSingh21/P-SAP.git`
+- the one-line web installer,
+  `irm https://raw.githubusercontent.com/AjeetSingh21/P-SAP/main/call-agent/install.ps1 | iex`,
+  which fetches the project *and* installs everything in one step.
 
-So there are exactly two ways to get the project onto the new machine.
+Note the hyphen in `P-SAP` — that is the whole address, and the most common typo.
+
+If you would rather not deal with Git at all, a ZIP works just as well. Both routes follow.
 
 ### Option A — someone sends you a ZIP (easiest, and you never need Git)
 
-1. Ask the project owner for a ZIP of the `PSAP` folder.
+1. Download a ZIP from <https://github.com/AjeetSingh21/P-SAP> — green **`< > Code`**
+   button → **Download ZIP** — or ask the project owner to send you one.
 2. Save it, then **right-click the ZIP → Extract All**. You must extract it. Running
    things from inside the ZIP preview window does not work.
 3. Put the extracted folder somewhere with a short, simple path — `C:\PSAP` is ideal.
@@ -58,7 +60,7 @@ git lfs install
 Then download the project:
 
 ```
-git clone https://github.com/AjeetSingh21/PSAP.git C:\PSAP
+git clone https://github.com/AjeetSingh21/P-SAP.git C:\PSAP
 ```
 
 Why the `git lfs install` line matters: one 78 MB file in this project
@@ -394,8 +396,8 @@ accounts, no API keys, nothing leaves the machine.
 
 | What you see | What to do |
 |---|---|
-| `git clone` says **repository not found** | The repository is private. Go back to Step 0 — either get collaborator access or ask for a ZIP. |
-| The `irm … \| iex` one-liner returns **404** | Expected. That address is not reachable while the repository is private. Use Step 0 instead. |
+| `git clone` says **repository not found** | Check the address, including the hyphen: `https://github.com/AjeetSingh21/P-SAP.git`. The repository is public, so no access is needed. |
+| The `irm … \| iex` one-liner returns **404** | Almost always the hyphen in `P-SAP` being dropped. Re-copy the line from Step 0. |
 | **"winget is missing"** | Open the Microsoft Store, install **App Installer**, close the window, and run the installer again. |
 | **"Python was installed but is not visible yet"** | Close the window completely and run the installer once more. Windows only shows new programs to freshly opened windows. |
 | **"An Application Control policy has blocked this file"**, or voice input reported unavailable | Windows Smart App Control is blocking an unsigned file inside the speech package. The installer falls back to a second speech engine automatically, so usually nothing is lost. Turning Smart App Control off is **permanent** — Windows cannot switch it back on without resetting the PC — so do not do it casually. Typed calls and the sample calls are unaffected either way. |

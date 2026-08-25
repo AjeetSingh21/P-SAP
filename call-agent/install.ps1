@@ -3,7 +3,7 @@
 #
 #  In VS Code's terminal (or PowerShell), paste this single line and press Enter:
 #
-#      irm https://raw.githubusercontent.com/AjeetSingh21/PSAP/main/call-agent/install.ps1 | iex
+#      irm https://raw.githubusercontent.com/AjeetSingh21/P-SAP/main/call-agent/install.ps1 | iex
 #
 #  It installs Git (if needed), downloads the project, then installs
 #  Python, Ollama, all packages and the local model, and starts the app.
@@ -49,7 +49,7 @@ if (-not (Test-Path (Join-Path $target ".git"))) {
     # repair it afterwards, but repairing something that need never have broken is the
     # long way round, and the failure it produces in between is unreadable.
     git lfs install 2>&1 | Out-Null
-    git clone --depth 1 https://github.com/AjeetSingh21/PSAP.git $target
+    git clone --depth 1 https://github.com/AjeetSingh21/P-SAP.git $target
     if ($LASTEXITCODE -ne 0) {
         Write-Host "[X] Could not download the project." -ForegroundColor Red
         Write-Host "    This repository is PRIVATE. A clone only works from an account" -ForegroundColor Red

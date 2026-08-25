@@ -1,37 +1,77 @@
-# Credentials in this repository's git history
+# Credentials: what to revoke, and what to keep out of the repository
 
-**Written 31 July 2026.** Hand this to whoever owns the Google account that issued these
-keys. They are not revocable by the current maintainer, who did not create them.
+**Status as of 25 August 2026: this repository's history is clean.** Two Google (Gemini)
+API keys were committed during earlier development. They were removed from every commit
+before this repository was published, so nothing in this history contains a usable
+credential — the affected files carry the placeholder `YOUR_GEMINI_API_KEY` in the working
+tree *and* in every commit behind it.
+
+That is not the same as the keys being safe. Read on.
 
 ---
 
-## What to revoke
+## 1. Two Gemini keys still need revoking
 
-**Two Google (Gemini) API keys**, identifiable by their opening characters:
-
-| Key | Where it was committed |
+| Key | Identify it by |
 |---|---|
-| `AIzaSyAQd7…wajg` | `text-analyzer/Voxtral.py`, `text-analyzer/chat_with_gemini.ipynb` |
-| `AIzaSyCNPY…MrZs` | `text-analyzer/basic_model.ipynb` |
+| `AIzaSyAQd7…wajg` | first and last characters, shown in Google AI Studio |
+| `AIzaSyCNPY…MrZs` | same |
 
-Revoke at **Google AI Studio → API keys**, or **Google Cloud Console → APIs & Services →
-Credentials** for the project that issued them.
+They were originally committed in `text-analyzer/Voxtral.py`,
+`text-analyzer/chat_with_gemini.ipynb`, and `text-analyzer/basic_model.ipynb`.
 
-Full values are in the repository history and are deliberately not reproduced here.
-To read one:
+**Scrubbing this repository does not revoke them.** The keys still exist in:
 
-```
-git log --all --oneline -- text-analyzer/Voxtral.py
-git show <commit>:text-analyzer/Voxtral.py
-```
+- the **predecessor private repository** the project was developed in, and its history
+- any **clone, fork, or ZIP** taken of that repository before the cleanup
+- anywhere else they were pasted during development
+
+So they remain live credentials on someone's Google account until that account's owner
+revokes them. Revocation is the only action that actually kills a key; removing it from one
+copy of one repository does not.
+
+**Revoke at:** Google AI Studio → API keys, or Google Cloud Console → APIs & Services →
+Credentials, for the project that issued them.
+
+**Who does it:** not the current maintainer, who did not create these keys and has no access
+to the issuing account. This section exists to be forwarded to whoever owns it.
+
+The full key values are deliberately not written down here, and should not be added. If you
+need to confirm which key is which, match the leading and trailing characters in the console.
 
 ---
 
-## What is NOT exposed
+## 2. Two live credentials sit in the working tree — keep them out of any copy
 
-`PROJECT_STATUS.md` stated that a **GCP service-account key** was also committed.
-**That is incorrect**, and it made the exposure sound worse than it is. Searched across
-every commit in the repository:
+Neither has ever been committed. Publishing this repository does not expose them, because
+`.gitignore` keeps them out of every commit:
+
+| File | What it is |
+|---|---|
+| `resource-allocation/social-media-aut-467104-0be19bd806b4.json` | Google service-account key, containing a real private key |
+| `.env` | a live `SARVAM_API_KEY` |
+
+**Rotate both, and move them outside the project folder.**
+
+⚠️ **`.gitignore` does not apply to a ZIP.** `README.md` suggests handing this project over by
+compressing the folder. A folder ZIP carries both files verbatim to whoever receives it. If
+you transfer this project as an archive rather than with `git clone`, delete both from the
+copy first. The same exposure follows from `git add -f`, or from loosening those `.gitignore`
+rules.
+
+This is the opposite case to the Gemini keys and the two are easy to confuse:
+
+- **Gemini keys** — already out of your control, so **revoke**. Nothing else works.
+- **These two** — still under your control, so **relocate and rotate**. Revoking is beside
+  the point; not shipping them is the point.
+
+---
+
+## 3. What was never exposed
+
+An earlier version of `PROJECT_STATUS.md` claimed a GCP service-account key had been
+committed. That was wrong, and it made the exposure sound worse than it was. Searched across
+every commit:
 
 | Searched for | Files found |
 |---|---|
@@ -39,76 +79,28 @@ every commit in the repository:
 | `"type": "service_account"` | **0** |
 | `client_email` | **0** |
 
-No service-account key, no private key, no OpenAI or Anthropic key. Two Gemini API keys
-is the whole of it.
+No service-account key and no private key has ever been committed to this project. Two
+Gemini API keys were the whole of it, and they are no longer in this history.
 
 ---
 
-## One credential that IS live, and needs the opposite treatment
-
-Everything above is about the git history. This is not, and the distinction is the whole
-point of the section.
-
-A **Google service-account key with a real private key** sits in the working tree, in
-`resource-allocation/`, matching the `social-media-aut-*.json` rule in `.gitignore`. It has
-**never been committed** — verified two ways:
-
-| Check | Result |
-|---|---|
-| The file, under any name, in any commit | **not present** |
-| Any commit containing a private-key payload line (`^MI…`) | **none** |
-| `service_account` / `BEGIN PRIVATE KEY` strings in history | only inside **this file's own table above** |
-
-So publishing the repository does not expose it, and there is nothing to scrub. That makes
-it the *opposite* case to the Gemini keys, and it needs the opposite response:
-
-- **The Gemini keys**: in history forever, so **revoke** — the file is beyond recall.
-- **This key**: not in history at all, so **rotate it and move it out of the working
-  tree**. What is protecting it today is a single `.gitignore` line. One `git add -f`, one
-  rule edit, one copy of the folder shared as a ZIP, and it is out — and a ZIP of the
-  project folder is exactly what the README tells people to send.
-
-It is not urgent in the way an already-leaked key is. It is also the only credential here
-that a careless action could still leak, which is a different kind of risk and should not
-be filed under "not exposed" just because the history is clean.
-
----
-
-## Current exposure, stated plainly
-
-- **The working tree is clean.** All three files now carry the placeholder
-  `"YOUR_GEMINI_API_KEY"`. Nothing leaks to someone who clones today and reads the files.
-- **The history is not.** The keys remain in 69 historical commits and can be recovered by
-  anyone who can clone the repository.
-- **The repository is private**, so that is currently limited to people with access.
-
-**The risk is therefore bounded but real, and it becomes unbounded the moment the
-repository is made public.** These keys must be revoked *before* any decision to publish,
-not after.
-
----
-
-## Why removing them from history is not the fix
-
-Rewriting history (`git filter-repo`, BFG) would remove the keys from this copy, but:
-
-- every existing clone and fork keeps them
-- GitHub retains unreferenced objects, which stay reachable by commit SHA
-- anyone who already pulled has them regardless
-
-**Revocation is the only thing that actually works.** A revoked key in a public commit is
-a dead string; an unrevoked key in a private repo is a live credential.
-
-History rewriting is optional tidiness *after* revocation, and it is not worth the
-disruption on a repo with active branches.
-
----
-
-## Preventing a repeat
+## 4. Preventing a repeat
 
 `.gitignore` already blocks `.env`, `*.env`, `**/service-account*.json` and
 `social-media-aut-*.json`. What it cannot block is a key typed directly into a `.py` or
-`.ipynb`, which is exactly how these three got in.
+`.ipynb`, which is exactly how the Gemini keys got in.
 
-The pattern to look for is `AIza` followed by 35 characters. A pre-commit hook rejecting
-that would have stopped all 69 commits.
+The pattern to reject is `AIza` followed by 35 characters. A pre-commit hook matching that
+would have stopped every one of those commits:
+
+```bash
+# .git/hooks/pre-commit
+if git diff --cached | grep -qE 'AIza[0-9A-Za-z_-]{35}'; then
+  echo "Refusing commit: looks like a Google API key."
+  exit 1
+fi
+```
+
+GitHub's own secret scanning will also flag this key format on a public repository, but it
+reports after the push, not before — by which point the key must be treated as compromised
+regardless.

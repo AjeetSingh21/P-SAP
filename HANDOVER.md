@@ -28,26 +28,32 @@ rather than eventually.
    owns it. Note that removing a key from a repository never revokes it; these two are live
    until someone clicks revoke.
 
-2. **Two live credentials sit in the working tree**, protected only by `.gitignore` lines.
-   Neither has ever been committed, so publishing the repository does not expose them:
+2. **Bring your own credentials for two optional paths.** Two live credential files used to
+   sit in this folder — a `.env` holding a `SARVAM_API_KEY`, and a Google service-account
+   JSON under `resource-allocation/`. Neither was ever committed, and **both were moved out
+   of the project on 25 August 2026**, because `.gitignore` does not apply to a ZIP and this
+   project is handed over as one. They were the previous maintainer's personal credentials
+   and are deliberately not part of the handover.
 
-   | File | What it is |
-   |---|---|
-   | `resource-allocation/social-media-aut-467104-0be19bd806b4.json` | Google service-account key, with a real private key |
-   | `.env` | a live `SARVAM_API_KEY` |
+   Nothing you need for the demo depends on them — it runs fully offline on a local model.
+   Two optional paths do:
 
-   **Rotate both and move them out of the working tree.**
+   | What it enables | Needs | Used by |
+   |---|---|---|
+   | Sarvam AI for Hinglish calls — an opt-in tickbox, off by default | `SARVAM_API_KEY` in a `.env` at the repo root | `frontend/sarvam_asr.py`, `frontend/sarvam_llm.py`, `frontend/run_allocator_server.py`, `mtp2_eval/sarvam_asr_test.py`, `training-kit/hinglish_test.py` |
+   | the social/call integration | a Google service-account JSON | `resource-allocation/call.py` |
 
-   ⚠️ **The danger here is the ZIP.** `README.md` tells people to hand this project over by
-   right-clicking the folder and sending a compressed copy. `.gitignore` does not apply to a
-   ZIP — a folder ZIP carries **both** of these files straight to the recipient. If you
-   transfer this project as an archive rather than by `git clone`, delete both files from the
-   copy first. The same applies to `git add -f` or any change to those `.gitignore` rules.
+   Provision your own if you want either. Note the project's own finding: **Sarvam was tested
+   and is not needed** — the local 4B handles Hinglish adequately (17/20).
 
-The distinction between the two items matters and is easy to get backwards: the Gemini keys
-are **already leaked** into history and need *revocation* — scrubbing cannot reach them. These
-two are **not leaked** and need *relocation* — revoking them is not the point, keeping them out
-of the copy you hand over is.
+   ⚠️ **If you ever put a credential back in this folder, keep it out of any archive you
+   share.** `.gitignore` protects commits, not ZIPs, and a folder ZIP is what the README
+   recommends for handover.
+
+The distinction between the two items above matters and is easy to get backwards. The Gemini
+keys were **already committed**, so scrubbing this repository cannot make them safe and only
+*revocation* does. The two credential files were **never committed**, so revoking them was never
+the point — keeping them out of the copy you hand over was, and that is now done.
 
 ---
 

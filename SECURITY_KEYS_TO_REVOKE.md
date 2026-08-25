@@ -41,23 +41,30 @@ need to confirm which key is which, match the leading and trailing characters in
 
 ---
 
-## 2. Two live credentials sit in the working tree — keep them out of any copy
-
-Neither has ever been committed. Publishing this repository does not expose them, because
-`.gitignore` keeps them out of every commit:
+## 2. Two live credentials used to sit in the working tree — now moved out
 
 | File | What it is |
 |---|---|
 | `resource-allocation/social-media-aut-467104-0be19bd806b4.json` | Google service-account key, containing a real private key |
 | `.env` | a live `SARVAM_API_KEY` |
 
-**Rotate both, and move them outside the project folder.**
+Neither was ever committed — `.gitignore` kept both out of every commit, so no copy of this
+repository has ever contained them. **Both were moved out of the project folder on 25 August
+2026** and are no longer present anywhere under it.
 
-⚠️ **`.gitignore` does not apply to a ZIP.** `README.md` suggests handing this project over by
-compressing the folder. A folder ZIP carries both files verbatim to whoever receives it. If
-you transfer this project as an archive rather than with `git clone`, delete both from the
-copy first. The same exposure follows from `git add -f`, or from loosening those `.gitignore`
-rules.
+The reason for moving them, rather than trusting `.gitignore`: **`.gitignore` does not apply
+to a ZIP.** `README.md` suggests handing this project over by compressing the folder, and a
+folder ZIP would have carried both files verbatim to whoever received it. The same exposure
+follows from `git add -f`, or from loosening those `.gitignore` rules. Moving them removes
+the whole class of accident.
+
+They are optional in any case: the demo runs fully offline on a local model. The Sarvam path
+they enable is an opt-in tickbox that is off by default, and the project's own testing
+concluded Sarvam is not needed. Anyone who wants those paths should provision their own
+credentials.
+
+**Both should still be rotated.** Moving a credential reduces the chance of leaking it; it
+does not undo exposure that already happened.
 
 This is the opposite case to the Gemini keys and the two are easy to confuse:
 

@@ -15,6 +15,23 @@ before. Read this first; it routes you to the deeper documents rather than repea
 > in the repository, including every dataset. `git clone` is enough to run the demo, not to
 > verify a number. See [what is not in this repository](#what-is-not-in-this-repository--about-15-gb-deliberately).
 
+**There are 46 markdown documents in this repository, and they are not equally current.**
+Read in this order, and trust them in this order:
+
+| Document | What it is | Trust |
+|---|---|---|
+| `PROJECT_STATUS.md` | opens with a dated "where this stands right now" block | **the authority on current state** |
+| this file | orientation and routing | second — if it disagrees with the above, that one wins |
+| `docs/design/plans/*.md` | detailed implementation plans, one per feature | authoritative on *intent*; check the tree for whether they landed |
+| `docs/design/specs/*.md` | the design decision behind each plan | why, not what |
+| `docs/analysis-2026-07/FINDINGS.md` | the evidence audit behind the published claims | authoritative on *evidence* |
+| `PROJECT_STATUS_LIVE.md` | the working log — decisions, dead ends, why each closed | **a log, not a status** — its to-do lists go stale |
+| everything under `call-agent/`, `coverage-optimizer/` | component-level READMEs and reports | scoped to their folder |
+
+The trap: `PROJECT_STATUS_LIVE.md` is 868 lines and reads like a status document, but its
+"what to do next" lists are dated entries that later work has often already closed. Check the
+dated header in `PROJECT_STATUS.md` before believing any to-do anywhere.
+
 ---
 
 ## 0. Do these two things first
@@ -215,69 +232,136 @@ the data it was built on".
 call-agent\.venv\Scripts\python.exe call-agent\run_tests.py
 ```
 
-Four harnesses; the first three are gates, the fourth reports without a pass mark (a small
-model moves a point or two between runs, so judging it would be false precision).
+**Eighteen gates**, registered in `run_tests.py`'s `GATES` list, plus `e2e_live.py` which
+reports without a pass mark (a small model moves a point or two between runs, so judging it
+would be false precision). The ones worth knowing by name:
 
 | Test | Proves | Expect |
 |---|---|---|
+| `stress_test.py` | 28 hostile cases: garbage, contradictions, Hindi, "nobody is hurt" | 28/28, ~5 s, **no model needed** |
 | `pipeline_test.py` | voice in → ambulance out, real speech through real Whisper | 8/8 (~3 min) |
-| `stress_test.py` | 28 hostile cases: garbage, contradictions, Hindi, "nobody is hurt" | 28/28 (~5 s) |
 | `cue_safety.py` | 5,000 ASR-degraded transcripts, dangerous cue collisions | PASS (~6 min) |
+| `standdown_gate_test.py` | the injury gate withholds only on an explicit `False` | 10/10 |
+| `cue_reachability_test.py` | every cue in the table can actually fire in its own script | PASS |
+| `turnout_test.py` | the 2.18-min mobilisation constant reaches every ETA, and unit choice does not move | PASS |
+| `road_enable_test.py`, `road_parity_test.py`, `road_perunit_test.py` | the road-distance path | PASS |
+| `provenance_honesty_test.py` | build artifacts cannot go silently stale | PASS |
 | `e2e_live.py` | accuracy against ground truth, 30 calls | report (~11 min) |
+
+**Run `stress_test.py` first.** It takes five seconds, needs no model, and it is the gate that
+caught the most dangerous regression in this project's history — a change that would have
+withheld an ambulance from *"someone is trapped and dying"*. If a change of yours breaks one
+thing, this is the one you want it to be.
+
+If you add a gate, register it in `GATES` **and** update the docstring count in
+`run_tests.py` — that count has been wrong twice.
 
 ---
 
 ## 4. What is left
 
-### The one piece of actual work
+*State as of the last engineering commit, **9 August 2026** (`c88e7d4`). Everything committed
+after that date is repository hygiene — documentation and credential cleanup — not project
+work. `PROJECT_STATUS.md` opens with the same date and is the authority; if this section and
+that one ever disagree, believe that one.*
 
-**Test the 167 no-injury Bengaluru records — does the agent correctly *decline* to call
-them emergencies?** (~4 hours.)
+### Designed, planned in detail, and only half built — start here
 
-Every measurement in this project asks the same question — *does it recognise a real
-emergency?* — and answers it well. **None asks the opposite one: does it know when to stand
-down?** A system that calls everything an emergency scores full marks on every test in this
-repo and is useless in a control room. Those 167 records are the only data on hand that can
-answer it. `run_standdown_test.ps1` is the runner.
+**Road routing, tasks 3–5 of five.**
+[`docs/design/plans/2026-08-09-road-routing.md`](docs/design/plans/2026-08-09-road-routing.md)
+(1,421 lines) replaces straight-line distance with real road-network distance everywhere the
+system quotes one. The console and app half **landed**: `frontend/road_eta.py` exists with
+`enabled()`/`status()`, and three of its gates are registered and passing. The optimizer half
+**did not**:
 
-### Blocked on data, not code — do not try to solve these by writing more rules
+| Planned | State |
+|---|---|
+| `coverage-optimizer/road_matrix.py` — OSRM `/table` wrapper, chunked, resumable cache, refuses to bulk-hit the public server | **absent** |
+| `step3_traveltime.py` road arm, re-fitting the quantile calibration against road km into `build/road/` | **absent** |
+| Steps 4–8 re-run against both builds, delta published | **not done** |
 
-1. **Real 112 caller audio.** None exists here. Two narrower gaps hide inside this one and
+This is the largest piece of designed-but-unbuilt work in the repository, and the plan is
+executable as written. Two constraints from it that are easy to get wrong: the road arm writes
+to `build/road/` and **never** to `build/`, so existing optimizer results stay valid; and OSRM
+takes `lon,lat`, the opposite order to every CSV here.
+
+### The stand-down question — answered on 9 August, and the answer is uncomfortable
+
+**Do not re-open this as though it were pending work.** An earlier draft of this document said
+the stand-down test was the one thing left. That was three weeks out of date.
+
+It was run on 8 August against 158 Bengaluru FIRs in which nobody was hurt, and the system
+**failed it**: 48/158 (30%) correctly withheld, 110 crews dispatched to a drunk-driving
+checkpoint. Extraction was not at fault — it got the safety-critical field right 158/158. The
+dispatch gate never read it, because `"ambulance" in services` derives from incident *type* and
+short-circuited the injury check.
+
+The fix landed across tasks 1–4 (`b852c94`, `f5cc663`, `08d9825`, `50ba59a`), and **the measured
+stand-down went down, from 31% to 17/157 (11%)**. That is the finding, not a regression: the
+original 30% was withholding ambulances on a signal that was never earned. The governing rule
+now is that `_injured` is tri-state and **only an explicit `False` withholds** — `None`
+("no vocabulary for this script") must never withhold. Task 5 was closed as *do not adopt*.
+
+### The real blocker on that number
+
+**The Bengaluru FIR PDFs have a broken `ToUnicode` cmap.** Every combining vowel sign and virama
+extracts as a base consonant, so `ಕನ್ನಾಟಕ` arrives as `ಕರರರಟಕ`. Across an 80-file sample the
+well-formed spellings of *accident, injury, hospital, collision* — including `ಗಾಯ`, the exact
+word being hunted — appear in **0 of 80**.
+
+Task 4 derived Kannada cues from those files and measured 37/37 (100%) held-out recall. That
+number is **invalid**: the cues were matched against more output from the same broken extractor,
+and real caller transcripts are well-formed Unicode in which not one of those strings can occur.
+Adopting them would have converted an honest `None` into a confident, wrong `False` — which
+withholds ambulances.
+
+So the stand-down number stays unearned until the text layer is fixed: a different extractor,
+OCR, or the source's legacy-font mapping. **That is the next real piece of work**, and note that
+`cue_reachability_test.py` cannot catch this class of problem — it feeds each cue back through
+`_injured`, so a mangled cue matches itself and passes.
+
+### Open, measured or not, in rough priority order
+
+1. **The victim-count extraction defect.** 11% of the 158 records report **≥10 victims** — up to
+   53 — for single-vehicle checkpoint stops, and those alone account for 72 of the 181
+   ambulances. Not yet measured. It matters *more* since the gate change: with `_injured`
+   returning `None` on Kannada, `hurt` falls back to `victims > 0`, so an invented victim count
+   is what dispatches.
+
+2. **Three Delhi police stations have no coordinates anywhere in the project** — LAXMI NAGAR,
+   MOHAN GARDEN, KALINDI KUNJ are absent from `PSLL.xlsx`, so an address in those areas cannot
+   resolve to a zone. Deriving them from CATS was **tried and refused**: a positive control gave
+   4.7 km median error, 23.6 km worst, and at the fitted 5.754 min/km that fabricates ~27 minutes
+   of ETA. `zones.csv` holding 174 is correct for its source; the source is what is short.
+
+3. **Real 112 caller audio has never touched the system.** Two narrower gaps hide inside this and
    are easy to miss:
-   - **Spoken Hindi has never been transcribed by this system.** Every Hindi result in
+   - **Spoken Hindi has never been transcribed by this system.** Every Hindi result anywhere in
      these documents was driven from *text*. There is no Hindi voice on the dev machine to
      synthesise test audio with. How well Whisper hears Hindi is an open question, not a
      measured one.
-   - **The browser microphone layer is unexercised.** `getUserMedia`, the silence detection
-     that ends an utterance, and barge-in all need a human to grant mic permission.
-     Everything downstream of the microphone is proven on real audio; the capture in front
-     of it is not.
+   - **The browser microphone layer is unexercised.** `getUserMedia`, the silence detection that
+     ends an utterance, and barge-in all need a human to grant mic permission. Everything
+     downstream of the microphone is proven on real audio; the capture in front of it is not.
 
-2. **The optimizer's core premise is refuted by the only real ambulance outcome data in the
-   project.** `datasets/ambulance-2018.xlsx` (real Delhi CATS runs) shows ambulances are not
-   based at police stations, are not based anywhere fixed (median run starts 9.57 km from
-   the vehicle's own centre of operations), and their response time **does not vary with
-   distance** — Pearson −0.0077, flat at ~16 min from 0.5 km to 100 km. The optimizer
-   assumes placement buys response time. That assumption is currently unsupported.
-   Read [`docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md)
-   before doing any further optimizer work. This is the most important open question in the
-   project and it is an honest negative result, not a bug.
+4. **The optimizer's core premise is refuted by the only real ambulance outcome data here.**
+   `datasets/ambulance-2018.xlsx` shows ambulances are not based at police stations, are not
+   based anywhere fixed (median run starts 9.57 km from the vehicle's own centre of operations),
+   and their response time **does not vary with distance** — Pearson −0.0077, flat at ~16 min
+   from 0.5 km to 100 km. The optimizer assumes placement buys response time. Read
+   [`AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md) before any
+   further optimizer work. This is an honest negative result, not a bug.
 
-3. **Full automation (Stage 2) is not earned.** It needs months of logged operator agreement
-   in a real control room. The mechanism is built; the data is not.
+5. **Full automation (Stage 2) is not earned.** It needs months of logged operator agreement in a
+   real control room. The mechanism is built; the data is not.
 
-4. **Extraction accuracy ceiling.** Currently limited by *benchmark-label flaws*, not model
-   size — of the 4 type errors in the latest 30-call run, 3 are cases where the generated
-   ground truth labels an injury narrative `accident` with no collision mentioned. The
-   agent's `medical` answer is the better real-world reading and is deliberately not
-   "fixed". Similarly, of the 6 Delhi FIRs still typed wrongly, 5 contain no collision
-   language at all — their `accident` label comes from the legal section filed afterwards,
-   which the agent never sees. **The realistic ceiling on that test is ~147/154, and the
-   measured 148 already sits at it.** Do not chase 154/154; you would be fitting to broken
-   labels.
-
-   Sarvam AI was tested and is **not** needed — the 4B handles Hinglish adequately (17/20),
-   and Sarvam's models are either far too large for this hardware or need training it cannot do.
+6. **Extraction accuracy** is limited by *benchmark-label flaws*, not model size. Of the 4 type
+   errors in the latest 30-call run, 3 are cases where the generated ground truth labels an
+   injury narrative `accident` with no collision mentioned; the agent's `medical` reading is
+   better and is deliberately not "fixed". Of the 6 Delhi FIRs still typed wrongly, 5 contain no
+   collision language at all. **The realistic ceiling is ~147/154 and the measured 148 sits at
+   it — do not chase 154/154**, you would be fitting to broken labels. Sarvam was tested and is
+   not needed (the 4B handles Hinglish at 17/20).
 
 ### Known incomplete surfaces
 
@@ -399,7 +483,11 @@ laptop. It is not merely a Delhi result: the call reader scores 96% on 154 real 
 in Hindi and 96% on 112 real Bengaluru FIRs in Kannada, the second from damaged PDFs in a
 script nothing was tuned for. What remains is accuracy, not speed — 0.667 end-to-end today,
 limited now by known benchmark-label flaws rather than by model size — and the route there
-is real call audio and operator-logged decisions, not more rules. The one genuinely open
-piece of work is the stand-down test: proving the system knows when *not* to send an
-ambulance. The one genuinely open question is whether ambulance placement buys response
-time at all, which the 2018 CATS data says it does not.
+is real call audio and operator-logged decisions, not more rules. The stand-down question —
+does it know when *not* to send an ambulance — has been asked and answered: the system failed
+that test at 48/158, the gate was rebuilt so that only an explicit "nobody is hurt" withholds,
+and the honest number went *down* to 11% because the original 30% was withholding on a signal
+it had never earned. Earning it back needs the Bengaluru text layer fixed, not more rules. The
+half-built work is road routing, where the console has real road distances and the optimizer
+still does not. And the one genuinely open *question* is whether ambulance placement buys
+response time at all — which the 2018 CATS data says it does not.

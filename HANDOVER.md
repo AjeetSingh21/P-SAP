@@ -363,6 +363,55 @@ OCR, or the source's legacy-font mapping. **That is the next real piece of work*
    it — do not chase 154/154**, you would be fitting to broken labels. Sarvam was tested and is
    not needed (the 4B handles Hinglish at 17/20).
 
+### One decision is waiting for a person, not for code
+
+**The learned ambulance count says 1. The live rule sends up to 3. Nobody has decided.**
+
+`training-kit/learn_dispatch_policy.py` learned ambulance counts from 59,241 real Delhi CATS
+incidents at p90. **Every single cell came out 1** — accident/high (29,526 incidents),
+fire/emergency, crime/high, all of them. Under-dispatch at p90 is 2.12%.
+
+The live rule in `dispatch_policy.py::_fallback_ambulances` is hand-written:
+
+```python
+n = 1 if victims <= 1 else ceil(victims / 2)
+if severity == "critical": n += 1
+```
+
+A 4-casualty critical crash gets **3**. Real Delhi CATS sent **1**.
+
+This was deliberately **not** put live. `frontend/dispatch_policy.json` still holds the
+police-derived policy. The reasoning, and it is worth preserving: the rule was validated on
+31 July against 2,296 real crashes and passed at 2.5% — but that test asked only *"would it
+have carried everyone who needed carrying?"*, i.e. it tested **under**-provisioning. Nobody
+tested the other direction, and that is the direction it is wrong in.
+
+The argument against simply adopting 1: CATS may have sent one ambulance because one was
+*free*, not because one *sufficed*. This dataset cannot separate clinical need from fleet
+scarcity, and §3 of `AMBULANCE_2018_FINDINGS.md` gives direct reason to think availability is
+the binding constraint. **"The data says 1" is not the same as "1 is correct."** The recorded
+recommendation is to keep over-dispatching and record *this* as the reason — but it is a
+life-safety judgement, so it belongs to a person who is willing to own it.
+
+### Two small, precisely-specified items left over from the optimizer audit
+
+Both are recorded in `FINDINGS.md` §8.7 with the answer already worked out.
+
+1. **A one-line comment fix.** `training-kit/calibrate.py:265-267` says *"the 10.9x swing
+   between 04:00 and 22:00"*. Against the file that script itself writes, max/min over
+   `by_hour_calls` is **10.80** (9,102 calls at 22:00 against 843 at 05:00); read literally as
+   04:00-vs-22:00 it is 10.75. Neither is 10.9. The published 10.8 in `PROJECT_STATUS.md` is
+   correct — only the comment that appears to source it is wrong, so nothing published is
+   affected. It is outside the optimizer, which is the only reason the correctness pass did
+   not sweep it up.
+
+2. **An accuracy change, deliberately untouched.** `step5_optimize.py:444` aggregates with
+   `.groupby("zone_id")["rate_per_hour"].mean()`. Zones with no calls in an hour have no row,
+   so the mean is taken over fewer hours and comes out high — which is why the run log reports
+   a 3.7 calls/hour minimum where the data gives 3.575. `step6` does the same aggregation
+   correctly with `fillna(0.0)`. Left alone on purpose: the correctness pass changed claims,
+   not computed quantities.
+
 ### Known incomplete surfaces
 
 - **The dashboard has no dispatch endpoint.** `DispatcherService` exists in the backend but
@@ -413,7 +462,7 @@ data behind the numbers. This is intentional, and the most important line of `.g
 
 | Not shipped | Size | Why | Recoverable? |
 |---|---|---|---|
-| `datasets/` | 439 MB | **Real FIR PDFs with street addresses and personal details of real people**, plus the Delhi dispatch logs and `ambulance-2018.xlsx` | **No — must be transferred** |
+| `datasets/` | 439 MB | **Identifiable personal and medical data** — see the warning below | **No — must be transferred** |
 | `text-analyzer/Models/`, `text-analyzer/results/` | ~420 MB | training checkpoints | by retraining |
 | `resource-allocation/gemma_psap_finetuned/` | 189 MB | the fine-tuned LoRA adapter | by retraining |
 | `training-kit/build/` | 38 MB | `calibration.json`, the learned dispatch policies | by re-running the training kit **against the datasets** |
@@ -426,13 +475,23 @@ measured numbers**: the 154 Delhi FIRs, the 112 Bengaluru FIRs, the calibration 
 3.97-minute bottleneck. `PROJECT_STATUS.md` cites `training-kit/calibrate.py` →
 `build/calibration.json` for that headline figure, and that file is not in the clone.
 
-**Getting the data, and handling it.** Ask the previous maintainer for `datasets/` directly —
-it is not on GitHub and never should be. Treat it as personal data, because that is what it
-is: real police reports naming real victims, addresses and accused persons. It is why the
-repository is structured with a `C.Files.deidentified` folder and a sanitiser script, and why
-the address-bearing result files are excluded separately from the datasets themselves. Do not
-commit any of it, do not put it in a public bucket, and prefer the de-identified copies for
-anything you intend to publish or share.
+**⚠ `datasets/ambulance-2018.xlsx` is identifiable medical data.** This is the most sensitive
+file in the project and it deserves naming explicitly. Quoting
+[`AMBULANCE_2018_FINDINGS.md`](docs/analysis-2026-07/AMBULANCE_2018_FINDINGS.md) §0: the
+columns `Caller Number`, `Patient Name` and `Patient Address` are **populated**. It is real
+identifiable medical data about real people, across 205,458 ambulance dispatches, and it has
+**not** been de-identified — the project maintains `training-kit/C.Files.deidentified/` for
+exactly this purpose and nothing equivalent was ever done for this file.
+
+The FIR PDFs are the same class of problem: real police reports naming real victims, addresses
+and accused persons. `docs/analysis-2026-07/results/private/` is excluded separately from the
+datasets for the same reason, with `sanitise_fir_results.py` to strip addresses.
+
+**Handling rules, and please keep them:** ask the previous maintainer for `datasets/` directly;
+never commit any of it; check `.gitignore` before any commit that touches `datasets/`; never
+include it in a ZIP handed to a third party; prefer the de-identified copies for anything you
+publish. If you take one thing from this document, let it be that this data being on a laptop
+is a much bigger liability than any API key ever was.
 
 If you only want to run and demo the system, you do not need any of this. If you intend to
 verify a claim or continue the measurement work, you need `datasets/` first, and that is the
@@ -471,6 +530,47 @@ gating dependency for the stand-down test in §4.
    discarded before anything could read it. No existing test caught any of them, because
    none could be reached by typing. On this system, the failures that matter were found by
    talking to it.
+
+6. **Three columns in the dispatch log are all called "response time" and mean different
+   things.** Get this wrong and you overstate the project's headline by 7×.
+
+   | | What it actually is | Median | Filled |
+   |---|---|---|---|
+   | **A→B** | call answered → vehicle assigned — *the human processing gap* | **3.97 min** | 79.8% |
+   | **B→C** | vehicle assigned → on scene — *the real response time* | **7.78 min** | **2.1%** |
+   | **D→E** | DCR raised → local station arrives — ***not a response time at all*** | **58.23 min** | 95.9% |
+
+   The trap is that the nearly-always-populated column is the one you least want. **3.97 min
+   is the gap the agent removes, not how long help takes to arrive** — `baseline.py` says so
+   in its own docstring and nothing in the codebase makes the mistake. Keep it that way. Also
+   note B→C's mean is 23.88 and p90 is 63.88, so quote the median with the p90 beside it.
+   The source spreadsheet's column *headings* are shifted relative to their contents, so
+   never trust a heading name here.
+
+7. **`R² = 0.958` is weaker evidence than it looks, and this is the project's sharpest
+   methodological finding.** The optimizer's travel model is fitted by quantile matching,
+   which sorts both series before regressing one on the other. On the ambulance data it
+   returns **R² = 0.983** for a relationship whose true per-row correlation is **Pearson
+   −0.0024** — i.e. none. The statistic *cannot distinguish a good model from no model*.
+
+   This does not prove the police fit is wrong; police data cannot pair distance and time per
+   incident, which is why quantile matching was used at all, so the model form remains untested
+   in both directions. But do not cite that R² as evidence the model works, and do not let
+   anyone else either.
+
+8. **`resource-allocation/DATA/FIR_Dataset.xlsx` trains against the wrong target.** Its
+   `Vehicles_Assigned` column mixes emergency vehicles (35 rows, 23%) with **the civilian
+   vehicles that crashed** (65 rows, 42%) — ground truth for row 1 is *"Haryana Roadways Volvo
+   Bus, HR-55Q-3911"*, the bus that hit the pedestrian. `benchmark_finetuned_fir.py` trains and
+   scores against that column. The file was also machine-generated from the 154 Delhi FIRs, so
+   its `Incident_Description` is a rewrite, not real report text. This is worse than a label
+   leak: a leak inflates a score, this teaches the wrong question.
+
+9. **The override log is synthetic and the docs lean on it.**
+   `frontend/overrides/overrides.jsonl` is 199 rows with the **identical reason string** on
+   every one, operator `unknown`, all escalated — generated test data. `PROJECT_STATUS.md`
+   cites this mechanism as the route to full automation (Stage 2). The mechanism is real; the
+   evidence in that file is not. Stage 2 needs real operator decisions, and this is not them.
 
 ---
 

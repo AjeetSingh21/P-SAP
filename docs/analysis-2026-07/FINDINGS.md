@@ -438,9 +438,22 @@ shows what was actually closed and when.*
    from 11.4% to 2.9%, paid for by over-sending on 73% of calls. Built, installed, 28/28
    dispatch tests pass.
 
-**What genuinely remains**, beyond 1 and 2 above: the 167 no-injury Bengaluru records have
+~~**What genuinely remains**, beyond 1 and 2 above: the 167 no-injury Bengaluru records have
 never been run. Every measurement here tests whether the system recognises an emergency;
-none tests whether it declines to call a non-emergency one.
+none tests whether it declines to call a non-emergency one.~~
+
+**Run 8 August 2026, and the system failed it.** 158 no-injury Bengaluru FIRs: the ambulance
+was correctly withheld on only **48/158 (30%)**, with 110 crews dispatched to a drunk-driving
+checkpoint. Extraction was not at fault — it set the injury flag correctly 158/158. The
+dispatch gate never read it, because `"ambulance" in services` derives from incident *type*
+and short-circuited the injury check. The gate was rebuilt over 8–9 August so that only an
+explicit `False` withholds, and the measured stand-down then fell to **17/157 (11%)** — the
+original 30% had been withholding on a signal that was never earned. See the dated header of
+`PROJECT_STATUS.md`, which is the authority on where this stands.
+
+*This paragraph is struck through rather than deleted because it was still being read as an
+open task three weeks after the work closed. It is the same failure mode §7's own preamble
+describes: items finished days earlier and still reported as open.*
 ---
 
 ## 8. The optimizer claims audit

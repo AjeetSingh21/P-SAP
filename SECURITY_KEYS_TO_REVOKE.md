@@ -11,22 +11,31 @@ That is not the same as the keys being safe. Read on.
 
 ---
 
-## 1. Four credentials still need revoking
+## 1. Four credentials were committed. Two are closed; two are outstanding.
 
-| Credential | Identify it by | Originally committed in |
-|---|---|---|
-| Google (Gemini) API key | `AIzaSyAQd7…wajg` | `text-analyzer/Voxtral.py`, `text-analyzer/chat_with_gemini.ipynb` |
-| Google (Gemini) API key | `AIzaSyCNPY…MrZs` | `text-analyzer/basic_model.ipynb` |
-| Hugging Face user access token | `hf_uKIz…TmjR` | `text-analyzer/AUtomate.ipynb` |
-| Sarvam AI API key | `sk_lj7a…r11X` | `voice-assistant/Untitled0.ipynb` |
+| Credential | Identify it by | Originally committed in | Status |
+|---|---|---|---|
+| Google (Gemini) API key | `AIzaSyAQd7…wajg` | `text-analyzer/Voxtral.py`, `text-analyzer/chat_with_gemini.ipynb` | ⚠ **OUTSTANDING** |
+| Google (Gemini) API key | `AIzaSyCNPY…MrZs` | `text-analyzer/basic_model.ipynb` | ⚠ **OUTSTANDING** |
+| Hugging Face user access token | `hf_uKIz…TmjR` | `text-analyzer/AUtomate.ipynb` | ✅ closed — no token exists on the account (26 Aug) |
+| Sarvam AI API key | `sk_lj7a…r11X` | `voice-assistant/Untitled0.ipynb` | ✅ **revoked 26 Aug 2026** |
 
-Revoke the Hugging Face token at **<https://huggingface.co/settings/tokens>**, and the Sarvam
-key at **<https://dashboard.sarvam.ai>** — the same address `call-agent/frontend/sarvam_llm.py:74`
-points people at to obtain one. The two Gemini keys are covered below.
+**The Sarvam key was revoked** at <https://dashboard.sarvam.ai> — the same address
+`call-agent/frontend/sarvam_llm.py:74` points people at to obtain one.
 
-Note there is a **second, different** Sarvam key, in the `.env` that was moved out of the
-project (§2). It was never committed, so it is not in this list — but it is live, and rotating
-both while signed in costs nothing extra.
+**The Hugging Face token no longer exists** on the account
+(<https://huggingface.co/settings/tokens> lists none). Either it was deleted at some point, or
+Hugging Face's own leak detection removed it — that page states they scan for leaked tokens and
+remove them. Nothing to do.
+
+**The two Gemini keys are the outstanding item, and they are not revocable by this project's
+maintainers** — they were issued from a Google account nobody here controls. Everything below
+concerns them. If you have inherited this project and that revocation never happened, it is
+still worth chasing: the keys are live until someone clicks revoke.
+
+*Separately, a **second, different** Sarvam key sits in the `.env` moved out of the project
+(§2). It was never committed, so it is not part of this list, but it is live and worth
+rotating.*
 
 *The last two were found late, by GitHub's own push protection rejecting the first attempt
 to publish — not by the audit that preceded it, which searched for Google key formats and

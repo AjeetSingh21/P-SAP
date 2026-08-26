@@ -9,7 +9,11 @@ before. Read this first; it routes you to the deeper documents rather than repea
 - [`PROJECT_STATUS_LIVE.md`](PROJECT_STATUS_LIVE.md) — the working log: decisions, dead
   ends, and why each was closed
 - [`SETUP_ON_A_NEW_COMPUTER.md`](SETUP_ON_A_NEW_COMPUTER.md) — a machine with nothing on it
-- [`SECURITY_KEYS_TO_REVOKE.md`](SECURITY_KEYS_TO_REVOKE.md) — **read before publishing**
+- [`SECURITY_KEYS_TO_REVOKE.md`](SECURITY_KEYS_TO_REVOKE.md) — credentials, and what still needs revoking
+
+> **Before you try to reproduce anything:** roughly 1.5 GB of this project is deliberately not
+> in the repository, including every dataset. `git clone` is enough to run the demo, not to
+> verify a number. See [what is not in this repository](#what-is-not-in-this-repository--about-15-gb-deliberately).
 
 ---
 
@@ -315,6 +319,40 @@ answer it. `run_standdown_test.ps1` is the runner.
 `docs/analysis-2026-07/` is worth an hour of your time before you change anything. It holds
 the scripts behind every claim, and — more usefully — the record of what was tried and
 failed.
+
+
+### What is NOT in this repository — about 1.5 GB, deliberately
+
+`git clone` gives you the code and enough build artifacts to **start the demo**, but not the
+data behind the numbers. This is intentional, and the most important line of `.gitignore` is
+`datasets/`.
+
+| Not shipped | Size | Why | Recoverable? |
+|---|---|---|---|
+| `datasets/` | 439 MB | **Real FIR PDFs with street addresses and personal details of real people**, plus the Delhi dispatch logs and `ambulance-2018.xlsx` | **No — must be transferred** |
+| `text-analyzer/Models/`, `text-analyzer/results/` | ~420 MB | training checkpoints | by retraining |
+| `resource-allocation/gemma_psap_finetuned/` | 189 MB | the fine-tuned LoRA adapter | by retraining |
+| `training-kit/build/` | 38 MB | `calibration.json`, the learned dispatch policies | by re-running the training kit **against the datasets** |
+| `docs/analysis-2026-07/results/private/` | 200 KB | Agent 1 results with addresses not yet stripped | `scripts/sanitise_fir_results.py` |
+
+**The demo still runs without any of it.** `coverage-optimizer/build/` *is* committed,
+including `alloc_static.npy`, which the demo loads at startup — so a fresh clone opens and
+works on a local model. What you cannot do without the datasets is **reproduce any of the
+measured numbers**: the 154 Delhi FIRs, the 112 Bengaluru FIRs, the calibration behind the
+3.97-minute bottleneck. `PROJECT_STATUS.md` cites `training-kit/calibrate.py` →
+`build/calibration.json` for that headline figure, and that file is not in the clone.
+
+**Getting the data, and handling it.** Ask the previous maintainer for `datasets/` directly —
+it is not on GitHub and never should be. Treat it as personal data, because that is what it
+is: real police reports naming real victims, addresses and accused persons. It is why the
+repository is structured with a `C.Files.deidentified` folder and a sanitiser script, and why
+the address-bearing result files are excluded separately from the datasets themselves. Do not
+commit any of it, do not put it in a public bucket, and prefer the de-identified copies for
+anything you intend to publish or share.
+
+If you only want to run and demo the system, you do not need any of this. If you intend to
+verify a claim or continue the measurement work, you need `datasets/` first, and that is the
+gating dependency for the stand-down test in §4.
 
 ---
 

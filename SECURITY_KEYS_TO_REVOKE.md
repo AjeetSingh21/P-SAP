@@ -20,8 +20,13 @@ That is not the same as the keys being safe. Read on.
 | Hugging Face user access token | `hf_uKIz…TmjR` | `text-analyzer/AUtomate.ipynb` |
 | Sarvam AI API key | `sk_lj7a…r11X` | `voice-assistant/Untitled0.ipynb` |
 
-Revoke the Hugging Face token at **huggingface.co → Settings → Access Tokens**, and the
-Sarvam key in the **Sarvam AI dashboard**. The two Gemini keys are covered below.
+Revoke the Hugging Face token at **<https://huggingface.co/settings/tokens>**, and the Sarvam
+key at **<https://dashboard.sarvam.ai>** — the same address `call-agent/frontend/sarvam_llm.py:74`
+points people at to obtain one. The two Gemini keys are covered below.
+
+Note there is a **second, different** Sarvam key, in the `.env` that was moved out of the
+project (§2). It was never committed, so it is not in this list — but it is live, and rotating
+both while signed in costs nothing extra.
 
 *The last two were found late, by GitHub's own push protection rejecting the first attempt
 to publish — not by the audit that preceded it, which searched for Google key formats and

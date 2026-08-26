@@ -542,17 +542,34 @@ Everything on that list is closed. **What is left, as of 1 August:**
 
 | # | Item | Who | Effort |
 |---|---|---|---|
-| 1 | **Get the 2 Gemini keys revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owner | 5 min |
+| 1 | **Get the committed credentials revoked** — see `SECURITY_KEYS_TO_REVOKE.md` | key owners | 5 min |
 | 2 | ~~**Merge this branch into `main`**~~ | **DONE 1 Aug — merged and pushed** | — |
 | 3 | ~~**Re-run the 154-report Delhi test** to confirm 146~~ | **DONE 1 Aug — 148/154** | 3h 37m |
-| 4 | **Test the 167 no-injury Bengaluru records** — does it correctly *decline* to call them emergencies? | **the only work left** | ~4 h |
+| 4 | ~~**Test the 167 no-injury Bengaluru records**~~ | **DONE 8 Aug — the system FAILED it, see below** | — |
 
-**Why 4 is the one that matters.** Every measurement in this project so far asks the same
-question — *does it recognise a real emergency?* — and answers it well (Delhi 148/154,
-Bengaluru 108/112). None asks the opposite one: **does it know when to stand down?** A
-system that calls everything an emergency scores full marks on every test here and is
-useless in a control room. The 167 no-injury Bengaluru records are the only data on hand
-that can answer it.
+**Why 4 was the one that mattered.** Every measurement in this project up to that point asked
+the same question — *does it recognise a real emergency?* — and answered it well (Delhi
+148/154, Bengaluru 108/112). None asked the opposite one: **does it know when to stand down?**
+A system that calls everything an emergency scores full marks on every test here and is
+useless in a control room.
+
+> ### ⚠ Item 4 was run on 8 August 2026. This section is superseded.
+>
+> **The system failed it.** 158 no-injury Bengaluru FIRs: the ambulance was correctly withheld
+> on **48/158 (30%)**, with 110 crews dispatched to a drunk-driving checkpoint. Extraction was
+> not at fault — it set the injury flag correctly 158/158. The dispatch gate never read it,
+> because `"ambulance" in services` derives from incident *type* and short-circuited the injury
+> check, so the injury gate could only ever withhold from a `crime`.
+>
+> The gate was rebuilt over 8–9 August across four tasks, and the measured stand-down then fell
+> to **17/157 (11%)**. That is the finding, not a regression: the original 30% was withholding
+> ambulances on a signal that had never been earned. `_injured` is now tri-state and only an
+> explicit `False` withholds.
+>
+> **The authority on all of this is the dated header at the top of `PROJECT_STATUS.md`, not
+> this file.** This document is a working log — its to-do lists are dated entries, and later
+> work has often already closed them. This row read "the only work left" for three weeks after
+> the work was done, and was taken at face value by a reader planning what to do next.
 
 **Item 2 is closed.** `verify/hindi-fix-on-real-firs` fast-forwarded into `main` (no merge
 commit — this history is linear) and both branches pushed. GitHub had been 28 commits
